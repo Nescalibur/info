@@ -48,7 +48,7 @@
       background: #000;
     }
 
-    /* Аппаратный видеопоток 60 FPS */
+    /* Нативный 60 FPS видеопоток */
     video#webcam {
       position: absolute;
       inset: 0;
@@ -288,8 +288,8 @@
 
   <div id="initShield">
     <div class="reticle-spin"></div>
-    <div style="font-family:'Orbitron'; font-size:11px; color:var(--plasma); letter-spacing:1.5px;">ЗАГРУЗКА ЯДРА GPU...</div>
-    <div style="font-family:'JetBrains Mono'; font-size:9px; color:#556277;">MediaPipe Tasks Vision v0.10 // Синхронный режим</div>
+    <div style="font-family:'Orbitron'; font-size:11px; color:var(--plasma); letter-spacing:1.5px;">ЗАГРУЗКА ИИ-ДВИЖКА...</div>
+    <div style="font-family:'JetBrains Mono'; font-size:9px; color:#556277;">MediaPipe Tasks Vision // GPU Offscreen Buffer</div>
   </div>
 
   <div class="hud-header" id="hudHeader">
@@ -337,14 +337,12 @@
   </div>
 </div>
 
-<!-- ИСПОЛЬЗУЕМ СОВРЕМЕННЫЙ СИНХРОННЫЙ ES-МОДУЛЬ 2024-2026 -->
 <script type="module">
   import {
     PoseLandmarker,
     FilesetResolver
   } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
 
-  // Звуковой генератор
   const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   function tone(freq, dur, type = 'sine') {
     try {
@@ -366,6 +364,12 @@
   const canvas = document.getElementById('view');
   const ctx = canvas.getContext('2d');
 
+  // ФИКСИРОВАННЫЙ ВНЕЭКРАННЫЙ БУФЕР ДЛЯ ИИ (0.69 МБ ВМЕСТО 8.3 МБ!)
+  const offCanvas = document.createElement('canvas');
+  offCanvas.width = 480;
+  offCanvas.height = 360;
+  const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
+
   const uiKnee = document.getElementById('uiKnee');
   const uiHip = document.getElementById('uiHip');
   const uiTibia = document.getElementById('uiTibia');
@@ -385,9 +389,12 @@
   let smoothPts = {};
 
   let poseLandmarker = null;
-  let lastVideoTime = -1;
+  let isInferring = false;
+  let lastInferenceTime = 0;
+  let hasValidSubject = false;
+  let currentDisplayPoints = null;
 
-  function lerpPt(key, targetPt, factor = 0.45) {
+  function lerpPt(key, targetPt, factor = 0.4) {
     if (!smoothPts[key]) {
       smoothPts[key] = { x: targetPt.x, y: targetPt.y };
       return targetPt;
@@ -421,7 +428,7 @@
     btnLock.innerText = "ФИКС СТОЙКИ";
     btnLock.className = "btn btn-fire";
     smoothPts = {};
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    currentDisplayPoints = null;
   }
 
   function drawBiomechanicalSinew(p1, p2, activeColor, coreColor, isOptimal) {
@@ -547,90 +554,31 @@
   }
 
   // ==========================================
-  // СИНХРОННЫЙ ИНФЕРЕНС TASKS-VISION
+  // ГЕОМЕТРИЧЕСКИЙ ШЛЮЗ АНТИ-КЛАВИАТУРЫ
   // ==========================================
-  async function initializeVision() {
-    try {
-      const fileset = await FilesetResolver.forVisionTasks(
-        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
-      );
-      poseLandmarker = await PoseLandmarker.createFromOptions(fileset, {
-        baseOptions: {
-          modelAssetPath: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
-          delegate: "GPU"
-        },
-        runningMode: "VIDEO",
-        numPoses: 1
-      });
-
-      // Запуск камеры
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: {
-          facingMode: 'environment',
-          width: { ideal: 640 },
-          height: { ideal: 480 }
-        },
-        audio: false
-      });
-      video.srcObject = stream;
-      await video.play();
-
-      initShield.style.display = 'none';
-      tone(880, 0.15);
-
-      // Запуск рендер-лупа
-      requestAnimationFrame(renderLoop);
-    } catch(err) {
-      alert("Сбой запуска GPU-конвейера: " + err.message);
-    }
-  }
-
-  function renderLoop() {
-    // Подстраиваем размеры холста под реальное видео без рефлоу
-    if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-    }
-
-    // Синхронный вызов без промисов и очередей
-    if (video.currentTime !== lastVideoTime && poseLandmarker) {
-      lastVideoTime = video.currentTime;
-      const startTimeMs = performance.now();
-      const results = poseLandmarker.detectForVideo(video, startTimeMs);
-
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      // ЕСЛИ НЕТ ЧЕЛОВЕКА — МАССИВ ПУСТ!
-      if (!results.landmarks || results.landmarks.length === 0) {
-        resetHUD();
-      } else {
-        processLandmarks(results.landmarks[0]);
-      }
-    }
-
-    requestAnimationFrame(renderLoop);
-  }
-
-  function processLandmarks(lm) {
+  function validateAndProcessPose(lm) {
     const rawSh  = lm[11].visibility > lm[12].visibility ? lm[11] : lm[12];
     const rawHip = lm[23].visibility > lm[24].visibility ? lm[23] : lm[24];
     const rawKn  = lm[25].visibility > lm[26].visibility ? lm[25] : lm[26];
     const rawAn  = lm[27].visibility > lm[28].visibility ? lm[27] : lm[28];
     const rawWr  = lm[15].visibility > lm[16].visibility ? lm[15] : lm[16];
 
-    // ГЕОМЕТРИЧЕСКИЙ ШЛЮЗ
-    const pointsValid = (rawSh.visibility || 0) > 0.65 &&
-                        (rawHip.visibility || 0) > 0.65 &&
-                        (rawKn.visibility || 0) > 0.65 &&
-                        (rawAn.visibility || 0) > 0.60;
+    // 1. Поточечный порог
+    const pointsValid = (rawSh.visibility || 0) > 0.60 &&
+                        (rawHip.visibility || 0) > 0.60 &&
+                        (rawKn.visibility || 0) > 0.60 &&
+                        (rawAn.visibility || 0) > 0.55;
 
+    // 2. Иерархия высот
     const hierarchyValid = (rawSh.y < rawHip.y) &&
                            (rawHip.y < rawKn.y) &&
                            (rawKn.y < rawAn.y);
 
+    // 3. Вертикальный масштаб (не менее 35% высоты кадра!)
     const pixelHeight = (rawAn.y - rawSh.y) * canvas.height;
     const scaleValid = pixelHeight > (canvas.height * 0.35);
 
+    // 4. Пропорции сегментов
     const pSh_t  = { x: rawSh.x * canvas.width,  y: rawSh.y * canvas.height };
     const pHip_t = { x: rawHip.x * canvas.width, y: rawHip.y * canvas.height };
     const pKn_t  = { x: rawKn.x * canvas.width,  y: rawKn.y * canvas.height };
@@ -647,9 +595,12 @@
                              (ratioTorsoThigh >= 0.65 && ratioTorsoThigh <= 1.85);
 
     if (!pointsValid || !hierarchyValid || !scaleValid || !proportionsValid) {
+      hasValidSubject = false;
       resetHUD();
       return;
     }
+
+    hasValidSubject = true;
 
     const pSh  = lerpPt('sh',  pSh_t);
     const pHip = lerpPt('hip', pHip_t);
@@ -683,15 +634,6 @@
       const rawDelta = baselineHipY - pHip.y;
       relLeakPct = Math.max(0, Math.round((rawDelta / baselineTorsoLen) * 100));
       if (relLeakPct > 7) penalty += Math.min(40, (relLeakPct - 7) * 4);
-
-      ctx.strokeStyle = relLeakPct > 7 ? 'rgba(255, 26, 26, 0.85)' : 'rgba(0, 243, 255, 0.85)';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([8, 6]);
-      ctx.beginPath();
-      ctx.moveTo(0, baselineHipY);
-      ctx.lineTo(canvas.width, baselineHipY);
-      ctx.stroke();
-      ctx.setLineDash([]);
     }
 
     const efficiency = Math.max(10, Math.round(100 - penalty));
@@ -713,7 +655,7 @@
       if (relLeakPct > 7) {
         trafficBadge.className = "traffic-pill fault";
         trafficBadge.innerText = `УТЕЧКА ТАЗА: +${relLeakPct}%`;
-        trafficDetail.innerText = "Таз выстрелил вверх! Перегрузка поясницы L4-S1";
+        trafficDetail.innerText = "Таз выстрелил вверх! Срыв на поясницу L4-S1";
       } else {
         trafficBadge.className = "traffic-pill optimal";
         trafficBadge.innerText = "ТЯГА АКТИВНА // ЗАМЕР";
@@ -737,34 +679,134 @@
       uiStability.innerText = "ОЖИДАНИЕ ТЯГИ";
     }
 
-    const isOptimalPose = kneeOk && hipOk && tibiaOk && (relLeakPct <= 7);
-    const sinewColor = isOptimalPose ? 'var(--plasma)' : (relLeakPct > 7 ? 'var(--blood)' : 'var(--gold)');
-    const coreColor = isOptimalPose ? '#ffffff' : sinewColor;
+    currentDisplayPoints = { pSh, pHip, pKn, pAn, pWr, kneeAngle, hipAngle, tibiaAngle, kneeOk, hipOk, tibiaOk, relLeakPct };
+  }
 
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
-    ctx.lineWidth = 1;
-    ctx.setLineDash([3, 4]);
-    ctx.beginPath();
-    ctx.moveTo(pAn.x, pAn.y);
-    ctx.lineTo(pAn.x, pKn.y - 25);
-    ctx.stroke();
-    ctx.setLineDash([]);
+  // ==========================================
+  // ГЛАВНЫЙ ЦИКЛ (60 FPS ОТРИСОВКА + 8 FPS ИНФЕРЕНС)
+  // ==========================================
+  function renderLoop() {
+    const now = performance.now();
 
-    drawBiomechanicalSinew(pHip, pKn, sinewColor, coreColor, isOptimalPose);
-    drawBiomechanicalSinew(pKn, pAn, sinewColor, coreColor, isOptimalPose);
-    drawVertebraeSpine(pSh, pHip, sinewColor, isOptimalPose);
+    // 1. Аппаратная подгонка разрешения
+    if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
+      if (video.videoWidth > 0) {
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+      }
+    }
 
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(pSh.x, pSh.y);
-    ctx.lineTo(pWr.x, pWr.y);
-    ctx.stroke();
+    // 2. КВАНТОВАННЫЙ ИНФЕРЕНС (СТРОГО РАЗ В 125 МС = 8 FPS)
+    // Исключает переполнение командного буфера GPU и утечку памяти!
+    if (poseLandmarker && video.readyState >= 2) {
+      if (!isInferring && (now - lastInferenceTime >= 125)) {
+        isInferring = true;
+        lastInferenceTime = now;
 
-    drawJointNode(pKn, kneeAngle, 'KNEE', sinewColor, isOptimalPose);
-    drawJointNode(pHip, hipAngle, 'HIP/L5', sinewColor, isOptimalPose);
-    drawJointNode(pAn, tibiaAngle, 'ANKLE', sinewColor, isOptimalPose);
-    drawJointNode(pSh, 0, 'C7', sinewColor, isOptimalPose);
+        // Быстрый даунскейл в offscreen 480x360
+        offCtx.drawImage(video, 0, 0, 480, 360);
+
+        try {
+          const results = poseLandmarker.detectForVideo(offCanvas, now);
+          if (results.landmarks && results.landmarks.length > 0) {
+            validateAndProcessPose(results.landmarks[0]);
+          } else {
+            hasValidSubject = false;
+            resetHUD();
+          }
+        } catch(e) {
+          console.warn("GPU buffer drop:", e);
+        } finally {
+          isInferring = false;
+        }
+      }
+    }
+
+    // 3. ОТРИСОВКА НА 60 FPS
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (hasValidSubject && currentDisplayPoints) {
+      const d = currentDisplayPoints;
+      const isOptimalPose = d.kneeOk && d.hipOk && d.tibiaOk && (d.relLeakPct <= 7);
+      const sinewColor = isOptimalPose ? 'var(--plasma)' : (d.relLeakPct > 7 ? 'var(--blood)' : 'var(--gold)');
+      const coreColor = isOptimalPose ? '#ffffff' : sinewColor;
+
+      if (isLocked && baselineHipY !== null) {
+        ctx.strokeStyle = d.relLeakPct > 7 ? 'rgba(255, 26, 26, 0.85)' : 'rgba(0, 243, 255, 0.85)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([8, 6]);
+        ctx.beginPath();
+        ctx.moveTo(0, baselineHipY);
+        ctx.lineTo(canvas.width, baselineHipY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath();
+      ctx.moveTo(d.pAn.x, d.pAn.y);
+      ctx.lineTo(d.pAn.x, d.pKn.y - 25);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      drawBiomechanicalSinew(d.pHip, d.pKn, sinewColor, coreColor, isOptimalPose);
+      drawBiomechanicalSinew(d.pKn, d.pAn, sinewColor, coreColor, isOptimalPose);
+      drawVertebraeSpine(d.pSh, d.pHip, sinewColor, isOptimalPose);
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(d.pSh.x, d.pSh.y);
+      ctx.lineTo(d.pWr.x, d.pWr.y);
+      ctx.stroke();
+
+      drawJointNode(d.pKn, d.kneeAngle, 'KNEE', sinewColor, isOptimalPose);
+      drawJointNode(d.pHip, d.hipAngle, 'HIP/L5', sinewColor, isOptimalPose);
+      drawJointNode(d.pAn, d.tibiaAngle, 'ANKLE', sinewColor, isOptimalPose);
+      drawJointNode(d.pSh, 0, 'C7', sinewColor, isOptimalPose);
+    }
+
+    requestAnimationFrame(renderLoop);
+  }
+
+  // ==========================================
+  // ИНИЦИАЛИЗАЦИЯ
+  // ==========================================
+  async function initializeVision() {
+    try {
+      const fileset = await FilesetResolver.forVisionTasks(
+        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+      );
+      
+      poseLandmarker = await PoseLandmarker.createFromOptions(fileset, {
+        baseOptions: {
+          modelAssetPath: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
+          delegate: "GPU"
+        },
+        runningMode: "VIDEO",
+        numPoses: 1
+      });
+
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: {
+          facingMode: 'environment',
+          width: { ideal: 640, max: 960 },
+          height: { ideal: 480, max: 540 }
+        },
+        audio: false
+      });
+      video.srcObject = stream;
+      await video.play();
+
+      initShield.style.display = 'none';
+      tone(880, 0.15);
+
+      requestAnimationFrame(renderLoop);
+    } catch(err) {
+      alert("Сбой запуска: " + err.message);
+    }
   }
 
   btnLock.addEventListener('click', () => {

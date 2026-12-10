@@ -13,7 +13,7 @@
     :root {
       --bg: #050608;
       --card-bg: rgba(9, 11, 16, 0.92);
-      --border: rgba(255, 255, 255, 0.12);
+      --border: rgba(255, 255, 255, 0.14);
       --blood: #ff1a1a;
       --plasma: #00f3ff;
       --gold: #ffd700;
@@ -48,26 +48,42 @@
       background: #000;
     }
 
-    video {
+    /* ЖИВОЙ ВИДЕОПОТОК: 60 FPS НАПРЯМУЮ ЧЕРЕЗ АППАРАТНЫЙ ДЕКОДЕР */
+    video#webcam {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 1px;
-      height: 1px;
-      opacity: 0.01;
-      pointer-events: none;
-      z-index: -1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      transform: scaleX(1);
     }
 
+    video.mirror {
+      transform: scaleX(-1) !important;
+    }
+
+    /* ПРОЗРАЧНЫЙ ХОЛСТ ТОЛЬКО ДЛЯ НЕОНОВОГО СКЕЛЕТА */
     canvas#view {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      z-index: 5;
+      z-index: 2;
+      pointer-events: none;
     }
 
+    /* ЗАТЕМНЯЮЩИЙ КИНЕМАТОГРАФИЧЕСКИЙ СЛОЙ */
+    .viewport-tint {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(5,7,12,0.1) 20%, rgba(3,4,6,0.75) 90%);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* ШАПКА ТЕЛЕМЕТРИИ */
     .hud-header {
       position: absolute;
       top: 10px;
@@ -85,9 +101,10 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 6px 4px;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
     }
 
     .tile-lbl {
@@ -116,6 +133,7 @@
       white-space: nowrap;
     }
 
+    /* СВЕТОФОР ТРЕНЕРА */
     .trainer-traffic {
       position: absolute;
       top: 76px;
@@ -149,11 +167,13 @@
     .traffic-pill.optimal {
       border-color: var(--plasma);
       color: var(--plasma);
+      box-shadow: 0 0 15px rgba(0,243,255,0.4);
     }
 
     .traffic-pill.fault {
       border-color: var(--blood);
       color: var(--blood);
+      box-shadow: 0 0 15px rgba(255,26,26,0.4);
     }
 
     .traffic-pill.ready {
@@ -165,13 +185,14 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 9px;
       color: #cbd5e1;
-      background: rgba(0,0,0,0.75);
+      background: rgba(0,0,0,0.8);
       padding: 3px 10px;
       border-radius: 4px;
       text-align: center;
       line-height: 1.3;
     }
 
+    /* ФИКСИРОВАННАЯ ПАНЕЛЬ УПРАВЛЕНИЯ */
     .hud-controls {
       position: fixed;
       bottom: max(14px, env(safe-area-inset-bottom));
@@ -218,6 +239,7 @@
       border-color: var(--blood) !important;
     }
 
+    /* ПОСТЕР-МОДАЛКА */
     #posterModal {
       display: none;
       position: fixed;
@@ -267,20 +289,20 @@
     @keyframes rot { to { transform: rotate(360deg); } }
   </style>
 
-  <!-- ИСПОЛЬЗУЕМ ТОЛЬКО ЯДРО POSE БЕЗ ГЛЮЧНОГО CAMERA_UTILS -->
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose/pose.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
 
 <div id="stage">
-  <video id="webcam" playsinline muted></video>
+  <video id="webcam" playsinline autoplay muted></video>
+  <div class="viewport-tint"></div>
   <canvas id="view"></canvas>
 
   <div id="initShield">
     <div class="reticle-spin"></div>
     <div style="font-family:'Orbitron'; font-size:11px; color:var(--plasma); letter-spacing:1.5px;">ИНИЦИАЛИЗАЦИЯ ИИ...</div>
-    <div style="font-family:'JetBrains Mono'; font-size:9px; color:#556277;">Запуск прямого видеопотока без очередей памяти</div>
+    <div style="font-family:'JetBrains Mono'; font-size:9px; color:#556277;">Запуск раздельного видеопотока 60 FPS</div>
   </div>
 
   <div class="hud-header" id="hudHeader">
@@ -319,7 +341,7 @@
     </div>
   </div>
 
-  <div id="reportModal">
+  <div id="posterModal">
     <img id="posterImg" alt="NESCALIBUR POSTER">
     <div class="poster-btns">
       <button class="btn btn-fire" style="flex:1" id="btnSavePoster">СОХРАНИТЬ</button>
@@ -348,7 +370,7 @@
 
   const video = document.getElementById('webcam');
   const canvas = document.getElementById('view');
-  const ctx = canvas.getContext('2d', { alpha: false });
+  const ctx = canvas.getContext('2d');
 
   const uiKnee = document.getElementById('uiKnee');
   const uiHip = document.getElementById('uiHip');
@@ -369,7 +391,7 @@
   let smoothPts = {};
   let lastW = 0, lastH = 0;
 
-  function lerpPt(key, targetPt, factor = 0.4) {
+  function lerpPt(key, targetPt, factor = 0.45) {
     if (!smoothPts[key]) {
       smoothPts[key] = { x: targetPt.x, y: targetPt.y };
       return targetPt;
@@ -403,8 +425,10 @@
     btnLock.innerText = "ФИКС СТОЙКИ";
     btnLock.className = "btn btn-fire";
     smoothPts = {};
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
 
+  // МНОГОСЛОЙНЫЙ АЛЬФА-ЛУЧ (НЕ ГРУЗИТ GPU ANDROID)
   function drawBiomechanicalSinew(p1, p2, activeColor, coreColor, isOptimal) {
     const dx = p2.x - p1.x;
     const dy = p2.y - p1.y;
@@ -415,7 +439,7 @@
     const ny = dx / len;
     const railW = 5;
 
-    ctx.strokeStyle = activeColor === 'var(--plasma)' ? 'rgba(0, 243, 255, 0.25)' : (activeColor === 'var(--blood)' ? 'rgba(255, 26, 26, 0.25)' : 'rgba(255, 215, 0, 0.2)');
+    ctx.strokeStyle = activeColor === 'var(--plasma)' ? 'rgba(0, 243, 255, 0.2)' : (activeColor === 'var(--blood)' ? 'rgba(255, 26, 26, 0.2)' : 'rgba(255, 215, 0, 0.18)');
     ctx.lineWidth = 14;
     ctx.lineCap = 'round';
     ctx.beginPath();
@@ -462,7 +486,7 @@
     const nx = -dy / len;
     const ny = dx / len;
 
-    ctx.strokeStyle = activeColor === 'var(--plasma)' ? 'rgba(0, 243, 255, 0.25)' : (activeColor === 'var(--blood)' ? 'rgba(255, 26, 26, 0.25)' : 'rgba(255, 215, 0, 0.2)');
+    ctx.strokeStyle = activeColor === 'var(--plasma)' ? 'rgba(0, 243, 255, 0.2)' : (activeColor === 'var(--blood)' ? 'rgba(255, 26, 26, 0.2)' : 'rgba(255, 215, 0, 0.18)');
     ctx.lineWidth = 12;
     ctx.beginPath();
     ctx.moveTo(pSh.x, pSh.y);
@@ -528,7 +552,7 @@
   }
 
   // ==========================================
-  // ГЛАВНЫЙ ЦИКЛ ОБРАБОТКИ С ГЕОМЕТРИЧЕСКИМ ФИЛЬТРОМ
+  // ОБРАБОТЧИК РЕЗУЛЬТАТОВ ИИ (ОТРИСОВКА ТОЛЬКО ПОВЕРХ)
   // ==========================================
   function onResults(results) {
     if (initShield.style.display !== 'none') {
@@ -545,13 +569,8 @@
       lastH = vh;
     }
 
-    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-    const grad = ctx.createRadialGradient(canvas.width / 2, canvas.height / 2, canvas.height * 0.35, canvas.width / 2, canvas.height / 2, canvas.height * 0.85);
-    grad.addColorStop(0, 'rgba(5, 7, 12, 0.2)');
-    grad.addColorStop(1, 'rgba(3, 4, 6, 0.82)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    // Очищаем прозрачный слой скелета
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     if (!results.poseLandmarks) {
       resetHUD();
@@ -560,7 +579,6 @@
 
     const lm = results.poseLandmarks;
 
-    // Выбираем более уверенную сторону тела
     const visL = (lm[11].visibility + lm[23].visibility + lm[25].visibility + lm[27].visibility) / 4;
     const visR = (lm[12].visibility + lm[24].visibility + lm[26].visibility + lm[28].visibility) / 4;
     const isLeft = visL > visR;
@@ -572,35 +590,52 @@
     const rawWr  = isLeft ? lm[15] : lm[16];
 
     // =========================================================================
-    // АНАТОМИЧЕСКИЙ ФИЛЬТР ИСТИННОСТИ ЧЕЛОВЕКА (ОТСЕКАЕТ КЛАВИАТУРЫ И СТОЛЫ)
+    // БИОМЕХАНИЧЕСКИЙ ГЕОМЕТРИЧЕСКИЙ ШЛЮЗ (АНТИ-КЛАВИАТУРА)
     // =========================================================================
     
-    // 1. Поточечная достоверность суставов
+    // 1. Поточечный порог достоверности
     const pointsValid = rawSh.visibility > 0.65 && 
                         rawHip.visibility > 0.65 && 
                         rawKn.visibility > 0.65 && 
                         rawAn.visibility > 0.60;
 
-    // 2. Иерархия высоты человека (Плечо строго выше таза, таз выше колена, колено выше лодыжки)
+    // 2. Строгая вертикальная иерархия человека: плечо выше таза, таз выше колена, колено выше стопы
     const hierarchyValid = (rawSh.y < rawHip.y) && 
                            (rawHip.y < rawKn.y) && 
                            (rawKn.y < rawAn.y);
 
-    // 3. Вертикальный габарит атлета (человек должен занимать не менее 35% высоты кадра!)
+    // 3. Вертикальный масштаб силуэта: человек должен занимать не менее 38% кадра по высоте!
     const pixelHeight = (rawAn.y - rawSh.y) * canvas.height;
-    const scaleValid = pixelHeight > (canvas.height * 0.35);
+    const scaleValid = pixelHeight > (canvas.height * 0.38);
 
-    // ЕСЛИ ЭТО КЛАВИАТУРА ИЛИ ПРЕДМЕТ — ГАСИМ ВСЕ ФАНТОМНЫЕ УГЛЫ
-    if (!pointsValid || !hierarchyValid || !scaleValid) {
+    // 4. Проверка анатомических пропорций скелета человека
+    const pSh_temp  = { x: rawSh.x * canvas.width,  y: rawSh.y * canvas.height };
+    const pHip_temp = { x: rawHip.x * canvas.width, y: rawHip.y * canvas.height };
+    const pKn_temp  = { x: rawKn.x * canvas.width,  y: rawKn.y * canvas.height };
+    const pAn_temp  = { x: rawAn.x * canvas.width,  y: rawAn.y * canvas.height };
+
+    const torsoDist = Math.hypot(pSh_temp.x - pHip_temp.x, pSh_temp.y - pHip_temp.y);
+    const thighDist = Math.hypot(pHip_temp.x - pKn_temp.x, pHip_temp.y - pKn_temp.y);
+    const shinDist  = Math.hypot(pKn_temp.x - pAn_temp.x,  pKn_temp.y - pAn_temp.y);
+
+    const ratioThighShin = thighDist / (shinDist || 1);
+    const ratioTorsoThigh = torsoDist / (thighDist || 1);
+
+    // У человека бедро сопоставимо с голенью и торсом. У клавиатуры и стола эти отношения ломаются.
+    const proportionsValid = (ratioThighShin >= 0.65 && ratioThighShin <= 1.5) &&
+                             (ratioTorsoThigh >= 0.65 && ratioTorsoThigh <= 1.8);
+
+    if (!pointsValid || !hierarchyValid || !scaleValid || !proportionsValid) {
       resetHUD();
       return;
     }
 
-    const pSh  = lerpPt('sh',  { x: rawSh.x * canvas.width,  y: rawSh.y * canvas.height });
-    const pHip = lerpPt('hip', { x: rawHip.x * canvas.width, y: rawHip.y * canvas.height });
-    const pKn  = lerpPt('kn',  { x: rawKn.x * canvas.width,  y: rawKn.y * canvas.height });
-    const pAn  = lerpPt('an',  { x: rawAn.x * canvas.width,  y: rawAn.y * canvas.height });
-    const pWr  = lerpPt('wr',  { x: rawWr.x * canvas.width,  y: rawWr.y * canvas.height });
+    // Данные валидны: применяем фильтр сглаживания
+    const pSh  = lerpPt('sh',  pSh_temp);
+    const pHip = lerpPt('hip', pHip_temp);
+    const pKn  = lerpPt('kn',  pKn_temp);
+    const pAn  = lerpPt('an',  pAn_temp);
+    const pWr  = lerpPt('wr',  { x: rawWr.x * canvas.width, y: rawWr.y * canvas.height });
 
     const kneeAngle = calc2DAngle(pHip, pKn, pAn);
     const hipAngle  = calc2DAngle(pSh, pHip, pKn);
@@ -629,7 +664,7 @@
       relLeakPct = Math.max(0, Math.round((rawDelta / baselineTorsoLen) * 100));
       if (relLeakPct > 7) penalty += Math.min(40, (relLeakPct - 7) * 4);
 
-      ctx.strokeStyle = relLeakPct > 7 ? 'rgba(255, 26, 26, 0.8)' : 'rgba(0, 243, 255, 0.8)';
+      ctx.strokeStyle = relLeakPct > 7 ? 'rgba(255, 26, 26, 0.85)' : 'rgba(0, 243, 255, 0.85)';
       ctx.lineWidth = 2;
       ctx.setLineDash([8, 6]);
       ctx.beginPath();
@@ -713,10 +748,12 @@
   }
 
   // =========================================================================
-  // НАСТОЯЩИЙ ПОТОКОВЫЙ ДВИЖОК С АТОМАРНЫМ ЗАМКОМ (ЛИКВИДАЦИЯ ЗАВИСАНИЙ И ЛАГА)
+  // РАЗДЕЛЬНЫЙ КОНВЕЙЕР: АВТОНОМНЫЙ ИНФЕРЕНС С КВАНТОВАНИЕМ 60 МС
   // =========================================================================
   let poseDetector = null;
-  let isFrameProcessing = false; // МЬЮТЕКС: если нейросеть занята, кадр пропускается!
+  let isProcessing = false;
+  let lastInferenceTime = 0;
+  const INFERENCE_INTERVAL_MS = 60; // 16 FPS инференса: холодный процессор и ноль лагов
 
   async function startEngine() {
     poseDetector = new Pose({
@@ -733,12 +770,11 @@
 
     poseDetector.onResults(onResults);
 
-    // Прямой захват нативного видеопотока устройства без промежуточных оберток
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         video: {
           facingMode: 'environment',
-          width: { ideal: 640 }, // Оптимум: идеальная резкость и нулевой нагрев
+          width: { ideal: 640 },
           height: { ideal: 480 }
         },
         audio: false
@@ -748,31 +784,34 @@
 
       runStreamingLoop();
     } catch(err) {
-      alert("Ошибка доступа к камере: " + err.message);
+      alert("Камера недоступна: " + err.message);
     }
   }
 
-  // Нативный цикл с авто-сбросом очереди кадров (Zero-Queue Architecture)
+  // Нативный цикл с авто-сбросом кадров
   function runStreamingLoop() {
-    async function processFrame() {
-      if (video.readyState >= 2 && !isFrameProcessing) {
-        isFrameProcessing = true;
+    async function loop() {
+      const now = performance.now();
+      
+      // Вызываем нейросеть только если прошел квант времени и предыдущий кадр закончен
+      if (video.readyState >= 2 && !isProcessing && (now - lastInferenceTime >= INFERENCE_INTERVAL_MS)) {
+        isProcessing = true;
+        lastInferenceTime = now;
         try {
           await poseDetector.send({ image: video });
         } catch (e) {
-          console.error("Pose error:", e);
+          console.error("Frame drop:", e);
         }
-        isFrameProcessing = false;
+        isProcessing = false;
       }
 
-      // Используем нативный callback обновления кадра видеокарты
       if ('requestVideoFrameCallback' in video) {
-        video.requestVideoFrameCallback(processFrame);
+        video.requestVideoFrameCallback(loop);
       } else {
-        requestAnimationFrame(processFrame);
+        requestAnimationFrame(loop);
       }
     }
-    processFrame();
+    loop();
   }
 
   btnLock.addEventListener('click', () => {
@@ -797,6 +836,7 @@
     tone(600, 0.08);
   });
 
+  // ПОСТЕР (PNG)
   document.getElementById('btnSnap').addEventListener('click', () => {
     if (uiKnee.innerText === '--°') return;
     tone(1200, 0.2, 'triangle');
@@ -805,6 +845,8 @@
     poster.height = 1620;
     const pCtx = poster.getContext('2d');
 
+    // Склеиваем видеокадр и прозрачный холст скелета
+    pCtx.drawImage(video, 0, 0, 1080, 1260);
     pCtx.drawImage(canvas, 0, 0, 1080, 1260);
 
     const bGrad = pCtx.createLinearGradient(0, 1000, 0, 1260);
@@ -845,11 +887,11 @@
 
     const dataUrl = poster.toDataURL('image/png');
     document.getElementById('posterImg').src = dataUrl;
-    document.getElementById('reportModal').style.display = 'flex';
+    document.getElementById('posterModal').style.display = 'flex';
   });
 
   function closePoster() {
-    document.getElementById('reportModal').style.display = 'none';
+    document.getElementById('posterModal').style.display = 'none';
   }
 
   document.getElementById('btnSavePoster').addEventListener('click', () => {

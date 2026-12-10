@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>NESCALIBUR // KINEMATIC EXOSKELETON</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,14 +12,11 @@
   <style>
     :root {
       --bg: #050608;
-      --card-bg: rgba(9, 11, 16, 0.9);
-      --border: rgba(255, 255, 255, 0.1);
+      --card-bg: rgba(9, 11, 16, 0.92);
+      --border: rgba(255, 255, 255, 0.12);
       --blood: #ff1a1a;
-      --blood-glow: rgba(255, 26, 26, 0.4);
       --plasma: #00f3ff;
-      --plasma-glow: rgba(0, 243, 255, 0.45);
       --gold: #ffd700;
-      --gold-glow: rgba(255, 215, 0, 0.35);
       --text: #e2e8f0;
       --muted: #64748b;
     }
@@ -32,30 +29,35 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh; /* ДИНАМИЧЕСКАЯ ВЫСОТА ЭКРАНА ДЛЯ ANDROID */
       background: var(--bg);
       color: var(--text);
       font-family: 'Space Grotesk', -apple-system, sans-serif;
       overflow: hidden;
-      width: 100vw;
-      height: 100vh;
+      position: fixed;
     }
 
     #stage {
       position: relative;
       width: 100vw;
-      height: 100vh;
+      height: 100dvh;
       overflow: hidden;
       background: #000;
     }
 
+    /* Видео не display:none, чтобы не ломать декодер Chrome */
     video {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: none;
+      top: 0;
+      left: 0;
+      width: 1px;
+      height: 1px;
+      opacity: 0.01;
+      pointer-events: none;
+      z-index: -1;
     }
 
     canvas#view {
@@ -67,16 +69,16 @@
       z-index: 5;
     }
 
-    /* ШАПКА ТЕЛЕМЕТРИИ */
+    /* ВЕРХНИЙ ТЕЛЕМЕТРИЧЕСКИЙ HUD */
     .hud-header {
       position: absolute;
-      top: 14px;
-      left: 14px;
-      right: 14px;
+      top: 10px;
+      left: 10px;
+      right: 10px;
       z-index: 20;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 6px;
       transition: opacity 0.3s ease;
     }
 
@@ -84,162 +86,149 @@
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 8px 10px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      box-shadow: 0 10px 25px rgba(0,0,0,0.8);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .tile::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      padding: 6px 4px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      text-align: center;
     }
 
     .tile-lbl {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 8px;
+      font-size: 7px;
       font-weight: 800;
       color: var(--muted);
-      letter-spacing: 1px;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
     }
 
     .tile-val {
       font-family: 'Orbitron', monospace;
-      font-size: 19px;
+      font-size: 16px;
       font-weight: 900;
       color: #fff;
-      margin-top: 3px;
+      margin-top: 2px;
       line-height: 1;
     }
 
     .tile-sub {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 8px;
+      font-size: 7px;
       color: #556277;
-      margin-top: 4px;
+      margin-top: 3px;
+      white-space: nowrap;
     }
 
-    /* ТРЕНЕРСКИЙ СВЕТОФОР (РЕЖИМ CORE) */
+    /* ТРЕНЕРСКИЙ СВЕТОФОР (CORE) */
     .trainer-traffic {
       position: absolute;
-      top: 90px;
+      top: 76px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 20;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       pointer-events: none;
+      width: 90%;
+      max-width: 380px;
     }
 
     .traffic-pill {
-      background: rgba(5, 7, 10, 0.95);
+      background: rgba(5, 7, 10, 0.94);
       border: 1.5px solid var(--border);
-      border-radius: 24px;
-      padding: 8px 22px;
+      border-radius: 20px;
+      padding: 6px 18px;
       font-family: 'Orbitron', sans-serif;
-      font-size: 13px;
+      font-size: 11px;
       font-weight: 900;
-      letter-spacing: 2px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
-      box-shadow: 0 0 30px rgba(0,0,0,0.9);
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+      transition: all 0.25s ease;
+      text-align: center;
     }
 
     .traffic-pill.optimal {
       border-color: var(--plasma);
       color: var(--plasma);
-      box-shadow: 0 0 25px var(--plasma-glow);
     }
 
     .traffic-pill.fault {
       border-color: var(--blood);
       color: var(--blood);
-      box-shadow: 0 0 25px var(--blood-glow);
     }
 
     .traffic-pill.ready {
       border-color: var(--gold);
       color: var(--gold);
-      box-shadow: 0 0 25px var(--gold-glow);
     }
 
     .traffic-sub {
       font-family: 'JetBrains Mono', monospace;
       font-size: 9px;
       color: #cbd5e1;
-      background: rgba(0,0,0,0.7);
-      padding: 2px 10px;
+      background: rgba(0,0,0,0.75);
+      padding: 3px 10px;
       border-radius: 4px;
-      letter-spacing: 1px;
+      text-align: center;
+      line-height: 1.3;
     }
 
-    /* ПАНЕЛЬ УПРАВЛЕНИЯ */
+    /* ПАНЕЛЬ УПРАВЛЕНИЯ — ЖЕСТКО ЗАФИКСИРОВАНА НАД СИСТЕМНОЙ ПАНЕЛЬЮ ANDROID */
     .hud-controls {
-      position: absolute;
-      bottom: 18px;
-      left: 14px;
-      right: 14px;
-      z-index: 20;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      position: fixed;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      left: 10px;
+      right: 10px;
+      z-index: 50;
     }
 
     .control-deck {
       display: grid;
-      grid-template-columns: 1fr 1.4fr 1fr;
+      grid-template-columns: 1fr 1.3fr 1fr;
       gap: 8px;
+      max-width: 500px;
+      margin: 0 auto;
     }
 
     .btn {
       background: #0d1117;
       border: 1px solid var(--border);
       color: #cbd5e1;
-      padding: 14px 6px;
+      padding: 12px 6px;
       border-radius: 8px;
       font-family: 'Orbitron', monospace;
       font-size: 10px;
       font-weight: 900;
-      letter-spacing: 1.5px;
+      letter-spacing: 1px;
       text-transform: uppercase;
       cursor: pointer;
       text-align: center;
-      transition: all 0.2s ease;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      transition: all 0.15s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.7);
     }
-    .btn:active { transform: scale(0.96); }
+    .btn:active { transform: scale(0.95); }
 
     .btn-fire {
       background: var(--plasma) !important;
       color: #000 !important;
       border-color: var(--plasma) !important;
-      box-shadow: 0 0 25px var(--plasma-glow) !important;
     }
 
     .btn-locked {
       background: var(--blood) !important;
       color: #fff !important;
       border-color: var(--blood) !important;
-      box-shadow: 0 0 25px var(--blood-glow) !important;
     }
 
-    /* МОДАЛЬНЫЙ ПОСТЕР ЭКСПОРТА */
+    /* МОДАЛЬНЫЙ ПОСТЕР */
     #posterModal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(3, 4, 6, 0.97);
-      backdrop-filter: blur(14px);
+      background: rgba(3, 4, 6, 0.98);
+      backdrop-filter: blur(12px);
       z-index: 100;
       flex-direction: column;
       align-items: center;
@@ -249,18 +238,17 @@
 
     #posterImg {
       max-width: 100%;
-      max-height: 75vh;
-      border-radius: 12px;
+      max-height: 70vh;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.95);
     }
 
     .poster-btns {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       width: 100%;
-      max-width: 380px;
-      margin-top: 16px;
+      max-width: 360px;
+      margin-top: 14px;
     }
 
     /* ЗАГРУЗЧИК */
@@ -273,14 +261,14 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
     }
     .reticle-spin {
-      width: 48px;
-      height: 48px;
+      width: 40px;
+      height: 40px;
       border: 2px dashed var(--plasma);
       border-radius: 50%;
-      animation: rot 2s linear infinite;
+      animation: rot 1.5s linear infinite;
     }
     @keyframes rot { to { transform: rotate(360deg); } }
   </style>
@@ -292,42 +280,42 @@
 <body>
 
 <div id="stage">
-  <video id="webcam" playsinline></video>
+  <video id="webcam" playsinline muted></video>
   <canvas id="view"></canvas>
 
   <div id="initShield">
     <div class="reticle-spin"></div>
-    <div style="font-family:'Orbitron'; font-size:12px; color:var(--plasma); letter-spacing:2px;">ИНИЦИАЛИЗАЦИЯ НЕОНОВОГО КАРКАСА...</div>
-    <div style="font-family:'JetBrains Mono'; font-size:9px; color:#556277;">Загрузка биомеханического тракта MediaPipe Pose</div>
+    <div style="font-family:'Orbitron'; font-size:11px; color:var(--plasma); letter-spacing:1.5px;">ИНИЦИАЛИЗАЦИЯ ИИ...</div>
+    <div style="font-family:'JetBrains Mono'; font-size:9px; color:#556277;">Запуск WebGL-конвейера (Lite 60 FPS)</div>
   </div>
 
-  <!-- ВЕРХНЯЯ ПАНЕЛЬ: HUD PRO -->
+  <!-- ШАПКА HUD PRO -->
   <div class="hud-header" id="hudHeader">
     <div class="tile">
       <div class="tile-lbl">КОЛЕНО</div>
       <div class="tile-val" id="uiKnee">--°</div>
-      <div class="tile-sub">НОРМА 125–145°</div>
+      <div class="tile-sub">125–145°</div>
     </div>
     <div class="tile">
       <div class="tile-lbl">ТАЗ / ТОРС</div>
       <div class="tile-val" id="uiHip">--°</div>
-      <div class="tile-sub">НОРМА 135–155°</div>
+      <div class="tile-sub">135–155°</div>
     </div>
     <div class="tile">
       <div class="tile-lbl">ГОЛЕНЬ</div>
       <div class="tile-val" id="uiTibia">--°</div>
-      <div class="tile-sub">ОТВЕС &lt;12°</div>
+      <div class="tile-sub">&lt;14°</div>
     </div>
     <div class="tile">
       <div class="tile-lbl">БИО-КПД</div>
       <div class="tile-val" id="uiScore">--%</div>
-      <div class="tile-sub" id="uiStability">ДЕТЕКЦИЯ</div>
+      <div class="tile-sub" id="uiStability">ОЖИДАНИЕ</div>
     </div>
   </div>
 
   <!-- ЦЕНТРАЛЬНЫЙ ТРЕНЕРСКИЙ СВЕТОФОР (CORE) -->
   <div class="trainer-traffic">
-    <div class="traffic-pill ready" id="trafficBadge">ПОИСК СТОЙКИ</div>
+    <div class="traffic-pill ready" id="trafficBadge">ПОИСК АТЛЕТА</div>
     <div class="traffic-sub" id="trafficDetail">Встаньте в профиль к платформе Nescalibur</div>
   </div>
 
@@ -362,7 +350,7 @@
       const gain = audioCtx.createGain();
       osc.type = type;
       osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
       osc.connect(gain);
       gain.connect(audioCtx.destination);
@@ -376,7 +364,7 @@
   // ==========================================
   const video = document.getElementById('webcam');
   const canvas = document.getElementById('view');
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { alpha: false }); // Отключаем прозрачность для ускорения GPU
 
   const uiKnee = document.getElementById('uiKnee');
   const uiHip = document.getElementById('uiHip');
@@ -395,9 +383,9 @@
   let baselineTorsoLen = 100;
   let currentMetrics = { knee: 0, hip: 0, tibia: 0, leakPct: 0, score: 100 };
   let smoothPts = {};
+  let lastW = 0, lastH = 0;
 
-  // Плавное сглаживание координат (LERP) для устранения микротремора камеры
-  function lerpPt(key, targetPt, factor = 0.35) {
+  function lerpPt(key, targetPt, factor = 0.4) {
     if (!smoothPts[key]) {
       smoothPts[key] = { x: targetPt.x, y: targetPt.y };
       return targetPt;
@@ -417,11 +405,26 @@
     return Math.round(Math.acos(Math.max(-1, Math.min(1, dot / (mag1 * mag2)))) * (180 / Math.PI));
   }
 
+  function resetHUD() {
+    uiKnee.innerText = '--°';
+    uiHip.innerText = '--°';
+    uiTibia.innerText = '--°';
+    uiScore.innerText = '--%';
+    uiStability.innerText = 'ОЖИДАНИЕ';
+    trafficBadge.className = "traffic-pill ready";
+    trafficBadge.innerText = "ПОИСК АТЛЕТА";
+    trafficDetail.innerText = "Встаньте в профиль к платформе Nescalibur";
+    isLocked = false;
+    baselineHipY = null;
+    btnLock.innerText = "ФИКС СТОЙКИ";
+    btnLock.className = "btn btn-fire";
+  }
+
   // ==========================================
-  // ДВИЖОК ОТРИСОВКИ "ЭЙКО ИСИОКА // МЫШЕЧНЫЙ КАРКАС"
+  // ОПТИМИЗИРОВАННЫЙ РЕНДЕР БЕЗ SHADOWBLUR (БЕЗ ВЫЛЕТОВ)
   // ==========================================
 
-  // Отрисовка анатомического силового кабеля (двойной рельс с саркомерными рисками)
+  // Многослойный оптический блум вместо тяжелого shadowBlur
   function drawBiomechanicalSinew(p1, p2, activeColor, coreColor, isOptimal) {
     const dx = p2.x - p1.x;
     const dy = p2.y - p1.y;
@@ -430,25 +433,20 @@
 
     const nx = -dy / len;
     const ny = dx / len;
-    const railW = 5.5;
+    const railW = 5;
 
-    ctx.save();
-
-    // 1. Внутренний темный миофибриллярный трак
-    ctx.strokeStyle = 'rgba(10, 14, 22, 0.85)';
-    ctx.lineWidth = railW * 2.8;
+    // 1. Широкий альфа-ореол (заменяет shadowBlur без утечки VRAM)
+    ctx.strokeStyle = activeColor === 'var(--plasma)' ? 'rgba(0, 243, 255, 0.25)' : (activeColor === 'var(--blood)' ? 'rgba(255, 26, 26, 0.25)' : 'rgba(255, 215, 0, 0.2)');
+    ctx.lineWidth = 14;
     ctx.lineCap = 'round';
     ctx.beginPath();
     ctx.moveTo(p1.x, p1.y);
     ctx.lineTo(p2.x, p2.y);
     ctx.stroke();
 
-    // 2. Двойные внешние рельсы натяжения
+    // 2. Двойные внешние силовые рельсы
     ctx.strokeStyle = activeColor;
-    ctx.lineWidth = 1.6;
-    ctx.shadowBlur = isOptimal ? 16 : 6;
-    ctx.shadowColor = activeColor;
-
+    ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(p1.x + nx * railW, p1.y + ny * railW);
     ctx.lineTo(p2.x + nx * railW, p2.y + ny * railW);
@@ -456,11 +454,10 @@
     ctx.lineTo(p2.x - nx * railW, p2.y - ny * railW);
     ctx.stroke();
 
-    // 3. Поперечные мышечные риски (саркомеры)
-    const steps = Math.floor(len / 18);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+    // 3. Поперечные саркомерные риски
+    const steps = Math.floor(len / 20);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
     ctx.lineWidth = 1;
-    ctx.shadowBlur = 0;
     ctx.beginPath();
     for (let i = 1; i < steps; i++) {
       const t = i / steps;
@@ -471,43 +468,47 @@
     }
     ctx.stroke();
 
-    // 4. Плазменный раскаленный сердечник
+    // 4. Плазменный сердечник
     ctx.strokeStyle = coreColor;
-    ctx.lineWidth = isOptimal ? 3 : 1.5;
+    ctx.lineWidth = isOptimal ? 2.5 : 1.5;
     ctx.beginPath();
     ctx.moveTo(p1.x, p1.y);
     ctx.lineTo(p2.x, p2.y);
     ctx.stroke();
-
-    ctx.restore();
   }
 
-  // Шарнирный позвоночный столб (сегменты с поперечными отростками)
+  // Шарнирный позвоночник
   function drawVertebraeSpine(pSh, pHip, activeColor, isOptimal) {
-    const segments = 5;
+    const segments = 4;
     const dx = pHip.x - pSh.x;
     const dy = pHip.y - pSh.y;
     const len = Math.hypot(dx, dy);
+    if (len < 10) return;
     const nx = -dy / len;
     const ny = dx / len;
 
-    ctx.save();
-    // Осевой кабель позвоночника
-    ctx.strokeStyle = activeColor;
-    ctx.lineWidth = 2.5;
-    ctx.shadowBlur = isOptimal ? 18 : 6;
-    ctx.shadowColor = activeColor;
+    // Внешнее свечение
+    ctx.strokeStyle = activeColor === 'var(--plasma)' ? 'rgba(0, 243, 255, 0.25)' : (activeColor === 'var(--blood)' ? 'rgba(255, 26, 26, 0.25)' : 'rgba(255, 215, 0, 0.2)');
+    ctx.lineWidth = 12;
     ctx.beginPath();
     ctx.moveTo(pSh.x, pSh.y);
     ctx.lineTo(pHip.x, pHip.y);
     ctx.stroke();
 
-    // Позвонки и поперечные отростки
+    // Осевой кабель
+    ctx.strokeStyle = activeColor;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(pSh.x, pSh.y);
+    ctx.lineTo(pHip.x, pHip.y);
+    ctx.stroke();
+
+    // Позвонки
     for (let i = 1; i <= segments; i++) {
       const t = i / (segments + 1);
       const vx = pSh.x + dx * t;
       const vy = pSh.y + dy * t;
-      const span = (i === 3 || i === 4) ? 14 : 9; // Расширение в зоне поясницы L1-L5
+      const span = (i === 3) ? 12 : 8;
 
       ctx.strokeStyle = isOptimal ? '#ffffff' : activeColor;
       ctx.lineWidth = 2;
@@ -518,56 +519,48 @@
 
       ctx.fillStyle = '#050608';
       ctx.beginPath();
-      ctx.arc(vx, vy, 4, 0, Math.PI * 2);
+      ctx.arc(vx, vy, 3.5, 0, Math.PI * 2);
       ctx.fill();
-      ctx.stroke();
     }
-    ctx.restore();
   }
 
-  // Прецизионный суставной нониус (узел фиксации)
+  // Суставные узлы
   function drawJointNode(pt, angle, label, activeColor, isOptimal) {
     ctx.save();
     ctx.translate(pt.x, pt.y);
 
-    // Внешний тактический прицел
+    // Внешний визир
     ctx.strokeStyle = activeColor;
-    ctx.lineWidth = 1.2;
-    ctx.setLineDash([4, 4]);
+    ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.arc(0, 0, 16, 0, Math.PI * 2);
+    ctx.arc(0, 0, 14, 0, Math.PI * 2);
     ctx.stroke();
-    ctx.setLineDash([]);
 
-    // Внутреннее ядро
+    // Ядро
     ctx.fillStyle = '#050608';
     ctx.beginPath();
-    ctx.arc(0, 0, 7, 0, Math.PI * 2);
+    ctx.arc(0, 0, 6, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.strokeStyle = isOptimal ? '#ffffff' : activeColor;
     ctx.lineWidth = 2;
-    ctx.shadowBlur = isOptimal ? 16 : 4;
-    ctx.shadowColor = activeColor;
     ctx.stroke();
 
-    // Угловой бейдж с выносной линией
+    // Угловой бейдж
     if (hudProMode && angle > 0) {
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 12px "JetBrains Mono", monospace';
-      ctx.shadowBlur = 8;
-      ctx.shadowColor = '#000';
-      ctx.fillText(`${angle}°`, 22, 4);
+      ctx.fillText(`${angle}°`, 18, 4);
 
       ctx.fillStyle = 'var(--muted)';
       ctx.font = '8px "Orbitron", monospace';
-      ctx.fillText(label, 22, -8);
+      ctx.fillText(label, 18, -8);
     }
     ctx.restore();
   }
 
   // ==========================================
-  // ОБРАБОТКА КАДРА MEDIAPIPE POSE
+  // ГЛАВНЫЙ ЦИКЛ ОБРАБОТКИ КАДРА
   // ==========================================
   function onResults(results) {
     if (initShield.style.display !== 'none') {
@@ -575,34 +568,46 @@
       tone(880, 0.15);
     }
 
-    canvas.width = video.videoWidth || window.innerWidth;
-    canvas.height = video.videoHeight || window.innerHeight;
+    // РЕШЕНИЕ ПРОБЛЕМЫ ВЫЛЕТА: ресайзим холст только при смене разрешения камеры
+    const vw = video.videoWidth || 640;
+    const vh = video.videoHeight || 480;
+    if (vw !== lastW || vh !== lastH) {
+      canvas.width = vw;
+      canvas.height = vh;
+      lastW = vw;
+      lastH = vh;
+    }
 
-    // 1. Кинематографическая обработка видео (Crushed Blacks & Cool Grading)
-    ctx.save();
+    // 1. Отрисовка видеокадра
     ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-    // Наложение темной виньетки и легкого затемнения фона
-    const grad = ctx.createRadialGradient(canvas.width / 2, canvas.height / 2, canvas.height * 0.3, canvas.width / 2, canvas.height / 2, canvas.height * 0.85);
-    grad.addColorStop(0, 'rgba(5, 7, 12, 0.25)');
-    grad.addColorStop(1, 'rgba(3, 4, 6, 0.88)');
+    // 2. Кинематографическая виньетка
+    const grad = ctx.createRadialGradient(canvas.width / 2, canvas.height / 2, canvas.height * 0.35, canvas.width / 2, canvas.height / 2, canvas.height * 0.85);
+    grad.addColorStop(0, 'rgba(5, 7, 12, 0.2)');
+    grad.addColorStop(1, 'rgba(3, 4, 6, 0.82)');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.restore();
 
+    // 3. ПРОВЕРКА НАЛИЧИЯ ЧЕЛОВЕКА В КАДРЕ
     if (!results.poseLandmarks) {
-      trafficBadge.className = "traffic-pill ready";
-      trafficBadge.innerText = "ПОИСК СТОЙКИ";
-      trafficDetail.innerText = "Встаньте в профиль к платформе Nescalibur";
+      resetHUD();
       return;
     }
 
     const lm = results.poseLandmarks;
 
-    // Авто-выбор стороны профиля по суммарной видимости ключевых точек
-    const leftScore = lm[11].visibility + lm[23].visibility + lm[25].visibility + lm[27].visibility;
-    const rightScore = lm[12].visibility + lm[24].visibility + lm[26].visibility + lm[28].visibility;
-    const isLeft = leftScore > rightScore;
+    // Проверяем видимость ключевых опорных суставов
+    const visLeft = (lm[11].visibility + lm[23].visibility + lm[25].visibility + lm[27].visibility) / 4;
+    const visRight = (lm[12].visibility + lm[24].visibility + lm[26].visibility + lm[28].visibility) / 4;
+    const maxVis = Math.max(visLeft, visRight);
+
+    // ЕСЛИ ЧЕЛОВЕКА НЕТ В КАДРЕ ИЛИ ОН СПРЯТАН — СБРАСЫВАЕМ УГЛЫ
+    if (maxVis < 0.55) {
+      resetHUD();
+      return;
+    }
+
+    const isLeft = visLeft > visRight;
 
     const rawSh  = isLeft ? lm[11] : lm[12];
     const rawHip = isLeft ? lm[23] : lm[24];
@@ -610,61 +615,57 @@
     const rawAn  = isLeft ? lm[27] : lm[28];
     const rawWr  = isLeft ? lm[15] : lm[16];
 
-    // LERP-сглаживание
+    // Сглаженные координаты
     const pSh  = lerpPt('sh',  { x: rawSh.x * canvas.width,  y: rawSh.y * canvas.height });
     const pHip = lerpPt('hip', { x: rawHip.x * canvas.width, y: rawHip.y * canvas.height });
     const pKn  = lerpPt('kn',  { x: rawKn.x * canvas.width,  y: rawKn.y * canvas.height });
     const pAn  = lerpPt('an',  { x: rawAn.x * canvas.width,  y: rawAn.y * canvas.height });
     const pWr  = lerpPt('wr',  { x: rawWr.x * canvas.width,  y: rawWr.y * canvas.height });
 
-    // 2. Строгий расчет биомеханических углов
+    // 4. Расчет углов
     const kneeAngle = calc2DAngle(pHip, pKn, pAn);
     const hipAngle  = calc2DAngle(pSh, pHip, pKn);
 
-    // Угол наклона голени к вертикали (Tibial Angle)
     const tibiaRad = Math.atan2(Math.abs(pKn.x - pAn.x), pAn.y - pKn.y);
     const tibiaAngle = Math.round(tibiaRad * (180 / Math.PI));
 
-    // Анатомическая нормализация длины торса
     const torsoLen = Math.hypot(pSh.x - pHip.x, pSh.y - pHip.y);
 
     const kneeOk = (kneeAngle >= 125 && kneeAngle <= 145);
     const hipOk  = (hipAngle >= 135 && hipAngle <= 155);
-    const tibiaOk = (tibiaAngle <= 14); // Голень не должна заваливаться вперед
+    const tibiaOk = (tibiaAngle <= 14);
 
-    // Расчет Биомеханического КПД (0-100%)
     let penalty = 0;
     if (!kneeOk) penalty += Math.min(30, Math.abs(kneeAngle - 135) * 1.5);
     if (!hipOk)  penalty += Math.min(30, Math.abs(hipAngle - 145) * 1.5);
     if (!tibiaOk) penalty += Math.min(25, (tibiaAngle - 14) * 3);
 
-    // Фиксация стойки и отслеживание относительной утечки таза (%)
+    // 5. Фиксация стойки
     let relLeakPct = 0;
     if (isLocked) {
       if (baselineHipY === null) {
         baselineHipY = pHip.y;
-        baselineTorsoLen = torsoLen;
+        baselineTorsoLen = Math.max(torsoLen, 50);
       }
-      const rawDelta = baselineHipY - pHip.y; // Смещение таза вверх
+      const rawDelta = baselineHipY - pHip.y;
       relLeakPct = Math.max(0, Math.round((rawDelta / baselineTorsoLen) * 100));
       if (relLeakPct > 7) penalty += Math.min(40, (relLeakPct - 7) * 4);
 
-      // Отрисовка лазерного стартового горизонта
-      ctx.save();
-      ctx.strokeStyle = relLeakPct > 7 ? 'var(--blood)' : 'var(--plasma)';
-      ctx.lineWidth = 1.5;
+      // Лазерная линия старта
+      ctx.strokeStyle = relLeakPct > 7 ? 'rgba(255, 26, 26, 0.8)' : 'rgba(0, 243, 255, 0.8)';
+      ctx.lineWidth = 2;
       ctx.setLineDash([8, 6]);
       ctx.beginPath();
       ctx.moveTo(0, baselineHipY);
       ctx.lineTo(canvas.width, baselineHipY);
       ctx.stroke();
-      ctx.restore();
+      ctx.setLineDash([]);
     }
 
     const efficiency = Math.max(10, Math.round(100 - penalty));
     currentMetrics = { knee: kneeAngle, hip: hipAngle, tibia: tibiaAngle, leakPct: relLeakPct, score: efficiency };
 
-    // Обновление UI телеметрии
+    // 6. Обновление плашек HUD
     uiKnee.innerText = `${kneeAngle}°`;
     uiKnee.style.color = kneeOk ? 'var(--plasma)' : 'var(--gold)';
 
@@ -677,27 +678,27 @@
     uiScore.innerText = `${efficiency}%`;
     uiScore.style.color = efficiency >= 80 ? 'var(--plasma)' : (efficiency >= 55 ? 'var(--gold)' : 'var(--blood)');
 
-    // 3. Логика Тренерского Светофора
+    // 7. Светофор тренера
     if (isLocked) {
       if (relLeakPct > 7) {
         trafficBadge.className = "traffic-pill fault";
         trafficBadge.innerText = `УТЕЧКА ТАЗА: +${relLeakPct}%`;
-        trafficDetail.innerText = "Таз выстрелил вверх без подъема плеч! Срыв на поясницу L4-S1";
+        trafficDetail.innerText = "Таз выстрелил вверх! Перегрузка поясницы L4-S1";
       } else {
         trafficBadge.className = "traffic-pill optimal";
         trafficBadge.innerText = "ТЯГА АКТИВНА // ЗАМЕР";
-        trafficDetail.innerText = `Жесткость корпуса стабильна (КПД ${efficiency}%)`;
+        trafficDetail.innerText = `Стойка монолитна (Био-КПД ${efficiency}%)`;
       }
       uiStability.innerText = `ДРЕЙФ ТАЗА: ${relLeakPct}%`;
     } else {
       if (!tibiaOk) {
         trafficBadge.className = "traffic-pill fault";
         trafficBadge.innerText = "КОЛЕНИ ВПЕРЕД";
-        trafficDetail.innerText = "Отведите таз назад: голень должна быть вертикальной";
+        trafficDetail.innerText = "Отведите таз назад: голень должна стоять вертикально";
       } else if (kneeOk && hipOk) {
         trafficBadge.className = "traffic-pill optimal";
         trafficBadge.innerText = "РЫЧАГ ОПТИМАЛЕН";
-        trafficDetail.innerText = "Нажмите «ФИКС СТОЙКИ» и выполните предельный рывок";
+        trafficDetail.innerText = "Нажмите «ФИКС СТОЙКИ» и выполните предельную тягу";
       } else {
         trafficBadge.className = "traffic-pill ready";
         trafficBadge.innerText = "КАЛИБРОВКА ПОЗЫ";
@@ -706,42 +707,39 @@
       uiStability.innerText = "ОЖИДАНИЕ ТЯГИ";
     }
 
-    // 4. Отрисовка Неонового Скелета (Исиока / Мышечный каркас)
+    // 8. Отрисовка силового каркаса
     const isOptimalPose = kneeOk && hipOk && tibiaOk && (relLeakPct <= 7);
     const sinewColor = isOptimalPose ? 'var(--plasma)' : (relLeakPct > 7 ? 'var(--blood)' : 'var(--gold)');
     const coreColor = isOptimalPose ? '#ffffff' : sinewColor;
 
-    // Лазерный отвес голени (Tibia Plumb Line)
-    ctx.save();
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
+    // Отвес голени
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
     ctx.lineWidth = 1;
     ctx.setLineDash([3, 4]);
     ctx.beginPath();
     ctx.moveTo(pAn.x, pAn.y);
-    ctx.lineTo(pAn.x, pKn.y - 30);
+    ctx.lineTo(pAn.x, pKn.y - 25);
     ctx.stroke();
-    ctx.restore();
+    ctx.setLineDash([]);
 
-    // Бедро (Femur Tensor Cable)
+    // Бедро
     drawBiomechanicalSinew(pHip, pKn, sinewColor, coreColor, isOptimalPose);
 
-    // Голень (Tibia Tensor Cable)
+    // Голень
     drawBiomechanicalSinew(pKn, pAn, sinewColor, coreColor, isOptimalPose);
 
-    // Сегментированный позвоночный столб (Vertebrae Spine)
+    // Позвоночник
     drawVertebraeSpine(pSh, pHip, sinewColor, isOptimalPose);
 
-    // Вектор предплечья к рукояти
-    ctx.save();
+    // Рука
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(pSh.x, pSh.y);
     ctx.lineTo(pWr.x, pWr.y);
     ctx.stroke();
-    ctx.restore();
 
-    // Шарнирные суставные нониусы
+    // Суставы
     drawJointNode(pKn, kneeAngle, 'KNEE', sinewColor, isOptimalPose);
     drawJointNode(pHip, hipAngle, 'HIP/L5', sinewColor, isOptimalPose);
     drawJointNode(pAn, tibiaAngle, 'ANKLE', sinewColor, isOptimalPose);
@@ -749,7 +747,7 @@
   }
 
   // ==========================================
-  // УПРАВЛЕНИЕ КАМЕРОЙ
+  // ИНИЦИАЛИЗАЦИЯ И УПРАВЛЕНИЕ
   // ==========================================
   let camera = null;
   function startEngine() {
@@ -758,29 +756,30 @@
     });
 
     pose.setOptions({
-      modelComplexity: 0, // Lite для честных 30-40 FPS без перегрева
+      modelComplexity: 0, // Lite: минимальная нагрузка на процессор Android
       smoothLandmarks: true,
       enableSegmentation: false,
-      minDetectionConfidence: 0.55,
-      minTrackingConfidence: 0.55
+      minDetectionConfidence: 0.6,
+      minTrackingConfidence: 0.6
     });
 
     pose.onResults(onResults);
 
+    // Запрашиваем 960x540: идеальный баланс четкости и холодной работы GPU
     camera = new Camera(video, {
       onFrame: async () => {
         await pose.send({ image: video });
       },
       facingMode: 'environment',
-      width: 1280,
-      height: 720
+      width: { ideal: 960 },
+      height: { ideal: 540 }
     });
 
     camera.start();
   }
 
-  // Фиксация стойки
   btnLock.addEventListener('click', () => {
+    if (uiKnee.innerText === '--°') return; // Не фиксируем пустоту
     isLocked = !isLocked;
     baselineHipY = null;
     if (isLocked) {
@@ -794,7 +793,6 @@
     }
   });
 
-  // Переключение режимов CORE (светофор) / PRO (развернутый HUD)
   btnMode.addEventListener('click', () => {
     hudProMode = !hudProMode;
     document.getElementById('hudHeader').style.opacity = hudProMode ? '1' : '0';
@@ -802,27 +800,23 @@
     tone(600, 0.08);
   });
 
-  // ==========================================
-  // ГЕНЕРАТОР КИНЕМАТОГРАФИЧНОГО ПОСТЕРА (PNG)
-  // ==========================================
+  // ПОСТЕР (PNG)
   document.getElementById('btnSnap').addEventListener('click', () => {
+    if (uiKnee.innerText === '--°') return;
     tone(1200, 0.2, 'triangle');
     const poster = document.createElement('canvas');
     poster.width = 1080;
     poster.height = 1620;
     const pCtx = poster.getContext('2d');
 
-    // 1. Копирование видоискателя
     pCtx.drawImage(canvas, 0, 0, 1080, 1260);
 
-    // Глубокий градиент в нижней четверти кадра
     const bGrad = pCtx.createLinearGradient(0, 1000, 0, 1260);
     bGrad.addColorStop(0, 'transparent');
     bGrad.addColorStop(1, '#050608');
     pCtx.fillStyle = bGrad;
     pCtx.fillRect(0, 1000, 1080, 260);
 
-    // 2. Брендированный нижний монолит
     pCtx.fillStyle = '#050608';
     pCtx.fillRect(0, 1260, 1080, 360);
 
@@ -833,7 +827,6 @@
     pCtx.lineTo(1040, 1260);
     pCtx.stroke();
 
-    // 3. Паспорт биомеханического допуска
     pCtx.fillStyle = '#00f3ff';
     pCtx.font = '900 32px "Orbitron", monospace';
     pCtx.fillText('NESCALIBUR // BIOMECHANICAL AUDIT', 44, 1320);
@@ -852,7 +845,7 @@
 
     pCtx.fillStyle = '#475569';
     pCtx.font = '600 15px "JetBrains Mono", monospace';
-    pCtx.fillText('ОПТИЧЕСКАЯ ВЕРИФИКАЦИЯ СТОЙКИ // ПОДКОЛЕННЫЙ СРЫВ // NESCALIBUR.GITHUB.IO', 44, 1530);
+    pCtx.fillText('ОПТИЧЕСКАЯ ВЕРИФИКАЦИЯ СТОЙКИ // NESCALIBUR.GITHUB.IO', 44, 1530);
 
     const dataUrl = poster.toDataURL('image/png');
     document.getElementById('posterImg').src = dataUrl;

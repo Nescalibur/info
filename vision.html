@@ -1,901 +1,148 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>NESCALIBUR // KINEMATIC EXOSKELETON</title>
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Orbitron:wght@700;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --bg: #050608;
-      --card-bg: rgba(9, 11, 16, 0.92);
-      --border: rgba(255, 255, 255, 0.14);
-      --blood: #ff1a1a;
-      --plasma: #00f3ff;
-      --gold: #ffd700;
-      --text: #e2e8f0;
-      --muted: #64748b;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      width: 100vw;
-      height: 100vh;
-      height: 100dvh;
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'Space Grotesk', -apple-system, sans-serif;
-      overflow: hidden;
-      position: fixed;
-    }
-
-    #stage {
-      position: relative;
-      width: 100vw;
-      height: 100dvh;
-      overflow: hidden;
-      background: #000;
-    }
-
-    /* Нативный 60 FPS видеопоток */
-    video#webcam {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 1;
-    }
-
-    .viewport-tint {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at center, rgba(5,7,12,0.1) 20%, rgba(3,4,6,0.78) 90%);
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    canvas#view {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 3;
-      pointer-events: none;
-    }
-
-    .hud-header {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      right: 10px;
-      z-index: 20;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      transition: opacity 0.3s ease;
-    }
-
-    .tile {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 4px;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      text-align: center;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.6);
-    }
-
-    .tile-lbl {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 7px;
-      font-weight: 800;
-      color: var(--muted);
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-
-    .tile-val {
-      font-family: 'Orbitron', monospace;
-      font-size: 16px;
-      font-weight: 900;
-      color: #fff;
-      margin-top: 2px;
-      line-height: 1;
-    }
-
-    .tile-sub {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 7px;
-      color: #556277;
-      margin-top: 3px;
-      white-space: nowrap;
-    }
-
-    .trainer-traffic {
-      position: absolute;
-      top: 76px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 20;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      pointer-events: none;
-      width: 90%;
-      max-width: 380px;
-    }
-
-    .traffic-pill {
-      background: rgba(5, 7, 10, 0.94);
-      border: 1.5px solid var(--border);
-      border-radius: 20px;
-      padding: 6px 18px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 11px;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.8);
-      transition: all 0.25s ease;
-      text-align: center;
-    }
-
-    .traffic-pill.optimal {
-      border-color: var(--plasma);
-      color: var(--plasma);
-      box-shadow: 0 0 15px rgba(0,243,255,0.4);
-    }
-
-    .traffic-pill.fault {
-      border-color: var(--blood);
-      color: var(--blood);
-      box-shadow: 0 0 15px rgba(255,26,26,0.4);
-    }
-
-    .traffic-pill.ready {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    .traffic-sub {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9px;
-      color: #cbd5e1;
-      background: rgba(0,0,0,0.8);
-      padding: 3px 10px;
-      border-radius: 4px;
-      text-align: center;
-      line-height: 1.3;
-    }
-
-    .hud-controls {
-      position: fixed;
-      bottom: max(14px, env(safe-area-inset-bottom));
-      left: 10px;
-      right: 10px;
-      z-index: 50;
-    }
-
-    .control-deck {
-      display: grid;
-      grid-template-columns: 1fr 1.3fr 1fr;
-      gap: 8px;
-      max-width: 500px;
-      margin: 0 auto;
-    }
-
-    .btn {
-      background: #0d1117;
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      padding: 12px 6px;
-      border-radius: 8px;
-      font-family: 'Orbitron', monospace;
-      font-size: 10px;
-      font-weight: 900;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s ease;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.7);
-    }
-    .btn:active { transform: scale(0.95); }
-
-    .btn-fire {
-      background: var(--plasma) !important;
-      color: #000 !important;
-      border-color: var(--plasma) !important;
-    }
-
-    .btn-locked {
-      background: var(--blood) !important;
-      color: #fff !important;
-      border-color: var(--blood) !important;
-    }
-
-    #posterModal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 4, 6, 0.98);
-      backdrop-filter: blur(12px);
-      z-index: 100;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    #posterImg {
-      max-width: 100%;
-      max-height: 70vh;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .poster-btns {
-      display: flex;
-      gap: 10px;
-      width: 100%;
-      max-width: 360px;
-      margin-top: 14px;
-    }
-
-    #initShield {
-      position: absolute;
-      inset: 0;
-      background: #040507;
-      z-index: 90;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-    }
-    .reticle-spin {
-      width: 40px;
-      height: 40px;
-      border: 2px dashed var(--plasma);
-      border-radius: 50%;
-      animation: rot 1.5s linear infinite;
-    }
-    @keyframes rot { to { transform: rotate(360deg); } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070a0f">
+<title>NESCALIBUR Kinematic v1.0</title>
+<style>
+:root{--bg:#070a0f;--panel:#0d131c;--panel2:#111b27;--line:#243243;--text:#eef5fb;--muted:#8fa1b5;--cyan:#00e5ff;--cyan2:#74f2ff;--green:#4be0a0;--yellow:#ffc857;--red:#ff6677;--shadow:0 18px 55px #0008;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;color:var(--text);background:radial-gradient(ellipse at 75% -15%,#103045 0,transparent 38%),linear-gradient(180deg,#080d14,#070a0f 60%);min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.42;cursor:not-allowed}.app{max-width:1440px;margin:auto;padding:18px 22px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:12px}.mark{width:38px;height:38px;border:1px solid #00e5ff88;display:grid;place-items:center;color:var(--cyan);font-weight:900;transform:rotate(45deg);box-shadow:0 0 24px #00e5ff22}.mark span{transform:rotate(-45deg)}.brand-name{font-weight:900;letter-spacing:.16em;font-size:14px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:.2em;margin-top:3px}.version{font:11px ui-monospace,monospace;color:#8da2b7;border:1px solid var(--line);border-radius:999px;padding:7px 10px}.top-right{display:flex;align-items:center;gap:9px}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,.85fr);gap:16px;align-items:start}.panel{background:linear-gradient(155deg,#111a25f2,#0b1119f5);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}.panel-head{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.eyebrow{font:10px ui-monospace,monospace;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}.panel-title{font-size:15px;font-weight:800;margin-top:4px}.subtle{font-size:11px;color:var(--muted)}.camera-panel{position:relative}.view-wrap{position:relative;background:#020509;aspect-ratio:4/3;min-height:260px;max-height:68vh;display:grid;place-items:center;overflow:hidden}.view-wrap video,.view-wrap canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.view-wrap video{opacity:1}.view-wrap canvas{pointer-events:none}.placeholder{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;color:var(--muted);z-index:2;background:radial-gradient(ellipse,#132231,#05080d 70%)}.placeholder strong{color:var(--text);font-size:18px;margin-bottom:8px}.placeholder span{font-size:12px;max-width:340px;line-height:1.55}.view-hud{position:absolute;z-index:3;left:12px;right:12px;top:12px;display:flex;justify-content:space-between;gap:8px;pointer-events:none}.hud-chip{font:10px ui-monospace,monospace;letter-spacing:.06em;padding:7px 9px;border:1px solid #ffffff24;background:#05090dcc;border-radius:8px;color:#dce8f1;backdrop-filter:blur(8px)}.hud-chip.good{color:var(--green);border-color:#4be0a055}.hud-chip.warn{color:var(--yellow);border-color:#ffc85755}.hud-chip.bad{color:var(--red);border-color:#ff667755}.camera-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;border-top:1px solid var(--line);flex-wrap:wrap}.camera-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #304357;color:var(--text);background:#14202d;padding:10px 13px;border-radius:9px;font-size:12px;font-weight:750;transition:.18s}.btn:hover:not(:disabled){border-color:var(--cyan);background:#142d3a}.btn.primary{background:linear-gradient(135deg,#00b9d1,#087e9d);border-color:#00d9f5;color:#001219}.btn.primary:hover:not(:disabled){filter:brightness(1.12)}.btn.danger{border-color:#7b3541;color:#ff9eaa;background:#27131a}.btn.small{padding:7px 10px;font-size:11px}.right-col{display:grid;gap:16px}.section-body{padding:15px 16px}.state-line{display:flex;align-items:center;gap:9px;margin-bottom:12px}.state-dot{width:8px;height:8px;border-radius:50%;background:#68798b;box-shadow:0 0 0 4px #68798b22}.state-dot.good{background:var(--green);box-shadow:0 0 0 4px #4be0a022}.state-dot.warn{background:var(--yellow);box-shadow:0 0 0 4px #ffc85722}.state-dot.bad{background:var(--red);box-shadow:0 0 0 4px #ff667722}.state-text{font-size:12px;font-weight:750}.state-detail{font-size:11px;color:var(--muted);line-height:1.45;margin-top:3px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{border:1px solid #253548;background:#0b121b;border-radius:11px;padding:11px;min-height:86px}.metric-label{font-size:10px;color:var(--muted);letter-spacing:.06em}.metric-value{font:700 25px ui-monospace,monospace;margin-top:7px;letter-spacing:-.04em}.metric-unit{font-size:11px;color:var(--muted);margin-left:3px}.metric-delta{font:10px ui-monospace,monospace;color:var(--cyan);margin-top:4px}.metric.na .metric-value{color:#536477}.progress{height:5px;background:#1a2938;border-radius:10px;overflow:hidden;margin-top:9px}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00bcd4,#4be0a0);transition:width .2s}.steps{display:grid;gap:8px}.step{display:flex;gap:10px;align-items:flex-start;font-size:11px;color:var(--muted);line-height:1.45}.step b{color:var(--text);font-weight:750}.step-num{flex:none;width:20px;height:20px;border:1px solid #36506a;border-radius:6px;display:grid;place-items:center;color:var(--cyan);font:10px ui-monospace,monospace}.step.done .step-num{background:#0d362c;border-color:#236b54;color:var(--green)}.control-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.field{display:grid;gap:5px;min-width:0}.field label{font-size:10px;color:var(--muted)}.field input,.field select,.field textarea{width:100%;background:#080e16;border:1px solid #2a3a4d;border-radius:8px;padding:9px 10px;color:var(--text);font-size:12px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan)}.field textarea{min-height:68px;resize:vertical}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.note{font-size:10px;color:var(--muted);line-height:1.55}.quality{display:flex;justify-content:space-between;gap:10px;font-size:10px;color:var(--muted);margin-top:10px}.quality strong{color:var(--text)}.timeline-wrap{padding:14px 16px}.timeline-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:9px}.timeline{width:100%;accent-color:var(--cyan)}.timeline-labels{display:flex;justify-content:space-between;font:10px ui-monospace,monospace;color:var(--muted)}.review-tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.hidden{display:none!important}.record-indicator{display:inline-flex;align-items:center;gap:6px;color:#ff9eaa;font:10px ui-monospace,monospace}.record-indicator i{width:7px;height:7px;border-radius:50%;background:#ff526b;box-shadow:0 0 10px #ff526b;animation:pulse 1.1s infinite}@keyframes pulse{50%{opacity:.35}}.analysis-canvas{width:100%;display:block;background:#05090f;border-radius:10px;border:1px solid var(--line)}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.result-card{background:#0b121b;border:1px solid #253548;border-radius:10px;padding:10px}.result-card .k{font-size:10px;color:var(--muted)}.result-card .v{font:700 18px ui-monospace,monospace;margin-top:6px}.footer{margin-top:18px;padding:13px 3px;color:#718397;font-size:10px;line-height:1.6;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#142230;border:1px solid #3b586e;color:#eef8ff;padding:11px 15px;border-radius:10px;box-shadow:var(--shadow);font-size:12px;z-index:20;transition:.22s;max-width:min(90vw,520px)}.toast.show{opacity:1;transform:translate(-50%,0)}.modal-back{position:fixed;inset:0;background:#000b;z-index:30;display:grid;place-items:center;padding:16px}.modal{width:min(540px,100%);background:#0d1520;border:1px solid #31465c;border-radius:16px;box-shadow:var(--shadow);padding:20px}.modal h2{font-size:17px;margin:0 0 8px}.modal p{font-size:12px;color:var(--muted);line-height:1.55}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.tag{font:9px ui-monospace,monospace;color:var(--cyan);border:1px solid #00e5ff55;padding:5px 7px;border-radius:6px}.divider{height:1px;background:var(--line);margin:13px 0}.review-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.review-video{width:100%;max-height:420px;aspect-ratio:4/3;object-fit:contain;background:#030609;border:1px solid var(--line);border-radius:10px}.review-overlay{position:relative}.review-overlay canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}.callout{border-left:2px solid var(--cyan);padding:8px 10px;background:#0a1a24;color:#c8dce8;font-size:11px;line-height:1.5;border-radius:0 7px 7px 0}.switch{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted)}.switch input{accent-color:var(--cyan)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.right-col{grid-template-columns:1fr 1fr}.right-col .wide{grid-column:1/-1}.app{padding:13px 13px 30px}.view-wrap{max-height:none}}
+@media(max-width:580px){.app{padding:10px 9px 26px}.top{margin-bottom:12px}.brand-name{font-size:12px}.brand-sub{font-size:8px}.mark{width:32px;height:32px}.version{font-size:9px;padding:6px 8px}.right-col{grid-template-columns:1fr}.right-col .wide{grid-column:auto}.panel{border-radius:12px}.panel-head{padding:12px}.section-body{padding:12px}.camera-foot{padding:10px}.camera-actions{width:100%}.camera-actions .btn{flex:1}.view-wrap{aspect-ratio:4/3;min-height:220px}.metric-value{font-size:22px}.field-grid{grid-template-columns:1fr}.footer{font-size:9px}}
+</style>
 </head>
-
 <body>
-
-<div id="stage">
-  <video id="webcam" playsinline autoplay muted></video>
-  <div class="viewport-tint"></div>
-  <canvas id="view"></canvas>
-
-  <div id="initShield">
-    <div class="reticle-spin"></div>
-    <div style="font-family:'Orbitron'; font-size:11px; color:var(--plasma); letter-spacing:1.5px;">ЗАГРУЗКА ИИ-ДВИЖКА...</div>
-    <div style="font-family:'JetBrains Mono'; font-size:9px; color:#556277;">MediaPipe Tasks Vision // GPU Offscreen Buffer</div>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="mark"><span>N</span></div><div><div class="brand-name">NESCALIBUR</div><div class="brand-sub">KINEMATIC / COACH TOOL</div></div></div>
+ <div class="top-right"><span class="tag">LOCAL PROCESSING</span><span class="version">v1.0.0 · MOVE.NET</span></div>
+</header>
+<main class="layout">
+ <section class="panel camera-panel">
+  <div class="panel-head"><div><div class="eyebrow">01 / LIVE CAPTURE</div><div class="panel-title">Камера и положение тела</div></div><div id="recBadge" class="record-indicator hidden"><i></i> REC</div></div>
+  <div class="view-wrap" id="viewWrap">
+   <video id="video" autoplay muted playsinline></video><canvas id="overlay"></canvas>
+   <div class="placeholder" id="placeholder"><strong>Камера не запущена</strong><span>Установите телефон сбоку от спортсмена. В кадре должны целиком помещаться плечо, таз, колено и голеностоп.</span></div>
+   <div class="view-hud"><span id="poseChip" class="hud-chip">POSE: WAITING</span><span id="fpsChip" class="hud-chip">ANALYSIS: —</span></div>
   </div>
-
-  <div class="hud-header" id="hudHeader">
-    <div class="tile">
-      <div class="tile-lbl">КОЛЕНО</div>
-      <div class="tile-val" id="uiKnee">--°</div>
-      <div class="tile-sub">125–145°</div>
-    </div>
-    <div class="tile">
-      <div class="tile-lbl">ТАЗ / ТОРС</div>
-      <div class="tile-val" id="uiHip">--°</div>
-      <div class="tile-sub">135–155°</div>
-    </div>
-    <div class="tile">
-      <div class="tile-lbl">ГОЛЕНЬ</div>
-      <div class="tile-val" id="uiTibia">--°</div>
-      <div class="tile-sub">&lt;14°</div>
-    </div>
-    <div class="tile">
-      <div class="tile-lbl">БИО-КПД</div>
-      <div class="tile-val" id="uiScore">--%</div>
-      <div class="tile-sub" id="uiStability">ОЖИДАНИЕ</div>
-    </div>
+  <div class="camera-foot"><div class="camera-actions"><button class="btn primary" id="startCamera">Запустить камеру</button><button class="btn" id="lockBaseline" disabled>Зафиксировать базу</button><button class="btn danger" id="stopTest" disabled>Завершить попытку</button></div><div class="subtle" id="cameraInfo">Ожидание разрешения камеры</div></div>
+ </section>
+ <aside class="right-col">
+  <section class="panel">
+   <div class="panel-head"><div><div class="eyebrow">02 / SYSTEM STATUS</div><div class="panel-title">Состояние анализа</div></div><span class="tag" id="backendTag">ENGINE: OFF</span></div>
+   <div class="section-body">
+    <div class="state-line"><i class="state-dot" id="stateDot"></i><div><div class="state-text" id="stateText">Ожидание запуска</div><div class="state-detail" id="stateDetail">Сначала запустите камеру и дождитесь распознавания тела.</div></div></div>
+    <div class="quality"><span>Качество ключевых точек</span><strong id="qualityText">—</strong></div><div class="progress"><i id="qualityBar"></i></div>
+    <div class="quality"><span>Частота анализа</span><strong id="rateText">—</strong></div>
+    <div class="quality"><span>Выбранная сторона</span><strong id="sideText">—</strong></div>
+   </div>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><div><div class="eyebrow">03 / POSITION</div><div class="panel-title">Ключевые параметры</div></div><span class="subtle">2D SIDE VIEW</span></div>
+   <div class="section-body"><div class="metrics">
+    <div class="metric na" id="mKnee"><div class="metric-label">УГОЛ КОЛЕНА</div><div class="metric-value">—<span class="metric-unit">°</span></div><div class="metric-delta">исходное положение</div></div>
+    <div class="metric na" id="mHip"><div class="metric-label">УГОЛ КОРПУСА</div><div class="metric-value">—<span class="metric-unit">°</span></div><div class="metric-delta">плечо–таз–колено</div></div>
+    <div class="metric na" id="mTibia"><div class="metric-label">НАКЛОН ГОЛЕНИ</div><div class="metric-value">—<span class="metric-unit">°</span></div><div class="metric-delta">от вертикали</div></div>
+    <div class="metric na" id="mPelvis"><div class="metric-label">СМЕЩЕНИЕ ТАЗА</div><div class="metric-value">—<span class="metric-unit">%</span></div><div class="metric-delta">от длины корпуса</div></div>
+   </div><div class="note" style="margin-top:11px">Показатели — наблюдения в боковой 2D-проекции. Это не 3D-кинематика, медицинское заключение или норматив техники.</div></div>
+  </section>
+  <section class="panel wide">
+   <div class="panel-head"><div><div class="eyebrow">04 / COACH WORKFLOW</div><div class="panel-title">Рабочий сценарий</div></div></div>
+   <div class="section-body"><div class="steps">
+    <div class="step" id="step1"><span class="step-num">01</span><span><b>Поставьте камеру сбоку.</b> Не меняйте положение телефона во время попытки. В кадре должны быть видны плечо, таз, колено и голеностоп.</span></div>
+    <div class="step" id="step2"><span class="step-num">02</span><span><b>Дождитесь устойчивого трекинга.</b> Не фиксируйте базу, пока контур и показатели не стабилизировались.</span></div>
+    <div class="step" id="step3"><span class="step-num">03</span><span><b>Зафиксируйте исходную позицию.</b> База рассчитывается по окну стабильных кадров, а не по одному кадру.</span></div>
+    <div class="step" id="step4"><span class="step-num">04</span><span><b>Запишите попытку.</b> Видеозапись включается отдельно по команде тренера и хранится только в памяти текущей сессии.</span></div>
+   </div><div class="divider"></div>
+   <div class="control-row"><button class="btn" id="recordBtn" disabled>Начать запись разбора</button><button class="btn" id="markBtn" disabled>Отметить кадр</button></div>
+   <div class="note" style="margin-top:9px">Запись — локальный WebM. Не отправляется на сервер. Для сохранения нажмите «Скачать видео» после завершения.</div>
+   </div>
+  </section>
+ </aside>
+ <section class="panel wide" style="grid-column:1/-1">
+  <div class="panel-head"><div><div class="eyebrow">05 / SESSION REVIEW</div><div class="panel-title">Визуальный разбор тренера</div></div><span class="subtle" id="reviewState">Нет записи</span></div>
+  <div class="section-body" id="reviewEmpty"><div class="callout">После записи попытки здесь появится видео с синхронизированным скелетом. Можно будет остановить воспроизведение, перемещаться по времени, выбирать кадры и сравнивать их с исходной позицией.</div></div>
+  <div class="section-body hidden" id="reviewPanel">
+   <div class="review-head"><div class="subtle" id="reviewMeta">Запись текущей сессии</div><div class="control-row"><button class="btn small" id="downloadVideo">Скачать видео</button><button class="btn small" id="downloadData">Скачать данные JSON</button><button class="btn small" id="exportFrame">Экспорт кадра PNG</button></div></div>
+   <div class="divider"></div>
+   <div class="review-overlay"><video id="reviewVideo" class="review-video" controls playsinline></video><canvas id="reviewCanvas"></canvas></div>
+   <div class="timeline-wrap"><div class="timeline-top"><span class="eyebrow">TIMELINE / KEY FRAMES</span><span class="subtle" id="reviewTime">00:00.0</span></div><input class="timeline" id="scrub" type="range" min="0" max="1000" value="0"><div class="timeline-labels"><span>00:00</span><span id="durationLabel">00:00</span></div><div class="review-tools"><button class="btn small" id="prevMark">← Предыдущая отметка</button><button class="btn small" id="nextMark">Следующая отметка →</button><button class="btn small" id="compareBase">Сравнить с базой</button><label class="switch"><input id="showAngles" type="checkbox" checked> Углы</label><label class="switch"><input id="showLabels" type="checkbox" checked> Подписи</label></div></div>
+   <div class="divider"></div><div class="result-grid" id="resultMetrics"></div>
+   <div class="field" style="margin-top:12px"><label for="coachNotes">Заметки тренера (локально, не отправляются)</label><textarea id="coachNotes" placeholder="Наблюдения, вопросы для следующей попытки..."></textarea></div>
   </div>
-
-  <div class="trainer-traffic">
-    <div class="traffic-pill ready" id="trafficBadge">ПОИСК АТЛЕТА</div>
-    <div class="traffic-sub" id="trafficDetail">Встаньте в полный рост в профиль к камере</div>
-  </div>
-
-  <div class="hud-controls">
-    <div class="control-deck">
-      <button class="btn" id="btnMode">ВИД // PRO</button>
-      <button class="btn btn-fire" id="btnLock">ФИКС СТОЙКИ</button>
-      <button class="btn" id="btnSnap">ПОСТЕР (PNG)</button>
-    </div>
-  </div>
-
-  <div id="posterModal">
-    <img id="posterImg" alt="NESCALIBUR POSTER">
-    <div class="poster-btns">
-      <button class="btn btn-fire" style="flex:1" id="btnSavePoster">СОХРАНИТЬ</button>
-      <button class="btn" style="flex:1" id="btnClosePoster">ЗАКРЫТЬ</button>
-    </div>
-  </div>
+ </section>
+</main>
+<footer class="footer"><span>NESCALIBUR KINEMATIC · COACH TOOL · v1.0.0</span><span>2D observation only · Local-first · No medical claims</span></footer>
 </div>
-
-<script type="module">
-  import {
-    PoseLandmarker,
-    FilesetResolver
-  } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
-
-  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  function tone(freq, dur, type = 'sine') {
-    try {
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + dur);
-    } catch(e) {}
-  }
-
-  const video = document.getElementById('webcam');
-  const canvas = document.getElementById('view');
-  const ctx = canvas.getContext('2d');
-
-  // ФИКСИРОВАННЫЙ ВНЕЭКРАННЫЙ БУФЕР ДЛЯ ИИ (0.69 МБ ВМЕСТО 8.3 МБ!)
-  const offCanvas = document.createElement('canvas');
-  offCanvas.width = 480;
-  offCanvas.height = 360;
-  const offCtx = offCanvas.getContext('2d', { willReadFrequently: true });
-
-  const uiKnee = document.getElementById('uiKnee');
-  const uiHip = document.getElementById('uiHip');
-  const uiTibia = document.getElementById('uiTibia');
-  const uiScore = document.getElementById('uiScore');
-  const uiStability = document.getElementById('uiStability');
-  const trafficBadge = document.getElementById('trafficBadge');
-  const trafficDetail = document.getElementById('trafficDetail');
-  const btnLock = document.getElementById('btnLock');
-  const btnMode = document.getElementById('btnMode');
-  const initShield = document.getElementById('initShield');
-
-  let hudProMode = true;
-  let isLocked = false;
-  let baselineHipY = null;
-  let baselineTorsoLen = 100;
-  let currentMetrics = { knee: 0, hip: 0, tibia: 0, leakPct: 0, score: 100 };
-  let smoothPts = {};
-
-  let poseLandmarker = null;
-  let isInferring = false;
-  let lastInferenceTime = 0;
-  let hasValidSubject = false;
-  let currentDisplayPoints = null;
-
-  function lerpPt(key, targetPt, factor = 0.4) {
-    if (!smoothPts[key]) {
-      smoothPts[key] = { x: targetPt.x, y: targetPt.y };
-      return targetPt;
-    }
-    smoothPts[key].x += (targetPt.x - smoothPts[key].x) * factor;
-    smoothPts[key].y += (targetPt.y - smoothPts[key].y) * factor;
-    return smoothPts[key];
-  }
-
-  function calc2DAngle(A, B, C) {
-    const v1 = { x: A.x - B.x, y: A.y - B.y };
-    const v2 = { x: C.x - B.x, y: C.y - B.y };
-    const dot = v1.x * v2.x + v1.y * v2.y;
-    const mag1 = Math.hypot(v1.x, v1.y);
-    const mag2 = Math.hypot(v2.x, v2.y);
-    if (mag1 * mag2 === 0) return 0;
-    return Math.round(Math.acos(Math.max(-1, Math.min(1, dot / (mag1 * mag2)))) * (180 / Math.PI));
-  }
-
-  function resetHUD() {
-    uiKnee.innerText = '--°';
-    uiHip.innerText = '--°';
-    uiTibia.innerText = '--°';
-    uiScore.innerText = '--%';
-    uiStability.innerText = 'ОЖИДАНИЕ';
-    trafficBadge.className = "traffic-pill ready";
-    trafficBadge.innerText = "ПОИСК АТЛЕТА";
-    trafficDetail.innerText = "Встаньте в полный рост в профиль к камере";
-    isLocked = false;
-    baselineHipY = null;
-    btnLock.innerText = "ФИКС СТОЙКИ";
-    btnLock.className = "btn btn-fire";
-    smoothPts = {};
-    currentDisplayPoints = null;
-  }
-
-  function drawBiomechanicalSinew(p1, p2, activeColor, coreColor, isOptimal) {
-    const dx = p2.x - p1.x;
-    const dy = p2.y - p1.y;
-    const len = Math.hypot(dx, dy);
-    if (len < 10) return;
-
-    const nx = -dy / len;
-    const ny = dx / len;
-    const railW = 5;
-
-    ctx.strokeStyle = activeColor === 'var(--plasma)' ? 'rgba(0, 243, 255, 0.2)' : (activeColor === 'var(--blood)' ? 'rgba(255, 26, 26, 0.2)' : 'rgba(255, 215, 0, 0.18)');
-    ctx.lineWidth = 14;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(p1.x, p1.y);
-    ctx.lineTo(p2.x, p2.y);
-    ctx.stroke();
-
-    ctx.strokeStyle = activeColor;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(p1.x + nx * railW, p1.y + ny * railW);
-    ctx.lineTo(p2.x + nx * railW, p2.y + ny * railW);
-    ctx.moveTo(p1.x - nx * railW, p1.y - ny * railW);
-    ctx.lineTo(p2.x - nx * railW, p2.y - ny * railW);
-    ctx.stroke();
-
-    const steps = Math.floor(len / 20);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (let i = 1; i < steps; i++) {
-      const t = i / steps;
-      const qx = p1.x + dx * t;
-      const qy = p1.y + dy * t;
-      ctx.moveTo(qx + nx * (railW - 1), qy + ny * (railW - 1));
-      ctx.lineTo(qx - nx * (railW - 1), qy - ny * (railW - 1));
-    }
-    ctx.stroke();
-
-    ctx.strokeStyle = coreColor;
-    ctx.lineWidth = isOptimal ? 2.5 : 1.5;
-    ctx.beginPath();
-    ctx.moveTo(p1.x, p1.y);
-    ctx.lineTo(p2.x, p2.y);
-    ctx.stroke();
-  }
-
-  function drawVertebraeSpine(pSh, pHip, activeColor, isOptimal) {
-    const segments = 4;
-    const dx = pHip.x - pSh.x;
-    const dy = pHip.y - pSh.y;
-    const len = Math.hypot(dx, dy);
-    if (len < 10) return;
-    const nx = -dy / len;
-    const ny = dx / len;
-
-    ctx.strokeStyle = activeColor === 'var(--plasma)' ? 'rgba(0, 243, 255, 0.2)' : (activeColor === 'var(--blood)' ? 'rgba(255, 26, 26, 0.2)' : 'rgba(255, 215, 0, 0.18)');
-    ctx.lineWidth = 12;
-    ctx.beginPath();
-    ctx.moveTo(pSh.x, pSh.y);
-    ctx.lineTo(pHip.x, pHip.y);
-    ctx.stroke();
-
-    ctx.strokeStyle = activeColor;
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(pSh.x, pSh.y);
-    ctx.lineTo(pHip.x, pHip.y);
-    ctx.stroke();
-
-    for (let i = 1; i <= segments; i++) {
-      const t = i / (segments + 1);
-      const vx = pSh.x + dx * t;
-      const vy = pSh.y + dy * t;
-      const span = (i === 3) ? 12 : 8;
-
-      ctx.strokeStyle = isOptimal ? '#ffffff' : activeColor;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(vx - nx * span, vy - ny * span);
-      ctx.lineTo(vx + nx * span, vy + ny * span);
-      ctx.stroke();
-
-      ctx.fillStyle = '#050608';
-      ctx.beginPath();
-      ctx.arc(vx, vy, 3.5, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  function drawJointNode(pt, angle, label, activeColor, isOptimal) {
-    ctx.save();
-    ctx.translate(pt.x, pt.y);
-
-    ctx.strokeStyle = activeColor;
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.arc(0, 0, 14, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.fillStyle = '#050608';
-    ctx.beginPath();
-    ctx.arc(0, 0, 6, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.strokeStyle = isOptimal ? '#ffffff' : activeColor;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    if (hudProMode && angle > 0) {
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 12px "JetBrains Mono", monospace';
-      ctx.fillText(`${angle}°`, 18, 4);
-
-      ctx.fillStyle = 'var(--muted)';
-      ctx.font = '8px "Orbitron", monospace';
-      ctx.fillText(label, 18, -8);
-    }
-    ctx.restore();
-  }
-
-  // ==========================================
-  // ГЕОМЕТРИЧЕСКИЙ ШЛЮЗ АНТИ-КЛАВИАТУРЫ
-  // ==========================================
-  function validateAndProcessPose(lm) {
-    const rawSh  = lm[11].visibility > lm[12].visibility ? lm[11] : lm[12];
-    const rawHip = lm[23].visibility > lm[24].visibility ? lm[23] : lm[24];
-    const rawKn  = lm[25].visibility > lm[26].visibility ? lm[25] : lm[26];
-    const rawAn  = lm[27].visibility > lm[28].visibility ? lm[27] : lm[28];
-    const rawWr  = lm[15].visibility > lm[16].visibility ? lm[15] : lm[16];
-
-    // 1. Поточечный порог
-    const pointsValid = (rawSh.visibility || 0) > 0.60 &&
-                        (rawHip.visibility || 0) > 0.60 &&
-                        (rawKn.visibility || 0) > 0.60 &&
-                        (rawAn.visibility || 0) > 0.55;
-
-    // 2. Иерархия высот
-    const hierarchyValid = (rawSh.y < rawHip.y) &&
-                           (rawHip.y < rawKn.y) &&
-                           (rawKn.y < rawAn.y);
-
-    // 3. Вертикальный масштаб (не менее 35% высоты кадра!)
-    const pixelHeight = (rawAn.y - rawSh.y) * canvas.height;
-    const scaleValid = pixelHeight > (canvas.height * 0.35);
-
-    // 4. Пропорции сегментов
-    const pSh_t  = { x: rawSh.x * canvas.width,  y: rawSh.y * canvas.height };
-    const pHip_t = { x: rawHip.x * canvas.width, y: rawHip.y * canvas.height };
-    const pKn_t  = { x: rawKn.x * canvas.width,  y: rawKn.y * canvas.height };
-    const pAn_t  = { x: rawAn.x * canvas.width,  y: rawAn.y * canvas.height };
-
-    const torsoDist = Math.hypot(pSh_t.x - pHip_t.x, pSh_t.y - pHip_t.y);
-    const thighDist = Math.hypot(pHip_t.x - pKn_t.x, pHip_t.y - pKn_t.y);
-    const shinDist  = Math.hypot(pKn_t.x - pAn_t.x,  pKn_t.y - pAn_t.y);
-
-    const ratioThighShin = thighDist / (shinDist || 1);
-    const ratioTorsoThigh = torsoDist / (thighDist || 1);
-
-    const proportionsValid = (ratioThighShin >= 0.65 && ratioThighShin <= 1.55) &&
-                             (ratioTorsoThigh >= 0.65 && ratioTorsoThigh <= 1.85);
-
-    if (!pointsValid || !hierarchyValid || !scaleValid || !proportionsValid) {
-      hasValidSubject = false;
-      resetHUD();
-      return;
-    }
-
-    hasValidSubject = true;
-
-    const pSh  = lerpPt('sh',  pSh_t);
-    const pHip = lerpPt('hip', pHip_t);
-    const pKn  = lerpPt('kn',  pKn_t);
-    const pAn  = lerpPt('an',  pAn_t);
-    const pWr  = lerpPt('wr',  { x: rawWr.x * canvas.width, y: rawWr.y * canvas.height });
-
-    const kneeAngle = calc2DAngle(pHip, pKn, pAn);
-    const hipAngle  = calc2DAngle(pSh, pHip, pKn);
-
-    const tibiaRad = Math.atan2(Math.abs(pKn.x - pAn.x), pAn.y - pKn.y);
-    const tibiaAngle = Math.round(tibiaRad * (180 / Math.PI));
-
-    const torsoLen = Math.hypot(pSh.x - pHip.x, pSh.y - pHip.y);
-
-    const kneeOk = (kneeAngle >= 125 && kneeAngle <= 145);
-    const hipOk  = (hipAngle >= 135 && hipAngle <= 155);
-    const tibiaOk = (tibiaAngle <= 14);
-
-    let penalty = 0;
-    if (!kneeOk) penalty += Math.min(30, Math.abs(kneeAngle - 135) * 1.5);
-    if (!hipOk)  penalty += Math.min(30, Math.abs(hipAngle - 145) * 1.5);
-    if (!tibiaOk) penalty += Math.min(25, (tibiaAngle - 14) * 3);
-
-    let relLeakPct = 0;
-    if (isLocked) {
-      if (baselineHipY === null) {
-        baselineHipY = pHip.y;
-        baselineTorsoLen = Math.max(torsoLen, 50);
-      }
-      const rawDelta = baselineHipY - pHip.y;
-      relLeakPct = Math.max(0, Math.round((rawDelta / baselineTorsoLen) * 100));
-      if (relLeakPct > 7) penalty += Math.min(40, (relLeakPct - 7) * 4);
-    }
-
-    const efficiency = Math.max(10, Math.round(100 - penalty));
-    currentMetrics = { knee: kneeAngle, hip: hipAngle, tibia: tibiaAngle, leakPct: relLeakPct, score: efficiency };
-
-    uiKnee.innerText = `${kneeAngle}°`;
-    uiKnee.style.color = kneeOk ? 'var(--plasma)' : 'var(--gold)';
-
-    uiHip.innerText = `${hipAngle}°`;
-    uiHip.style.color = hipOk ? 'var(--plasma)' : 'var(--gold)';
-
-    uiTibia.innerText = `${tibiaAngle}°`;
-    uiTibia.style.color = tibiaOk ? 'var(--plasma)' : 'var(--blood)';
-
-    uiScore.innerText = `${efficiency}%`;
-    uiScore.style.color = efficiency >= 80 ? 'var(--plasma)' : (efficiency >= 55 ? 'var(--gold)' : 'var(--blood)');
-
-    if (isLocked) {
-      if (relLeakPct > 7) {
-        trafficBadge.className = "traffic-pill fault";
-        trafficBadge.innerText = `УТЕЧКА ТАЗА: +${relLeakPct}%`;
-        trafficDetail.innerText = "Таз выстрелил вверх! Срыв на поясницу L4-S1";
-      } else {
-        trafficBadge.className = "traffic-pill optimal";
-        trafficBadge.innerText = "ТЯГА АКТИВНА // ЗАМЕР";
-        trafficDetail.innerText = `Стойка монолитна (Био-КПД ${efficiency}%)`;
-      }
-      uiStability.innerText = `ДРЕЙФ ТАЗА: ${relLeakPct}%`;
-    } else {
-      if (!tibiaOk) {
-        trafficBadge.className = "traffic-pill fault";
-        trafficBadge.innerText = "КОЛЕНИ ВПЕРЕД";
-        trafficDetail.innerText = "Отведите таз назад: голень должна стоять вертикально";
-      } else if (kneeOk && hipOk) {
-        trafficBadge.className = "traffic-pill optimal";
-        trafficBadge.innerText = "РЫЧАГ ОПТИМАЛЕН";
-        trafficDetail.innerText = "Нажмите «ФИКС СТОЙКИ» и выполните предельную тягу";
-      } else {
-        trafficBadge.className = "traffic-pill ready";
-        trafficBadge.innerText = "КАЛИБРОВКА ПОЗЫ";
-        trafficDetail.innerText = `Выведите колено в 125–145° (сейчас ${kneeAngle}°), таз в 135–155°`;
-      }
-      uiStability.innerText = "ОЖИДАНИЕ ТЯГИ";
-    }
-
-    currentDisplayPoints = { pSh, pHip, pKn, pAn, pWr, kneeAngle, hipAngle, tibiaAngle, kneeOk, hipOk, tibiaOk, relLeakPct };
-  }
-
-  // ==========================================
-  // ГЛАВНЫЙ ЦИКЛ (60 FPS ОТРИСОВКА + 8 FPS ИНФЕРЕНС)
-  // ==========================================
-  function renderLoop() {
-    const now = performance.now();
-
-    // 1. Аппаратная подгонка разрешения
-    if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
-      if (video.videoWidth > 0) {
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
-      }
-    }
-
-    // 2. КВАНТОВАННЫЙ ИНФЕРЕНС (СТРОГО РАЗ В 125 МС = 8 FPS)
-    // Исключает переполнение командного буфера GPU и утечку памяти!
-    if (poseLandmarker && video.readyState >= 2) {
-      if (!isInferring && (now - lastInferenceTime >= 125)) {
-        isInferring = true;
-        lastInferenceTime = now;
-
-        // Быстрый даунскейл в offscreen 480x360
-        offCtx.drawImage(video, 0, 0, 480, 360);
-
-        try {
-          const results = poseLandmarker.detectForVideo(offCanvas, now);
-          if (results.landmarks && results.landmarks.length > 0) {
-            validateAndProcessPose(results.landmarks[0]);
-          } else {
-            hasValidSubject = false;
-            resetHUD();
-          }
-        } catch(e) {
-          console.warn("GPU buffer drop:", e);
-        } finally {
-          isInferring = false;
-        }
-      }
-    }
-
-    // 3. ОТРИСОВКА НА 60 FPS
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-    if (hasValidSubject && currentDisplayPoints) {
-      const d = currentDisplayPoints;
-      const isOptimalPose = d.kneeOk && d.hipOk && d.tibiaOk && (d.relLeakPct <= 7);
-      const sinewColor = isOptimalPose ? 'var(--plasma)' : (d.relLeakPct > 7 ? 'var(--blood)' : 'var(--gold)');
-      const coreColor = isOptimalPose ? '#ffffff' : sinewColor;
-
-      if (isLocked && baselineHipY !== null) {
-        ctx.strokeStyle = d.relLeakPct > 7 ? 'rgba(255, 26, 26, 0.85)' : 'rgba(0, 243, 255, 0.85)';
-        ctx.lineWidth = 2;
-        ctx.setLineDash([8, 6]);
-        ctx.beginPath();
-        ctx.moveTo(0, baselineHipY);
-        ctx.lineTo(canvas.width, baselineHipY);
-        ctx.stroke();
-        ctx.setLineDash([]);
-      }
-
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
-      ctx.lineWidth = 1;
-      ctx.setLineDash([3, 4]);
-      ctx.beginPath();
-      ctx.moveTo(d.pAn.x, d.pAn.y);
-      ctx.lineTo(d.pAn.x, d.pKn.y - 25);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
-      drawBiomechanicalSinew(d.pHip, d.pKn, sinewColor, coreColor, isOptimalPose);
-      drawBiomechanicalSinew(d.pKn, d.pAn, sinewColor, coreColor, isOptimalPose);
-      drawVertebraeSpine(d.pSh, d.pHip, sinewColor, isOptimalPose);
-
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(d.pSh.x, d.pSh.y);
-      ctx.lineTo(d.pWr.x, d.pWr.y);
-      ctx.stroke();
-
-      drawJointNode(d.pKn, d.kneeAngle, 'KNEE', sinewColor, isOptimalPose);
-      drawJointNode(d.pHip, d.hipAngle, 'HIP/L5', sinewColor, isOptimalPose);
-      drawJointNode(d.pAn, d.tibiaAngle, 'ANKLE', sinewColor, isOptimalPose);
-      drawJointNode(d.pSh, 0, 'C7', sinewColor, isOptimalPose);
-    }
-
-    requestAnimationFrame(renderLoop);
-  }
-
-  // ==========================================
-  // ИНИЦИАЛИЗАЦИЯ
-  // ==========================================
-  async function initializeVision() {
-    try {
-      const fileset = await FilesetResolver.forVisionTasks(
-        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
-      );
-      
-      poseLandmarker = await PoseLandmarker.createFromOptions(fileset, {
-        baseOptions: {
-          modelAssetPath: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
-          delegate: "GPU"
-        },
-        runningMode: "VIDEO",
-        numPoses: 1
-      });
-
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: {
-          facingMode: 'environment',
-          width: { ideal: 640, max: 960 },
-          height: { ideal: 480, max: 540 }
-        },
-        audio: false
-      });
-      video.srcObject = stream;
-      await video.play();
-
-      initShield.style.display = 'none';
-      tone(880, 0.15);
-
-      requestAnimationFrame(renderLoop);
-    } catch(err) {
-      alert("Сбой запуска: " + err.message);
-    }
-  }
-
-  btnLock.addEventListener('click', () => {
-    if (uiKnee.innerText === '--°') return;
-    isLocked = !isLocked;
-    baselineHipY = null;
-    if (isLocked) {
-      btnLock.innerText = "СБРОС ФИКСА";
-      btnLock.className = "btn btn-locked";
-      tone(1040, 0.25, 'square');
-    } else {
-      btnLock.innerText = "ФИКС СТОЙКИ";
-      btnLock.className = "btn btn-fire";
-      tone(440, 0.15);
-    }
-  });
-
-  btnMode.addEventListener('click', () => {
-    hudProMode = !hudProMode;
-    document.getElementById('hudHeader').style.opacity = hudProMode ? '1' : '0';
-    btnMode.innerText = hudProMode ? "ВИД // PRO" : "ВИД // CORE";
-    tone(600, 0.08);
-  });
-
-  document.getElementById('btnSnap').addEventListener('click', () => {
-    if (uiKnee.innerText === '--°') return;
-    tone(1200, 0.2, 'triangle');
-    const poster = document.createElement('canvas');
-    poster.width = 1080;
-    poster.height = 1620;
-    const pCtx = poster.getContext('2d');
-
-    pCtx.drawImage(video, 0, 0, 1080, 1260);
-    pCtx.drawImage(canvas, 0, 0, 1080, 1260);
-
-    const bGrad = pCtx.createLinearGradient(0, 1000, 0, 1260);
-    bGrad.addColorStop(0, 'transparent');
-    bGrad.addColorStop(1, '#050608');
-    pCtx.fillStyle = bGrad;
-    pCtx.fillRect(0, 1000, 1080, 260);
-
-    pCtx.fillStyle = '#050608';
-    pCtx.fillRect(0, 1260, 1080, 360);
-
-    pCtx.strokeStyle = '#00f3ff';
-    pCtx.lineWidth = 3;
-    pCtx.beginPath();
-    pCtx.moveTo(40, 1260);
-    pCtx.lineTo(1040, 1260);
-    pCtx.stroke();
-
-    pCtx.fillStyle = '#00f3ff';
-    pCtx.font = '900 32px "Orbitron", monospace';
-    pCtx.fillText('NESCALIBUR // BIOMECHANICAL AUDIT', 44, 1320);
-
-    pCtx.fillStyle = '#ffffff';
-    pCtx.font = '800 24px "JetBrains Mono", monospace';
-    pCtx.fillText(`БИОМЕХАНИЧЕСКИЙ КПД: ${currentMetrics.score}%`, 44, 1375);
-
-    pCtx.fillStyle = '#94a3b8';
-    pCtx.font = '600 20px "JetBrains Mono", monospace';
-    pCtx.fillText(`УГОЛ КОЛЕНА: ${currentMetrics.knee}° | ТАЗ: ${currentMetrics.hip}° | ГОЛЕНЬ: ${currentMetrics.tibia}°`, 44, 1420);
-
-    const leakColor = currentMetrics.leakPct > 7 ? '#ff1a1a' : '#00f3ff';
-    pCtx.fillStyle = leakColor;
-    pCtx.fillText(`ОТНОСИТЕЛЬНЫЙ ДРЕЙФ ТАЗА: +${currentMetrics.leakPct}% [НОРМА <7%]`, 44, 1465);
-
-    pCtx.fillStyle = '#475569';
-    pCtx.font = '600 15px "JetBrains Mono", monospace';
-    pCtx.fillText('ОПТИЧЕСКАЯ ВЕРИФИКАЦИЯ СТОЙКИ // ПОДКОЛЕННЫЙ СРЫВ // NESCALIBUR.GITHUB.IO', 44, 1530);
-
-    const dataUrl = poster.toDataURL('image/png');
-    document.getElementById('posterImg').src = dataUrl;
-    document.getElementById('posterModal').style.display = 'flex';
-  });
-
-  document.getElementById('btnClosePoster').addEventListener('click', () => {
-    document.getElementById('posterModal').style.display = 'none';
-  });
-
-  document.getElementById('btnSavePoster').addEventListener('click', () => {
-    const a = document.createElement('a');
-    a.download = `NESCALIBUR_POSTER_${Date.now()}.png`;
-    a.href = document.getElementById('posterImg').src;
-    a.click();
-  });
-
-  window.addEventListener('load', initializeVision);
+<div class="toast" id="toast"></div>
+<div class="modal-back hidden" id="consentModal"><div class="modal"><h2>Запись видео для разбора</h2><p>Видео будет записываться локально в браузере в формате WebM. Оно не загружается на сервер и не сохраняется автоматически после закрытия или перезагрузки страницы. Убедитесь, что спортсмен согласен на запись.</p><div class="modal-actions"><button class="btn" id="cancelRecord">Отмена</button><button class="btn primary" id="confirmRecord">Начать запись</button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core@4.22.0/dist/tf-core.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter@4.22.0/dist/tf-converter.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.22.0/dist/tf-backend-webgl.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tf-backend-wasm.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@2.1.3/dist/pose-detection.min.js"></script>
+<script>
+'use strict';
+(() => {
+const $ = id => document.getElementById(id);
+const video=$('video'), overlay=$('overlay'), ctx=overlay.getContext('2d',{alpha:true,desynchronized:true});
+const reviewVideo=$('reviewVideo'), reviewCanvas=$('reviewCanvas'), rctx=reviewCanvas.getContext('2d');
+const S={stream:null,detector:null,backend:'OFF',running:false,raf:0,rvfc:0,lastInfer:0,inferBusy:false,targetMs:150,frames:[],stable:[],baseline:null,side:null,sideCandidate:null,sideCount:0,latest:null,quality:0,recording:false,recorder:null,recordChunks:[],recordStart:0,recordBlob:null,recordUrl:null,marks:[],sessionStart:0,sessionEnd:0,frameCount:0,inferCount:0,lastRateAt:0,rate:0,inferMs:0,lowMode:false,reviewData:[],reviewBase:null,showBase:false,drawAngles:true,drawLabels:true,trackLostAt:0,profileWarn:false,sessionId:'K'+Date.now().toString(36).toUpperCase()};
+const KP=['nose','left_shoulder','right_shoulder','left_elbow','right_elbow','left_wrist','right_wrist','left_hip','right_hip','left_knee','right_knee','left_ankle','right_ankle'];
+const LINKS=[['shoulder','hip'],['hip','knee'],['knee','ankle'],['shoulder','elbow'],['elbow','wrist']];
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2800)}
+function setState(kind,title,detail){$('stateDot').className='state-dot '+(kind||'');$('stateText').textContent=title;$('stateDetail').textContent=detail}
+function setChip(el,text,kind){el.textContent=text;el.className='hud-chip '+(kind||'')}
+function fmt(v,d=1){return Number.isFinite(v)?v.toFixed(d):'—'}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function angle(a,b,c){if(!a||!b||!c)return NaN;const ux=a.x-b.x,uy=a.y-b.y,vx=c.x-b.x,vy=c.y-b.y;const den=Math.hypot(ux,uy)*Math.hypot(vx,vy);if(!den)return NaN;return Math.acos(clamp((ux*vx+uy*vy)/den,-1,1))*180/Math.PI}
+function visible(k,min=.35){return !!k&&Number.isFinite(k.x)&&Number.isFinite(k.y)&&(k.score??0)>=min}
+function pickSide(kps){const get=n=>kps.find(k=>k.name===n);const score=s=>['shoulder','hip','knee','ankle'].reduce((sum,p)=>sum+((get(''+s+'_'+p)?.score)||0),0)/4;return score('left')>=score('right')?'left':'right'}
+function sideChain(kps,side){const by=n=>kps.find(k=>k.name===side+'_'+n);return {shoulder:by('shoulder'),hip:by('hip'),knee:by('knee'),ankle:by('ankle'),elbow:by('elbow'),wrist:by('wrist')}}
+function metrics(chain){const {shoulder:s,hip:h,knee:k,ankle:a}=chain;const kneeAngle=angle(h,k,a),hipAngle=angle(s,h,k);const dx=a.x-k.x,dy=a.y-k.y;const tibia=Math.atan2(Math.abs(dx),Math.abs(dy))*180/Math.PI;const torso=Math.hypot(s.x-h.x,s.y-h.y);return {knee:kneeAngle,hip:hipAngle,tibia,torso,hipX:h.x,hipY:h.y,shoulderX:s.x,shoulderY:s.y,kneeX:k.x,kneeY:k.y,ankleX:a.x,ankleY:a.y}}
+function chainValid(c){return ['shoulder','hip','knee','ankle'].every(p=>visible(c[p],.35))}
+function sideViewRatio(kps){const pairs=[['left_shoulder','right_shoulder'],['left_hip','right_hip'],['left_knee','right_knee'],['left_ankle','right_ankle']];const vals=[];for(const [a,b] of pairs){const p=kps.find(k=>k.name===a),q=kps.find(k=>k.name===b);if(visible(p,.25)&&visible(q,.25))vals.push(Math.abs(p.x-q.x))}if(vals.length<2)return null;const sh=kps.find(k=>k.name==='left_shoulder'),hp=kps.find(k=>k.name==='left_hip'),sh2=kps.find(k=>k.name==='right_shoulder'),hp2=kps.find(k=>k.name==='right_hip');const torsoCandidates=[];if(visible(sh,.2)&&visible(hp,.2))torsoCandidates.push(Math.hypot(sh.x-hp.x,sh.y-hp.y));if(visible(sh2,.2)&&visible(hp2,.2))torsoCandidates.push(Math.hypot(sh2.x-hp2.x,sh2.y-hp2.y));const torso=torsoCandidates.length?torsoCandidates.reduce((a,b)=>a+b,0)/torsoCandidates.length:0;if(torso<1)return null;return vals.reduce((a,b)=>a+b,0)/vals.length/torso}
+function chooseChain(kps){let side=S.side;if(!side){const candidate=pickSide(kps);const c=sideChain(kps,candidate);if(chainValid(c)){if(S.sideCandidate===candidate)S.sideCount++;else{S.sideCandidate=candidate;S.sideCount=1}if(S.sideCount>=5){S.side=candidate;side=candidate}}}if(!side)return null;let c=sideChain(kps,side);if(!chainValid(c)){const other=side==='left'?'right':'left';const alt=sideChain(kps,other);if(chainValid(alt)&&!S.baseline){S.side=other;S.sideCandidate=other;c=alt}else return null}const profile=sideViewRatio(kps);if(profile!==null&&profile>.58){S.profileWarn=true;return null}S.profileWarn=false;return {side:S.side,chain:c}}
+function smoothPoint(prev,next,alpha){if(!prev)return {...next};return {x:prev.x+(next.x-prev.x)*alpha,y:prev.y+(next.y-prev.y)*alpha,score:next.score}}
+function smoothChain(raw){if(!S.latest||!S.latest.chain)return raw;const old=S.latest.chain;const out={};for(const p of Object.keys(raw))out[p]=raw[p]&&old[p]?smoothPoint(old[p],raw[p],.58):raw[p];return out}
+function snapshot(t,chain,m,score){return {t,side:S.side,score,chain:Object.fromEntries(Object.entries(chain).map(([k,v])=>[k,v?{x:v.x,y:v.y,score:v.score}:null])),metrics:{knee:m.knee,hip:m.hip,tibia:m.tibia,torso:m.torso,hipX:m.hipX,hipY:m.hipY,shoulderX:m.shoulderX,shoulderY:m.shoulderY,kneeX:m.kneeX,kneeY:m.kneeY,ankleX:m.ankleX,ankleY:m.ankleY}}}
+function averageQuality(c){return ['shoulder','hip','knee','ankle'].reduce((a,p)=>a+(c[p]?.score||0),0)/4}
+function updateMetrics(m){const base=S.baseline;const pelvis=base&&base.metrics.torso>1?(base.metrics.hipY-m.hipY)/base.metrics.torso*100:NaN;putMetric('mKnee',m.knee,base?m.knee-base.metrics.knee:NaN,'°');putMetric('mHip',m.hip,base?m.hip-base.metrics.hip:NaN,'°');putMetric('mTibia',m.tibia,base?m.tibia-base.metrics.tibia:NaN,'°');putMetric('mPelvis',pelvis,NaN,'%');}
+function putMetric(id,v,delta,unit){const el=$(id);el.classList.toggle('na',!Number.isFinite(v));el.querySelector('.metric-value').innerHTML=(Number.isFinite(v)?fmt(v,1):'—')+`<span class="metric-unit">${unit}</span>`;const d=el.querySelector('.metric-delta');if(id==='mPelvis')d.textContent=Number.isFinite(v)?(v>0?'выше исходного уровня':v<0?'ниже исходного уровня':'без смещения'):'ожидание базовой позиции';else d.textContent=Number.isFinite(delta)?`изменение ${delta>0?'+':''}${fmt(delta,1)}° от базы`:'исходное положение'}
+function drawSkeleton(c,base=null){ctx.clearRect(0,0,overlay.width,overlay.height);if(!c)return;const pairs=[['shoulder','hip'],['hip','knee'],['knee','ankle'],['shoulder','elbow'],['elbow','wrist']];ctx.lineWidth=Math.max(3,overlay.width/220);ctx.lineCap='round';ctx.strokeStyle='#00e5ff';for(const [a,b] of pairs){if(c[a]&&c[b]&&visible(c[a],.2)&&visible(c[b],.2)){ctx.beginPath();ctx.moveTo(c[a].x,c[a].y);ctx.lineTo(c[b].x,c[b].y);ctx.stroke()}}for(const p of ['shoulder','hip','knee','ankle','elbow','wrist']){const q=c[p];if(!visible(q,.2))continue;ctx.beginPath();ctx.arc(q.x,q.y,Math.max(4,overlay.width/100),0,Math.PI*2);ctx.fillStyle=p==='hip'?'#ffc857':'#eafaff';ctx.fill();ctx.strokeStyle='#061018';ctx.lineWidth=2;ctx.stroke();if(S.drawLabels){ctx.font=`${Math.max(11,overlay.width/70)}px system-ui`;ctx.fillStyle='#f4fbff';ctx.fillText(({shoulder:'SHO',hip:'HIP',knee:'KNE',ankle:'ANK',elbow:'ELB',wrist:'WRI'})[p],q.x+8,q.y-7)}}if(base){ctx.setLineDash([8,7]);ctx.strokeStyle='#ffc857';ctx.lineWidth=Math.max(2,overlay.width/320);for(const p of ['shoulder','hip','knee','ankle']){const a=base.chain[p],b=c[p];if(a&&b){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}}ctx.setLineDash([])}if(S.drawAngles){const a=angle(c.hip,c.knee,c.ankle),b=angle(c.shoulder,c.hip,c.knee);ctx.font=`700 ${Math.max(13,overlay.width/58)}px ui-monospace`;ctx.fillStyle='#ffc857';if(Number.isFinite(a))ctx.fillText('KNEE '+a.toFixed(0)+'°',c.knee.x+12,c.knee.y+24);if(Number.isFinite(b))ctx.fillText('HIP '+b.toFixed(0)+'°',c.hip.x+12,c.hip.y+24)}}
+function drawReviewPose(snapshot){if(!reviewVideo.videoWidth)return;const w=reviewVideo.videoWidth,h=reviewVideo.videoHeight;if(reviewCanvas.width!==w||reviewCanvas.height!==h){reviewCanvas.width=w;reviewCanvas.height=h}rctx.clearRect(0,0,w,h);if(!snapshot)return;const c=snapshot.chain;const pairs=[['shoulder','hip'],['hip','knee'],['knee','ankle'],['shoulder','elbow'],['elbow','wrist']];rctx.lineWidth=Math.max(3,w/220);rctx.lineCap='round';rctx.strokeStyle='#00e5ff';for(const [a,b] of pairs){if(c[a]&&c[b]){rctx.beginPath();rctx.moveTo(c[a].x,c[a].y);rctx.lineTo(c[b].x,c[b].y);rctx.stroke()}}for(const p of ['shoulder','hip','knee','ankle','elbow','wrist']){const q=c[p];if(!q)continue;rctx.beginPath();rctx.arc(q.x,q.y,Math.max(4,w/100),0,Math.PI*2);rctx.fillStyle=p==='hip'?'#ffc857':'#eafaff';rctx.fill();if(S.drawLabels){rctx.font=`${Math.max(11,w/70)}px system-ui`;rctx.fillStyle='white';rctx.fillText(p.toUpperCase(),q.x+8,q.y-8)}}if(S.drawAngles){const a=angle(c.hip,c.knee,c.ankle),b=angle(c.shoulder,c.hip,c.knee);rctx.font=`700 ${Math.max(13,w/58)}px ui-monospace`;rctx.fillStyle='#ffc857';if(Number.isFinite(a))rctx.fillText('KNEE '+a.toFixed(0)+'°',c.knee.x+12,c.knee.y+24);if(Number.isFinite(b))rctx.fillText('HIP '+b.toFixed(0)+'°',c.hip.x+12,c.hip.y+24)}if(S.showBase&&S.reviewBase){rctx.setLineDash([7,6]);rctx.strokeStyle='#ffc857';for(const p of ['shoulder','hip','knee','ankle']){const a=S.reviewBase.chain[p],b=c[p];if(a&&b){rctx.beginPath();rctx.moveTo(a.x,a.y);rctx.lineTo(b.x,b.y);rctx.stroke()}}rctx.setLineDash([])}}
+function resizeOverlay(){if(!video.videoWidth)return;const w=video.videoWidth,h=video.videoHeight;if(overlay.width!==w||overlay.height!==h){overlay.width=w;overlay.height=h}}
+async function loadDetector(){if(S.detector)return S.detector;setState('warn','Загрузка модели','Подготавливаем быстрый однопользовательский анализ. Первый запуск требует загрузки модели.');const tf=window.tf,pose=window.poseDetection;if(!tf||!pose)throw new Error('Библиотеки TensorFlow.js не загрузились. Проверьте подключение к интернету и обновите страницу.');const config={modelType:pose.movenet.modelType.SINGLEPOSE_LIGHTNING,enableSmoothing:false};let lastError=null;for(const backend of ['webgl','wasm']){try{if(backend==='wasm')tf.wasm.setWasmPaths('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/');const ok=await tf.setBackend(backend);if(ok===false)throw new Error('Backend '+backend+' недоступен');await tf.ready();S.detector=await pose.createDetector(pose.SupportedModels.MoveNet,config);S.backend=backend.toUpperCase();$('backendTag').textContent='ENGINE: '+S.backend;return S.detector}catch(e){lastError=e;console.warn('Backend '+backend+' failed',e)}}throw new Error('Не удалось запустить MoveNet ни на WebGL, ни на WASM. '+(lastError?.message||''))}
+async function startCamera(){if(S.running)return;S.baseline=null;S.reviewBase=null;S.stable=[];S.side=null;S.sideCandidate=null;S.sideCount=0;S.latest=null;S.frames=[];S.reviewData=[];S.marks=[];S.trackLostAt=0;S.profileWarn=false;S.sessionId='K'+Date.now().toString(36).toUpperCase();S.recordBlob=null;if(S.recordUrl){URL.revokeObjectURL(S.recordUrl);S.recordUrl=null}reviewVideo.removeAttribute('src');reviewVideo.load();$('step2').classList.remove('done');$('step3').classList.remove('done');$('step4').classList.remove('done');$('reviewPanel').classList.add('hidden');$('reviewEmpty').classList.remove('hidden');$('reviewState').textContent='Нет записи';if(!navigator.mediaDevices?.getUserMedia){toast('Камера недоступна. Откройте страницу по HTTPS в актуальном браузере.');return}try{$('startCamera').disabled=true;setState('warn','Запуск камеры','Запрашиваем камеру.');S.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'environment',width:{ideal:640,max:640},height:{ideal:480,max:480},frameRate:{ideal:24,max:24}}});video.srcObject=S.stream;await new Promise((resolve,reject)=>{video.onloadedmetadata=()=>resolve();video.onerror=()=>reject(new Error('Не удалось открыть видеопоток'))});await video.play();resizeOverlay();$('placeholder').classList.add('hidden');const settings=S.stream.getVideoTracks()[0].getSettings?.()||{};$('cameraInfo').textContent=`${settings.width||video.videoWidth}×${settings.height||video.videoHeight} · ${settings.frameRate||'—'} fps input`;await loadDetector();S.running=true;S.sessionStart=performance.now();S.lastRateAt=performance.now();S.frameCount=0;S.inferCount=0;S.targetMs=160;S.lowMode=false;$('lockBaseline').disabled=true;$('stopTest').disabled=false;$('recordBtn').disabled=false;setState('good','Камера активна','Встаньте боком к камере. Дождитесь зелёного статуса устойчивого трекинга.');scheduleFrame();}catch(e){console.error(e);$('startCamera').disabled=false;setState('bad','Не удалось запустить',e.message||'Проверьте доступ к камере и подключение к модели.');toast(e.message||'Ошибка запуска камеры');stopStreamOnly()}}
+function stopStreamOnly(){if(S.stream){S.stream.getTracks().forEach(t=>t.stop());S.stream=null}video.srcObject=null;S.running=false;if(S.raf)cancelAnimationFrame(S.raf);if(S.rvfc&&video.cancelVideoFrameCallback)video.cancelVideoFrameCallback(S.rvfc);S.raf=0;S.rvfc=0}
+function scheduleFrame(){if(!S.running)return;if(video.requestVideoFrameCallback){S.rvfc=video.requestVideoFrameCallback((now)=>{processFrame(now);scheduleFrame()})}else{S.raf=requestAnimationFrame((now)=>{processFrame(now);scheduleFrame()})}}
+async function processFrame(now){if(!S.running||!S.detector||video.readyState<2)return;resizeOverlay();S.frameCount++;if(now-S.lastRateAt>=2000){S.rate=S.inferCount/((now-S.lastRateAt)/1000);S.inferCount=0;S.lastRateAt=now;$('rateText').textContent=fmt(S.rate,1)+' / сек';setChip($('fpsChip'),'ANALYSIS: '+fmt(S.rate,1)+' Hz · '+fmt(S.inferMs||0,0)+' ms',S.rate>=4?'good':'warn');}
+if(S.inferBusy||now-S.lastInfer<S.targetMs)return;S.inferBusy=true;S.lastInfer=now;const inferStarted=performance.now();try{const poses=await S.detector.estimatePoses(video,{maxPoses:1,flipHorizontal:false});S.inferCount++;S.inferMs=performance.now()-inferStarted;if(S.inferMs>250){S.targetMs=360;S.lowMode=true}else if(S.inferMs>165){S.targetMs=280;S.lowMode=true}else if(S.inferMs>105){S.targetMs=210}else if(S.inferMs<75&&S.targetMs>160){S.targetMs=160;S.lowMode=false}if(!poses?.length){lostTracking(now);return}const kps=poses[0].keypoints||[];const selected=chooseChain(kps);if(!selected){lostTracking(now);return}const c=smoothChain(selected.chain);const q=averageQuality(c);if(q<.38){lostTracking(now);return}const m=metrics(c);if(!Number.isFinite(m.knee)||!Number.isFinite(m.hip)||!Number.isFinite(m.tibia)){lostTracking(now);return}S.trackLostAt=0;S.quality=q;S.latest={chain:c,metrics:m,score:q,t:performance.now()-S.sessionStart};const snap=snapshot(S.latest.t,c,m,q);S.frames.push(snap);if(S.frames.length>1800)S.frames.shift();if(!S.baseline){S.stable.push(snap);if(S.stable.length>18)S.stable.shift()}updateMetrics(m);drawSkeleton(c,S.baseline);$('qualityText').textContent=Math.round(q*100)+'%';$('qualityBar').style.width=(q*100)+'%';$('sideText').textContent=S.side==='left'?'левая':'правая';setChip($('poseChip'),'POSE: TRACKING','good');if(S.stable.length>=10&&!S.baseline&&stableWindow()){ $('lockBaseline').disabled=false;setState('good','Тело распознано','Положение стабильно. Тренер может зафиксировать исходную позицию.');$('step2').classList.add('done')}else if(!S.baseline){$('lockBaseline').disabled=true;setState('warn','Проверка устойчивости','Сохраняйте положение. Система проверяет разброс углов и координат перед фиксацией базы.')}else if(S.baseline){$('lockBaseline').disabled=true;setState('good','Попытка отслеживается','База сохранена. Изменения отображаются относительно исходной позиции.');$('step3').classList.add('done')}else{setState('warn','Стабилизация','Удерживайте положение несколько секунд.');$('lockBaseline').disabled=true}if(S.recording&&S.frames.length%2===0){const reviewSnap={...snap,t:performance.now()-S.recordStart};S.reviewData.push(reviewSnap)}$('markBtn').disabled=!S.baseline}catch(e){console.warn('Inference error',e);setChip($('poseChip'),'POSE: ERROR','bad');setState('bad','Ошибка анализа','Модель не смогла обработать кадр. Попробуем восстановить трекинг.')}finally{S.inferBusy=false}}
+function stableWindow(){const a=S.stable.slice(-10);if(a.length<10)return false;const sd=k=>{const v=a.map(x=>x.metrics[k]).filter(Number.isFinite);if(v.length<8)return Infinity;const mean=v.reduce((x,y)=>x+y,0)/v.length;return Math.sqrt(v.reduce((x,y)=>x+(y-mean)**2,0)/v.length)};const torso=a.reduce((x,y)=>x+y.metrics.torso,0)/a.length;return sd('knee')<=4.5&&sd('hip')<=5.5&&sd('hipY')<=Math.max(3,torso*.018)}
+function lostTracking(now){if(!S.trackLostAt)S.trackLostAt=now;setChip($('poseChip'),S.profileWarn?'POSE: TURN SIDEWAYS':'POSE: LOST','bad');$('qualityText').textContent='Ненадёжно';$('qualityBar').style.width='0%';$('lockBaseline').disabled=true;setState('warn',S.profileWarn?'Нужен более боковой ракурс':'Потеря трекинга',S.profileWarn?'Поверните камеру или спортсмена ближе к боковому профилю. Допустимо небольшое отклонение, но не фронтальный ракурс.':'Проверьте, что плечо, таз, колено и голеностоп видны. Базовая позиция сохранена.');if(now-S.trackLostAt>2500)drawSkeleton(null)}
+function lockBaseline(){if(S.stable.length<10||S.baseline)return;const arr=S.stable.slice(-12);const median=k=>{const a=arr.map(x=>x.metrics[k]).filter(Number.isFinite).sort((a,b)=>a-b);return a.length?a[Math.floor(a.length/2)]:NaN};const med={knee:median('knee'),hip:median('hip'),tibia:median('tibia'),torso:median('torso'),hipX:median('hipX'),hipY:median('hipY'),shoulderX:median('shoulderX'),shoulderY:median('shoulderY'),kneeX:median('kneeX'),kneeY:median('kneeY'),ankleX:median('ankleX'),ankleY:median('ankleY')};if(!Number.isFinite(med.torso)||med.torso<10){toast('Недостаточная геометрия для фиксации базы.');return}const center=arr[Math.floor(arr.length/2)];S.baseline={...center,metrics:med,chain:center.chain,lockedAt:performance.now()};S.reviewBase=S.baseline;$('lockBaseline').disabled=true;$('stopTest').disabled=false;$('step3').classList.add('done');$('recordBtn').disabled=false;$('markBtn').disabled=false;setState('good','База зафиксирована','Теперь можно начать запись и выполнить попытку.');toast('Исходная позиция сохранена.')}
+function beginRecord(){if(!S.baseline){toast('Сначала зафиксируйте исходную позицию.');return}$('consentModal').classList.remove('hidden')}
+function confirmRecord(){ $('consentModal').classList.add('hidden');if(!S.stream)return;try{S.recordChunks=[];S.reviewData=[];S.marks=[];S.recordStart=performance.now();S.recording=true;S.recordBlob=null;S.reviewData=[];S.marks=[];const track=S.stream.getVideoTracks()[0];const recStream=new MediaStream([track]);let options={};if(MediaRecorder.isTypeSupported('video/webm;codecs=vp8'))options.mimeType='video/webm;codecs=vp8';else if(MediaRecorder.isTypeSupported('video/webm'))options.mimeType='video/webm';else if(MediaRecorder.isTypeSupported('video/mp4;codecs=avc1'))options.mimeType='video/mp4;codecs=avc1';else if(MediaRecorder.isTypeSupported('video/mp4'))options.mimeType='video/mp4';S.recorder=new MediaRecorder(recStream,options);S.recorder.ondataavailable=e=>{if(e.data&&e.data.size)S.recordChunks.push(e.data)};S.recorder.onstop=finalizeRecording;S.recorder.start(500);$('recordBtn').textContent='Остановить запись';$('recordBtn').classList.add('danger');$('recBadge').classList.remove('hidden');$('step4').classList.add('done');setState('good','Идёт запись','Запись хранится локально. Выполняйте тест, затем остановите запись.');toast('Запись началась.');}catch(e){S.recording=false;toast('Запись недоступна в этом браузере: '+e.message)}}
+function stopRecord(){if(S.recorder&&S.recorder.state!=='inactive'){S.recording=false;S.recorder.stop()} }
+function finalizeRecording(){S.recording=false;S.sessionEnd=performance.now();S.recordBlob=new Blob(S.recordChunks,{type:S.recorder?.mimeType||S.recordChunks[0]?.type||'video/webm'});if(S.recordUrl)URL.revokeObjectURL(S.recordUrl);S.recordUrl=URL.createObjectURL(S.recordBlob);reviewVideo.src=S.recordUrl;reviewVideo.load();$('reviewEmpty').classList.add('hidden');$('reviewPanel').classList.remove('hidden');$('reviewState').textContent='Запись готова · '+(S.recordBlob.size/1024/1024).toFixed(1)+' MB';$('reviewMeta').textContent=`${S.sessionId} · ${S.recordDataDuration()} · ${S.reviewData.length} точек анализа · ${S.backend}`;$('durationLabel').textContent=timeFmt(S.recordBlob.duration||((S.sessionEnd-S.recordStart)/1000));$('scrub').value=0;buildResult();toast('Запись готова к визуальному разбору.')}
+S.recordDataDuration=()=>timeFmt((S.sessionEnd-S.recordStart)/1000);
+function stopTest(){if(S.recording)stopRecord();stopStreamOnly();$('startCamera').disabled=false;$('stopTest').disabled=true;$('recordBtn').disabled=true;$('lockBaseline').disabled=true;setState('','Сессия остановлена','Камера выключена. Если запись завершена, её можно разобрать ниже.')}
+function markFrame(){if(!S.latest)return;const t=performance.now()-(S.recording?S.recordStart:S.sessionStart);S.marks.push({t,frame:S.latest,baseline:!!S.baseline});toast('Кадр отмечен: '+timeFmt(t/1000))}
+function timeFmt(s){if(!Number.isFinite(s))return'00:00';const m=Math.floor(s/60),sec=s-m*60;return String(m).padStart(2,'0')+':'+sec.toFixed(1).padStart(4,'0')}
+function nearestFrame(t){const a=S.reviewData;if(!a.length)return null;let lo=0,hi=a.length-1;while(lo<hi){const mid=(lo+hi)>>1;if(a[mid].t<t)lo=mid+1;else hi=mid}if(lo>0&&Math.abs(a[lo-1].t-t)<Math.abs(a[lo].t-t))lo--;return a[lo]}
+function syncReview(){if(!reviewVideo.duration)return;const t=reviewVideo.currentTime*1000;const snap=nearestFrame(t);drawReviewPose(snap);$('reviewTime').textContent=timeFmt(reviewVideo.currentTime);$('scrub').value=String(Math.round(reviewVideo.currentTime/reviewVideo.duration*1000))}
+function buildResult(){const last=S.reviewData[S.reviewData.length-1];const b=S.baseline?.metrics;const m=last?.metrics;const items=[['Исходный угол колена',fmt(b?.knee)+'°'],['Последний угол колена',fmt(m?.knee)+'°'],['Изменение угла колена',Number.isFinite(m?.knee)&&Number.isFinite(b?.knee)?(m.knee-b.knee>=0?'+':'')+fmt(m.knee-b.knee)+'°':'—'],['Вертикальное смещение таза',Number.isFinite(m?.hipY)&&Number.isFinite(b?.torso)?fmt((b.hipY-m.hipY)/b.torso*100)+'%':'—'],['Сторона анализа',S.side==='left'?'Левая':'Правая'],['Точек анализа',String(S.reviewData.length)]];$('resultMetrics').innerHTML=items.map(([k,v])=>`<div class="result-card"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}
+function download(blob,name){const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1500)}
+function downloadVideo(){if(!S.recordBlob)return;const ext=(S.recordBlob.type||'').includes('mp4')?'mp4':'webm';download(S.recordBlob,`NESCALIBUR_KINEMATIC_${S.sessionId}.${ext}`)}
+function downloadData(){const data={schema:'nescalibur-kinematic-session-v1',sessionId:S.sessionId,createdAt:new Date().toISOString(),model:'MoveNet SinglePose Lightning',tensorflowJs:'4.22.0',backend:S.backend,camera:{width:video.videoWidth,height:video.videoHeight},side:S.side,baseline:S.baseline,frames:S.reviewData,marks:S.marks,notes:$('coachNotes').value,limitations:['2D side-view estimates only','No clinical or injury-risk interpretation','Pose keypoints are model estimates, not ground-truth joint centers']};download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),`NESCALIBUR_KINEMATIC_${S.sessionId}.json`)}
+function exportFrame(){if(!reviewVideo.videoWidth)return;const w=reviewVideo.videoWidth,h=reviewVideo.videoHeight;const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(reviewVideo,0,0,w,h);const snap=nearestFrame(reviewVideo.currentTime*1000);if(snap){const old=reviewCanvas.width;const temp=reviewCanvas;const tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;const tc=tmp.getContext('2d');const cc=snap.chain;const pairs=[['shoulder','hip'],['hip','knee'],['knee','ankle']];tc.lineWidth=Math.max(3,w/220);tc.strokeStyle='#00e5ff';for(const [a,b] of pairs){if(cc[a]&&cc[b]){tc.beginPath();tc.moveTo(cc[a].x,cc[a].y);tc.lineTo(cc[b].x,cc[b].y);tc.stroke()}}for(const p of ['shoulder','hip','knee','ankle'])if(cc[p]){tc.beginPath();tc.arc(cc[p].x,cc[p].y,Math.max(4,w/100),0,Math.PI*2);tc.fillStyle=p==='hip'?'#ffc857':'#fff';tc.fill()}x.drawImage(tmp,0,0)}c.toBlob(blob=>blob&&download(blob,`NESCALIBUR_KINEMATIC_FRAME_${S.sessionId}.png`),'image/png')}
+function compareBase(){S.showBase=!S.showBase;syncReview();$('compareBase').textContent=S.showBase?'Скрыть сравнение':'Сравнить с базой'}
+function jumpMark(dir){if(!S.marks.length){toast('В этой сессии нет отметок.');return}const t=reviewVideo.currentTime*1000;const sorted=S.marks.map(m=>m.t).sort((a,b)=>a-b);let next=dir>0?sorted.find(x=>x>t+100):sorted.slice().reverse().find(x=>x<t-100);if(next===undefined)next=dir>0?sorted[0]:sorted[sorted.length-1];reviewVideo.currentTime=next/1000;syncReview()}
+function onVisibility(){if(document.hidden&&S.running){S.targetMs=320;setState('warn','Вкладка неактивна','Анализ замедлен для снижения нагрузки. Вернитесь на страницу для продолжения.')}else if(!document.hidden&&S.running){S.targetMs=S.lowMode?260:160}}
+$('startCamera').addEventListener('click',startCamera);$('lockBaseline').addEventListener('click',lockBaseline);$('stopTest').addEventListener('click',stopTest);$('recordBtn').addEventListener('click',()=>S.recording?stopRecord():beginRecord());$('confirmRecord').addEventListener('click',confirmRecord);$('cancelRecord').addEventListener('click',()=>$('consentModal').classList.add('hidden'));$('markBtn').addEventListener('click',markFrame);$('downloadVideo').addEventListener('click',downloadVideo);$('downloadData').addEventListener('click',downloadData);$('exportFrame').addEventListener('click',exportFrame);$('compareBase').addEventListener('click',compareBase);$('prevMark').addEventListener('click',()=>jumpMark(-1));$('nextMark').addEventListener('click',()=>jumpMark(1));$('scrub').addEventListener('input',e=>{if(reviewVideo.duration){reviewVideo.currentTime=Number(e.target.value)/1000*reviewVideo.duration;syncReview()}});reviewVideo.addEventListener('loadedmetadata',()=>{$('durationLabel').textContent=timeFmt(reviewVideo.duration);syncReview()});reviewVideo.addEventListener('timeupdate',syncReview);reviewVideo.addEventListener('seeked',syncReview);$('showLabels').addEventListener('change',e=>{S.drawLabels=e.target.checked;S.drawLabels=e.target.checked;syncReview()});$('showAngles').addEventListener('change',e=>{S.drawAngles=e.target.checked;syncReview()});document.addEventListener('visibilitychange',onVisibility);window.addEventListener('beforeunload',()=>{stopRecord();stopStreamOnly();if(S.recordUrl)URL.revokeObjectURL(S.recordUrl);if(S.detector?.dispose)S.detector.dispose()});
+// Controls are enabled directly by the capture state machine; no polling timer.
+})();
 </script>
-
 </body>
 </html>

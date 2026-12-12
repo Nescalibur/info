@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Orbitron:wght@700;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<title>NESCALIBUR // KINEMATIC 2.2</title>
+<title>NESCALIBUR // KINEMATIC EXOSKELETON 2.3</title>
 <!-- 2.2: isolate camera lifecycle from detector initialization; hide empty review; remove destructive black-frame heuristic. -->
 <style>
 :root{--bg:#070a0f;--panel:#0d131c;--panel2:#111b27;--line:#243243;--text:#eef5fb;--muted:#8fa1b5;--cyan:#00e5ff;--cyan2:#74f2ff;--green:#4be0a0;--yellow:#ffc857;--red:#ff6677;--shadow:0 18px 55px #0008;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
@@ -99,7 +99,7 @@ body{background:#050608}
   <div class="stage-metric metric na" id="mPelvis"><div class="metric-label">ДРЕЙФ ТАЗА</div><div class="metric-value">—<span class="metric-unit">%</span></div><div class="metric-delta">от исходной позиции</div></div>
  </div>
  <div class="stage-traffic"><i id="stateDot"></i><div id="stateText" class="warn">ПОИСК АТЛЕТА</div><div id="stateDetail">Встаньте в полный рост боком к камере</div></div>
- <div class="stage-corner"><span class="corner-mark" id="backendTag">NESCALIBUR · 2.1</span></div>
+ <div class="stage-corner"><span class="corner-mark" id="backendTag">NESCALIBUR · KINEMATIC 2.3</span></div>
  <div id="recBadge" class="record-indicator hidden"><i></i> REC</div>
  <div class="stage-controls">
   <button class="stage-btn" id="cameraSwitch" type="button" title="Сменить камеру" aria-label="Сменить камеру">↻</button>
@@ -188,7 +188,7 @@ function drawReviewPose(snapshot){
  if(base){rctx.setLineDash([8,7]);rctx.strokeStyle='rgba(255,215,0,.8)';rctx.lineWidth=Math.max(1.5,w/600);for(const p of ['shoulder','hip','knee','ankle']){const a=base.chain[p],b=c[p];if(a&&b){rctx.beginPath();rctx.moveTo(a.x,a.y);rctx.lineTo(b.x,b.y);rctx.stroke()}}rctx.setLineDash([])}rctx.restore();
 }
 function resizeOverlay(){if(!video.videoWidth)return;const w=video.videoWidth,h=video.videoHeight;if(overlay.width!==w||overlay.height!==h){overlay.width=w;overlay.height=h}}
-async function loadDetector(){if(S.detector)return S.detector;setState('warn','Загрузка модели','Подготавливаем быстрый однопользовательский анализ. Первый запуск требует загрузки модели.');const tf=window.tf,pose=window.poseDetection;if(!tf||!pose)throw new Error('Библиотеки TensorFlow.js не загрузились. Проверьте подключение к интернету и обновите страницу.');const config={modelType:pose.movenet.modelType.SINGLEPOSE_LIGHTNING,enableSmoothing:false};let lastError=null;for(const backend of ['wasm','webgl']){try{if(backend==='wasm')tf.wasm.setWasmPaths('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/');const ok=await tf.setBackend(backend);if(ok===false)throw new Error('Backend '+backend+' недоступен');await tf.ready();S.detector=await pose.createDetector(pose.SupportedModels.MoveNet,config);S.backend=backend.toUpperCase();$('backendTag').textContent='NESCALIBUR · 2.1 · '+S.backend+'';return S.detector}catch(e){lastError=e;console.warn('Backend '+backend+' failed',e)}}throw new Error('Не удалось запустить MoveNet ни на WebGL, ни на WASM. '+(lastError?.message||''))}
+async function loadDetector(){if(S.detector)return S.detector;setState('warn','Загрузка модели','Подготавливаем быстрый однопользовательский анализ. Первый запуск требует загрузки модели.');const tf=window.tf,pose=window.poseDetection;if(!tf||!pose)throw new Error('Библиотеки TensorFlow.js не загрузились. Проверьте подключение к интернету и обновите страницу.');const config={modelType:pose.movenet.modelType.SINGLEPOSE_LIGHTNING,enableSmoothing:false};let lastError=null;for(const backend of ['wasm','webgl']){try{if(backend==='wasm')tf.wasm.setWasmPaths('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/');const ok=await tf.setBackend(backend);if(ok===false)throw new Error('Backend '+backend+' недоступен');await tf.ready();S.detector=await pose.createDetector(pose.SupportedModels.MoveNet,config);S.backend=backend.toUpperCase();$('backendTag').textContent='NESCALIBUR · KINEMATIC 2.3 · '+S.backend;return S.detector}catch(e){lastError=e;console.warn('Backend '+backend+' failed',e)}}throw new Error('Не удалось запустить MoveNet ни на WebGL, ни на WASM. '+(lastError?.message||''))}
 async function startCamera(){
  if(S.running||S.cameraStarting)return;
  S.cameraStarting=true;S.cameraFault=false;S.analysisReady=false;
@@ -253,12 +253,22 @@ function startCameraWatchdog(){
  S.watchdog=setInterval(()=>{
   if(!S.running||!S.stream||!S.track)return;
   const now=performance.now();
-  if(S.track.readyState==='ended'){showCameraRecovery('Видеодорожка завершилась. Нажмите «ПОВТОРИТЬ КАМЕРУ».');return;}
-  if(S.track.muted){if(now-S.lastVideoAdvanceAt>5000)showCameraRecovery('Браузер не передаёт новые кадры (состояние muted).');return;}
-  if(video.readyState>=2&&video.currentTime>S.lastVideoTime+0.02){S.lastVideoTime=video.currentTime;S.lastVideoAdvanceAt=now;}
-  else if(now-S.lastVideoAdvanceAt>6000){showCameraRecovery('Время видеокадра не изменяется более 6 секунд. Камера не отключена автоматически; можно повторить запуск.');}
-  // Deliberately no canvas luminance test: a dark scene is valid video, not proof of camera failure.
-  // Diagnostics may warn the operator, but never stop MediaStreamTrack.
+  // Only an actually ended MediaStreamTrack is a definitive camera-stop signal.
+  // A muted track, a frozen currentTime, or a dark image is not sufficient proof.
+  if(S.track.readyState==='ended'){
+   S.cameraFault=true;
+   setState('bad','КАМЕРА ЗАВЕРШИЛА ПОТОК','Браузер сообщил ended для видеодорожки. Нажмите «ПОВТОРИТЬ КАМЕРУ».');
+   $('retryCamera').textContent='ПОВТОРИТЬ КАМЕРУ';
+   $('placeholder').classList.remove('hidden');
+   $('placeholder').querySelector('strong').textContent='КАМЕРА ОТКЛЮЧЕНА';
+   $('placeholder').querySelector('span').textContent='Видеодорожка завершена самим браузером. Повторный запуск доступен ниже.';
+   $('recordBtn').disabled=true;$('baselineBtn').disabled=true;$('markBtn').disabled=true;
+   return;
+  }
+  if(video.readyState>=2&&video.currentTime>S.lastVideoTime+0.02){
+   S.lastVideoTime=video.currentTime;S.lastVideoAdvanceAt=now;
+  }
+  // No timeout-triggered overlay and no track.stop(): keep the raw camera preview alive.
  },1000);
 }
 function scheduleFrame(){if(!S.running)return;if(video.requestVideoFrameCallback){S.rvfc=video.requestVideoFrameCallback((now)=>{processFrame(now);scheduleFrame()})}else{S.raf=requestAnimationFrame((now)=>{processFrame(now);scheduleFrame()})}}
@@ -285,7 +295,7 @@ function exportFrame(){if(!reviewVideo.videoWidth)return;const w=reviewVideo.vid
 function compareBase(){S.showBase=!S.showBase;syncReview();$('compareBase').textContent=S.showBase?'Скрыть сравнение':'Сравнить с базой'}
 function jumpMark(dir){if(!S.marks.length){toast('В этой сессии нет отметок.');return}const t=reviewVideo.currentTime*1000;const sorted=S.marks.map(m=>m.t).sort((a,b)=>a-b);let next=dir>0?sorted.find(x=>x>t+100):sorted.slice().reverse().find(x=>x<t-100);if(next===undefined)next=dir>0?sorted[0]:sorted[sorted.length-1];reviewVideo.currentTime=next/1000;syncReview()}
 function onVisibility(){if(document.hidden&&S.running){S.targetMs=320;setState('warn','ВКЛАДКА НЕАКТИВНА','Вернитесь на страницу: браузер может приостанавливать камеру в фоне.')}else if(!document.hidden&&S.running){S.targetMs=S.lowMode?260:100;requestScreenWakeLock();if(S.stream&&S.track?.readyState==='live')video.play().catch(()=>showCameraRecovery('Браузер приостановил воспроизведение камеры. Нажмите «ВОССТАНОВИТЬ КАМЕРУ».'));}}
-$('startCamera').addEventListener('click',startCamera);$('retryCamera').addEventListener('click',async()=>{stopStreamOnly();await startCamera()});$('cameraSwitch').addEventListener('click',switchCamera);$('baselineBtn').addEventListener('click',lockBaseline);$('stopBtn').addEventListener('click',stopTest);$('lockBaseline').addEventListener('click',lockBaseline);$('stopTest').addEventListener('click',stopTest);$('recordBtn').addEventListener('click',()=>S.recording?stopRecord():beginRecord());$('confirmRecord').addEventListener('click',confirmRecord);$('cancelRecord').addEventListener('click',()=>$('consentModal').classList.add('hidden'));$('markBtn').addEventListener('click',markFrame);$('downloadVideo').addEventListener('click',downloadVideo);$('downloadData').addEventListener('click',downloadData);$('exportFrame').addEventListener('click',exportFrame);$('compareBase').addEventListener('click',compareBase);$('prevMark').addEventListener('click',()=>jumpMark(-1));$('nextMark').addEventListener('click',()=>jumpMark(1));$('scrub').addEventListener('input',e=>{if(reviewVideo.duration){reviewVideo.currentTime=Number(e.target.value)/1000*reviewVideo.duration;syncReview()}});reviewVideo.addEventListener('loadedmetadata',()=>{$('durationLabel').textContent=timeFmt(reviewVideo.duration);syncReview()});reviewVideo.addEventListener('timeupdate',syncReview);reviewVideo.addEventListener('seeked',syncReview);$('showLabels').addEventListener('change',e=>{S.drawLabels=e.target.checked;syncReview()});$('showAngles').addEventListener('change',e=>{S.drawAngles=e.target.checked;syncReview()});document.addEventListener('visibilitychange',onVisibility);window.addEventListener('beforeunload',()=>{stopRecord();stopStreamOnly();if(S.recordUrl)URL.revokeObjectURL(S.recordUrl);if(S.detector?.dispose)S.detector.dispose()});window.addEventListener('load',()=>{startCamera()},{once:true});
+$('startCamera').addEventListener('click',startCamera);$('retryCamera').addEventListener('click',async()=>{S.cameraStarting=false;stopStreamOnly();$('placeholder').classList.remove('hidden');await startCamera()});$('cameraSwitch').addEventListener('click',switchCamera);$('baselineBtn').addEventListener('click',lockBaseline);$('stopBtn').addEventListener('click',stopTest);$('lockBaseline').addEventListener('click',lockBaseline);$('stopTest').addEventListener('click',stopTest);$('recordBtn').addEventListener('click',()=>S.recording?stopRecord():beginRecord());$('confirmRecord').addEventListener('click',confirmRecord);$('cancelRecord').addEventListener('click',()=>$('consentModal').classList.add('hidden'));$('markBtn').addEventListener('click',markFrame);$('downloadVideo').addEventListener('click',downloadVideo);$('downloadData').addEventListener('click',downloadData);$('exportFrame').addEventListener('click',exportFrame);$('compareBase').addEventListener('click',compareBase);$('prevMark').addEventListener('click',()=>jumpMark(-1));$('nextMark').addEventListener('click',()=>jumpMark(1));$('scrub').addEventListener('input',e=>{if(reviewVideo.duration){reviewVideo.currentTime=Number(e.target.value)/1000*reviewVideo.duration;syncReview()}});reviewVideo.addEventListener('loadedmetadata',()=>{$('durationLabel').textContent=timeFmt(reviewVideo.duration);syncReview()});reviewVideo.addEventListener('timeupdate',syncReview);reviewVideo.addEventListener('seeked',syncReview);$('showLabels').addEventListener('change',e=>{S.drawLabels=e.target.checked;syncReview()});$('showAngles').addEventListener('change',e=>{S.drawAngles=e.target.checked;syncReview()});document.addEventListener('visibilitychange',onVisibility);window.addEventListener('beforeunload',()=>{stopRecord();stopStreamOnly();if(S.recordUrl)URL.revokeObjectURL(S.recordUrl);if(S.detector?.dispose)S.detector.dispose()});window.addEventListener('load',()=>{startCamera()},{once:true});
 // Controls are enabled directly by the capture state machine; no polling timer.
 })();
 </script>

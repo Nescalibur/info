@@ -51,10 +51,10 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      background: #020406;
     }
-    #liveVideo { z-index: 0; }
-    #poseCanvas { z-index: 1; pointer-events: none; }
+    #liveVideo { z-index: 0; background: #020406; }
+    /* The overlay must stay transparent: an opaque canvas here hides the camera completely. */
+    #poseCanvas { z-index: 1; pointer-events: none; background: transparent !important; }
     #liveVideo.mirrored, #poseCanvas.mirrored { transform: scaleX(-1); }
     .scene-shade {
       position: absolute;
@@ -139,9 +139,9 @@
     .stage-status {
       position: absolute;
       z-index: 4;
-      top: 25%;
+      top: max(128px, calc(env(safe-area-inset-top) + 122px));
       left: 50%;
-      width: min(94%, 480px);
+      width: min(94%, 560px);
       transform: translateX(-50%);
       text-align: center;
       pointer-events: none;
@@ -149,24 +149,24 @@
     #statusTitle {
       display: inline-block;
       max-width: 100%;
-      padding: 8px 15px;
-      border: 1px solid rgba(255,215,0,.5);
-      border-radius: 30px;
+      padding: 5px 9px;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 4px;
       color: var(--gold);
       background: rgba(3,6,9,.84);
-      box-shadow: 0 5px 22px rgba(0,0,0,.34);
-      backdrop-filter: blur(9px);
-      font: 800 10px/1.25 Orbitron, ui-sans-serif, sans-serif;
-      letter-spacing: .08em;
+      box-shadow: none;
+      backdrop-filter: blur(6px);
+      font: 700 8px/1.25 ui-monospace, SFMono-Regular, Consolas, monospace;
+      letter-spacing: .045em;
     }
     #statusTitle.good { color: var(--cyan); border-color: rgba(0,243,255,.6); }
     #statusTitle.warn { color: var(--gold); border-color: rgba(255,215,0,.56); }
     #statusTitle.bad { color: #ff6977; border-color: rgba(255,26,26,.62); }
     #statusDetail {
-      display: block;
+      display: none;
       width: max-content;
       max-width: 100%;
-      margin: 6px auto 0;
+      margin: 4px auto 0;
       padding: 5px 9px;
       border-radius: 4px;
       color: #d1dce7;
@@ -177,10 +177,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      margin: 8px auto 0;
+      gap: 6px;
+      margin: 4px auto 0;
       color: #c1ccd8;
-      font: 8px ui-monospace, SFMono-Regular, Consolas, monospace;
+      font: 7px ui-monospace, SFMono-Regular, Consolas, monospace;
       text-shadow: 0 1px 5px #000;
     }
     .quality-track { width: 72px; height: 4px; overflow: hidden; border-radius: 8px; background: rgba(255,255,255,.2); }
@@ -200,23 +200,23 @@
       flex-wrap: wrap;
     }
     .control-btn {
-      min-height: 43px;
-      border: 1px solid rgba(255,255,255,.23);
-      border-radius: 6px;
+      min-height: 41px;
+      border: 1px solid rgba(205,220,232,.28);
+      border-radius: 4px;
       padding: 0 13px;
-      color: #edf8ff;
-      background: rgba(5,9,14,.88);
-      box-shadow: 0 4px 17px rgba(0,0,0,.32);
-      backdrop-filter: blur(10px);
-      font: 800 9px/1.2 Orbitron, ui-sans-serif, sans-serif;
-      letter-spacing: .035em;
+      color: #e2e8f0;
+      background: rgba(7,12,18,.94);
+      box-shadow: none;
+      backdrop-filter: blur(7px);
+      font: 650 10px/1.2 Inter, ui-sans-serif, system-ui, sans-serif;
+      letter-spacing: .015em;
     }
     .control-btn:active:not(:disabled) { transform: scale(.97); }
-    .control-btn.primary { min-width: 150px; border-color: var(--cyan); color: #001316; background: var(--cyan); }
-    .control-btn.recording { color: white; border-color: var(--red); background: #a20d20; }
+    .control-btn.primary { min-width: 132px; border-color: #d3dde5; color: #081018; background: #d3dde5; }
+    .control-btn.recording { color: #fff; border-color: #a83b48; background: #76232e; }
     .control-btn.soft { color: #bdc9d5; }
-    .control-btn.icon { width: 43px; padding: 0; font: 700 18px/1 ui-sans-serif, sans-serif; }
-    .control-btn.finish { border-color: rgba(255,110,125,.55); color: #ff9ca6; }
+    .control-btn.icon { width: 41px; padding: 0; font: 600 17px/1 ui-sans-serif, sans-serif; }
+    .control-btn.finish { border-color: rgba(205,220,232,.25); color: #c3ced8; }
     .record-indicator {
       position: absolute;
       z-index: 5;
@@ -320,9 +320,10 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      background: #020406;
     }
-    #reviewCanvas { pointer-events: none; }
+    #reviewVideo { background: #020406; }
+    /* The review overlay must also remain transparent above the recorded video. */
+    #reviewCanvas { pointer-events: none; background: transparent !important; }
     .timeline-box { margin-top: 14px; padding: 12px; border: 1px solid #263746; border-radius: 6px; background: #080e15; }
     .timeline-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 7px; }
     #timeline { width: 100%; accent-color: var(--cyan); }
@@ -392,15 +393,15 @@
       .metric-label { font-size: 6.5px; letter-spacing: 0; }
       .metric-value { margin-top: 4px; font-size: clamp(14px, 4.5vw, 20px); }
       .metric-note { margin-top: 3px; font-size: 6px; }
-      .stage-status { top: 24%; }
-      #statusTitle { padding: 7px 11px; font-size: 8px; }
-      #statusDetail { font-size: 8px; }
+      .stage-status { top: max(119px, calc(env(safe-area-inset-top) + 112px)); }
+      #statusTitle { padding: 4px 8px; font-size: 7px; }
+      #statusDetail { font-size: 7px; }
       .quality-strip { font-size: 7px; }
-      .control-dock { left: 8px; right: 8px; bottom: max(9px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: 39px minmax(0,1fr) minmax(0,1fr) 39px; gap: 6px; }
-      .control-btn { min-height: 41px; padding: 0 6px; font-size: 7px; }
-      .control-btn.icon { width: 39px; min-height: 39px; font-size: 17px; }
+      .control-dock { left: 7px; right: 7px; bottom: max(9px, env(safe-area-inset-bottom)); display: grid; grid-template-columns: 36px minmax(0,1fr) minmax(0,1fr) 48px 42px; gap: 5px; }
+      .control-btn { min-height: 39px; padding: 0 5px; font-size: 8px; white-space: nowrap; }
+      .control-btn.icon { width: 36px; min-height: 38px; font-size: 16px; }
       .control-btn.primary { min-width: 0; }
-      .control-btn.finish { grid-column: 2 / 4; width: min(170px, 100%); justify-self: center; min-height: 31px; }
+      .control-btn.finish { width: 42px; min-height: 38px; padding: 0 3px; justify-self: stretch; }
       .record-indicator { right: 9px; bottom: max(110px, calc(env(safe-area-inset-bottom) + 100px)); }
       .below { padding: 13px 8px 30px; }
       .panel-head, .panel-body { padding: 12px; }
@@ -413,9 +414,10 @@
       .stage-top { left: 7px; right: 7px; }
       .brand-name { font-size: 8px; letter-spacing: .12em; }
       .chip { font-size: 6.5px; }
-      .control-dock { left: 6px; right: 6px; grid-template-columns: 36px minmax(0,1fr) minmax(0,1fr) 36px; gap: 4px; }
-      .control-btn.icon { width: 36px; min-height: 37px; }
-      .control-btn { font-size: 6.5px; }
+      .control-dock { left: 5px; right: 5px; grid-template-columns: 34px minmax(0,1fr) minmax(0,1fr) 44px 38px; gap: 4px; }
+      .control-btn.icon { width: 34px; min-height: 36px; }
+      .control-btn.finish { width: 38px; min-height: 36px; font-size: 7px; }
+      .control-btn { min-height: 37px; padding: 0 3px; font-size: 7px; }
     }
     @media (orientation: landscape) and (max-height: 540px) {
       #stage { min-height: 320px; height: 100svh; }
@@ -423,7 +425,7 @@
       .metric-deck { top: max(43px, calc(env(safe-area-inset-top) + 40px)); left: 10px; right: auto; width: min(470px, calc(100% - 20px)); }
       .metric-card { min-height: 49px; padding: 4px; }
       .metric-value { font-size: 16px; }
-      .stage-status { top: 25%; }
+      .stage-status { top: max(86px, calc(env(safe-area-inset-top) + 82px)); }
       .control-dock { bottom: max(5px, env(safe-area-inset-bottom)); }
       .control-btn { min-height: 35px; }
       .control-btn.icon { width: 35px; min-height: 35px; }
@@ -444,32 +446,31 @@
       <header class="stage-top">
         <div class="brand">
           <div class="brand-name">NES<span>CA</span>LIBUR</div>
-          <div class="brand-sub">KINEMATIC / MOTION ANALYSIS</div>
         </div>
         <div class="top-chips">
-          <span class="chip" id="modelChip">MODEL · WAIT</span>
+          <span class="chip" id="modelChip">MOVE · WAIT</span>
           <span class="chip" id="cameraChip">CAM · OFF</span>
         </div>
       </header>
 
       <section class="metric-deck" aria-label="Биомеханические показатели">
         <article class="metric-card na" id="metricKnee">
-          <div class="metric-label">УГОЛ КОЛЕНА</div><div class="metric-value">—<span class="metric-unit">°</span></div><div class="metric-note">hip · knee · ankle</div>
+          <div class="metric-label">УГОЛ КОЛЕНА</div><div class="metric-value">—<span class="metric-unit">°</span></div><div class="metric-note">таз · колено · голеностоп</div>
         </article>
         <article class="metric-card na" id="metricHip">
-          <div class="metric-label">ТАЗ / ТОРС</div><div class="metric-value">—<span class="metric-unit">°</span></div><div class="metric-note">shoulder · hip · knee</div>
+          <div class="metric-label">ТАЗ / ТОРС</div><div class="metric-value">—<span class="metric-unit">°</span></div><div class="metric-note">плечо · таз · колено</div>
         </article>
         <article class="metric-card na" id="metricTibia">
-          <div class="metric-label">НАКЛОН ГОЛЕНИ</div><div class="metric-value">—<span class="metric-unit">°</span></div><div class="metric-note">от вертикали кадра</div>
+          <div class="metric-label">НАКЛОН ГОЛЕНИ</div><div class="metric-value">—<span class="metric-unit">°</span></div><div class="metric-note">от вертикали изображения</div>
         </article>
         <article class="metric-card na" id="metricPelvis">
-          <div class="metric-label">СМЕЩЕНИЕ ТАЗА</div><div class="metric-value">—<span class="metric-unit">%</span></div><div class="metric-note">от длины торса / базы</div>
+          <div class="metric-label">СМЕЩЕНИЕ ТАЗА</div><div class="metric-value">—<span class="metric-unit">%</span></div><div class="metric-note">вертикально / длина торса</div>
         </article>
       </section>
 
       <div class="stage-status" aria-live="polite">
-        <div id="statusTitle" class="warn">ПОДГОТОВКА КАМЕРЫ</div>
-        <span id="statusDetail">Разместите телефон сбоку и снимайте спортсмена целиком.</span>
+        <div id="statusTitle" class="warn">ПОДКЛЮЧЕНИЕ КАМЕРЫ</div>
+        <span id="statusDetail">—</span>
         <div class="quality-strip"><span id="qualityText">КАЧЕСТВО —</span><span class="quality-track"><i id="qualityFill"></i></span><span id="analysisRate">— Hz</span></div>
         <button id="retryAnalysis" class="status-retry" type="button" hidden>ПОВТОРИТЬ ЗАГРУЗКУ АНАЛИЗА</button>
       </div>
@@ -478,10 +479,10 @@
 
       <nav class="control-dock" aria-label="Управление тестом">
         <button class="control-btn icon soft" id="switchCamera" type="button" title="Переключить камеру" aria-label="Переключить камеру" disabled>↻</button>
-        <button class="control-btn" id="baselineButton" type="button" disabled>ФИКСИРОВАТЬ БАЗУ</button>
-        <button class="control-btn primary" id="recordButton" type="button" disabled>НАЧАТЬ ЗАПИСЬ</button>
-        <button class="control-btn icon soft" id="markButton" type="button" title="Отметить момент" aria-label="Отметить момент" disabled>✦</button>
-        <button class="control-btn finish" id="finishButton" type="button" disabled>ЗАВЕРШИТЬ СЕССИЮ</button>
+        <button class="control-btn" id="baselineButton" type="button" disabled>БАЗА</button>
+        <button class="control-btn primary" id="recordButton" type="button" disabled>ЗАПИСЬ</button>
+        <button class="control-btn" id="markButton" type="button" title="Отметить момент" aria-label="Отметить момент" disabled>МЕТКА</button>
+        <button class="control-btn finish" id="finishButton" type="button" disabled>СТОП</button>
       </nav>
 
       <div id="placeholder">
@@ -494,14 +495,12 @@
     </section>
 
     <section class="below" aria-label="Разбор записи и техническая информация">
-      <section class="panel" id="reviewPanel">
+      <section class="panel" id="reviewPanel" hidden>
         <header class="panel-head">
-          <div><div class="eyebrow">SESSION REVIEW</div><div class="panel-title">Запись и покадровый анализ</div></div>
+          <div><div class="eyebrow">РАЗБОР ЗАПИСИ</div><div class="panel-title">Покадровый анализ</div></div>
           <span class="subtle" id="reviewState">Запись ещё не создана</span>
         </header>
-        <div class="panel-body" id="reviewEmpty">
-          <div class="empty-note">После фиксации исходной позиции и согласия на запись здесь появится видео теста. Разметка скелета будет восстанавливаться по временным меткам анализа; исходное видео не изменяется.</div>
-        </div>
+        <div class="panel-body" id="reviewEmpty" hidden></div>
         <div class="panel-body" id="reviewContent" hidden>
           <div class="review-head">
             <div class="subtle" id="reviewMeta">—</div>
@@ -516,7 +515,7 @@
             <canvas id="reviewCanvas" aria-hidden="true"></canvas>
           </div>
           <div class="timeline-box">
-            <div class="timeline-line"><span class="eyebrow">TIMELINE / KEY MOMENTS</span><span class="subtle" id="reviewTime">00:00.0</span></div>
+            <div class="timeline-line"><span class="eyebrow">ВРЕМЕННАЯ ШКАЛА</span><span class="subtle" id="reviewTime">00:00.0</span></div>
             <input id="timeline" type="range" min="0" max="1000" value="0" step="1" aria-label="Позиция видео">
             <div class="timeline-meta"><span>00:00</span><span id="reviewDuration">00:00</span></div>
             <div class="review-tools">
@@ -574,18 +573,18 @@
     // Backend bundles are optional and are loaded independently; one missing backend
     // must never prevent attempting the other one.
     const LIBRARIES = [
-      ['core', 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core@4.22.0/dist/tf-core.min.js', 'https://unpkg.com/@tensorflow/tfjs-core@4.22.0/dist/tf-core.min.js'],
-      ['converter', 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter@4.22.0/dist/tf-converter.min.js', 'https://unpkg.com/@tensorflow/tfjs-converter@4.22.0/dist/tf-converter.min.js'],
-      ['pose', 'https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@2.1.3/dist/pose-detection.min.js', 'https://unpkg.com/@tensorflow-models/pose-detection@2.1.3/dist/pose-detection.min.js']
+      ['core', 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-core@4.22.0/dist/tf-core.min.js', 'https://unpkg.com/@tensorflow/tfjs-core@4.22.0/dist/tf-core.min.js', 'https://fastly.jsdelivr.net/npm/@tensorflow/tfjs-core@4.22.0/dist/tf-core.min.js', 'https://gcore.jsdelivr.net/npm/@tensorflow/tfjs-core@4.22.0/dist/tf-core.min.js'],
+      ['converter', 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-converter@4.22.0/dist/tf-converter.min.js', 'https://unpkg.com/@tensorflow/tfjs-converter@4.22.0/dist/tf-converter.min.js', 'https://fastly.jsdelivr.net/npm/@tensorflow/tfjs-converter@4.22.0/dist/tf-converter.min.js', 'https://gcore.jsdelivr.net/npm/@tensorflow/tfjs-converter@4.22.0/dist/tf-converter.min.js'],
+      ['pose', 'https://cdn.jsdelivr.net/npm/@tensorflow-models/pose-detection@2.1.3/dist/pose-detection.min.js', 'https://unpkg.com/@tensorflow-models/pose-detection@2.1.3/dist/pose-detection.min.js', 'https://fastly.jsdelivr.net/npm/@tensorflow-models/pose-detection@2.1.3/dist/pose-detection.min.js', 'https://gcore.jsdelivr.net/npm/@tensorflow-models/pose-detection@2.1.3/dist/pose-detection.min.js']
     ];
     const BACKEND_LIBRARIES = {
-      wasm: ['https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tf-backend-wasm.min.js', 'https://unpkg.com/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tf-backend-wasm.min.js'],
-      webgl: ['https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.22.0/dist/tf-backend-webgl.min.js', 'https://unpkg.com/@tensorflow/tfjs-backend-webgl@4.22.0/dist/tf-backend-webgl.min.js']
+      wasm: ['https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tf-backend-wasm.min.js', 'https://unpkg.com/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tf-backend-wasm.min.js', 'https://fastly.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tf-backend-wasm.min.js', 'https://gcore.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tf-backend-wasm.min.js'],
+      webgl: ['https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.22.0/dist/tf-backend-webgl.min.js', 'https://unpkg.com/@tensorflow/tfjs-backend-webgl@4.22.0/dist/tf-backend-webgl.min.js', 'https://fastly.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.22.0/dist/tf-backend-webgl.min.js', 'https://gcore.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.22.0/dist/tf-backend-webgl.min.js']
     };
     const S = {
       stream: null, track: null, cameraActive: false, cameraStarting: false,
       facingMode: 'environment', cameraSettings: null,
-      detector: null, backend: 'OFF', modelState: 'idle', modelPromise: null,
+      detector: null, backend: 'OFF', modelSource: '—', modelState: 'idle', modelPromise: null,
       failedBackends: new Set(), backendScriptsLoaded: new Set(), recoveryBusy: false, inferenceErrors: 0,
       frameToken: 0, rafToken: 0, inFlight: false, lastInferenceAt: 0,
       targetInterval: 150, inferenceMs: 0, inferenceRate: 0,
@@ -601,10 +600,14 @@
       mediaConsentConfirmed: false, frameStallWarned: false
     };
     const REQUIRED_POINTS = ['shoulder', 'hip', 'knee', 'ankle'];
-    const DRAW_POINTS = ['shoulder', 'hip', 'knee', 'ankle', 'elbow', 'wrist'];
-    const SEGMENTS = [['shoulder','hip'], ['hip','knee'], ['knee','ankle'], ['shoulder','elbow'], ['elbow','wrist']];
+    const DRAW_POINTS = ['shoulder', 'hip', 'knee', 'ankle'];
     const MAX_REVIEW_SAMPLES = 18000;
     const SAMPLE_INTERVAL_MS = 150;
+    const MOVENET_MODEL_SOURCES = [
+      { label: 'MoveNet v4 · raw GitHub mirror', url: 'https://raw.githubusercontent.com/vladmandic/movenet/76086d9a656de8d52f9c6c2521e5c768af3790e1/models/movenet-lightning.json' },
+      { label: 'MoveNet v4 · jsDelivr mirror', url: 'https://cdn.jsdelivr.net/gh/vladmandic/movenet@76086d9a656de8d52f9c6c2521e5c768af3790e1/models/movenet-lightning.json' },
+      { label: 'Google TF Hub', url: null }
+    ];
 
     function makeSessionId() { return 'K' + Date.now().toString(36).toUpperCase(); }
     function finite(value) { return Number.isFinite(value); }
@@ -677,7 +680,7 @@
       $('recordButton').disabled = !S.cameraActive || !S.baseline || !window.MediaRecorder || S.modelState !== 'ready';
       $('markButton').disabled = !S.recording || !S.latest;
       $('finishButton').disabled = !S.cameraActive && !S.recording;
-      $('recordButton').textContent = S.recording ? 'ОСТАНОВИТЬ ЗАПИСЬ' : 'НАЧАТЬ ЗАПИСЬ';
+      $('recordButton').textContent = S.recording ? 'СТОП ЗАПИСИ' : 'ЗАПИСЬ';
       $('recordButton').classList.toggle('recording', S.recording);
       $('recordButton').classList.toggle('primary', !S.recording);
       $('recordIndicator').hidden = !S.recording;
@@ -849,14 +852,17 @@
       });
     }
     async function ensureLibraries() {
-      for (const [name, primary, fallback] of LIBRARIES) {
+      for (const library of LIBRARIES) {
+        const [name, ...urls] = library;
         const loaded = name === 'core' ? !!window.tf : name === 'converter' ? !!window.tf?.loadGraphModel : name === 'pose' ? !!window.poseDetection : false;
         if (loaded) continue;
-        let firstError;
-        try { await loadScript(primary); continue; }
-        catch (error) { firstError = error; }
-        try { await loadScript(fallback); }
-        catch (error) { throw new Error('Не удалось загрузить ' + name + ' с двух CDN. ' + (error?.message || firstError?.message || '')); }
+        const errors = [];
+        let succeeded = false;
+        for (const url of urls) {
+          try { await loadScript(url); succeeded = true; break; }
+          catch (error) { errors.push((error?.message || String(error)) + ''); }
+        }
+        if (!succeeded) throw new Error('Не удалось загрузить ' + name + ' ни с одного CDN. ' + errors.join(' | '));
       }
       if (!window.tf || !window.poseDetection) throw new Error('TensorFlow.js или Pose Detection не инициализировались после загрузки CDN.');
     }
@@ -864,13 +870,13 @@
       if (S.backendScriptsLoaded.has(backend)) return;
       const urls = BACKEND_LIBRARIES[backend];
       if (!urls) throw new Error('Неизвестный backend: ' + backend);
-      let firstError;
-      try { await loadScript(urls[0]); }
-      catch (error) { firstError = error; }
-      if (firstError) {
-        try { await loadScript(urls[1]); }
-        catch (error) { throw new Error('Не удалось загрузить backend ' + backend.toUpperCase() + ' с двух CDN. ' + (error?.message || firstError.message)); }
+      const errors = [];
+      let succeeded = false;
+      for (const url of urls) {
+        try { await loadScript(url); succeeded = true; break; }
+        catch (error) { errors.push(error?.message || String(error)); }
       }
+      if (!succeeded) throw new Error('Не удалось загрузить backend ' + backend.toUpperCase() + ' ни с одного CDN. ' + errors.join(' | '));
       S.backendScriptsLoaded.add(backend);
     }
     async function selectBackend(backend) {
@@ -879,7 +885,9 @@
       if (backend === 'wasm') {
         const paths = [
           'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/',
-          'https://unpkg.com/@tensorflow/tfjs-backend-wasm@4.22.0/dist/'
+          'https://unpkg.com/@tensorflow/tfjs-backend-wasm@4.22.0/dist/',
+          'https://fastly.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/',
+          'https://gcore.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/'
         ];
         let lastError;
         for (const path of paths) {
@@ -903,29 +911,35 @@
       let lastError = null;
       for (const backend of ['wasm', 'webgl']) {
         if (exclude.includes(backend) || S.failedBackends.has(backend)) continue;
-        try {
-          await selectBackend(backend);
-          const detector = await pose.createDetector(pose.SupportedModels.MoveNet, {
-            modelType: pose.movenet.modelType.SINGLEPOSE_LIGHTNING,
-            enableSmoothing: false
-          });
-          S.backend = backend.toUpperCase();
-          setChip($('modelChip'), 'MODEL · ' + S.backend, 'good');
-          $('diagInference').textContent = 'ready · ' + S.backend;
-          return detector;
-        } catch (error) {
-          lastError = error;
-          S.failedBackends.add(backend);
-          console.warn('Kinematic backend failed:', backend, error);
+        try { await selectBackend(backend); }
+        catch (error) {
+          lastError = error; S.failedBackends.add(backend);
+          console.warn('Kinematic backend initialization failed:', backend, error);
+          continue;
+        }
+        for (const source of MOVENET_MODEL_SOURCES) {
+          try {
+            const config = { modelType: pose.movenet.modelType.SINGLEPOSE_LIGHTNING, enableSmoothing: false };
+            if (source.url) config.modelUrl = source.url;
+            const detector = await pose.createDetector(pose.SupportedModels.MoveNet, config);
+            S.backend = backend.toUpperCase();
+            S.modelSource = source.label;
+            setChip($('modelChip'), 'MOVE · ' + S.backend, 'good');
+            $('diagInference').textContent = 'ready · ' + S.backend + ' · ' + source.label;
+            return detector;
+          } catch (error) {
+            lastError = error;
+            console.warn('MoveNet model source failed:', source.label, backend, error);
+          }
         }
       }
-      throw new Error('MoveNet не удалось запустить ни на WASM, ни на WebGL. ' + (lastError?.message || ''));
+      throw new Error('MoveNet не загрузился ни на одном backend и источнике модели. Последняя ошибка: ' + (lastError?.message || 'неизвестная ошибка'));
     }
     function loadDetector() {
       if (S.detector) return Promise.resolve(S.detector);
       if (S.modelPromise) return S.modelPromise;
       S.modelState = 'loading';
-      setChip($('modelChip'), 'MODEL · LOAD', 'warn');
+      setChip($('modelChip'), 'MOVE · ЗАГРУЗКА', 'warn');
       S.modelPromise = (async () => {
         try {
           const detector = await createDetectorWithFallback();
@@ -938,7 +952,7 @@
           return detector;
         } catch (error) {
           S.modelState = 'error';
-          setChip($('modelChip'), 'MODEL · ERROR', 'bad');
+          setChip($('modelChip'), 'MOVE · ОШИБКА', 'bad');
           $('retryAnalysis').hidden = false;
           setStatus('bad', 'КАМЕРА РАБОТАЕТ · АНАЛИЗ НЕ ГОТОВ', String(error?.message || error).slice(0, 250));
           updateButtons();
@@ -951,7 +965,7 @@
       if (S.recoveryBusy) return;
       S.recoveryBusy = true;
       S.modelState = 'recovering';
-      setChip($('modelChip'), 'MODEL · RECOVER', 'warn');
+      setChip($('modelChip'), 'MOVE · ВОССТАНОВЛЕНИЕ', 'warn');
       setStatus('warn', 'ВОССТАНОВЛЕНИЕ АНАЛИЗА', 'Камера и видеопоток остаются активными. Перезапускается только модель.');
       const previousBackend = S.backend.toLowerCase();
       const old = S.detector;
@@ -968,7 +982,7 @@
       } catch (error) {
         S.modelState = 'error';
         $('retryAnalysis').hidden = false;
-        setChip($('modelChip'), 'MODEL · ERROR', 'bad');
+        setChip($('modelChip'), 'MOVE · ОШИБКА', 'bad');
         setStatus('bad', 'КАМЕРА РАБОТАЕТ · ОШИБКА АНАЛИЗА', String(error?.message || reason || error).slice(0, 240));
       } finally {
         S.recoveryBusy = false;
@@ -983,7 +997,12 @@
     }
     function getSideChain(keypoints, side) {
       const get = part => getKeypoint(keypoints, side + '_' + part);
-      return { shoulder: get('shoulder'), hip: get('hip'), knee: get('knee'), ankle: get('ankle'), elbow: get('elbow'), wrist: get('wrist') };
+      return {
+        shoulder: get('shoulder'),
+        hip: get('hip'),
+        knee: get('knee'),
+        ankle: get('ankle')
+      };
     }
     function validChain(chain) { return REQUIRED_POINTS.every(part => pointVisible(chain[part], .35)); }
     function sideViewRatio(keypoints) {
@@ -1087,76 +1106,142 @@
     function clearLiveSkeleton() {
       if (liveCtx && canvas.width && canvas.height) liveCtx.clearRect(0, 0, canvas.width, canvas.height);
     }
-    function drawJoint(ctx, point, color, scale) {
-      if (!pointVisible(point, .2)) return;
-      const radius = Math.max(4, scale / 115);
+    function drawJoint(ctx, point, scale, accent = '#dce7ef') {
+      if (!pointVisible(point, .35)) return;
+      const radius = Math.max(3.2, scale * .0032);
       ctx.save();
-      ctx.shadowColor = color;
-      ctx.shadowBlur = Math.max(7, scale / 90);
+      ctx.lineWidth = Math.max(1.2, scale * .00115);
+      ctx.strokeStyle = accent;
+      ctx.fillStyle = 'rgba(5,10,15,.88)';
+      ctx.beginPath(); ctx.arc(point.x, point.y, radius, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f3f7fa';
+      ctx.beginPath(); ctx.arc(point.x, point.y, Math.max(1.5, radius * .32), 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+    function drawSegment(ctx, a, b, color, width, dash = []) {
+      if (!pointVisible(a, .28) || !pointVisible(b, .28)) return;
+      const length = Math.hypot(b.x - a.x, b.y - a.y);
+      if (length < 5) return;
+      ctx.save();
+      ctx.setLineDash(dash);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(3,8,13,.82)';
+      ctx.lineWidth = width + 2.2;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
       ctx.strokeStyle = color;
-      ctx.lineWidth = Math.max(1.5, scale / 420);
-      ctx.beginPath(); ctx.arc(point.x, point.y, radius, 0, Math.PI * 2); ctx.stroke();
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = '#050608';
-      ctx.beginPath(); ctx.arc(point.x, point.y, Math.max(2, radius * .4), 0, Math.PI * 2); ctx.fill();
+      ctx.lineWidth = width;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      ctx.restore();
+    }
+    function drawAngleArc(ctx, center, pointA, pointB, radius, label, color, scale) {
+      if (!pointVisible(center, .35) || !pointVisible(pointA, .35) || !pointVisible(pointB, .35)) return;
+      const a = Math.atan2(pointA.y - center.y, pointA.x - center.x);
+      const b = Math.atan2(pointB.y - center.y, pointB.x - center.x);
+      let delta = b - a;
+      while (delta > Math.PI) delta -= Math.PI * 2;
+      while (delta < -Math.PI) delta += Math.PI * 2;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = Math.max(1.5, scale * .00125);
+      ctx.beginPath(); ctx.arc(center.x, center.y, radius, a, a + delta, delta < 0); ctx.stroke();
+      const mid = a + delta / 2;
+      const tx = center.x + Math.cos(mid) * (radius + scale * .014);
+      const ty = center.y + Math.sin(mid) * (radius + scale * .014);
+      ctx.font = '600 ' + Math.max(12, scale * .013) + 'px ui-monospace, SFMono-Regular, Consolas, monospace';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(2,6,10,.94)'; ctx.strokeText(label, tx, ty);
+      ctx.fillStyle = color; ctx.fillText(label, tx, ty);
       ctx.restore();
     }
     function drawSkeleton(ctx, width, height, snapshot, baseline = null, options = {}) {
       ctx.clearRect(0, 0, width, height);
       if (!snapshot?.chain) return;
-      const chain = snapshot.chain;
-      const drift = baseline && baseline.metrics?.torso > 1 ? (baseline.metrics.hipY - snapshot.metrics.hipY) / baseline.metrics.torso * 100 : 0;
-      const kneeDelta = baseline ? snapshot.metrics.knee - baseline.metrics.knee : 0;
-      const color = drift > 7 ? '#ff1a1a' : (Math.abs(kneeDelta) > 10 ? '#ffd700' : '#00f3ff');
-      const glow = color === '#00f3ff' ? 'rgba(0,243,255,.22)' : color === '#ff1a1a' ? 'rgba(255,26,26,.22)' : 'rgba(255,215,0,.22)';
-      ctx.save();
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      for (const [a, b] of SEGMENTS) {
-        const p = chain[a], q = chain[b];
-        if (!pointVisible(p, .2) || !pointVisible(q, .2)) continue;
-        const dx = q.x - p.x, dy = q.y - p.y, length = Math.hypot(dx, dy);
-        if (length < 6) continue;
-        const nx = -dy / length, ny = dx / length;
-        ctx.shadowColor = color;
-        ctx.shadowBlur = Math.max(9, width / 70);
-        ctx.strokeStyle = glow;
-        ctx.lineWidth = Math.max(10, width / 74);
-        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
-        ctx.shadowBlur = 0;
-        ctx.strokeStyle = color;
-        ctx.lineWidth = Math.max(2, width / 520);
-        ctx.beginPath();
-        ctx.moveTo(p.x + nx * 3, p.y + ny * 3); ctx.lineTo(q.x + nx * 3, q.y + ny * 3);
-        ctx.moveTo(p.x - nx * 3, p.y - ny * 3); ctx.lineTo(q.x - nx * 3, q.y - ny * 3);
-        ctx.stroke();
+      const c = snapshot.chain;
+      const scale = Math.min(width, height);
+      const cyan = '#8ed9e2';
+      const white = '#e2e8ed';
+      const soft = 'rgba(207,220,229,.56)';
+      const gold = '#d7bd78';
+      const line = Math.max(1.45, scale * .00215);
+      const jointScale = scale;
+
+      // Display the four landmarks used by the measured kinematic chain only.
+      // Head and arm keypoints are deliberately omitted: they are not inputs to these metrics.
+      drawSegment(ctx, c.shoulder, c.hip, white, line * 1.05);
+      drawSegment(ctx, c.hip, c.knee, cyan, line * 1.2);
+      drawSegment(ctx, c.knee, c.ankle, white, line * 1.1);
+
+      // Reference geometry: image vertical at the knee, plus the measured ankle-to-knee axis.
+      if (pointVisible(c.knee, .35) && pointVisible(c.ankle, .35)) {
+        const verticalLength = Math.max(54, scale * .105);
+        const vertical = { x: c.knee.x, y: c.knee.y + verticalLength, score: 1 };
+        drawSegment(ctx, c.knee, vertical, soft, Math.max(1, line * .62), [3, 5]);
+        const groundY = Math.min(height - 8, Math.max(c.ankle.y + scale * .06, vertical.y));
+        drawSegment(ctx,
+          { x: Math.max(0, c.ankle.x - scale * .08), y: groundY, score: 1 },
+          { x: Math.min(width, c.ankle.x + scale * .08), y: groundY, score: 1 },
+          'rgba(207,220,229,.35)', Math.max(1, line * .55));
       }
-      for (const name of DRAW_POINTS) drawJoint(ctx, chain[name], color, width);
+
+      // Baseline comparison is a separate, restrained layer: displacement guides only.
       if (baseline?.chain) {
-        ctx.setLineDash([Math.max(5, width / 100), Math.max(4, width / 130)]);
-        ctx.strokeStyle = 'rgba(255,215,0,.82)';
-        ctx.lineWidth = Math.max(1.5, width / 600);
-        for (const name of REQUIRED_POINTS) {
-          const from = baseline.chain[name], to = chain[name];
-          if (!from || !to) continue;
-          ctx.beginPath(); ctx.moveTo(from.x, from.y); ctx.lineTo(to.x, to.y); ctx.stroke();
+        for (const name of ['hip', 'knee', 'ankle']) {
+          const from = baseline.chain[name], to = c[name];
+          if (!pointVisible(from, .2) || !pointVisible(to, .2)) continue;
+          drawSegment(ctx, from, to, 'rgba(215,189,120,.72)', Math.max(1, line * .62), [4, 5]);
+          ctx.save();
+          ctx.strokeStyle = gold;
+          ctx.lineWidth = Math.max(1, scale * .0014);
+          ctx.beginPath(); ctx.arc(from.x, from.y, Math.max(3, scale * .0045), 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
         }
-        ctx.setLineDash([]);
+        if (pointVisible(baseline.chain.hip, .2) && pointVisible(c.hip, .2)) {
+          const from = baseline.chain.hip, to = c.hip;
+          // Show vertical pelvis drift independently of horizontal camera movement.
+          drawSegment(ctx,
+            { x: from.x, y: from.y, score: 1 },
+            { x: from.x, y: to.y, score: 1 },
+            'rgba(215,189,120,.82)', Math.max(1, line * .62), [3, 4]);
+        }
       }
+
+      // Discrete measurement landmarks; no glow, oversized rings or decorative anatomy.
+      drawJoint(ctx, c.shoulder, jointScale, white);
+      drawJoint(ctx, c.hip, jointScale, cyan);
+      drawJoint(ctx, c.knee, jointScale, gold);
+      drawJoint(ctx, c.ankle, jointScale, white);
+
+      if (options.angles !== false) {
+        drawAngleArc(ctx, c.knee, c.hip, c.ankle,
+          Math.max(16, scale * .027), '∠К ' + fmt(snapshot.metrics.knee, 0) + '°', gold, scale);
+        drawAngleArc(ctx, c.hip, c.shoulder, c.knee,
+          Math.max(20, scale * .033), '∠Т ' + fmt(snapshot.metrics.hip, 0) + '°', cyan, scale);
+        if (pointVisible(c.knee, .35) && pointVisible(c.ankle, .35)) {
+          const vertical = { x: c.knee.x, y: c.knee.y + Math.max(54, scale * .105), score: 1 };
+          drawAngleArc(ctx, c.knee, vertical, c.ankle,
+            Math.max(12, scale * .019), 'Г ' + fmt(snapshot.metrics.tibia, 0) + '°', soft, scale);
+        }
+      }
+
       if (options.labels) {
-        const labels = { shoulder: 'ПЛЕЧО', hip: 'ТАЗ', knee: 'КОЛЕНО', ankle: 'ГОЛЕНОСТОП', elbow: 'ЛОКОТЬ', wrist: 'КИСТЬ' };
-        ctx.font = '700 ' + Math.max(12, width / 70) + 'px ui-monospace, monospace';
-        ctx.fillStyle = '#f1f8ff';
-        for (const name of DRAW_POINTS) if (pointVisible(chain[name], .2)) ctx.fillText(labels[name], chain[name].x + 10, chain[name].y - 10);
+        const names = { shoulder:'ПЛЕЧО', hip:'ТАЗ', knee:'КОЛЕНО', ankle:'ГОЛЕНОСТОП' };
+        ctx.save();
+        ctx.font = '600 ' + Math.max(10, scale * .011) + 'px ui-monospace, monospace';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'bottom';
+        for (const name of Object.keys(names)) {
+          const p = c[name];
+          if (!pointVisible(p, .35)) continue;
+          const label = names[name], tx = p.x + 8, ty = p.y - 7;
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = 'rgba(2,6,10,.94)';
+          ctx.strokeText(label, tx, ty);
+          ctx.fillStyle = '#e5edf3';
+          ctx.fillText(label, tx, ty);
+        }
+        ctx.restore();
       }
-      if (options.angles) {
-        const knee = snapshot.metrics.knee, hip = snapshot.metrics.hip;
-        ctx.font = '800 ' + Math.max(13, width / 60) + 'px ui-monospace, monospace';
-        ctx.fillStyle = '#ffd700';
-        if (finite(knee) && chain.knee) ctx.fillText(fmt(knee, 0) + '°', chain.knee.x + 14, chain.knee.y + 23);
-        if (finite(hip) && chain.hip) ctx.fillText(fmt(hip, 0) + '°', chain.hip.x + 14, chain.hip.y + 23);
-      }
-      ctx.restore();
     }
 
     async function runInference(frameNow) {
@@ -1203,7 +1288,7 @@
             ? 'Положение устойчиво. Можно зафиксировать исходную позицию.'
             : 'Удерживайте положение: проверяется стабильность ключевых точек.';
         setStatus(S.baseline ? 'good' : stableWindow() ? 'good' : 'warn', S.baseline ? 'ТРЕКИНГ АКТИВЕН · БАЗА СОХРАНЕНА' : stableWindow() ? 'ИСХОДНАЯ ПОЗИЦИЯ СТАБИЛЬНА' : 'ПОИСК И СТАБИЛИЗАЦИЯ', $('statusDetail').textContent);
-        setChip($('modelChip'), 'MODEL · ' + S.backend, 'good');
+        setChip($('modelChip'), 'MOVE · ' + S.backend, 'good');
         const recordT = ended - S.recordStart;
         if (S.recording && recordT >= S.nextSampleAt && S.recordSamples.length < MAX_REVIEW_SAMPLES) {
           const recorded = createSnapshot(chain, metrics, quality, recordT);
@@ -1328,10 +1413,12 @@
           toast('Ошибка записи: ' + S.recordError);
         });
         S.recorder.addEventListener('stop', finalizeRecording, { once: true });
+        // MediaRecorder runs continuously. Its 500 ms data events are transport chunks,
+        // appended in order and assembled into one uninterrupted WebM/MP4 file on stop.
         S.recorder.start(500);
         S.recording = true;
         $('reviewState').textContent = 'Идёт запись теста';
-        setStatus('good', 'ИДЁТ ЗАПИСЬ ТЕСТА', 'Видео сохраняется локально. Отмечайте важные моменты кнопкой ✦.');
+        setStatus('good', 'ИДЁТ ЗАПИСЬ ТЕСТА', 'Видео сохраняется локально. Для отметки используйте кнопку «МЕТКА».');
         updateButtons();
         toast('Запись началась.');
       } catch (error) {
@@ -1370,6 +1457,7 @@
       reviewVideo.src = S.recordUrl;
       reviewVideo.load();
       $('reviewPlayer').style.aspectRatio = (video.videoWidth || 4) + ' / ' + (video.videoHeight || 3);
+      $('reviewPanel').hidden = false;
       $('reviewEmpty').hidden = true;
       $('reviewContent').hidden = false;
       const recordedSeconds = getReviewDurationSeconds();
@@ -1518,7 +1606,7 @@
         S.frameStallWarned = false;
         $('placeholder').hidden = true;
         $('retryCamera').disabled = false;
-        $('retryCamera').textContent = 'ЗАПУСТИТЬ КАМЕРУ';
+        $('retryCamera').textContent = 'ПОВТОРИТЬ';
         setCameraDiagnostics();
         setStatus('warn', 'КАМЕРА РАБОТАЕТ · ПОДГОТОВКА АНАЛИЗА', 'Видео уже выводится. Модель загружается отдельно; ошибка анализа не остановит камеру.');
         requestWakeLock();
@@ -1652,6 +1740,7 @@
         createdAt: S.sessionCreatedAt || new Date().toISOString(),
         exportedAt: new Date().toISOString(),
         model: 'MoveNet SinglePose Lightning',
+        modelSource: S.modelSource,
         modelPackage: '@tensorflow-models/pose-detection 2.1.3',
         tensorflowJs: '4.22.0',
         backend: S.backend,

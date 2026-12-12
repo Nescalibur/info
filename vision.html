@@ -335,6 +335,7 @@
     .result-card { min-width: 0; padding: 10px; border: 1px solid #253647; border-radius: 6px; background: #080e15; }
     .result-label { color: #8fa0b0; font-size: 9px; line-height: 1.4; }
     .result-value { margin-top: 5px; font: 700 16px ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .metric-method-note { margin: 9px 2px 0; color: #8d9baa; font-size: 9px; line-height: 1.55; }
     .field { display: grid; gap: 6px; margin-top: 13px; }
     .field label { color: #aebac7; font-size: 10px; }
     #coachNotes { width: 100%; min-height: 76px; resize: vertical; padding: 10px; border: 1px solid #304153; border-radius: 5px; outline: none; color: var(--text); background: #070c12; font-size: 11px; }
@@ -432,6 +433,129 @@
       .record-indicator { bottom: 53px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  
+
+    /* VESPER / 2027: instrument rail and optical scene stencil. */
+    :root { --gold: #c9aa72; --cyan: #66d9e3; --oxblood: #54202c; --ivory: #e9e1d2; }
+    .brand-name { color: var(--ivory); letter-spacing: .22em; }
+    .chip { border-color: rgba(201,170,114,.34); }
+    .metric-deck {
+      top: max(58px, calc(env(safe-area-inset-top) + 52px));
+      left: auto; right: 10px; width: 136px;
+      grid-template-columns: minmax(0,1fr); gap: 6px;
+      z-index: 5;
+    }
+    .metric-card { min-height: 66px; padding: 8px 8px 7px; text-align: right;
+      border: 1px solid rgba(201,170,114,.28); border-left: 2px solid rgba(201,170,114,.48);
+      border-radius: 3px; background: rgba(5,8,11,.82);
+      box-shadow: 0 7px 18px rgba(0,0,0,.24);
+    }
+    .metric-card:nth-child(2) { border-left-color: rgba(102,217,227,.5); }
+    .metric-card:nth-child(3) { border-left-color: rgba(201,170,114,.48); }
+    .metric-card:nth-child(4) { border-left-color: rgba(136,161,178,.48); }
+    .metric-label { font-size: 8px; letter-spacing: .07em; color: #b6bdc4; }
+    .metric-value { margin-top: 6px; font-size: clamp(17px, 2vw, 23px); color: var(--ivory); }
+    .metric-note { font-size: 7px; color: #89949e; }
+    .metric-card.good .metric-value { color: #b4e8df; text-shadow: none; }
+    .metric-card.warn .metric-value { color: #e3c58a; }
+    .metric-card.bad .metric-value { color: #e37b81; }
+    .stage-status {
+      top: max(57px, calc(env(safe-area-inset-top) + 52px)); left: 10px; right: auto;
+      width: min(190px, calc(100% - 158px)); transform: none; text-align: left;
+    }
+    #statusTitle { border-color: rgba(201,170,114,.45); color: #d7bd89; background: rgba(5,7,10,.78); }
+    #statusTitle.good { color: #a7e0d7; border-color: rgba(102,217,227,.45); }
+    #statusTitle.warn { color: #d9bc83; }
+    .quality-strip { justify-content: flex-start; font-size: 7px; color: #aeb8c2; }
+    .quality-track { width: 48px; }
+    .framing-guide {
+      position: absolute; z-index: 3; inset: 0; pointer-events: none;
+      opacity: .94; transition: opacity .35s ease;
+    }
+    .framing-guide.locked { opacity: .16; }
+    .framing-guide svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .guide-vignette { fill: rgba(2,4,7,.28); fill-rule: evenodd; }
+    .body-corridor { fill: none; stroke: rgba(201,170,114,.48); stroke-width: 1.6; stroke-dasharray: 9 10; vector-effect: non-scaling-stroke; }
+    .height-tick { fill: none; stroke: rgba(201,170,114,.62); stroke-width: 1.4; stroke-dasharray: 7 9; vector-effect: non-scaling-stroke; }
+    .height-short { fill: none; stroke: rgba(201,170,114,.82); stroke-width: 2; vector-effect: non-scaling-stroke; }
+    .center-axis { fill: none; stroke: rgba(201,170,114,.2); stroke-width: 1; stroke-dasharray: 3 12; vector-effect: non-scaling-stroke; }
+    .center-cross { fill: none; stroke: rgba(201,170,114,.42); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+    .platform-shadow { fill: rgba(2,4,6,.22); stroke: rgba(201,170,114,.22); stroke-width: 11; filter: url(#guideGlow); vector-effect: non-scaling-stroke; }
+    .platform-target { fill: rgba(201,170,114,.045); stroke: url(#guideGold); stroke-width: 2.4; vector-effect: non-scaling-stroke; }
+    .platform-inner { fill: none; stroke: rgba(201,170,114,.5); stroke-width: 1.1; stroke-dasharray: 5 7; vector-effect: non-scaling-stroke; }
+    .platform-midline { fill: none; stroke: rgba(201,170,114,.24); stroke-width: 1; vector-effect: non-scaling-stroke; }
+    .corner-ticks { fill: none; stroke: #ddc28a; stroke-width: 3; vector-effect: non-scaling-stroke; }
+    .guide-text { fill: rgba(226,211,181,.74); font: 700 20px ui-monospace, monospace; letter-spacing: 3px; }
+    .guide-label-platform { font-size: 18px; fill: rgba(226,211,181,.84); }
+    .guide-label-axis { font-size: 12px; fill: rgba(226,211,181,.42); }
+    .scene-panel {
+      position: absolute; z-index: 6; left: 10px; top: max(112px, calc(env(safe-area-inset-top) + 108px));
+      width: min(205px, calc(100% - 160px)); padding: 11px 12px 10px;
+      border: 1px solid rgba(201,170,114,.36); border-left: 2px solid #9a744b;
+      border-radius: 3px; color: var(--ivory); background: rgba(5,8,12,.84);
+      box-shadow: 0 10px 24px rgba(0,0,0,.2); backdrop-filter: blur(7px);
+    }
+    .scene-panel-kicker { color: #ba9b69; font: 700 7px ui-monospace, monospace; letter-spacing: .17em; }
+    .scene-panel-title { margin-top: 6px; color: var(--ivory); font: 800 10px/1.35 Inter, sans-serif; letter-spacing: .035em; }
+    .scene-panel-copy { margin-top: 5px; color: #c0c6ca; font: 9px/1.5 Inter, sans-serif; }
+    .scene-panel-foot { margin-top: 5px; color: #958d80; font: 7px/1.45 ui-monospace, monospace; }
+    .scene-lock-button {
+      min-height: 31px; margin-top: 9px; padding: 0 10px; width: 100%;
+      border: 1px solid rgba(201,170,114,.72); border-radius: 2px;
+      color: #f0e5d0; background: linear-gradient(135deg, rgba(84,32,44,.88), rgba(38,23,27,.95));
+      font: 800 8px Inter, sans-serif; letter-spacing: .08em;
+    }
+    .scene-lock-button:disabled { opacity: .4; }
+    .scene-panel[data-state="ready"] { border-left-color: #73cdbb; }
+    .scene-panel[data-state="ready"] .scene-panel-kicker { color: #8ed4c5; }
+    .scene-panel[data-state="check"] { border-left-color: #c9aa72; }
+    .scene-panel[data-state="waiting"] { border-left-color: #7d8f9c; }
+    .scene-panel[data-state="setup"] .scene-lock-button { color: #120e09; background: #c9aa72; border-color: #e2c995; }
+    .scene-panel:not([data-state="setup"]) { width: min(170px, calc(100% - 150px)); padding: 7px 9px; background: rgba(5,8,12,.66); }
+    .scene-panel:not([data-state="setup"]) .scene-panel-copy { margin-top: 3px; font-size: 7px; line-height: 1.35; }
+    .scene-panel:not([data-state="setup"]) .scene-panel-foot { display: none; }
+    .scene-panel:not([data-state="setup"]) .scene-lock-button { width: auto; min-height: 21px; margin-top: 4px; padding: 0 3px; border-color: transparent; background: transparent; color: #bda678; font-size: 7px; text-align: left; }
+    .scene-panel:not([data-state="setup"]) .scene-reset-button { display: none; }
+
+    .platform-handle-hit { pointer-events: all; touch-action: none; cursor: grab; }
+    .platform-handle-hit:active { cursor: grabbing; }
+    .platform-handle-dot { pointer-events: none; fill: rgba(201,170,114,.9); stroke: #f0dfb8; stroke-width: 2.5; filter: url(#guideGlow); }
+    .framing-guide.locked .platform-handle-hit { pointer-events: none; opacity: 0; }
+    .framing-guide.locked .platform-handle-dot { opacity: .16; }
+    .scene-reset-button { display: block; margin: 5px auto 0; padding: 4px 2px; border: 0; color: #a99a82; background: transparent; font: 700 7px ui-monospace, monospace; letter-spacing: .08em; }
+    .scene-reset-button[hidden] { display: none; }
+    @media (max-width: 600px) {
+      #stage { min-height: 600px; }
+      .metric-deck { top: max(55px, calc(env(safe-area-inset-top) + 51px)); right: 6px; width: 102px; gap: 5px; }
+      .metric-card { min-height: 62px; padding: 7px 6px 6px; }
+      .metric-label { font-size: 7px; }
+      .metric-value { font-size: clamp(15px, 4.1vw, 19px); }
+      .metric-note { display: none; }
+      .stage-status { top: max(56px, calc(env(safe-area-inset-top) + 51px)); left: 8px; width: calc(100% - 122px); }
+      #statusTitle { font-size: 7px; }
+      .quality-track { width: 40px; }
+      .scene-panel { top: max(105px, calc(env(safe-area-inset-top) + 100px)); left: 8px; width: min(188px, calc(100% - 120px)); padding: 9px 10px; }
+      .scene-panel-copy { font-size: 8px; }
+      .scene-panel-foot { font-size: 6.5px; }
+      .guide-text { font-size: 22px; }
+      .guide-label-platform { font-size: 19px; }
+    }
+    @media (max-width: 370px) {
+      .metric-deck { right: 5px; width: 92px; gap: 4px; }
+      .metric-card { min-height: 57px; padding: 6px 5px; }
+      .metric-label { font-size: 6px; }
+      .metric-value { font-size: 14px; }
+      .stage-status { width: calc(100% - 108px); }
+      .scene-panel { width: min(176px, calc(100% - 108px)); }
+    }
+    @media (orientation: landscape) and (max-height: 540px) {
+      .metric-deck { top: 50px; left: auto; right: 8px; width: 120px; }
+      .metric-card { min-height: 47px; padding: 4px 6px; }
+      .metric-note { display: none; }
+      .scene-panel { top: 86px; width: 190px; }
+      .stage-status { top: 49px; left: 8px; width: calc(100% - 145px); }
+    }
+
   </style>
 </head>
 <body>
@@ -441,6 +565,50 @@
         <video id="liveVideo" autoplay muted playsinline aria-label="Изображение с камеры"></video>
         <canvas id="poseCanvas" aria-hidden="true"></canvas>
         <div class="scene-shade"></div>
+        <div id="framingGuide" class="framing-guide" aria-hidden="true">
+          <svg id="framingSvg" viewBox="0 0 562.5 1000" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="guideGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#d9c18a" stop-opacity=".34"/>
+                <stop offset=".52" stop-color="#d9c18a" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#8d6944" stop-opacity=".42"/>
+              </linearGradient>
+              <filter id="guideGlow" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="5" result="blur"/>
+                <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <g id="guideGeometry" transform="scale(.5625 1)">
+            <path class="guide-vignette" d="M0 0H1000V1000H0Z M72 145H720V960H72Z"/>
+            <path class="body-corridor" d="M92 820V145H700V820"/>
+            <path class="height-tick" d="M92 160H700 M92 316H700 M92 820H700"/>
+            <path class="height-short" d="M92 160h34 M92 316h34 M92 820h34"/>
+            <path class="center-axis" d="M396 160V790"/>
+            <path class="center-cross" d="M368 500h56 M396 472v56"/>
+            <path id="platformShadow" class="platform-shadow" d="M246 904L302 816H622L678 904Z"/>
+            <path id="platformTarget" class="platform-target" d="M246 904L302 816H622L678 904Z"/>
+            <path id="platformInner" class="platform-inner" d="M275 888L320 832H604L649 888Z"/>
+            <path id="platformMidline" class="platform-midline" d="M462 816L462 904"/>
+            <path id="platformCornerTicks" class="corner-ticks" d="M246 904h35 M246 904v-35 M678 904h-35 M678 904v-35 M302 816h35 M302 816v35 M622 816h-35 M622 816v35"/>
+            <g id="platformHandles" class="platform-handles" aria-label="Перетащите четыре узла к углам платформы">
+              <ellipse class="platform-handle-hit" data-corner="0" cx="246" cy="904" rx="103.111" ry="58" fill="transparent"/>
+              <ellipse class="platform-handle-hit" data-corner="1" cx="302" cy="816" rx="103.111" ry="58" fill="transparent"/>
+              <ellipse class="platform-handle-hit" data-corner="2" cx="622" cy="816" rx="103.111" ry="58" fill="transparent"/>
+              <ellipse class="platform-handle-hit" data-corner="3" cx="678" cy="904" rx="103.111" ry="58" fill="transparent"/>
+              <ellipse class="platform-handle-dot" cx="246" cy="904" rx="19.556" ry="11"/>
+              <ellipse class="platform-handle-dot" cx="302" cy="816" rx="19.556" ry="11"/>
+              <ellipse class="platform-handle-dot" cx="622" cy="816" rx="19.556" ry="11"/>
+              <ellipse class="platform-handle-dot" cx="678" cy="904" rx="19.556" ry="11"/>
+            </g>
+            </g>
+            <g id="guideLabels">
+              <text id="guideLabel200" class="guide-text guide-label-200" x="79.875" y="153">200 CM · GUIDE</text>
+              <text id="guideLabel150" class="guide-text guide-label-150" x="79.875" y="309">150 CM · GUIDE</text>
+              <text id="platformGuideLabel" class="guide-text guide-label-platform" x="260" y="946" text-anchor="middle">BASE · 40 × 60 CM</text>
+              <text id="guideLabelAxis" class="guide-text guide-label-axis" x="230.625" y="490">AXIS</text>
+            </g>
+          </svg>
+        </div>
       </div>
 
       <header class="stage-top">
@@ -471,9 +639,18 @@
       <div class="stage-status" aria-live="polite">
         <div id="statusTitle" class="warn">ПОДКЛЮЧЕНИЕ КАМЕРЫ</div>
         <span id="statusDetail">—</span>
-        <div class="quality-strip"><span id="qualityText">КАЧЕСТВО —</span><span class="quality-track"><i id="qualityFill"></i></span><span id="analysisRate">— Hz</span></div>
+        <div class="quality-strip" title="Средняя уверенность MoveNet по четырём используемым ключевым точкам. Это не точность углов."><span id="qualityText">УВЕРЕННОСТЬ —</span><span class="quality-track"><i id="qualityFill"></i></span><span id="analysisRate">— Hz</span></div>
         <button id="retryAnalysis" class="status-retry" type="button" hidden>ПОВТОРИТЬ ЗАГРУЗКУ АНАЛИЗА</button>
       </div>
+
+      <section id="scenePanel" class="scene-panel" aria-live="polite">
+        <div class="scene-panel-kicker">SCENE SETUP · NESCALIBUR</div>
+        <div class="scene-panel-title" id="scenePanelTitle">СОВМЕСТИТЕ РАМКУ С ПЛАТФОРМОЙ</div>
+        <div class="scene-panel-copy" id="scenePanelCopy">Основная камера · 1× · портрет. Начальный ориентир: высота объектива 90–100 см, расстояние до центра платформы 2,3–2,5 м. Перетащите четыре золотые точки на реальные углы основания 40×60 см.</div>
+        <div class="scene-panel-foot" id="scenePanelFoot">Угол: 0° — фронт, 90° — профиль. 75–80° — проверяемая гипотеза. Риски роста — только ориентир.</div>
+        <button id="sceneLockButton" class="scene-lock-button" type="button" disabled>ЗАФИКСИРОВАТЬ КАДР</button>
+        <button id="sceneResetButton" class="scene-reset-button" type="button">СБРОСИТЬ УГЛЫ РАМКИ</button>
+      </section>
 
       <div id="recordIndicator" class="record-indicator" hidden><i></i> REC</div>
 
@@ -527,6 +704,7 @@
             </div>
           </div>
           <div id="resultMetrics" class="result-grid"></div>
+          <p class="metric-method-note">Ось корпуса — наклон отрезка «плечо–таз» относительно вертикали изображения. Это двумерный ориентир сегмента, а не измерение поясничного прогиба, формы позвоночника, положения C7–S1 или вращения лопаток.</p>
           <div class="field"><label for="coachNotes">Заметки тренера</label><textarea id="coachNotes" placeholder="Наблюдения по выполнению теста…"></textarea></div>
         </div>
       </section>
@@ -549,7 +727,7 @@
   <div class="consent-backdrop" id="consentModal" hidden>
     <section class="consent-dialog" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
       <h2 id="consentTitle">СОГЛАСИЕ НА ВИДЕОЗАПИСЬ</h2>
-      <p>Видео записывается локально в памяти браузера и не отправляется на сервер. После закрытия страницы запись будет потеряна, если вы предварительно не скачаете её. Запись включает изображение с камеры; графическая разметка добавляется синхронно при просмотре в приложении.</p>
+      <p>Видео записывается непрерывно локально в памяти браузера и не отправляется на сервер. Запись можно начать без исходной базы; в таком случае временные ряды сохраняются, но сравнение с базой недоступно, пока тренер не зафиксирует стабильную исходную позицию. Базу можно зафиксировать и во время записи, до начала движения. После закрытия страницы файл будет потерян, если вы предварительно не скачаете его. Графическая разметка добавляется при просмотре в приложении.</p>
       <label class="consent-check"><input id="consentCheck" type="checkbox"><span>Подтверждаю, что спортсмен проинформирован и согласен на видеозапись этого теста.</span></label>
       <div class="consent-actions">
         <button class="small-btn" id="cancelConsent" type="button">Отмена</button>
@@ -597,7 +775,9 @@
       sessionId: makeSessionId(), sessionCreatedAt: null, sessionStartedAt: null, sessionEndedAt: null,
       lastToastTimer: 0, stallTimer: 0, showBaseline: false, showAngles: true, showLabels: false,
       reviewFrameToken: 0, reviewRafToken: 0, baselineSummary: null,
-      mediaConsentConfirmed: false, frameStallWarned: false
+      mediaConsentConfirmed: false, frameStallWarned: false,
+      sceneLocked: false, scenePositionStatus: 'setup', overlayScale: 1, scanWindowOk: false, profileRatio: null,
+      platformCorners: [{x:246,y:904},{x:302,y:816},{x:622,y:816},{x:678,y:904}], dragCorner: -1, guideAspect: 9 / 16
     };
     const REQUIRED_POINTS = ['shoulder', 'hip', 'knee', 'ankle'];
     const DRAW_POINTS = ['shoulder', 'hip', 'knee', 'ankle'];
@@ -670,14 +850,182 @@
       setMetric('metricPelvis', NaN, '%', note);
     }
     function setQuality(score, rateText = '— Hz') {
-      $('qualityText').textContent = finite(score) ? 'КАЧЕСТВО ' + Math.round(score * 100) + '%' : 'КАЧЕСТВО —';
+      $('qualityText').textContent = finite(score) ? 'УВЕРЕННОСТЬ ' + Math.round(score * 100) + '%' : 'УВЕРЕННОСТЬ —';
       $('qualityFill').style.width = finite(score) ? (clamp(score, 0, 1) * 100) + '%' : '0%';
       $('analysisRate').textContent = rateText;
     }
+    function setScenePanel(state, title, copy, foot) {
+      S.scenePositionStatus = state;
+      const panel = $('scenePanel');
+      panel.dataset.state = state;
+      $('scenePanelTitle').textContent = title;
+      $('scenePanelCopy').textContent = copy;
+      $('scenePanelFoot').textContent = foot || '';
+      $('sceneLockButton').textContent = S.sceneLocked ? 'ИЗМЕНИТЬ РАМКУ' : 'ЗАФИКСИРОВАТЬ КАДР';
+      $('scenePanel').querySelector('.scene-panel-kicker').textContent = S.sceneLocked ? 'MEASUREMENT READINESS' : 'SCENE SETUP · NESCALIBUR';
+      $('sceneResetButton').hidden = S.sceneLocked;
+      $('framingGuide').classList.toggle('locked', S.sceneLocked);
+      $('framingGuide').classList.toggle('editable', !S.sceneLocked);
+      updatePlatformStencil();
+    }
+    function platformPath(points) {
+      return 'M' + points.map(p => Math.round(p.x) + ' ' + Math.round(p.y)).join('L') + 'Z';
+    }
+    function updatePlatformStencil() {
+      const points = S.platformCorners;
+      if (!points || points.length !== 4 || !$('platformTarget')) return;
+      const d = platformPath(points);
+      $('platformShadow').setAttribute('d', d);
+      $('platformTarget').setAttribute('d', d);
+      const center = points.reduce((a,p) => ({x:a.x+p.x/4,y:a.y+p.y/4}), {x:0,y:0});
+      const inner = points.map(p => ({x:center.x+(p.x-center.x)*.83,y:center.y+(p.y-center.y)*.83}));
+      $('platformInner').setAttribute('d', platformPath(inner));
+      const topMid = {x:(points[1].x+points[2].x)/2,y:(points[1].y+points[2].y)/2};
+      const bottomMid = {x:(points[0].x+points[3].x)/2,y:(points[0].y+points[3].y)/2};
+      $('platformMidline').setAttribute('d', `M${topMid.x} ${topMid.y}L${bottomMid.x} ${bottomMid.y}`);
+      const ticks = [];
+      for (let i=0;i<4;i++) {
+        const p=points[i], prev=points[(i+3)%4], next=points[(i+1)%4];
+        for (const q of [prev,next]) {
+          const dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy)||1;
+          const t=Math.min(34,len*.18);
+          ticks.push(`M${p.x} ${p.y}L${p.x+dx/len*t} ${p.y+dy/len*t}`);
+        }
+      }
+      $('platformCornerTicks').setAttribute('d',ticks.join(' '));
+      const handles=$('platformHandles').querySelectorAll('[data-corner]');
+      handles.forEach(node=>{const p=points[Number(node.dataset.corner)];node.setAttribute('cx',p.x);node.setAttribute('cy',p.y);node.setAttribute('rx',58 / S.guideAspect);node.setAttribute('ry',58);});
+      const dots=$('platformHandles').querySelectorAll('.platform-handle-dot');
+      dots.forEach((node,i)=>{node.setAttribute('cx',points[i].x);node.setAttribute('cy',points[i].y);node.setAttribute('rx',11 / S.guideAspect);node.setAttribute('ry',11);});
+      $('platformGuideLabel').setAttribute('x',center.x * S.guideAspect);
+      $('platformGuideLabel').setAttribute('y',Math.min(990,Math.max(points[0].y,points[3].y)+35));
+    }
+    function resetPlatformStencil() {
+      S.platformCorners = [{x:246,y:904},{x:302,y:816},{x:622,y:816},{x:678,y:904}];
+      updatePlatformStencil();
+      toast('Исходная форма рамки восстановлена.');
+    }
+    function movePlatformCorner(event) {
+      if (S.dragCorner < 0 || S.sceneLocked) return;
+      const svgRect = $('framingSvg').getBoundingClientRect();
+      if (!svgRect.width || !svgRect.height) return;
+      const index = S.dragCorner;
+      const points = S.platformCorners;
+      const x = (event.clientX - svgRect.left) / svgRect.width * 1000;
+      const y = (event.clientY - svgRect.top) / svgRect.height * 1000;
+      const topY = Math.max(points[1].y, points[2].y);
+      const bottomY = Math.min(points[0].y, points[3].y);
+      if (index === 0) { points[0].x=clamp(x,80,points[3].x-120); points[0].y=clamp(y,topY+45,978); }
+      if (index === 1) { points[1].x=clamp(x,80,points[2].x-120); points[1].y=clamp(y,650,bottomY-45); }
+      if (index === 2) { points[2].x=clamp(x,points[1].x+120,920); points[2].y=clamp(y,650,bottomY-45); }
+      if (index === 3) { points[3].x=clamp(x,points[0].x+120,920); points[3].y=clamp(y,topY+45,978); }
+      updatePlatformStencil();
+      event.preventDefault();
+    }
+    function bindPlatformHandles() {
+      const svg=$('framingSvg');
+      svg.addEventListener('pointerdown', event => {
+        const handle = event.target instanceof Element ? event.target.closest('.platform-handle-hit') : null;
+        if (!handle || S.sceneLocked || !S.cameraActive) return;
+        S.dragCorner = Number(handle.dataset.corner);
+        try { handle.setPointerCapture(event.pointerId); } catch (_) {}
+        event.preventDefault();
+      });
+      svg.addEventListener('pointermove', movePlatformCorner);
+      const finish = () => { S.dragCorner = -1; };
+      svg.addEventListener('pointerup', finish);
+      svg.addEventListener('pointercancel', finish);
+      svg.addEventListener('lostpointercapture', finish);
+    }
+    function updatePositionReadiness() {
+      if (!S.sceneLocked) {
+        setScenePanel('setup', 'СОВМЕСТИТЕ РАМКУ С ПЛАТФОРМОЙ',
+          'Основная камера · 1× · портрет. Начальный ориентир: высота объектива 90–100 см, расстояние до центра платформы 2,3–2,5 м. Перетащите четыре золотые точки на реальные углы основания 40×60 см.',
+          'Угол: 0° — фронт, 90° — профиль. 75–80° — проверяемая гипотеза; риски роста не измеряют рост.');
+        return;
+      }
+      if (!S.cameraActive || !S.detector || S.modelState !== 'ready') {
+        setScenePanel('waiting', 'СЦЕНА ПОДТВЕРЖДЕНА',
+          'Кадрирование отмечено оператором. Ожидается камера и работа модели.',
+          'Маска стандартизирует композицию; она не измеряет автоматически высоту и угол объектива.');
+        return;
+      }
+      if (!S.latest || S.trackLostAt) {
+        setScenePanel('check', 'ОЖИДАНИЕ КОНТУРА ТЕЛА',
+          'Покажите плечо, таз, колено и голеностоп. Спортсмен должен целиком помещаться в левом коридоре.',
+          'Уверенность ключевых точек — не точность биомеханических углов.');
+        return;
+      }
+      if (!S.scanWindowOk) {
+        setScenePanel('check', 'ПРОВЕРЬТЕ КАДРИРОВАНИЕ',
+          'Измерительная цепь выходит за рабочий коридор. Отодвиньте/перенаведите камеру или переместите спортсмена к центру рамки.',
+          'Правая рейка с показателями не должна перекрывать спортсмена.');
+        return;
+      }
+      if (S.latest.score < .52) {
+        setScenePanel('check', 'НЕДОСТАТОЧНАЯ УВЕРЕННОСТЬ',
+          'Модель нестабильно видит одну или несколько точек. Проверьте освещение, одежду и отсутствие перекрытий.',
+          'Это проверка пригодности данных, а не оценка безопасности движения.');
+        return;
+      }
+      if (S.baseline) {
+        setScenePanel('ready', 'БАЗА ПОЗИЦИИ ЗАФИКСИРОВАНА',
+          'Сохранена индивидуальная исходная геометрия для сравнения этой сессии. Можно выполнять тест и записывать движение.',
+          'Фиксация повторяемости не означает, что поза медицински или универсально безопасна.');
+        return;
+      }
+      if (stableWindow()) {
+        setScenePanel('ready', 'ПОЗИЦИЯ СТАБИЛЬНА ДЛЯ ФИКСАЦИИ',
+          'Четыре ключевые точки остаются видимыми, а углы и координаты стабильны на контрольном интервале.',
+          'Это техническая готовность к измерению; биомеханическую целесообразность задаёт протокол тренера.');
+        return;
+      }
+      setScenePanel('tracking', 'КОНТУР РАСПОЗНАН',
+        'Удерживайте исходное положение. Система накапливает устойчивую серию для фиксации базы.',
+        'Сравнение с базой появится после отдельного подтверждения тренером.');
+    }
+    function toggleSceneLock() {
+      if (!S.cameraActive) { toast('Сначала запустите камеру.'); return; }
+      if (!S.sceneLocked && window.innerWidth <= 600 && window.innerWidth > window.innerHeight) {
+        setScenePanel('check', 'ПОВЕРНИТЕ СМАРТФОН ВЕРТИКАЛЬНО', 'Для стандартного протокола KINEMATIC используйте портретную ориентацию. После поворота совместите платформу с рамкой.', 'Портретная компоновка — часть протокола кадрирования.');
+        toast('Для этого протокола сначала поверните смартфон вертикально.'); return;
+      }
+      if (S.recording || S.baseline) {
+        toast('Кадр уже связан с исходной позицией или записью. Для изменения начните новую сессию.');
+        return;
+      }
+      S.sceneLocked = !S.sceneLocked;
+      S.stable = [];
+      S.scanWindowOk = false;
+      S.trackLostAt = 0;
+      updateButtons();
+      updatePositionReadiness();
+      if (S.sceneLocked) toast('Кадрирование подтверждено оператором. Это не метрическая калибровка камеры.');
+      else toast('Маска кадрирования снова активна.');
+    }
+    function pointInDisplayWindow(point, zone) {
+      if (!pointVisible(point, .25) || !video.videoWidth || !video.videoHeight) return false;
+      // Pose coordinates are source-video pixels. Work in normalized video coordinates,
+      // so letterboxing and device aspect-ratio fallbacks cannot distort the corridor test.
+      let x = point.x / video.videoWidth;
+      const y = point.y / video.videoHeight;
+      if (S.facingMode === 'user') x = 1 - x;
+      return x >= zone.left && x <= zone.right && y >= zone.top && y <= zone.bottom;
+    }
+    function chainInsideScanWindow(chain) {
+      // This is a generous visibility corridor, not an exercise-form template: joints may
+      // move vertically during the lift. The right edge is reserved for the metric rail.
+      return pointInDisplayWindow(chain.shoulder, { left: .025, right: .72, top: .035, bottom: .96 }) &&
+        pointInDisplayWindow(chain.hip, { left: .025, right: .72, top: .035, bottom: .97 }) &&
+        pointInDisplayWindow(chain.knee, { left: .025, right: .72, top: .035, bottom: .985 }) &&
+        pointInDisplayWindow(chain.ankle, { left: .025, right: .72, top: .32, bottom: .995 });
+    }
+
     function updateButtons() {
       $('switchCamera').disabled = !S.cameraActive || S.recording;
-      $('baselineButton').disabled = !S.cameraActive || !S.detector || !!S.baseline || !stableWindow();
-      $('recordButton').disabled = !S.cameraActive || !S.baseline || !window.MediaRecorder || S.modelState !== 'ready';
+      $('sceneLockButton').disabled = !S.cameraActive || S.recording || !!S.baseline;
+      $('baselineButton').disabled = !S.cameraActive || !S.detector || !S.sceneLocked || !!S.baseline || !S.scanWindowOk || !!S.trackLostAt || !stableWindow();
+      $('recordButton').disabled = !S.cameraActive || !window.MediaRecorder;
       $('markButton').disabled = !S.recording || !S.latest;
       $('finishButton').disabled = !S.cameraActive && !S.recording;
       $('recordButton').textContent = S.recording ? 'СТОП ЗАПИСИ' : 'ЗАПИСЬ';
@@ -725,6 +1073,7 @@
       S.recordError = null;
       S.mediaConsentConfirmed = false;
       S.showBaseline = false;
+      S.sceneLocked = false; S.scanWindowOk = false; S.profileRatio = null;
       if (S.recordUrl) URL.revokeObjectURL(S.recordUrl);
       S.recordUrl = null;
       reviewVideo.pause();
@@ -742,6 +1091,7 @@
       clearMetrics();
       setQuality(NaN);
       updateButtons();
+      updatePositionReadiness();
     }
 
     function stopWakeLock() {
@@ -778,15 +1128,51 @@
       $('diagVisibility').textContent = document.hidden ? 'фон / browser throttle possible' : 'активна';
     }
 
+    function getVideoDisplayRect() {
+      if (!video.videoWidth || !video.videoHeight) return null;
+      const stageRect = $('stage').getBoundingClientRect();
+      const scale = Math.min(stageRect.width / video.videoWidth, stageRect.height / video.videoHeight);
+      const width = video.videoWidth * scale;
+      const height = video.videoHeight * scale;
+      return { left: (stageRect.width - width) / 2, top: (stageRect.height - height) / 2, width, height };
+    }
+    function updateFramingGuideGeometry() {
+      const rect = getVideoDisplayRect();
+      if (!rect) return;
+      // Keep the stencil registered to the actual contain-fitted video image, not the
+      // outer viewport. This matters when Android returns a 4:3 stream despite 9:16 ideal.
+      const guide = $('framingGuide');
+      guide.style.left = rect.left + 'px';
+      guide.style.top = rect.top + 'px';
+      guide.style.width = rect.width + 'px';
+      guide.style.height = rect.height + 'px';
+      const aspect = video.videoWidth / video.videoHeight;
+      if (finite(aspect) && aspect > 0) {
+        S.guideAspect = aspect;
+        $('framingSvg').setAttribute('viewBox', `0 0 ${1000 * aspect} 1000`);
+        $('guideGeometry').setAttribute('transform', `scale(${aspect} 1)`);
+        $('guideLabel200').setAttribute('x', 142 * aspect);
+        $('guideLabel150').setAttribute('x', 142 * aspect);
+        $('guideLabelAxis').setAttribute('x', 410 * aspect);
+      }
+      updatePlatformStencil();
+    }
     function resizeCanvas() {
       if (!video.videoWidth || !video.videoHeight) return;
-      if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
+      // Render the overlay above source resolution on high-density phones. Cap the backing
+      // store at four megapixels to avoid a large GPU/RAM surface on mid-range Android.
+      const sourcePixels = video.videoWidth * video.videoHeight;
+      const renderScale = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(4000000 / Math.max(1, sourcePixels)));
+      S.overlayScale = Math.max(1, renderScale);
+      const targetW = Math.round(video.videoWidth * S.overlayScale);
+      const targetH = Math.round(video.videoHeight * S.overlayScale);
+      if (canvas.width !== targetW || canvas.height !== targetH) {
+        canvas.width = targetW;
+        canvas.height = targetH;
       }
-      // Both the video and the transparent canvas use object-fit:contain in the same box.
-      // Matching intrinsic dimensions therefore gives the same visible image rectangle,
-      // including portrait/landscape changes and letterboxing.
+      liveCtx.setTransform(S.overlayScale, 0, 0, S.overlayScale, 0, 0);
+      // Video and transparent canvas share object-fit:contain and the same aspect ratio.
+      updateFramingGuideGeometry();
     }
     function mirrorLivePreview() {
       const mirrored = S.facingMode === 'user';
@@ -1044,6 +1430,7 @@
         } else return null;
       }
       const ratio = sideViewRatio(keypoints);
+      S.profileRatio = ratio;
       if (ratio !== null && ratio > .58) return { invalidProfile: true, ratio };
       return { chain, side: S.selectedSide, ratio };
     }
@@ -1070,8 +1457,10 @@
       const dx = ankle.x - knee.x, dy = ankle.y - knee.y;
       const tibia = Math.atan2(Math.abs(dx), Math.abs(dy)) * 180 / Math.PI;
       const torso = Math.hypot(shoulder.x - hip.x, shoulder.y - hip.y);
+      // A 2D segment-axis descriptor only. This is not spinal curvature or lumbar flexion.
+      const trunkAxis = Math.atan2(Math.abs(shoulder.x - hip.x), Math.abs(shoulder.y - hip.y)) * 180 / Math.PI;
       return {
-        knee: kneeAngle, hip: hipAngle, tibia, torso,
+        knee: kneeAngle, hip: hipAngle, tibia, torso, trunkAxis,
         hipX: hip.x, hipY: hip.y,
         shoulderX: shoulder.x, shoulderY: shoulder.y,
         kneeX: knee.x, kneeY: knee.y,
@@ -1104,7 +1493,7 @@
       setMetric('metricPelvis', pelvis, '%', finite(pelvis) ? (pelvis > 0 ? 'выше базы' : pelvis < 0 ? 'ниже базы' : 'без смещения') : 'зафиксируйте базу', finite(pelvis) && Math.abs(pelvis) > 7 ? 'warn' : 'good');
     }
     function clearLiveSkeleton() {
-      if (liveCtx && canvas.width && canvas.height) liveCtx.clearRect(0, 0, canvas.width, canvas.height);
+      if (liveCtx && canvas.width && canvas.height) { liveCtx.setTransform(1, 0, 0, 1, 0, 0); liveCtx.clearRect(0, 0, canvas.width, canvas.height); liveCtx.setTransform(S.overlayScale || 1, 0, 0, S.overlayScale || 1, 0, 0); }
     }
     function drawJoint(ctx, point, scale, accent = '#dce7ef') {
       if (!pointVisible(point, .35)) return;
@@ -1261,12 +1650,13 @@
         const keypoints = poses[0].keypoints || [];
         const selected = selectUsableChain(keypoints);
         if (!selected) { loseTracking(frameNow, 'Недостаточно видимых точек. Покажите плечо, таз, колено и голеностоп.'); return; }
-        if (selected.invalidProfile) { loseTracking(frameNow, 'Ракурс ближе к фронтальному. Поверните камеру к боковому профилю.'); return; }
+        if (selected.invalidProfile) { S.scanWindowOk = false; loseTracking(frameNow, 'Ракурс ближе к фронтальному. Поверните камеру к боковому профилю; 75–80° — стартовый ориентир (0° фронт / 90° профиль).'); updatePositionReadiness(); return; }
         const chain = smoothChain(selected.chain);
         const quality = averageQuality(chain);
+        S.scanWindowOk = chainInsideScanWindow(chain);
         if (quality < .38) { loseTracking(frameNow, 'Качество ключевых точек ниже рабочего порога.'); return; }
         const metrics = calculateMetrics(chain);
-        if (![metrics.knee, metrics.hip, metrics.tibia, metrics.torso].every(finite) || metrics.torso < 8) {
+        if (![metrics.knee, metrics.hip, metrics.tibia, metrics.torso, metrics.trunkAxis].every(finite) || metrics.torso < 8) {
           loseTracking(frameNow, 'Геометрия недостаточна для расчёта показателей.');
           return;
         }
@@ -1275,12 +1665,17 @@
         const snapshot = createSnapshot(chain, metrics, quality, elapsed);
         snapshot.receivedAt = ended;
         S.latest = snapshot;
-        if (!S.baseline) {
-          S.stable.push(snapshot);
-          if (S.stable.length > 20) S.stable.shift();
+        if (!S.baseline && S.sceneLocked) {
+          if (S.scanWindowOk) {
+            S.stable.push(snapshot);
+            if (S.stable.length > 20) S.stable.shift();
+          } else {
+            S.stable = [];
+          }
         }
         updateMetrics(metrics);
-        drawSkeleton(liveCtx, canvas.width, canvas.height, snapshot, S.baseline);
+        drawSkeleton(liveCtx, video.videoWidth, video.videoHeight, snapshot, S.baseline);
+        updatePositionReadiness();
         setQuality(quality, fmt(S.inferenceRate, 1) + ' Hz');
         $('statusDetail').textContent = S.baseline
           ? 'База зафиксирована. Текущие показатели сравниваются с устойчивой исходной выборкой.'
@@ -1310,6 +1705,7 @@
     }
     function loseTracking(now, message) {
       if (!S.trackLostAt) S.trackLostAt = now;
+      S.scanWindowOk = false;
       clearMetrics('нет достоверных точек');
       setQuality(NaN, fmt(S.inferenceRate, 1) + ' Hz');
       if (now - S.trackLostAt > 450) {
@@ -1319,14 +1715,18 @@
       $('baselineButton').disabled = true;
       $('markButton').disabled = true;
       setStatus('warn', 'ПОТЕРЯ / НЕДОСТАТОЧНЫЙ ТРЕКИНГ', message);
+      updatePositionReadiness();
       updateButtons();
     }
 
     function stableWindow() {
+      if (!S.sceneLocked || !S.scanWindowOk || S.trackLostAt || !S.latest) return false;
       const points = S.stable.slice(-12);
       if (points.length < 10) return false;
       if (points[points.length - 1].t - points[0].t < 800) return false;
       const metrics = key => points.map(point => point.metrics[key]);
+      const confidence = median(points.map(point => point.score));
+      if (!finite(confidence) || confidence < .52) return false;
       const kneeValues = metrics('knee'), hipValues = metrics('hip'), tibiaValues = metrics('tibia'), hipYValues = metrics('hipY');
       const torso = median(metrics('torso'));
       const knee = median(kneeValues), hip = median(hipValues), tibia = median(tibiaValues);
@@ -1334,8 +1734,8 @@
       return plausible && standardDeviation(kneeValues) <= 5 && standardDeviation(hipValues) <= 6 && standardDeviation(tibiaValues) <= 4 && standardDeviation(hipYValues) <= Math.max(4, torso * .025);
     }
     function lockBaseline() {
-      if (S.baseline || !S.cameraActive || !stableWindow()) {
-        toast('Исходную позицию нельзя зафиксировать: выборка ещё не прошла проверку устойчивости.');
+      if (!S.sceneLocked || S.baseline || !S.cameraActive || !S.scanWindowOk || S.trackLostAt || !stableWindow()) {
+        toast('Нельзя зафиксировать базу: сначала подтвердите кадрирование и дождитесь стабильной серии.');
         return;
       }
       const points = S.stable.slice(-12);
@@ -1362,10 +1762,11 @@
         method: 'median of recent stable analysis samples'
       };
       S.baselineSummary = { knee: metrics.knee, hip: metrics.hip, tibia: metrics.tibia, torso: metrics.torso };
-      drawSkeleton(liveCtx, canvas.width, canvas.height, S.latest, S.baseline);
+      drawSkeleton(liveCtx, video.videoWidth, video.videoHeight, S.latest, S.baseline);
       updateMetrics(S.latest.metrics);
       updateButtons();
       setStatus('good', 'ИСХОДНАЯ ПОЗИЦИЯ ЗАФИКСИРОВАНА', 'База рассчитана по медиане устойчивой серии кадров, а не по одному кадру.');
+      updatePositionReadiness();
       toast('Исходная позиция сохранена.');
     }
 
@@ -1381,7 +1782,7 @@
       return candidates.find(type => MediaRecorder.isTypeSupported(type)) || '';
     }
     function beginRecording() {
-      if (!S.baseline || !S.cameraActive) { toast('Сначала запустите камеру и зафиксируйте исходную позицию.'); return; }
+      if (!S.cameraActive) { toast('Сначала запустите камеру.'); return; }
       if (!window.MediaRecorder) { toast('Этот браузер не предоставляет MediaRecorder. Анализ доступен без записи.'); return; }
       if (!S.track || S.track.readyState !== 'live') { toast('Видеодорожка камеры сейчас недоступна.'); return; }
       $('consentCheck').checked = false;
@@ -1465,7 +1866,7 @@
         ? (S.recordBlob.size / 1024).toFixed(1) + ' KB'
         : (S.recordBlob.size / 1024 / 1024).toFixed(2) + ' MB';
       $('reviewState').textContent = 'Запись готова · ' + recordedSize;
-      $('reviewMeta').textContent = S.sessionId + ' · ' + formatTime(recordedSeconds) + ' · ' + S.recordSamples.length + ' точек анализа · ' + S.backend;
+      $('reviewMeta').textContent = S.sessionId + ' · ' + formatTime(recordedSeconds) + ' · ' + S.recordSamples.length + ' точек анализа · ' + S.backend + (S.baseline ? ' · база сохранена' : ' · без базы: динамика без сравнения');
       $('reviewDuration').textContent = formatTime(recordedSeconds);
       $('timeline').value = '0';
       S.sessionEndedAt = performance.now();
@@ -1563,9 +1964,10 @@
           audio: false,
           video: {
             facingMode: { ideal: S.facingMode },
-            width: { ideal: 960, max: 1280 },
-            height: { ideal: 720, max: 960 },
-            frameRate: { ideal: 30, max: 60 }
+            width: { ideal: 720, max: 1080 },
+            height: { ideal: 1280, max: 1920 },
+            aspectRatio: { ideal: 9 / 16 },
+            frameRate: { ideal: 30, max: 30 }
           }
         };
         S.stream = await navigator.mediaDevices.getUserMedia(constraints);
@@ -1694,6 +2096,8 @@
         ['Колено · последний кадр', finite(last?.knee) ? fmt(last.knee) + '°' : '—'],
         ['Изменение колена', finite(last?.knee) && finite(baseline?.knee) ? (last.knee - baseline.knee >= 0 ? '+' : '') + fmt(last.knee - baseline.knee) + '°' : '—'],
         ['Таз · вертикальное смещение', finite(last?.hipY) && finite(baseline?.torso) && baseline.torso > 1 ? fmt((baseline.hipY - last.hipY) / baseline.torso * 100) + '%' : '—'],
+        ['Ось корпуса · последний кадр (2D)', finite(last?.trunkAxis) ? fmt(last.trunkAxis) + '°' : '—'],
+        ['Ось корпуса · изменение от базы', finite(last?.trunkAxis) && finite(baseline?.trunkAxis) ? (last.trunkAxis - baseline.trunkAxis >= 0 ? '+' : '') + fmt(last.trunkAxis - baseline.trunkAxis) + '°' : '—'],
         ['Сторона модели', S.selectedSide === 'left' ? 'Левая' : S.selectedSide === 'right' ? 'Правая' : '—'],
         ['Точек анализа', String(S.recordSamples.length)]
       ];
@@ -1744,6 +2148,16 @@
         modelPackage: '@tensorflow-models/pose-detection 2.1.3',
         tensorflowJs: '4.22.0',
         backend: S.backend,
+        sceneSetup: {
+          operatorConfirmedFraming: S.sceneLocked,
+          guideFootprintCm: [40, 60],
+          manuallyAlignedCornersNormalized: S.platformCorners.map(p => ({x: p.x / 1000, y: p.y / 1000})),
+          suggestedCameraHeightCm: [90, 100],
+          suggestedCameraDistanceCm: [230, 250],
+          suggestedViewAngleFromFrontalDeg: [75, 80],
+          viewAngleConvention: '0 deg = frontal; 90 deg = strict lateral profile',
+          calibrationNote: 'Four platform corners are manually aligned in the preview. This standardizes 2D framing for this phone/session; it does not measure camera intrinsics, metric camera pose or 3D geometry. Height ticks are visual guides, not a height measurement.'
+        },
         camera: {
           requestedFacingMode: S.facingMode,
           settingsAtCapture: S.cameraSettings,
@@ -1828,6 +2242,10 @@
       void loadDetector().catch(error => console.error('Manual model retry failed:', error));
     });
     $('switchCamera').addEventListener('click', () => void switchCamera());
+    $('sceneLockButton').addEventListener('click', toggleSceneLock);
+    $('sceneResetButton').addEventListener('click', resetPlatformStencil);
+    bindPlatformHandles();
+    updatePlatformStencil();
     $('baselineButton').addEventListener('click', lockBaseline);
     $('recordButton').addEventListener('click', () => S.recording ? stopRecording() : beginRecording());
     $('markButton').addEventListener('click', markMoment);
@@ -1871,7 +2289,7 @@
     });
     document.addEventListener('visibilitychange', onVisibilityChange);
     window.addEventListener('resize', resizeCanvas, { passive: true });
-    window.addEventListener('orientationchange', () => setTimeout(resizeCanvas, 150), { passive: true });
+    window.addEventListener('orientationchange', () => setTimeout(() => { resizeCanvas(); updatePositionReadiness(); }, 150), { passive: true });
     if ('ResizeObserver' in window) {
       const observer = new ResizeObserver(resizeCanvas);
       observer.observe($('stage'));
@@ -1901,6 +2319,7 @@
     updateButtons();
     setCameraDiagnostics();
     setVideoDiagnostics();
+    updatePositionReadiness();
     S.stallTimer = setInterval(onFrameStallCheck, 2000);
     // Try automatic startup; a browser permission prompt or policy may require a manual retry.
     window.addEventListener('load', () => { void startCamera(true); }, { once: true });

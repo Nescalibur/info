@@ -6,7 +6,8 @@
   <meta name="theme-color" content="#050608">
   <meta name="color-scheme" content="dark">
   <meta name="description" content="NESCALIBUR KINEMATIC — мобильный инструмент двумерного видеоанализа движений спортсмена.">
-  <title>NESCALIBUR // KINEMATIC</title>
+  <meta name="kinematic-build" content="KIN-R4-20261213">
+  <title>NESCALIBUR // KINEMATIC · KIN-R4</title>
   <style>
     :root {
       color-scheme: dark;
@@ -44,23 +45,24 @@
       background: #020406;
     }
     .scene { position: absolute; inset: 0; overflow: hidden; background: #020406; }
+    /* The hidden video is only a decoder/source. The visible image is cameraCanvas,
+       which is the exact normalized frame consumed by MoveNet and MediaRecorder. */
     #liveVideo {
-      position: absolute;
-      z-index: 0;
-      left: 50%; top: 50%; right: auto; bottom: auto;
-      display: block;
-      width: 100%; height: 100%;
-      object-fit: contain;
-      background: #020406;
-      transform-origin: center center;
+      position: absolute; z-index: 0; inset: 0;
+      display: block; width: 100%; height: 100%;
+      opacity: 0; pointer-events: none; object-fit: contain;
     }
-    /* The overlay uses stage coordinates, not raw sensor dimensions. */
+    #cameraCanvas {
+      position: absolute; z-index: 1; display: block;
+      left: 0; top: 0; width: 0; height: 0;
+      pointer-events: none; background: #020406; image-rendering: auto;
+    }
+    /* Overlay coordinates are mapped to the same contain-fitted cameraCanvas rectangle. */
     #poseCanvas {
-      position: absolute; z-index: 1; inset: 0;
+      position: absolute; z-index: 3; inset: 0;
       display: block; width: 100%; height: 100%;
       pointer-events: none; background: transparent !important;
     }
-    #poseCanvas.mirrored { transform: scaleX(-1); }
     .scene-shade {
       position: absolute;
       z-index: 2;
@@ -476,13 +478,15 @@
     .quality-strip { justify-content: flex-start; font-size: 7px; color: #aeb8c2; }
     .quality-track { width: 48px; }
     .framing-guide {
-      position: absolute; z-index: 3; inset: 0; pointer-events: none;
-      opacity: .60; transition: opacity .25s ease;
+      position: absolute; z-index: 4; inset: 0; pointer-events: none;
+      opacity: .24; transition: opacity .25s ease;
     }
-    .framing-guide.locked { opacity: .24; }
+    .framing-guide.locked { opacity: .14; }
     .framing-guide svg { display: block; width: 100%; height: 100%; overflow: hidden; }
-    .body-frame-rails { fill:none; stroke:rgba(225,218,199,.26); stroke-width:.8; vector-effect:non-scaling-stroke; }
-    .body-frame-corners { fill:none; stroke:rgba(224,195,139,.66); stroke-width:1.35; stroke-linecap:square; stroke-linejoin:miter; vector-effect:non-scaling-stroke; }
+    .body-frame-corners {
+      fill: none; stroke: rgba(224,195,139,.48); stroke-width: .85;
+      stroke-linecap: square; stroke-linejoin: miter; vector-effect: non-scaling-stroke;
+    }
     .scene-panel {
       position: absolute; z-index: 6; left: 10px; top: max(112px, calc(env(safe-area-inset-top) + 108px));
       width: min(205px, calc(100% - 160px)); padding: 11px 12px 10px;
@@ -557,16 +561,14 @@
   <main id="app">
     <section id="stage" aria-label="NESCALIBUR KINEMATIC — сцена видеонаблюдения">
       <div class="scene">
-        <video id="liveVideo" autoplay muted playsinline aria-label="Изображение с камеры"></video>
+        <video id="liveVideo" autoplay muted playsinline aria-label="Исходный поток камеры"></video>
+        <canvas id="cameraCanvas" width="1" height="1" aria-label="Нормализованное изображение с камеры"></canvas>
         <canvas id="poseCanvas" aria-hidden="true"></canvas>
         <div class="scene-shade"></div>
         <div id="framingGuide" class="framing-guide" aria-hidden="true">
-          <svg id="framingSvg" viewBox="0 0 562.5 1000" preserveAspectRatio="none" aria-hidden="true">
-            <g id="guideGeometry" transform="scale(.5625 1)">
-              <!-- Neutral framing guide: no height claims, no platform perspective, no drag handles. -->
-              <path class="body-frame-rails" d="M40 120V900 M740 120V900"/>
-              <path class="body-frame-corners" d="M40 190V95H135 M645 95H740V190 M40 830V925H135 M645 925H740V830"/>
-            </g>
+          <svg id="framingSvg" viewBox="0 0 360 720" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Four short corner marks only. No platform, full-height rails, ruler or scale claims. -->
+            <path id="bodyFrameCorners" class="body-frame-corners" d="M18 112V88H42 M258 88H282V112 M18 608V632H42 M258 632H282V608"/>
           </svg>
         </div>
       </div>
@@ -681,6 +683,7 @@
           <div class="diag-item"><div class="diag-key">Инференс / backend</div><div class="diag-value" id="diagInference">—</div></div>
           <div class="diag-item"><div class="diag-key">Камера / разрешение</div><div class="diag-value" id="diagCamera">—</div></div>
           <div class="diag-item"><div class="diag-key">Состояние вкладки</div><div class="diag-value" id="diagVisibility">активна</div></div>
+          <div class="diag-item"><div class="diag-key">Сборка интерфейса</div><div class="diag-value" id="diagBuild">KIN-R4-20261213</div></div>
         </div>
       </details>
       <p class="footer-note">KINEMATIC выдаёт двумерные оценки ключевых точек на изображении. Это не измерение истинных анатомических центров суставов и не медицинская система. Углы зависят от ракурса, перспективы, видимости суставов и качества модели. Для сравнимых сессий сохраняйте одинаковые положение камеры, расстояние и сторону спортсмена.</p>
@@ -709,7 +712,15 @@
     let liveCtx = canvas.getContext('2d', { alpha: true, desynchronized: true });
     // Normalized camera frame: portrait when the phone is held vertically. It is the
     // single source for MoveNet and MediaRecorder, so inference, overlay and exported video align.
-    const frameCanvas = document.createElement('canvas');
+    let frameCanvas = $('cameraCanvas');
+    if (!frameCanvas) {
+      // Defensive recovery: a missing preview canvas must not abort the entire app.
+      frameCanvas = document.createElement('canvas');
+      frameCanvas.id = 'cameraCanvas';
+      frameCanvas.setAttribute('aria-label', 'Нормализованное изображение с камеры');
+      const scene = document.querySelector('.scene');
+      if (scene) scene.insertBefore(frameCanvas, $('poseCanvas'));
+    }
     let frameCtx = frameCanvas.getContext('2d', { alpha: false, desynchronized: true });
     const inferenceCanvas = document.createElement('canvas');
     let inferenceCtx = inferenceCanvas.getContext('2d', { alpha: false, willReadFrequently: false });
@@ -728,9 +739,10 @@
       wasm: ['https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tf-backend-wasm.min.js', 'https://unpkg.com/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tf-backend-wasm.min.js', 'https://fastly.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tf-backend-wasm.min.js', 'https://gcore.jsdelivr.net/npm/@tensorflow/tfjs-backend-wasm@4.22.0/dist/tf-backend-wasm.min.js'],
       webgl: ['https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.22.0/dist/tf-backend-webgl.min.js', 'https://unpkg.com/@tensorflow/tfjs-backend-webgl@4.22.0/dist/tf-backend-webgl.min.js', 'https://fastly.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.22.0/dist/tf-backend-webgl.min.js', 'https://gcore.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgl@4.22.0/dist/tf-backend-webgl.min.js']
     };
+    const BUILD_ID = 'KIN-R4-20261213';
     const S = {
       stream: null, track: null, cameraActive: false, cameraStarting: false,
-      facingMode: 'environment', cameraSettings: null, cameraCapabilities: null, zoomControl: 'not exposed',
+      facingMode: 'environment', cameraSettings: null, cameraCapabilities: null, zoomControl: 'not exposed', orientationNegotiation: 'portrait request pending',
       displayRotation: 0, rotationAutoSelected: false, recordRotation: 0, videoPresentationKey: '', lastGuideAspect: 0,
       detector: null, backend: 'OFF', modelSource: '—', modelState: 'idle', modelPromise: null,
       failedBackends: new Set(), backendScriptsLoaded: new Set(), recoveryBusy: false, inferenceErrors: 0,
@@ -845,12 +857,6 @@
       $('scenePanelToggle').setAttribute('aria-expanded', String(S.sceneLocked && S.scenePanelExpanded));
       $('framingGuide').classList.toggle('locked', S.sceneLocked);
       $('framingGuide').classList.toggle('editable', !S.sceneLocked);
-      updatePlatformStencil();
-    }
-    function updatePlatformStencil() {
-      // Kept as a compatibility hook for existing UI state updates. The previous
-      // perspective platform object has intentionally been removed: framing is now
-      // a simple full-body guide and makes no measurement/calibration claim.
     }
 
     function updatePositionReadiness() {
@@ -929,7 +935,6 @@
       if (!rect || !stage.width || !stage.height) return false;
       let x = (point.x * rect.scale + rect.left) / stage.width;
       const y = (point.y * rect.scale + rect.top) / stage.height;
-      if (S.facingMode === 'user') x = 1 - x;
       return x >= zone.left && x <= zone.right && y >= zone.top && y <= zone.bottom;
     }
     function chainInsideScanWindow(chain) {
@@ -1063,40 +1068,50 @@
       frameCtx.setTransform(1, 0, 0, 1, 0, 0);
       frameCtx.clearRect(0, 0, frameCanvas.width, frameCanvas.height);
       const rotation = ((S.displayRotation % 360) + 360) % 360;
+      const mirror = S.facingMode === 'user';
+      const sourceW = video.videoWidth, sourceH = video.videoHeight;
+      // Explicit source-to-output matrices: 90° clockwise / counter-clockwise.
+      // Front-camera reflection is composed into the same matrix after rotation.
       if (rotation === 90) {
-        frameCtx.translate(frameCanvas.width, 0);
-        frameCtx.rotate(Math.PI / 2);
+        frameCtx.setTransform(
+          0, 1,
+          mirror ? 1 : -1, 0,
+          mirror ? 0 : sourceH, 0
+        );
       } else if (rotation === 270) {
-        frameCtx.translate(0, frameCanvas.height);
-        frameCtx.rotate(-Math.PI / 2);
+        frameCtx.setTransform(
+          0, -1,
+          mirror ? -1 : 1, 0,
+          mirror ? sourceH : 0, sourceW
+        );
+      } else if (rotation === 180) {
+        frameCtx.setTransform(-1, 0, 0, -1, sourceW, sourceH);
+      } else if (mirror) {
+        frameCtx.setTransform(-1, 0, 0, 1, sourceW, 0);
       }
-      frameCtx.drawImage(video, 0, 0, video.videoWidth, video.videoHeight);
+      frameCtx.drawImage(video, 0, 0, sourceW, sourceH);
       frameCtx.setTransform(1, 0, 0, 1, 0, 0);
+      updateVideoPresentation();
     }
     function updateVideoPresentation() {
+      const rect = getVideoDisplayRect();
+      if (!rect) return;
       const stage = $('stage').getBoundingClientRect();
-      if (!stage.width || !stage.height) return;
-      const rotation = ((S.displayRotation % 360) + 360) % 360;
-      const rotated = rotation === 90 || rotation === 270;
-      const presentationKey = [Math.round(stage.width), Math.round(stage.height), rotation, S.facingMode].join('|');
-      if (presentationKey === S.videoPresentationKey) return;
-      S.videoPresentationKey = presentationKey;
-      video.style.left = '50%';
-      video.style.top = '50%';
-      video.style.right = 'auto';
-      video.style.bottom = 'auto';
-      video.style.width = (rotated ? stage.height : stage.width) + 'px';
-      video.style.height = (rotated ? stage.width : stage.height) + 'px';
-      // For a front camera, mirror after rotation in display space.
-      const mirror = S.facingMode === 'user' ? ' scaleX(-1)' : '';
-      video.style.transform = 'translate(-50%, -50%)' + mirror + (rotated ? ' rotate(' + rotation + 'deg)' : '');
-      video.style.objectFit = 'contain';
-      canvas.classList.toggle('mirrored', S.facingMode === 'user');
-      $('rotateFrameButton').textContent = rotation === 90 ? 'КАДР · 90° ↻' : rotation === 270 ? 'КАДР · 90° ↺' : 'КАДР · 0°';
-      $('rotateFrameButton').title = 'Изменить ориентацию камеры. Текущий поворот: ' + rotation + '°';
+      const key = [Math.round(stage.width * 10), Math.round(stage.height * 10), frameCanvas.width, frameCanvas.height].join('|');
+      // Avoid writing CSS at camera frame rate: position only after source/orientation/viewport changes.
+      if (key !== S.videoPresentationKey) {
+        S.videoPresentationKey = key;
+        frameCanvas.style.left = rect.left + 'px';
+        frameCanvas.style.top = rect.top + 'px';
+        frameCanvas.style.width = rect.width + 'px';
+        frameCanvas.style.height = rect.height + 'px';
+      }
+      $('rotateFrameButton').textContent = S.displayRotation === 90 ? 'КАДР · 90° ↻' : S.displayRotation === 270 ? 'КАДР · 90° ↺' : 'КАДР · 0°';
+      $('rotateFrameButton').title = 'Изменить ориентацию исходного кадра. Сейчас ' + S.displayRotation + '°.';
     }
     function setCameraDiagnostics() {
       const track = S.track;
+      $('diagBuild').textContent = BUILD_ID + ' · cameraCanvas ' + (frameCanvas.isConnected ? 'DOM OK' : 'DOM RECOVERED');
       if (!track) {
         $('diagTrack').textContent = 'нет потока';
         $('diagCamera').textContent = '—';
@@ -1107,9 +1122,10 @@
       const dimensions = video.videoWidth ? video.videoWidth + '×' + video.videoHeight : 'ожидание кадров';
       const trackDimensions = settings.width && settings.height ? settings.width + '×' + settings.height : 'settings n/a';
       const zoomText = finite(settings.zoom) ? ' · zoom ' + fmt(settings.zoom, 2) + '×' : ' · zoom ' + S.zoomControl;
-      const resizeText = settings.resizeMode ? ' · ' + settings.resizeMode : '';
+      const resizeText = settings.resizeMode ? ' · resize ' + settings.resizeMode : ' · resize n/a';
+      const orientationText = S.orientationNegotiation || 'orientation n/a';
       $('diagTrack').textContent = track.readyState + ' · muted=' + !!track.muted + ' · enabled=' + !!track.enabled;
-      $('diagCamera').textContent = (settings.facingMode || S.facingMode) + ' · track ' + trackDimensions + ' · element ' + dimensions + (settings.frameRate ? ' · ' + Math.round(settings.frameRate) + ' fps' : '') + zoomText + resizeText + ' · frame ' + S.displayRotation + '°';
+      $('diagCamera').textContent = (settings.facingMode || S.facingMode) + ' · track ' + trackDimensions + ' · element ' + dimensions + (settings.frameRate ? ' · ' + Math.round(settings.frameRate) + ' fps' : '') + zoomText + resizeText + ' · ' + orientationText;
       setChip($('cameraChip'), 'CAM · ' + (track.readyState === 'live' ? 'LIVE' : track.readyState.toUpperCase()), track.readyState === 'live' ? 'good' : 'bad');
     }
     function setVideoDiagnostics() {
@@ -1118,24 +1134,29 @@
       const frame = getFrameDimensions();
       const sourceAspect = video.videoWidth && video.videoHeight ? video.videoWidth / video.videoHeight : 0;
       const normalizedAspect = frame.width && frame.height ? frame.width / frame.height : 0;
-      const cropX = 0, cropY = 0;
       const coverage = rect && stage.width && stage.height ? rect.width * rect.height / (stage.width * stage.height) * 100 : 0;
+      const barsX = rect && stage.width ? Math.round((stage.width - rect.width) / 2) : 0;
       const barsY = rect && stage.height ? Math.round((stage.height - rect.height) / 2) : 0;
-      $('diagVideo').textContent = 'readyState=' + video.readyState + ' · paused=' + video.paused + ' · t=' + fmt(video.currentTime, 2) + ' · source ' + video.videoWidth + '×' + video.videoHeight + ' (' + fmt(sourceAspect, 2) + ') · normalized ' + frame.width + '×' + frame.height + ' · stage ' + Math.round(stage.width) + '×' + Math.round(stage.height) + ' · viewport crop 0% · fit ' + fmt(coverage, 0) + '% · bars Y ' + barsY + 'px';
+      const orientation = S.displayRotation + '°';
+      $('diagVideo').textContent = 'readyState=' + video.readyState + ' · paused=' + video.paused + ' · t=' + fmt(video.currentTime, 2) + ' · source ' + video.videoWidth + '×' + video.videoHeight + ' (' + fmt(sourceAspect, 2) + ') · frame ' + frame.width + '×' + frame.height + ' (' + fmt(normalizedAspect, 2) + ', ' + orientation + ') · stage ' + Math.round(stage.width) + '×' + Math.round(stage.height) + ' · fit=contain · app crop=0% · bars X/Y ' + barsX + '/' + barsY + 'px · fill ' + fmt(coverage, 0) + '% · sensor crop: browser does not expose';
       $('diagFrames').textContent = String(S.frameCount) + ' · last frame ' + (S.lastFrameAt ? fmt((performance.now() - S.lastFrameAt) / 1000, 1) + 's ago' : '—');
       $('diagInference').textContent = S.modelState + ' · ' + S.backend + ' · ' + fmt(S.inferenceMs, 0) + ' ms · ' + fmt(S.inferenceRate, 1) + ' Hz';
       $('diagVisibility').textContent = document.hidden ? 'фон / browser throttle possible' : 'активна';
+      $('diagBuild').textContent = BUILD_ID + ' · cameraCanvas ' + (frameCanvas.isConnected ? 'DOM OK' : 'DOM RECOVERED');
     }
     function updateFramingGuideGeometry() {
       const stageRect = $('stage').getBoundingClientRect();
       if (!stageRect.width || !stageRect.height) return;
-      const aspect = stageRect.width / stageRect.height;
-      if (finite(aspect) && aspect > 0 && Math.abs(aspect - S.lastGuideAspect) > 0.0005) {
-        S.guideAspect = aspect;
-        S.lastGuideAspect = aspect;
-        $('framingSvg').setAttribute('viewBox', `0 0 ${1000 * aspect} 1000`);
-        $('guideGeometry').setAttribute('transform', `scale(${aspect} 1)`);
-      }
+      const w = stageRect.width, h = stageRect.height;
+      const left = w * .055, right = w * .735;
+      const top = h * .125, bottom = h * .885;
+      const lx = Math.min(22, w * .075), ly = Math.min(24, h * .035);
+      $('framingSvg').setAttribute('viewBox', `0 0 ${w} ${h}`);
+      $('bodyFrameCorners').setAttribute('d',
+        `M${left} ${top + ly}V${top}H${left + lx} ` +
+        `M${right - lx} ${top}H${right}V${top + ly} ` +
+        `M${left} ${bottom - ly}V${bottom}H${left + lx} ` +
+        `M${right - lx} ${bottom}H${right}V${bottom - ly}`);
     }
     function resizeCanvas() {
       if (!video.videoWidth || !video.videoHeight) return;
@@ -1221,7 +1242,8 @@
       if (S.detector && S.modelState === 'ready' && !document.hidden && !S.inFlight && now - S.lastInferenceAt >= S.targetInterval) {
         S.inFlight = true;
         S.lastInferenceAt = now;
-        void runInference(now).finally(() => { S.inFlight = false; });
+        const sourceFrameTime = metadata && finite(metadata.expectedDisplayTime) ? metadata.expectedDisplayTime : now;
+        void runInference(sourceFrameTime).finally(() => { S.inFlight = false; });
       }
       if (now - S.lastRateAt >= 2000) {
         S.inferenceRate = S.rateSamples / Math.max(.001, (now - S.lastRateAt) / 1000);
@@ -1697,6 +1719,9 @@
 
     async function runInference(frameNow) {
       if (!S.cameraActive || !S.detector || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
+      // frameNow is the presentation timestamp of the camera frame copied below.
+      // Keep that timestamp through inference; completion time can lag by hundreds of ms.
+      const sourceFrameTime = finite(frameNow) ? frameNow : performance.now();
       const started = performance.now();
       try {
         // Freeze the current normalized frame for this inference. The live frame canvas
@@ -1718,21 +1743,21 @@
         S.rawPoseAt = keypoints.length ? ended : 0;
         if (keypoints.length) drawLiveOverlay(keypoints);
         else clearLiveSkeleton();
-        const recordedFrame = recordPoseFrame(ended, keypoints);
+        const recordedFrame = recordPoseFrame(sourceFrameTime, keypoints);
         if (!poses?.length) { loseTracking(ended, 'Человек не распознан. Проверьте, что спортсмен полностью попадает в кадр и ничто не закрывает тело.'); return; }
         const selected = selectUsableChain(keypoints);
         if (!selected) { loseTracking(ended, 'Для углов пока не видны все четыре точки: плечо, таз, колено и голеностоп. Скелет показывает доступные точки.'); return; }
         const chain = smoothChain(selected.chain);
         const quality = averageQuality(chain);
         S.scanWindowOk = chainInsideScanWindow(chain);
-        if (quality < .38) { loseTracking(frameNow, 'Качество ключевых точек ниже рабочего порога.'); return; }
+        if (quality < .38) { loseTracking(ended, 'Качество ключевых точек ниже рабочего порога.'); return; }
         const metrics = calculateMetrics(chain);
         if (![metrics.knee, metrics.hip, metrics.tibia, metrics.torso, metrics.trunkAxis].every(finite) || metrics.torso < 8) {
-          loseTracking(frameNow, 'Геометрия недостаточна для расчёта показателей.');
+          loseTracking(ended, 'Геометрия недостаточна для расчёта показателей.');
           return;
         }
         S.trackLostAt = 0;
-        const elapsed = S.sessionStartedAt ? ended - S.sessionStartedAt : 0;
+        const elapsed = S.sessionStartedAt ? sourceFrameTime - S.sessionStartedAt : 0;
         const snapshot = createSnapshot(chain, metrics, quality, elapsed);
         snapshot.receivedAt = ended;
         S.latest = snapshot;
@@ -1768,10 +1793,10 @@
         }
         updateButtons();
       } catch (error) {
-        recordPoseFrame(performance.now(), []);
+        recordPoseFrame(sourceFrameTime, []);
         S.inferenceErrors++;
         console.warn('Pose inference failed; media stream preserved:', error);
-        loseTracking(frameNow, 'Ошибка инференса. Камера и предпросмотр не перезапускаются.');
+        loseTracking(performance.now(), 'Ошибка инференса. Камера и предпросмотр не перезапускаются.');
         if (S.inferenceErrors >= 3 && /webgl|context|wasm|memory|backend/i.test(String(error?.message || error))) {
           void recoverDetector(error?.message || 'Ошибка backend');
         }
@@ -2030,6 +2055,10 @@
       S.track = null;
       video.pause();
       video.srcObject = null;
+      if (frameCtx && frameCanvas.width && frameCanvas.height) {
+        frameCtx.setTransform(1, 0, 0, 1, 0, 0);
+        frameCtx.clearRect(0, 0, frameCanvas.width, frameCanvas.height);
+      }
       clearLiveSkeleton();
       setCameraDiagnostics();
       updateButtons();
@@ -2048,8 +2077,16 @@
           const target = 1;
           const before = track.getSettings ? track.getSettings().zoom : null;
           if (!finite(before) || Math.abs(before - target) > 0.01) {
-            if (typeof track.applyConstraints !== 'function') throw new Error('applyConstraints unavailable');
-            await track.applyConstraints({ advanced: [{ zoom: 1 }] });
+            // applyConstraints establishes the new active constraint set. Preserve the
+            // portrait resolution, aspect ratio, frame rate and resize mode previously
+            // negotiated; applying only { zoom: 1 } could discard those requests.
+            const previous = typeof track.getConstraints === 'function' ? track.getConstraints() : null;
+            if (typeof track.applyConstraints !== 'function' || !previous) {
+              S.zoomControl = '1x supported, not applied (cannot preserve active constraints)';
+              return;
+            }
+            const next = { ...previous, advanced: [ ...(Array.isArray(previous.advanced) ? previous.advanced : []), { zoom: 1 } ] };
+            await track.applyConstraints(next);
           }
           const after = track.getSettings ? track.getSettings().zoom : null;
           S.zoomControl = finite(after) ? (Math.abs(after - 1) < 0.02 ? '1x confirmed' : 'requested 1x; actual ' + fmt(after, 2) + 'x') : '1x requested; value n/a';
@@ -2062,6 +2099,38 @@
         console.debug('Camera zoom reset was not supported; keep native camera setting:', error);
       }
     }
+    async function preferPortraitTrack(track) {
+      const read = () => track?.getSettings ? track.getSettings() : {};
+      let settings = read();
+      if (settings.width && settings.height && settings.height > settings.width) {
+        S.orientationNegotiation = 'portrait selected by getUserMedia';
+        return;
+      }
+      S.orientationNegotiation = 'portrait requested; checking actual track';
+      if (typeof track?.applyConstraints === 'function' && typeof track?.getConstraints === 'function') {
+        try {
+          const previous = track.getConstraints() || {};
+          await track.applyConstraints({
+            ...previous,
+            width: { ideal: 720 },
+            height: { ideal: 1280 },
+            aspectRatio: { ideal: 9 / 16 },
+            resizeMode: { ideal: 'none' }
+          });
+        } catch (error) {
+          S.orientationNegotiation = 'portrait reconfigure unavailable (' + (error?.name || 'constraint') + '); source rotation fallback';
+        }
+      } else {
+        S.orientationNegotiation = 'cannot safely reconfigure constraints; source rotation fallback';
+      }
+      settings = read();
+      if (settings.width && settings.height && settings.height > settings.width) {
+        S.orientationNegotiation = 'portrait track confirmed';
+      } else {
+        S.orientationNegotiation = 'landscape track ' + (settings.width || '?') + '×' + (settings.height || '?') + '; rotate pixels for portrait display';
+      }
+    }
+
     function selectInitialFrameRotation() {
       const stage = $('stage').getBoundingClientRect();
       const stagePortrait = stage.height >= stage.width;
@@ -2101,8 +2170,10 @@
           audio: false,
           video: {
             facingMode: { ideal: S.facingMode },
-            width: { ideal: 1280 },
-            height: { ideal: 720 },
+            // Portrait-first: do not ask the phone for a landscape 1280×720 stream.
+            width: { ideal: 720, max: 1280 },
+            height: { ideal: 1280, max: 1920 },
+            aspectRatio: { ideal: 9 / 16 },
             frameRate: { ideal: 30, max: 30 },
             // Prefer the camera/OS native frame; the app rotates it in one shared
             // coordinate space instead of asking the browser to crop-and-scale.
@@ -2112,6 +2183,7 @@
         S.stream = await navigator.mediaDevices.getUserMedia(constraints);
         S.track = S.stream.getVideoTracks()[0] || null;
         if (!S.track) throw new Error('Камера не вернула видеодорожку.');
+        await preferPortraitTrack(S.track);
         await normalizeCameraZoom(S.track);
         const rawSettings = S.track.getSettings ? S.track.getSettings() : {};
         S.cameraSettings = {
@@ -2302,7 +2374,7 @@
         backend: S.backend,
         sceneSetup: {
           operatorConfirmedFraming: S.sceneLocked,
-          framingGuide: 'neutral full-body frame; no height or platform scale is implied',
+          framingGuide: 'four short corner marks only; no height, platform or camera scale is implied',
           calibrationNote: 'The frame is a visual composition guide only. It does not measure athlete height, camera distance, camera intrinsics, metric camera pose or 3D geometry.'
         },
         camera: {
@@ -2406,7 +2478,6 @@
       updatePositionReadiness();
     });
     $('sceneResetButton').addEventListener('click', () => { S.sceneLocked = false; S.scenePanelExpanded = true; updatePositionReadiness(); updateButtons(); });
-    updatePlatformStencil();
     $('baselineButton').addEventListener('click', lockBaseline);
     $('recordButton').addEventListener('click', () => S.recording ? stopRecording() : beginRecording());
     $('markButton').addEventListener('click', markMoment);

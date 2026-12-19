@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0a0b0e">
-<title>NESCALIBUR // ТУРНИР v9</title>
+<title>NESCALIBUR // ТУРНИР v14</title>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <style>
 :root{
@@ -18,27 +18,100 @@ body{padding-bottom:env(safe-area-inset-bottom)}button,input,select,textarea{fon
 .topbar{min-height:64px;display:flex;align-items:center;gap:12px;padding:10px max(14px,env(safe-area-inset-left)) 10px max(14px,env(safe-area-inset-right));max-width:1400px;margin:auto}
 .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.08em;font-size:15px;white-space:nowrap}.brandMark{width:30px;height:30px;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;color:var(--cyan);font-weight:900}
 .nav{display:flex;gap:6px;margin-left:auto}.nav button{background:transparent;color:var(--muted);border:1px solid transparent;border-radius:11px;padding:10px 12px;min-height:44px}.nav button.active{background:#171a20;color:#fff;border-color:var(--line)}
-.conn{display:flex;align-items:center;gap:8px;font:700 11px/1 JetBrains Mono,monospace;color:var(--muted);padding:10px 12px;border:1px solid var(--line);border-radius:12px;white-space:nowrap}.dot{width:8px;height:8px;border-radius:50%;background:#616875}.conn.online .dot{background:var(--green)}.conn.check .dot{background:var(--amber)}.conn.offline .dot{background:var(--danger)}
+.conn{display:flex;align-items:center;gap:8px;font:700 11px/1 JetBrains Mono,monospace;color:var(--muted);background:transparent;appearance:none;-webkit-appearance:none;padding:10px 12px;border:1px solid var(--line);border-radius:12px;white-space:nowrap}.dot{width:8px;height:8px;border-radius:50%;background:#616875}.conn.online .dot{background:var(--green)}.conn.check .dot{background:var(--amber)}.conn.offline .dot{background:var(--danger)}
 .shell{width:min(1400px,100%);margin:auto;padding:18px 14px 110px}.grid{display:grid;gap:14px}.cols2{grid-template-columns:1.5fr 1fr}.cols3{grid-template-columns:repeat(3,1fr)}
 .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.pad{padding:18px}.eyebrow{font:700 11px JetBrains Mono,monospace;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}.title{font-size:clamp(28px,5vw,48px);line-height:.98;margin:7px 0 6px;font-weight:950;letter-spacing:-.045em}.subtitle{color:var(--muted);font-size:14px;line-height:1.5}.mono{font-family:JetBrains Mono,ui-monospace,monospace}.display{font-family:Orbitron,Inter,system-ui,sans-serif;letter-spacing:-.03em;font-weight:900}.mode-power{--accent:var(--red)}.mode-speed{--accent:var(--cyan)}.mode-void{--accent:var(--violet)}.mode-asym{--accent:var(--amber)}
 .hero{display:grid;gap:14px}.context{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.contextLeft{min-width:0}.eventName{font-size:22px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.contextMeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}.tag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#0d0f13;color:#cbd1dc;border-radius:999px;padding:7px 10px;font:700 11px JetBrains Mono,monospace}.tag.live{border-color:rgba(54,211,153,.34);color:#9ff0cc}.tag.final{border-color:rgba(255,69,58,.35);color:#ffaaa4}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.dateControl{display:grid;gap:4px;min-width:130px}.dateControl span{font:800 9px JetBrains Mono,monospace;color:var(--muted);padding-left:2px}.dateControl input{background:#0b0d11;color:#fff;border:1px solid var(--line);border-radius:12px;min-height:46px;padding:0 10px}
 .btn{border:1px solid var(--line);background:#14171c;color:#f7f8fa;border-radius:12px;padding:0 14px;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-weight:850;letter-spacing:.01em}.btn:hover{border-color:#49505e}.btn.primary{background:#f2f4f7;color:#0b0c0e;border-color:#f2f4f7}.btn.danger{background:#241012;border-color:#4a2426;color:#ffaba5}.btn.ghost{background:transparent}.btn:disabled{opacity:.48;cursor:default}.btn.loading{position:relative;pointer-events:none}.btn.loading:after{content:"";width:13px;height:13px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .modeRail{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.modeBtn{border:1px solid var(--line);background:#101216;border-radius:13px;min-height:56px;text-align:left;padding:10px;color:#a8afbc;font-weight:850}.modeBtn b{display:block;color:#fff;font-size:12px}.modeBtn span{display:block;margin-top:5px;font:700 10px JetBrains Mono,monospace;color:var(--accent)}.modeBtn.active{border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent);color:#fff}
 .statGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.stat{padding:14px;border-radius:14px;background:#0d0f13;border:1px solid var(--line)}.stat .n{font-size:26px;font-weight:950}.stat .l{margin-top:5px;color:var(--muted);font:700 10px JetBrains Mono,monospace;text-transform:uppercase}
-.leader{overflow:hidden}.leaderHead{display:grid;grid-template-columns:52px minmax(0,1fr) 110px 100px;gap:10px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line);font:700 10px JetBrains Mono,monospace;color:var(--muted);text-transform:uppercase}.leaderRow{display:grid;grid-template-columns:52px minmax(0,1fr) 110px 100px;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid rgba(39,43,52,.68);transition:transform .35s ease,background .35s ease}.leaderRow:last-child{border-bottom:0}.place{font-size:21px;font-weight:950;color:#8f98a7}.place.top{color:#fff}.athName{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.athSub{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px;color:var(--muted);font:600 10px JetBrains Mono,monospace}.score{font-size:22px;font-weight:950;text-align:right}.mainMetric{text-align:right}.mainMetric b{font-size:18px}.mainMetric small{display:block;color:var(--muted);font:600 10px JetBrains Mono,monospace;margin-top:4px}.newLead{animation:lead .8s ease}@keyframes lead{0%,100%{background:transparent}30%{background:rgba(255,255,255,.08)}}
+.leader{overflow:hidden}.leaderHead{display:grid;grid-template-columns:52px minmax(0,1fr) 110px 100px;gap:10px;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line);font:700 10px JetBrains Mono,monospace;color:var(--muted);text-transform:uppercase}.leaderRow{display:grid;grid-template-columns:52px minmax(0,1fr) 110px 100px;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid rgba(39,43,52,.68);transition:transform .35s ease,background .35s ease}.leaderRow:last-child{border-bottom:0}.place{font-size:21px;font-weight:950;color:#8f98a7}.place.top{color:#fff}.athName{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.athSub{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px;color:var(--muted);font:600 10px JetBrains Mono,monospace}.score{font-size:22px;font-weight:950;text-align:right}.mainMetric{text-align:right}.mainMetric b{font-size:18px}.mainMetric small{display:block;color:var(--muted);font:600 10px JetBrains Mono,monospace;margin-top:4px}
 .empty{padding:34px 20px;text-align:center}.empty h3{margin:0 0 7px;font-size:20px}.empty p{margin:0;color:var(--muted);line-height:1.55}
 .sectionHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}.sectionHead h2{font-size:17px;margin:0}.filters{display:flex;gap:7px;overflow:auto;padding-bottom:2px}.chip{border:1px solid var(--line);background:#101216;color:#aeb5c0;border-radius:999px;min-height:40px;padding:0 13px;white-space:nowrap;font-weight:800}.chip.active{background:#f3f4f6;color:#0c0d0f;border-color:#f3f4f6}.chip[data-status="UNASSIGNED"].active{background:#fff;color:#111}.chip[data-status="ASSIGNED"].active{background:#c8f8e5;color:#062015;border-color:#55d6a1}.chip[data-status="INVALID"].active{background:#ffd4d0;color:#3a0805;border-color:#ff938b}
 .resultList{display:grid;gap:8px}.resultCard{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:#101216}.resultCard.selected{border-color:#d9dde5;background:#151920}.resultCard .check{width:26px;height:26px;accent-color:#fff}.rmain{min-width:0}.rline{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.modePill{font:800 9px JetBrains Mono,monospace;border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:4px 7px}.rname{font-weight:900}.rsub{margin-top:4px;color:var(--muted);font:600 10px JetBrains Mono,monospace}.rmetric{text-align:right}.rmetric b{font-size:20px}.rmetric small{display:block;color:var(--muted);font:600 10px JetBrains Mono,monospace}.unassigned{color:#ffd08a;font:800 10px JetBrains Mono,monospace}
 .twoPane{display:grid;grid-template-columns:1fr 330px;gap:14px}.sideStack{display:grid;gap:14px}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar > *{flex:0 0 auto}.field{display:grid;gap:7px}.field label{font:800 10px JetBrains Mono,monospace;color:var(--muted);text-transform:uppercase}.field input,.field select,.field textarea{width:100%;background:#0b0d11;color:#fff;border:1px solid var(--line);border-radius:12px;min-height:48px;padding:0 13px;outline:none}.field textarea{padding-top:11px;min-height:95px}.field input:focus,.field select:focus,.field textarea:focus{border-color:#687181}.formGrid{display:grid;gap:10px}.formGrid.two{grid-template-columns:1fr 1fr}.note{padding:12px;border:1px dashed #353a45;border-radius:13px;color:#aeb5c0;line-height:1.5;font-size:12px}
 .stickyBar{position:fixed;z-index:25;bottom:0;left:0;right:0;background:rgba(8,9,12,.95);backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:8px max(10px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.stickyBar .btn{min-height:48px}.countBadge{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:999px;background:#fff;color:#0a0b0c;font:900 11px JetBrains Mono,monospace}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:80;display:grid;place-items:end center;padding:0}.sheet{width:min(720px,100%);max-height:min(92vh,900px);overflow:auto;background:#111318;border:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -30px 100px rgba(0,0,0,.55)}.sheetHead{position:sticky;top:0;background:rgba(17,19,24,.96);backdrop-filter:blur(12px);z-index:2;display:flex;justify-content:space-between;gap:10px;padding:15px 16px;border-bottom:1px solid var(--line)}.sheetTitle{font-size:18px;font-weight:950}.sheetBody{padding:16px;display:grid;gap:12px}.close{border:0;background:transparent;color:#adb5c1;font-size:28px;line-height:1;padding:4px 7px;cursor:pointer}.modalActions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.eyeWrap{position:relative}.eyeWrap input{padding-right:52px}.eye{position:absolute;right:7px;top:6px;width:40px;height:36px;border:0;background:transparent;color:#aeb5c0;font-size:18px}
-.athList{display:grid;gap:7px;max-height:48vh;overflow:auto}.athItem{width:100%;border:1px solid var(--line);background:#0d0f13;color:#fff;border-radius:13px;padding:11px;text-align:left;cursor:pointer}.athItem:hover{border-color:#596171}.overlay.busy .close{opacity:.35}.overlay.busy .close{pointer-events:none}.athItem:disabled{opacity:.55;cursor:default}.athTop{display:flex;justify-content:space-between;gap:8px}.athName2{font-weight:900}.athMeta{margin-top:5px;color:var(--muted);font:600 10px JetBrains Mono,monospace}.athActions{margin-top:8px;display:flex;gap:6px}.athActions .btn{min-height:38px;padding:0 10px;font-size:11px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:80;display:grid;place-items:end center;padding:0}.sheet{width:min(720px,100%);max-height:min(92vh,900px);overflow:auto;background:#111318;border:1px solid var(--line);border-radius:22px 22px 0 0;box-shadow:0 -30px 100px rgba(0,0,0,.55)}.sheetHead{position:sticky;top:0;background:rgba(17,19,24,.96);backdrop-filter:blur(12px);z-index:2;display:flex;justify-content:space-between;gap:10px;padding:15px 16px;border-bottom:1px solid var(--line)}.sheetTitle{font-size:18px;font-weight:950}.sheetBody{padding:16px;display:grid;gap:12px}.close{border:0;background:transparent;color:#adb5c1;font-size:28px;line-height:1;padding:4px 7px;cursor:pointer}.modalActions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.weightOverride{border:1px solid var(--line);border-radius:13px;padding:0 12px;background:#0c0e12}.weightOverride summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-weight:800;font-size:12px;color:#bdc5d2}.weightOverride[open]{padding-bottom:12px}.eyeWrap{position:relative}.eyeWrap input{padding-right:52px}.eye{position:absolute;right:7px;top:6px;width:40px;height:36px;border:0;background:transparent;color:#aeb5c0;font-size:18px}
+.athList{display:grid;gap:7px;max-height:48vh;overflow:auto}.athItem{width:100%;border:1px solid var(--line);background:#0d0f13;color:#fff;border-radius:13px;padding:11px;text-align:left;cursor:pointer}.athItem:hover{border-color:#596171}.athTop{display:flex;justify-content:space-between;gap:8px}.athName2{font-weight:900}.athMeta{margin-top:5px;color:var(--muted);font:600 10px JetBrains Mono,monospace}.athActions{margin-top:8px;display:flex;gap:6px}.athActions .btn{min-height:38px;padding:0 10px;font-size:11px}
 .passport{display:grid;gap:13px}.profileHero{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.profileName{font-size:27px;font-weight:950}.profileGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.profileMode{padding:12px;border:1px solid var(--line);border-radius:14px;background:#0d0f13}.profileMode .pmHead{font:900 10px JetBrains Mono,monospace;color:var(--accent)}.profileMode .pmVal{font-size:22px;font-weight:950;margin-top:7px}.profileMode .pmBase{font:700 10px JetBrains Mono,monospace;color:var(--muted);margin-top:4px}.profileSeries{display:grid;gap:7px}.seriesRow{display:grid;grid-template-columns:86px 1fr 1fr;gap:8px;padding:9px 0;border-bottom:1px solid rgba(39,43,52,.65);font:600 10px JetBrains Mono,monospace}.decision{border-left:4px solid #fff;background:#0d0f13;border-radius:0 14px 14px 0;padding:14px}.decision.good{border-color:var(--green)}.decision.warn{border-color:var(--amber)}.qr{background:#fff;min-height:280px;border-radius:14px;display:grid;place-items:center;padding:12px}.qr svg{max-width:100%;height:auto}.shareUrl{font-size:12px;font-family:JetBrains Mono,monospace}
 #replayCanvas{width:100%;height:260px;background:#0a0c10;border:1px solid var(--line);border-radius:15px}.mobileOnly{display:none}.desktopOnly{display:block}.screenMode .top,.screenMode .stickyBar{display:none}.screenMode .shell{max-width:1500px;padding-bottom:24px}.screenMode .eventName{font-size:30px}.screenMode .leaderRow,.screenMode .leaderHead{grid-template-columns:80px minmax(0,1fr) 160px 140px}.screenMode .leaderRow{padding:19px 22px}.screenExit{position:fixed;right:14px;top:14px;z-index:100}.screenMode .screenExit{display:block}
 @media (max-width:900px){.cols2,.twoPane{grid-template-columns:1fr}.cols3{grid-template-columns:1fr}.profileGrid{grid-template-columns:repeat(2,1fr)}.sideStack{order:-1}}
 @media (max-width:680px){.topbar{padding:8px 10px}.nav button{font-size:11px;padding:9px}.conn{margin-left:auto}.brandText{display:none}.shell{padding:12px 10px 105px}.card{border-radius:16px}.pad{padding:14px}.context{display:grid}.actions{justify-content:flex-start}.modeRail{grid-template-columns:1fr 1fr}.statGrid{grid-template-columns:1fr 1fr}.leaderHead{display:none}.leaderRow{grid-template-columns:38px 1fr;gap:7px;padding:13px}.score,.mainMetric{text-align:left}.score{grid-column:2;font-size:20px}.mainMetric{grid-column:2}.mainMetric b{font-size:14px}.resultCard{grid-template-columns:26px 1fr}.resultCard .rmetric{grid-column:2;text-align:left}.formGrid.two{grid-template-columns:1fr}.mobileOnly{display:block}.desktopOnly{display:none}.toolbar .btn{flex:1 1 140px}.profileHero{display:grid}.profileGrid{grid-template-columns:1fr 1fr}.eventName{white-space:normal}.actions .btn{flex:1 1 130px}.title{font-size:33px}.stickyBar{grid-template-columns:1.1fr .95fr .95fr}.sheet{max-height:94vh}}
 @media (max-width:420px){.profileGrid{grid-template-columns:1fr}.stat .n{font-size:22px}.btn{padding:0 11px}.conn{padding:9px}.topbar{gap:7px}}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+/* v14: consent-aware LIVE projection, revision-safe refresh and keyed ranking transitions */
+.btn.primary{background:linear-gradient(135deg,#ff3b30,#c71f2b);border-color:#ff6258;color:#fff;box-shadow:0 8px 26px rgba(255,59,48,.18)}
+.btn.primary:hover{filter:brightness(1.08);box-shadow:0 10px 32px rgba(255,59,48,.26)}
+.nav button.active{background:linear-gradient(135deg,rgba(255,59,48,.15),rgba(191,90,242,.10));border-color:rgba(255,59,48,.55);color:#fff}
+.chip.active{background:linear-gradient(135deg,#262b34,#171a21);border-color:#00f3ff;color:#fff;box-shadow:inset 0 -2px 0 #00f3ff}
+.leader{background:radial-gradient(700px 230px at 100% 0,rgba(0,243,255,.055),transparent 65%),linear-gradient(180deg,#11151c,#0b0d12)}
+.leaderHead{background:#0c0f14;color:#778498}
+.leaderRow:nth-child(2){background:linear-gradient(90deg,rgba(255,214,10,.13),transparent 72%)}
+.leaderRow:nth-child(3){background:linear-gradient(90deg,rgba(203,209,218,.09),transparent 72%)}
+.leaderRow:nth-child(4){background:linear-gradient(90deg,rgba(185,123,74,.10),transparent 72%)}
+.leaderRow:nth-child(2) .place{color:#ffd60a}.leaderRow:nth-child(3) .place{color:#cbd1da}.leaderRow:nth-child(4) .place{color:#c78b5b}
+.leaderRow .athName{letter-spacing:-.02em}.leaderRow .score{font-family:Orbitron,Inter,sans-serif;color:#f5f7fb}
+.mode-power .modePill{color:var(--red)}.mode-speed .modePill{color:var(--cyan)}.mode-void .modePill{color:var(--violet)}.mode-asym .modePill{color:var(--amber)}
+.operationProgress{position:fixed;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:95;margin:auto;max-width:650px;display:flex;gap:12px;align-items:center;padding:14px 15px;background:rgba(17,19,24,.97);border:1px solid #454b59;border-radius:16px;box-shadow:0 20px 70px rgba(0,0,0,.65);backdrop-filter:blur(16px)}
+.opSpinner{width:26px;height:26px;flex:0 0 26px;border:3px solid #343a45;border-top-color:#00f3ff;border-right-color:#ff3b30;border-radius:50%;animation:spin .8s linear infinite}
+.opCopy{min-width:0;flex:1}.opCopy b{display:block;font:800 11px JetBrains Mono,monospace;color:#fff}.opCopy span{display:block;font-size:12px;color:#aeb5c0;margin-top:4px}.opTrack{height:3px;background:#292e37;border-radius:4px;overflow:hidden;margin-top:9px}.opTrack i{display:block;width:40%;height:100%;background:linear-gradient(90deg,#ff3b30,#00f3ff);border-radius:4px;animation:opslide 1.2s ease-in-out infinite alternate}@keyframes opslide{from{transform:translateX(-65%)}to{transform:translateX(210%)}}
+.opInfo{width:30px;height:30px;border-radius:50%;border:1px solid #424958;background:#191d25;color:#b9c0cc}
+#conn{cursor:pointer;font:inherit}
+@media(max-width:720px){.shell{padding:10px 10px 122px}.topbar{gap:7px;flex-wrap:wrap}.brand{font-size:12px}.nav{order:3;width:100%;margin:0;justify-content:stretch}.nav button{flex:1;padding:8px 4px;font-size:11px}.conn{margin-left:auto;padding:9px}.context{display:grid}.context .actions{justify-content:flex-start}.statGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.leaderHead,.leaderRow{grid-template-columns:38px minmax(0,1fr) 80px 67px;gap:6px;padding:11px 9px}.leaderHead{font-size:8px}.place{font-size:17px}.athName{font-size:12px}.athSub{font-size:9px}.mainMetric b{font-size:14px}.score{font-size:17px}.modeRail{grid-template-columns:repeat(2,1fr)}.formGrid.two{grid-template-columns:1fr}.operationProgress{bottom:calc(72px + env(safe-area-inset-bottom));padding:12px}}
+
+
+/* ========================= MOBILE OPERATOR ========================= */
+:root{--tap:52px}
+button,input,select,textarea{touch-action:manipulation}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media (max-width:720px) and (orientation:portrait){
+  .shell{width:100%;padding:10px 10px calc(152px + env(safe-area-inset-bottom));gap:10px}
+  .top{position:sticky;top:0;z-index:40;background:rgba(5,6,8,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .topbar{padding:7px 10px;gap:7px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .brand{min-width:0;font-size:12px}.brandMark{flex:0 0 30px}.brandText{display:inline;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+  .conn{min-height:40px;padding:8px 9px;font-size:10px;white-space:nowrap}.nav{grid-column:1/-1;order:unset;width:100%;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .nav button{min-width:0;min-height:44px;padding:8px 4px;font-size:11px;letter-spacing:0}
+  .card{border-radius:15px;min-width:0}.pad{padding:12px}.context{display:grid;gap:12px}.context .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%}
+  .context .actions .btn{min-width:0;width:100%;min-height:var(--tap);padding:0 8px;font-size:11px;white-space:normal}
+  .dateControl{min-width:0}.dateControl input,.field input,.field select,.field textarea{min-height:var(--tap);font-size:16px}
+  .title{font-size:30px}.eventName{font-size:19px;white-space:normal;overflow-wrap:anywhere}.subtitle{font-size:13px}
+  .actions{display:flex;flex-wrap:wrap;gap:7px}.actions>.btn{flex:1 1 calc(50% - 7px);min-height:var(--tap)}
+  .statGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.stat{padding:11px;min-width:0}.stat .n{font-size:24px}.stat .l{font-size:9px;line-height:1.3}
+  .sectionHead{align-items:flex-start;flex-wrap:wrap;gap:8px}.sectionHead .toolbar{width:100%}.sectionHead .toolbar .btn{width:100%}
+  .filters{max-width:100%;scrollbar-width:thin}.chip{min-height:44px;padding:0 12px;font-size:11px}
+  .resultList{gap:8px}.resultCard{grid-template-columns:34px minmax(0,1fr);gap:8px;padding:10px;align-items:start}
+  .resultCard .check{width:28px;height:28px;margin-top:5px;justify-self:center}
+  .resultCard .rmain{min-width:0;overflow-wrap:anywhere}.resultCard .rline{gap:5px}.resultCard .rname,.athName{white-space:normal;overflow-wrap:anywhere}
+  .resultCard .rmetric{grid-column:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,auto);gap:3px 8px;align-items:center;text-align:left;min-width:0}
+  .resultCard .rmetric b{font-size:22px}.resultCard .rmetric small{font-size:10px}.resultCard .rmetric button{grid-column:2;grid-row:1/3;width:100%;min-width:0;min-height:46px;margin:0!important;padding:0 7px;font-size:10px;white-space:normal}
+  .leaderHead{display:none}.leaderRow{grid-template-columns:34px minmax(0,1fr) 76px;grid-template-rows:auto auto;gap:4px 8px;padding:12px 10px;align-items:start}
+  .leaderRow>div:first-child{grid-column:1;grid-row:1/3;font-size:19px}.leaderRow>div:nth-child(2){grid-column:2;grid-row:1;min-width:0}.leaderRow .mainMetric{grid-column:2;grid-row:2;text-align:left;margin-top:4px}.leaderRow .score{grid-column:3;grid-row:1/3;align-self:center;text-align:right;font-size:15px;min-width:0;overflow-wrap:anywhere}
+  .athSub{white-space:normal;overflow-wrap:anywhere;line-height:1.45}.modeRail{grid-template-columns:repeat(2,minmax(0,1fr))}.modeBtn{min-height:64px;padding:10px}.toolbar{gap:7px}.toolbar>.btn,.toolbar>button{flex:1 1 calc(50% - 7px);min-height:var(--tap)}
+  .stickyBar{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));background:rgba(5,6,8,.97)}.stickyBar .btn{min-width:0;min-height:50px;padding:5px 4px;font-size:10px;white-space:normal;line-height:1.2}
+  .sheet{width:100%;max-height:calc(100dvh - env(safe-area-inset-top));max-height:calc(100vh - env(safe-area-inset-top));border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+  .sheetHead{padding:12px 14px}.sheetTitle{font-size:17px}.sheetBody{padding:12px;gap:10px}.athList{max-height:42dvh;max-height:42vh}.athItem{padding:13px;min-height:56px}.athTop{align-items:flex-start}.athMeta{font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+  .modalActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.modalActions .btn{width:100%;min-height:var(--tap);padding:0 8px}.weightOverride summary{min-height:var(--tap);font-size:12px}.weightOverride .field input{margin-top:3px}
+  .operationProgress{left:8px;right:8px;bottom:calc(126px + env(safe-area-inset-bottom));padding:10px;border-radius:13px;gap:8px}.opInfo{flex:0 0 30px}
+  .profileGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.profileName{font-size:24px}.qr{min-height:220px}
+  .twoPane > .card:first-child{order:1}.twoPane .sideStack{order:2}
+}
+@media (max-width:390px) and (orientation:portrait){
+  .brandText{font-size:10px}.conn{font-size:9px;padding:7px}.nav button{font-size:10px}
+  .resultCard .rmetric{grid-template-columns:minmax(0,1fr) 104px}.resultCard .rmetric button{font-size:9px}
+  .leaderRow{grid-template-columns:30px minmax(0,1fr) 64px;gap:4px 6px}.leaderRow .score{font-size:13px}.stat .n{font-size:22px}
+  .stickyBar .btn{font-size:9px}
+}
+
+
+/* v14 · ranking movement: positional, data-led, and restrained */
+.leader{contain:layout paint}.leaderRow{position:relative;transform:translateZ(0);border-left:2px solid transparent}
+.leaderRow.rank-updated{box-shadow:inset 2px 0 0 rgba(0,243,255,.52)}
+.leaderRow.value-updated .mainMetric b,.leaderRow.value-updated .score{animation:v14-value-arrive .56s cubic-bezier(.2,.78,.2,1)}
+.leaderRow .place,.leaderRow .score,.leaderRow .mainMetric b{font-variant-numeric:tabular-nums lining-nums}
+@keyframes v14-value-arrive{0%{opacity:.62;filter:brightness(1.45)}100%{opacity:1;filter:brightness(1)}}
+@media(prefers-reduced-motion:reduce){.leaderRow,.leaderRow *{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -51,7 +124,7 @@ body{padding-bottom:env(safe-area-inset-bottom)}button,input,select,textarea{fon
         <button data-view="admin" id="navAdmin">ПУЛЬТ</button>
         <button data-view="athletes" id="navAthletes">СПОРТСМЕНЫ</button>
       </div>
-      <div class="conn" id="conn"><i class="dot"></i><span id="connText">ПРОВЕРКА</span></div>
+      <button class="conn" id="conn" type="button" onclick="openSheet('apiOverlay')" aria-label="Настройки подключения"><i class="dot"></i><span id="connText">ПРОВЕРКА</span></button>
     </div>
   </header>
 
@@ -64,29 +137,33 @@ body{padding-bottom:env(safe-area-inset-bottom)}button,input,select,textarea{fon
   <div class="stickyBar" id="stickyBar"></div>
 </div>
 
+
+<div id="operationProgress" class="operationProgress hidden" aria-live="polite"><div class="opSpinner"></div><div class="opCopy"><b id="opTitle">ВЫПОЛНЯЕТСЯ ОПЕРАЦИЯ</b><span id="opDetail">Не закрывайте окно.</span><div class="opTrack"><i id="opBar"></i></div></div><button class="opInfo" type="button" onclick="toast('Запись идёт на сервере. Закрытие панели не отменяет операцию.')">i</button></div>
+
 <div class="overlay hidden" id="loginOverlay"><div class="sheet"><div class="sheetHead"><div><div class="eyebrow">ДОСТУП АДМИНИСТРАТОРА</div><div class="sheetTitle">Вход в ПУЛЬТ</div></div><button class="close" onclick="closeSheet('loginOverlay')">×</button></div><div class="sheetBody">
   <div class="note">Сессия браузера и турнир — разные вещи. Перезагрузка страницы не завершает турнир. При кратком обрыве связи последняя подтверждённая страница сохраняется.</div>
   <div class="field"><label>PIN</label><div class="eyeWrap"><input id="pinInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Введите PIN"><button class="eye" id="pinEye" type="button" onclick="togglePin()" aria-label="Показать / скрыть PIN">👁</button></div></div>
   <div class="modalActions"><button class="btn" onclick="closeSheet('loginOverlay')">ОТМЕНА</button><button class="btn primary" id="loginBtn" onclick="login()">ВОЙТИ</button></div>
-  <div class="note">PIN задаётся один раз в Google Таблице: NESCALIBUR // Турнир → Установить / сменить PIN.</div>
+  <div class="note">PIN задаётся в отдельном серверном проекте Apps Script: Project Settings → Script properties → NESCALIBUR_TOURNAMENT_ADMIN_PIN.</div>
 </div></div></div>
 
 <div class="overlay hidden" id="stationOverlay"><div class="sheet"><div class="sheetHead"><div><div class="eyebrow">КОНТЕКСТ</div><div class="sheetTitle">Станция</div></div><button class="close" onclick="closeSheet('stationOverlay')">×</button></div><div class="sheetBody"><div id="stationList" class="athList"></div></div></div></div>
 
 <div class="overlay hidden" id="assignOverlay"><div class="sheet"><div class="sheetHead"><div><div class="eyebrow">НАЗНАЧЕНИЕ</div><div class="sheetTitle" id="assignTitle">Выберите спортсмена</div></div><button class="close" onclick="closeSheet('assignOverlay')">×</button></div><div class="sheetBody">
   <div class="note" id="assignNote"></div>
-  <div class="field"><label>Вес участия, кг</label><input id="assignWeight" type="number" step="0.1" inputmode="decimal" placeholder="Например 82.5"></div>
+  <details id="assignWeightDetails" class="weightOverride"><summary>Нужно изменить вес для этого турнира?</summary><div class="field" id="assignWeightField"><label>Новый вес · необязательное исключение</label><input id="assignWeight" type="number" step="0.1" inputmode="decimal" placeholder="Введите только если точно знаете вес"></div></details>
   <div class="field"><label>Поиск: имя / клуб / ATHLETE_ID</label><input id="athSearch" type="search" autocomplete="off" placeholder="Начните вводить имя или клуб"></div>
   <div class="toolbar"><button class="btn" onclick="openNewAthleteForm(true)">+ СОЗДАТЬ НОВОГО</button></div>
-  <div class="note">Нажмите на спортсмена — назначение будет подтверждено автоматически. Вес хранится только в текущем турнире.</div>
+  <div class="note">Вес повторно вводить не нужно: по умолчанию берётся сохранённый вес спортсмена. Заполняйте поле выше только если для этого турнира нужно явно указать другое значение. Если вес неизвестен даже в профиле, назначение разрешено; система не подставит ноль и не выдумает нормированные показатели.</div>
   <div id="assignAthletes" class="athList"></div>
 </div></div></div>
 
 <div class="overlay hidden" id="athleteOverlay"><div class="sheet"><div class="sheetHead"><div><div class="eyebrow" id="athleteFormEy">СПОРТСМЕН</div><div class="sheetTitle" id="athleteFormTitle">Новый спортсмен</div></div><button class="close" onclick="closeSheet('athleteOverlay')">×</button></div><div class="sheetBody">
   <input type="hidden" id="athleteId">
   <div class="formGrid two"><div class="field"><label>Имя</label><input id="athNameInput" autocomplete="name"></div><div class="field"><label>Пол</label><select id="athSex"><option value="М">Мужчина</option><option value="Ж">Женщина</option></select></div></div>
-  <div class="formGrid two"><div class="field"><label>Вес, кг</label><input id="athWeight" type="number" step="0.1" inputmode="decimal"></div><div class="field"><label>Клуб</label><input id="athClub"></div></div>
+  <div class="formGrid two"><div class="field"><label>Вес в профиле, кг · необязательно</label><input id="athWeight" type="number" step="0.1" inputmode="decimal" placeholder="Можно заполнить позже"></div><div class="field"><label>Клуб</label><input id="athClub"></div></div>
   <div class="formGrid two"><div class="field"><label>Звание</label><input id="athTitle"></div><div class="field"><label>Фон / заметка</label><input id="athBackground"></div></div>
+  <label class="checkLine" style="display:flex;gap:10px;align-items:flex-start;margin:12px 0"><input id="athPublicProfile" type="checkbox" style="width:20px;height:20px;flex:0 0 auto"><span><b>Публичный паспорт NESCALIBUR</b><small style="display:block;color:var(--muted);margin-top:4px">Разрешает публикацию агрегатов и истории по ссылке/QR. По умолчанию выключено. Меняйте только с разрешения спортсмена.</small></span></label>
   <div class="modalActions"><button class="btn" onclick="closeSheet('athleteOverlay')">ОТМЕНА</button><button class="btn primary" id="saveAthBtn" onclick="saveAthleteForm()">СОХРАНИТЬ</button></div>
 </div></div></div>
 
@@ -105,55 +182,76 @@ body{padding-bottom:env(safe-area-inset-bottom)}button,input,select,textarea{fon
 <div class="overlay hidden" id="momentOverlay"><div class="sheet"><div class="sheetHead"><div><div class="eyebrow">МОМЕНТ</div><div class="sheetTitle">Результат</div></div><button class="close" onclick="closeSheet('momentOverlay')">×</button></div><div class="sheetBody" id="momentBody"></div></div></div>
 <div class="overlay hidden" id="confirmOverlay"><div class="sheet"><div class="sheetHead"><div><div class="eyebrow">ПОДТВЕРЖДЕНИЕ</div><div class="sheetTitle" id="confirmTitle">Подтвердите действие</div></div><button class="close" onclick="closeSheet('confirmOverlay')">×</button></div><div class="sheetBody"><div class="note" id="confirmText"></div><div class="modalActions"><button class="btn" onclick="closeSheet('confirmOverlay')">ОТМЕНА</button><button class="btn danger" id="confirmBtn">ПОДТВЕРДИТЬ</button></div></div></div></div>
 
+
+<div class="overlay hidden" id="apiOverlay"><div class="sheet"><div class="sheetHead"><div><div class="eyebrow">ПОДКЛЮЧЕНИЕ · API 14</div><div class="sheetTitle">Адрес турнирного сервера</div></div><button class="close" onclick="closeSheet('apiOverlay')">×</button></div><div class="sheetBody"><div class="note">По умолчанию указан текущий URL турнирного deployment NESCALIBUR. При обновлении версии существующего deployment URL сохраняется. Если вы создали отдельный новый deployment, укажите его URL <b>/exec</b>. Не используйте measurement endpoint станции или адрес googleusercontent.com.</div><div class="field"><label>URL /exec</label><input id="apiInput" type="url" inputmode="url" placeholder="https://script.google.com/macros/s/.../exec"></div><div class="modalActions"><button class="btn" onclick="closeSheet('apiOverlay')">ОТМЕНА</button><button class="btn primary" id="apiSaveBtn" onclick="saveApiEndpoint()">ПРОВЕРИТЬ И СОХРАНИТЬ</button></div></div></div></div>
+
 <script>
 'use strict';
-const DEFAULT_API='https://script.google.com/macros/s/AKfycbx9XTKMC4R0-sKO-swSj5vgknVblMTB22LDiHbUZugKQZCaGXuL-EEc67F_YRoyyE2o/exec';
+const DEFAULT_API='https://script.google.com/macros/s/AKfycbx9XTKMC4R0-sKO-swSj5vgknVblMTB22LDiHbUZugKQZCaGXuL-EEc67F_YRoyyE2o/exec'; // Существующий URL турнирного deployment из текущего репозитория; сохраняется при обновлении того же deployment
 const Q=new URLSearchParams(location.search);
+// Browser-local event date; UTC conversion here would shift the selected day near midnight.
+function localDateKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const STATE={
-  api:localStorage.getItem('nsc9_api')||Q.get('api')||DEFAULT_API,
-  session:localStorage.getItem('nsc9_session')||'', view:(Q.get('view')||'live').toLowerCase(),
-  stations:[],events:[],event:null,date:Q.get('date')||new Date().toISOString().slice(0,10),station:Q.get('station')||'',
-  mode:(Q.get('mode')||'ALL').toUpperCase(),status:'UNASSIGNED',rows:[],leaderboard:[],stats:{total:0,assigned:0,unassigned:0,invalid:0},
-  athletes:[],selected:new Set(),revision:0,lastGoodAt:0,failCount:0,pulseTimer:null,autoTimer:null,loading:false,moreOffset:0,profile:null,replay:null,assignBusy:false,duelFirst:null,predictionAthleteId:null
+  api:localStorage.getItem('nsc14_api_override')||localStorage.getItem('nsc13_api_override')||localStorage.getItem('nsc12_api_override')||localStorage.getItem('nsc9_api')||DEFAULT_API, // Старые адреса остаются кандидатами; подключается только API со схемой 14.0.
+  session:localStorage.getItem('nsc13_session')||'', view:(Q.get('view')||'live').toLowerCase(),
+  stations:[],events:[],event:null,date:Q.get('date')||localDateKey(),station:Q.get('station')||'',
+  mode:(Q.get('mode')||'ALL').toUpperCase(),status:'UNASSIGNED',rows:[],leaderboard:[],stats:{total:0,assigned:0,unassigned:0,invalid:0},unassigned:[],
+  athletes:[],selected:new Set(),assignSearchSequence:0,revision:0,lastGoodAt:0,failCount:0,pulseTimer:null,autoTimer:null,loading:false,moreOffset:0,profile:null,replay:null,liveNeedsRefresh:true,liveFetchSeq:0
 };
 let reqSeq=0;const inflight=new Map();const pendingMutations=new Set();
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
 const modeLabel=m=>({POWER:'СИЛА',SPEED:'СКОРОСТЬ',VOID:'ДЕАКТИВАЦИЯ',ASYM:'АСИММЕТРИЯ',ALL:'ОБЩИЙ'}[m]||m);
 const metric=(r,m)=>m==='POWER'?[r.peak,'кг']:m==='SPEED'?[r.rt,'мс']:m==='VOID'?[r.relax,'мс']:m==='ASYM'?[r.asym,'%']:[r.overallScore,'балл'];
-function fmt(v,d=1){return Number.isFinite(Number(v))?Number(v).toFixed(d):'—'}
+function fmt(v,d=1){if(v===null||v===undefined||v===''||!Number.isFinite(Number(v)))return '—';return Number(v).toFixed(d)}
 function dateRu(s){const p=String(s||'').split('-');return p.length===3?p[2]+'.'+p[1]+'.'+p[0]:s||'—'}
 function randomId(prefix='op'){return prefix+'_'+Date.now().toString(36)+'_'+(++reqSeq)+'_'+Math.random().toString(36).slice(2,9)}
-function apiReady(){return /^https:\/\//.test(STATE.api)}
+function apiReady(){return /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(String(STATE.api||''))}
 function setConnection(kind,text){const el=$('conn');el.className='conn '+kind;el.querySelector('#connText').textContent=text}
 function markSuccess(){STATE.failCount=0;STATE.lastGoodAt=Date.now();setConnection('online','СВЯЗЬ ОК')}
 function markFailure(background=false){STATE.failCount++;if(navigator.onLine===false||STATE.failCount>=3)setConnection('offline',navigator.onLine===false?'НЕТ СЕТИ':'НЕТ СВЯЗИ');else setConnection('check','ПРОВЕРКА СВЯЗИ')}
-function updateUrl(){const u=new URL(location.href);u.search='';if(STATE.view!=='live')u.searchParams.set('view',STATE.view);if(STATE.view==='passport'&&Q.get('athlete'))u.searchParams.set('athlete',Q.get('athlete'));else if(STATE.view==='result'&&Q.get('result'))u.searchParams.set('result',Q.get('result'));else{const eventId=STATE.event?.eventId||Q.get('event')||storedEventId();if(eventId)u.searchParams.set('event',eventId);else{if(STATE.station)u.searchParams.set('station',STATE.station);if(STATE.date)u.searchParams.set('date',STATE.date)}}if(STATE.mode!=='ALL')u.searchParams.set('mode',STATE.mode);history.replaceState({},'',u.toString())}
-function saveEventLocal(){if(!STATE.event||!STATE.station)return;localStorage.setItem('nsc9_event_'+STATE.station+'_'+STATE.date,STATE.event.eventId)}
-function storedEventId(){return Q.get('event')||localStorage.getItem('nsc9_event_'+STATE.station+'_'+STATE.date)||''}
+function updateUrl(){
+  const u=new URL(location.href);u.search='';
+  if(STATE.view!=='live')u.searchParams.set('view',STATE.view);
+  if(STATE.view==='passport'&&Q.get('athlete'))u.searchParams.set('athlete',Q.get('athlete'));
+  else if(STATE.view==='result'&&Q.get('result'))u.searchParams.set('result',Q.get('result'));
+  else if(STATE.event?.eventId)u.searchParams.set('event',STATE.event.eventId);
+  else { if(STATE.station)u.searchParams.set('station',STATE.station); if(STATE.date)u.searchParams.set('date',STATE.date); }
+  if(STATE.mode!=='ALL')u.searchParams.set('mode',STATE.mode);
+  history.replaceState({},'',u.toString());
+}
+
+function saveEventLocal(){if(!STATE.event||!STATE.station)return;localStorage.setItem('nsc13_event_'+STATE.station+'_'+STATE.date,STATE.event.eventId)}
+function storedEventId(){return localStorage.getItem('nsc13_event_'+STATE.station+'_'+STATE.date)||Q.get('event')||''}
 function closeSheet(id){$(id).classList.add('hidden')}
 function openSheet(id){$(id).classList.remove('hidden')}
+function openApiOverlay(){openSheet('apiOverlay')}
 function togglePin(){const i=$('pinInput');i.type=i.type==='password'?'text':'password';$('pinEye').textContent=i.type==='password'?'◉':'👁'}
+async function saveApiEndpoint(){const value=$('apiInput').value.trim().replace(/\/$/,'');if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(value)){toast('Нужен URL Apps Script /exec, не googleusercontent.');return}const old=STATE.api;STATE.api=value;const done=setLoading($('apiSaveBtn'),'ПРОВЕРЯЮ…');try{const status=await jsonp('status',{}, {timeout:12000});if(String(status.schema)!=='14.0')throw new Error('Ожидался турнирный API 14.0; получена схема '+String(status.schema||'нет')+'. Measurement endpoint использовать нельзя.');localStorage.setItem('nsc14_api_override',value);closeSheet('apiOverlay');await bootAfterApiChange();toast('Турнирный сервер подключён.')}catch(e){STATE.api=old;toast('Турнирный сервер не подтвердил схему 14.0: '+e.message)}finally{done()}}
+async function bootAfterApiChange(){STATE.event=null;STATE.stations=[];STATE.events=[];if(STATE.view==='admin'){if(STATE.session)await bootstrapAdmin();else openSheet('loginOverlay')}else await bootstrapPublic()}
 function setLoading(btn,label){if(!btn)return()=>{};const old=btn.textContent;btn.disabled=true;btn.classList.add('loading');btn.textContent=label;return()=>{btn.disabled=false;btn.classList.remove('loading');btn.textContent=old}}
+function showOperation(title,detail){$('opTitle').textContent=title||'ВЫПОЛНЯЕТСЯ ОПЕРАЦИЯ';$('opDetail').textContent=detail||'Ожидание подтверждения от сервера…';$('operationProgress').classList.remove('hidden')}
+function updateOperation(title,detail,ratio){if(title)$('opTitle').textContent=title;if(detail)$('opDetail').textContent=detail;const b=$('opBar');if(b){if(Number.isFinite(ratio)){b.style.animation='none';b.style.width=Math.max(0,Math.min(100,ratio*100))+'%';}else{b.style.width='40%';b.style.animation='opslide 1.2s ease-in-out infinite alternate'}}}
+function hideOperation(){ $('operationProgress').classList.add('hidden');const b=$('opBar');if(b){b.style.animation='';b.style.width='40%'}}
 
 function jsonp(action,params={},opts={}){
   if(!apiReady())return Promise.reject(new Error('Адрес серверной части не настроен.'));
-  const timeout=Number(opts.timeout||(opts.write?18000:9000));const cb='nsc8_cb_'+Date.now()+'_'+(++reqSeq);const key=action+'|'+JSON.stringify(params);
+  const timeout=Number(opts.timeout||(opts.write?18000:9000));const cb='nsc14_cb_'+Date.now()+'_'+(++reqSeq);const key=action+'|'+JSON.stringify(params);
   if(!opts.write&&inflight.has(key))return inflight.get(key);
   const promise=new Promise((resolve,reject)=>{
     let done=false;const script=document.createElement('script');const started=Date.now();
     const finish=(err,data)=>{if(done)return;done=true;clearTimeout(timer);delete window[cb];script.remove();if(err)reject(err);else resolve(data)};
-    window[cb]=data=>{if(!data||data.ok===false){const e=new Error(data?.error||'Сервер вернул ошибку.');e.server=true;finish(e);return}finish(null,data)};
+    window[cb]=data=>{if(!data||data.ok===false){const e=new Error(data?.error||'Сервер вернул ошибку.');e.server=true;e.code=data?.errorCode||'';finish(e);return}finish(null,data)};
     const q=new URLSearchParams(Object.assign({},params,{action,callback:cb,_:started}));
     script.src=STATE.api+(STATE.api.indexOf('?')>=0?'&':'?')+q.toString();script.async=true;script.onerror=()=>{const e=new Error('Сетевая ошибка.');e.network=true;finish(e)};document.head.appendChild(script);
     const timer=setTimeout(()=>{const e=new Error('Сервер не ответил вовремя.');e.timeout=true;finish(e)},timeout);
   });
-  if(!opts.write)inflight.set(key,promise);promise.finally(()=>inflight.delete(key));return promise;
+  if(!opts.write){inflight.set(key,promise);promise.then(()=>inflight.delete(key),()=>inflight.delete(key));}return promise;
 }
 
 function handleSessionError(e){
   if(String(e&&e.message||'').startsWith('SESSION_EXPIRED')){
-    STATE.session='';localStorage.removeItem('nsc9_session');
+    STATE.session='';localStorage.removeItem('nsc13_session');
     closeSheet('startOverlay');closeSheet('assignOverlay');closeSheet('athleteOverlay');
     openSheet('loginOverlay');
     setTimeout(()=>{try{$('pinInput').focus()}catch(_){}} ,80);
@@ -165,45 +263,57 @@ function handleSessionError(e){
 async function waitOperation(requestId, timeoutMs=25000){
   const started=Date.now();
   while(Date.now()-started<timeoutMs){
-    let st=null;
-    try{ st=await jsonp('op_status',{session:STATE.session,requestId},{timeout:7000}); }
-    catch(e){ if(handleSessionError(e)) throw e; if(e.server) throw e; await new Promise(r=>setTimeout(r,1200)); continue; }
-    if(st.status==='DONE'&&st.result){markSuccess();return st.result;}
-    if(st.status==='FAILED') throw new Error(st.result?.error||'Операция завершилась ошибкой.');
+    updateOperation('ПРОВЕРКА СОСТОЯНИЯ',`Ожидание записи на сервере · ${Math.floor((Date.now()-started)/1000)} с`,null);
+    try{
+      const st=await jsonp('op_status',{session:STATE.session,requestId},{timeout:7000});
+      if(st.status==='DONE'&&st.result){markSuccess();return st.result;}
+      if(st.status==='FAILED')throw new Error(st.result?.error||'Операция завершилась ошибкой.');
+    }catch(e){if(handleSessionError(e))throw e;if(e.server)throw e;}
     await new Promise(r=>setTimeout(r,1200));
   }
   return null;
 }
 
+function mutationFingerprint(params){const clean=Object.assign({},params);delete clean.requestId;delete clean.session;return JSON.stringify(Object.keys(clean).sort().map(k=>[k,clean[k]]))}
 async function mutate(action,params={},opts={}){
-  const requestId=params.requestId||randomId(action);
+  let requestId=params.requestId||randomId(action);
+  const recoveryKey=action==='create_and_assign'?'nsc13_recovery_create_and_assign':'';
+  const fingerprint=recoveryKey?mutationFingerprint(params):'';
+  if(recoveryKey&&!params.requestId){
+    let saved=null;try{saved=JSON.parse(localStorage.getItem(recoveryKey)||'null')}catch(e){}
+    if(saved&&saved.requestId&&saved.fingerprint===fingerprint)requestId=saved.requestId;
+    else if(saved&&saved.requestId&&saved.fingerprint!==fingerprint){throw new Error('Есть незавершённое создание спортсмена/назначение с другими данными. Закройте форму и снова выберите «+ СОЗДАТЬ НОВОГО» в исходном событии: сервер восстановит сохранённые данные и повторит ту же операцию с прежним requestId.');}
+    // Persist before the first network request so a partially completed operation can be repaired.
+    try{localStorage.setItem(recoveryKey,JSON.stringify({requestId,fingerprint,params:JSON.parse(JSON.stringify(params)),createdAt:saved&&saved.fingerprint===fingerprint?saved.createdAt:Date.now()}))}catch(e){}
+  }
   if(pendingMutations.has(requestId))throw new Error('Операция уже выполняется.');
-  pendingMutations.add(requestId);
+  pendingMutations.add(requestId);showOperation('ЗАПИСЬ НА СЕРВЕР', 'Операция: '+action+' · подтверждение сохранения');
   try{
     const payload=Object.assign({},params,{session:STATE.session,requestId});
     try{
       const out=await jsonp(action,payload,{write:true,timeout:opts.timeout||18000});
-      markSuccess();return out;
+      markSuccess();if(recoveryKey){try{const saved=JSON.parse(localStorage.getItem(recoveryKey)||'null');if(saved&&saved.requestId===requestId)localStorage.removeItem(recoveryKey)}catch(e){}}return out;
     }catch(e){
       if(handleSessionError(e))throw e;
+      if(recoveryKey&&e.code==='CREATE_ASSIGN_NO_WRITE'){try{localStorage.removeItem(recoveryKey)}catch(_){}throw e;}
       if(!e.timeout&&!e.network)throw e;
-      const confirmed=await waitOperation(requestId,25000);
-      if(confirmed)return confirmed;
-      // Only now is a second mutation request allowed. It carries the SAME requestId,
-      // so the server can safely replay it or resume a stale PENDING transaction.
-      const out=await jsonp(action,payload,{write:true,timeout:opts.timeout||18000});
-      markSuccess();return out;
+      updateOperation('ПРОВЕРКА СОСТОЯНИЯ', 'Ответ задерживается. Проверяю, выполнена ли операция, без повторного создания.', null);const confirmed=await waitOperation(requestId,30000);
+      if(confirmed){if(recoveryKey){try{const saved=JSON.parse(localStorage.getItem(recoveryKey)||'null');if(saved&&saved.requestId===requestId)localStorage.removeItem(recoveryKey)}catch(e){}}return confirmed;}
+      // Never blindly re-run a timed-out mutation: a write may already have committed.
+      // For create_and_assign the same fingerprinted ID is retained for a deliberate retry.
+      throw new Error('Сервер не подтвердил итог операции. Повторите отправку с теми же данными: для создания и назначения будет использован тот же requestId, поэтому операция восстановится без дублирования спортсмена.');
     }
-  }finally{pendingMutations.delete(requestId)}
+  }finally{pendingMutations.delete(requestId);hideOperation()}
 }
 
 async function login(){
   const pin=$('pinInput').value.trim();if(!pin)return toast('Введите PIN.');const done=setLoading($('loginBtn'),'ПРОВЕРЯЮ…');
-  try{const ts=Date.now(),challenge=randomId('challenge');const bytes=new TextEncoder().encode(ts+'|'+challenge);const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),{name:'HMAC',hash:'SHA-256'},false,['sign']);const sig=await crypto.subtle.sign('HMAC',key,bytes);const response=Array.from(new Uint8Array(sig)).map(b=>b.toString(16).padStart(2,'0')).join('');const d=await jsonp('auth',{ts,challenge,response},{timeout:10000});STATE.session=d.session;localStorage.setItem('nsc9_session',STATE.session);closeSheet('loginOverlay');markSuccess();STATE.view='admin';await bootstrapAdmin();toast('ПУЛЬТ открыт.')}catch(e){markFailure();toast(e.message)}finally{done()}}
+  try{const ts=Date.now(),challenge=randomId('challenge');const bytes=new TextEncoder().encode(ts+'|'+challenge);const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),{name:'HMAC',hash:'SHA-256'},false,['sign']);const sig=await crypto.subtle.sign('HMAC',key,bytes);const response=Array.from(new Uint8Array(sig)).map(b=>b.toString(16).padStart(2,'0')).join('');const d=await jsonp('auth',{ts,challenge,response},{timeout:10000});STATE.session=d.session;localStorage.setItem('nsc13_session',STATE.session);closeSheet('loginOverlay');markSuccess();STATE.view='admin';await bootstrapAdmin();toast('ПУЛЬТ открыт.')}catch(e){markFailure();toast(e.message)}finally{done()}}
 function requireAdmin(){if(STATE.session)return true;openSheet('loginOverlay');setTimeout(()=>$('pinInput').focus(),50);return false}
 
 async function boot(){
-  bind();setConnection('check','ПРОВЕРКА');updateUrl();
+  bind();setConnection('check','ПРОВЕРКА');if(!apiReady()){showLiveShell();$('liveView').innerHTML='<div class="card pad empty"><h3>Турнирный сервер не подключён</h3><p>Турнир работает отдельно от measurement QR сервера. Укажите Apps Script /exec endpoint этого турнирного проекта.</p><button class="btn primary" onclick="openApiOverlay()">ПОДКЛЮЧИТЬ СЕРВЕР</button></div>';openSheet('apiOverlay');return;}updateUrl();
+  try{const apiStatus=await jsonp('status',{}, {timeout:12000});if(String(apiStatus.schema)!=='14.0'){showLiveShell();$('liveView').innerHTML=`<div class="card pad empty"><h3>Подключён не тот сервер</h3><p>Ожидался турнирный API 14.0, получена схема ${esc(apiStatus.schema||'неизвестна')}. Это может быть старый deployment или measurement endpoint. Поменяйте адрес через кнопку подключения; адреса измерительной станции сюда не вставляйте.</p><button class="btn primary" onclick="openApiOverlay()">ИЗМЕНИТЬ АДРЕС</button></div>`;return;}localStorage.setItem('nsc14_api_override',STATE.api);}catch(e){showLiveShell();$('liveView').innerHTML=`<div class="card pad empty"><h3>Турнирный сервер недоступен</h3><p>${esc(e.message)}</p><button class="btn primary" onclick="openApiOverlay()">ПРОВЕРИТЬ АДРЕС</button></div>`;return;}
   if(STATE.view==='passport'&&Q.get('athlete')){
     showLiveShell();
     try{const d=await jsonp('public_profile',{athleteId:Q.get('athlete')},{timeout:10000});renderPublicPassport(d);openSheet('profileOverlay');}catch(e){renderLiveError(e.message)}
@@ -220,19 +330,20 @@ async function boot(){
   else{showLiveShell();await bootstrapPublic();}
   startPulse();
 }
-function renderPublicPassport(d){$('profileTitle').textContent=d.athlete?.name||'Профиль';$('profileBody').innerHTML=`<div class="profileHero"><div><div class="profileName">${esc(d.athlete?.name||'—')}</div><div class="athMeta">${esc(d.athlete?.sex||'')} · ${esc(d.athlete?.club||'')} · ${d.total||0} тестов</div></div><div class="actions"><button class="btn" onclick="shareProfile('${esc(d.athlete?.athleteId||'')}')">ПОДЕЛИТЬСЯ</button></div></div><div class="profileGrid">${['POWER','SPEED','VOID','ASYM'].map(m=>profileModeCard(m,d.modes?.[m])).join('')}</div><div class="decision good"><b>${esc(d.decision?.headline||'ПАСПОРТ NESCALIBUR')}</b><div style="margin-top:5px;color:#b9c0cb">${esc(d.decision?.detail||'Индивидуальная история результатов.')}</div></div>`}
-function renderPublicResult(d){$('momentBody').innerHTML=`<div class="eyebrow">NESCALIBUR · РЕЗУЛЬТАТ</div><div class="profileName">${esc(d.athleteName||'НЕ НАЗНАЧЕН')}</div><div class="athMeta">${dateRu(d.date)} · ${esc(d.station||'')} · ${modeLabel(d.mode)}</div><div class="statGrid"><div class="stat"><div class="n">${fmt(d.peak,1)}</div><div class="l">ПИК кг</div></div><div class="stat"><div class="n">${fmt(d.rt,0)}</div><div class="l">RT мс</div></div><div class="stat"><div class="n">${fmt(d.f100,1)}</div><div class="l">F100 кг</div></div><div class="stat"><div class="n">${fmt(d.asym,1)}</div><div class="l">АСИМ %</div></div></div>`}
+function renderPublicPassport(d){const series=(d.series||[]).slice().reverse().slice(0,20);const history=series.length?`<div class="card pad" style="margin-top:12px"><div class="sectionTitle">ИСТОРИЯ ТЕСТОВ</div><div class="timeline">${series.map(x=>{const vals=x.mode==='POWER'?`Пик ${fmt(x.peak)} кг · RFD ${fmt(x.rfd)} кг/с`:x.mode==='SPEED'?`RT ${fmt(x.rt,0)} мс · RFD ${fmt(x.rfd)} кг/с`:x.mode==='VOID'?`RT ${fmt(x.rt,0)} мс · расслабление ${fmt(x.relax,0)} мс`:`Л/П ${fmt(x.left)} / ${fmt(x.right)} кг · асимм. ${fmt(x.asym)}%`;return `<div class="timelineItem" style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #222"><div style="min-width:90px"><b>${esc(modeLabel(x.mode))}</b><div class="athMeta">${esc(String(x.timestamp||'').slice(0,10))}</div></div><div style="text-align:right;color:#dfe7ef">${esc(vals)}</div></div>`}).join('')}</div></div>`:'';$('profileTitle').textContent=d.athlete?.name||'Профиль';$('profileBody').innerHTML=`<div class="profileHero"><div><div class="profileName">${esc(d.athlete?.name||'—')}</div><div class="athMeta">${esc(d.athlete?.sex||'')} · ${esc(d.athlete?.club||'')} · ${d.total||0} тестов</div></div></div><div class="profileGrid">${['POWER','SPEED','VOID','ASYM'].map(m=>profileModeCard(m,d.modes?.[m])).join('')}</div><div class="decision good"><b>${esc(d.decision?.headline||'ПАСПОРТ NESCALIBUR')}</b><div style="margin-top:5px;color:#b9c0cb">${esc(d.decision?.detail||'Индивидуальная история результатов.')}</div></div>${history}`}
+function metricCardsForMode(mode,d){const items=mode==='POWER'?[['ПИК',d.peak,'кг'],['RFD',d.rfd,'кг/с']]:mode==='SPEED'?[['РЕАКЦИЯ',d.rt,'мс'],['RFD',d.rfd,'кг/с'],['ПИК',d.peak,'кг']]:mode==='VOID'?[['ЛАТЕНТНОСТЬ',d.rt,'мс'],['СПАД УСИЛИЯ',d.relax,'мс']]:mode==='ASYM'?[['ЛЕВАЯ СТОРОНА',d.left,'кг'],['ПРАВАЯ СТОРОНА',d.right,'кг'],['АСИММЕТРИЯ',d.asym,'%']]:[];return items.map(x=>`<div class="stat"><div class="n">${fmt(x[1],x[2]==='кг'||x[2]==='кг/с'||x[2]==='%'?1:0)}</div><div class="l">${x[0]} · ${x[2]}</div></div>`).join('')}
+function renderPublicResult(d){$('momentBody').innerHTML=`<div class="eyebrow">NESCALIBUR · РЕЗУЛЬТАТ</div><div class="profileName">${esc(d.athleteName||'УЧАСТНИК')}</div><div class="athMeta">${dateRu(d.date)} · ${esc(d.station||'')} · ${modeLabel(d.mode)}</div><div class="statGrid">${metricCardsForMode(d.mode,d)}</div>`}
 
 function bind(){document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>switchView(b.dataset.view)));$('pinInput').addEventListener('keydown',e=>{if(e.key==='Enter')login()});$('athSearch').addEventListener('input',debounce(()=>loadAssignAthletes(),240));window.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('screenMode'))exitScreen()});window.addEventListener('offline',()=>setConnection('offline','НЕТ СЕТИ'));window.addEventListener('online',()=>{setConnection('check','ПРОВЕРКА');heartbeat()})}
 function debounce(fn,ms){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms)}}
-async function switchView(v){if(STATE.loadingViewSwitch)return;STATE.loadingViewSwitch=true;try{if(v==='admin'&&!requireAdmin())return;STATE.view=v;updateUrl();if(v==='live'){showLiveShell();renderLive();if(STATE.event){await refreshLive()}else{await bootstrapPublic()}}else if(v==='admin'){showAdminShell();await bootstrapAdmin()}else{showAthleteShell();await loadAthletes()}}finally{STATE.loadingViewSwitch=false}}
+async function switchView(v){if(STATE.loadingViewSwitch)return;STATE.loadingViewSwitch=true;try{if(v==='admin'&&!requireAdmin())return;STATE.view=v;updateUrl();if(v==='live'){showLiveShell();renderLive();await bootstrapPublic()}else if(v==='admin'){showAdminShell();await bootstrapAdmin()}else{showAthleteShell();await loadAthletes()}}finally{STATE.loadingViewSwitch=false}}
 function setNav(active){document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===active))}
 function showLiveShell(){$('liveView').classList.remove('hidden');$('adminView').classList.add('hidden');$('athletesView').classList.add('hidden');setNav('live');renderSticky('live')}
 function showAdminShell(){$('liveView').classList.add('hidden');$('adminView').classList.remove('hidden');$('athletesView').classList.add('hidden');setNav('admin');renderSticky('admin')}
 function showAthleteShell(){$('liveView').classList.add('hidden');$('adminView').classList.add('hidden');$('athletesView').classList.remove('hidden');setNav('athletes');renderSticky('athletes')}
 
 async function bootstrapPublic(){try{const d=await jsonp('bootstrap',{station:STATE.station,date:STATE.date,eventId:storedEventId()},{timeout:10000});applyBootstrap(d,false);await refreshLive();markSuccess()}catch(e){markFailure();renderLiveError(e.message)}}
-async function bootstrapAdmin(){try{const d=await jsonp('admin_bootstrap',{session:STATE.session,station:STATE.station,date:STATE.date,eventId:storedEventId()},{timeout:14000});applyBootstrap(d,true);renderAdmin();await loadAdminResults(true);markSuccess()}catch(e){if(handleSessionError(e))returnmarkFailure();if(STATE.event)renderAdminStale(e.message);else renderAdminError(e.message)}}
+async function bootstrapAdmin(){try{const d=await jsonp('admin_bootstrap',{session:STATE.session,station:STATE.station,date:STATE.date,eventId:storedEventId()},{timeout:14000});applyBootstrap(d,true);renderAdmin();await loadAdminResults(true);markSuccess()}catch(e){if(handleSessionError(e))return;markFailure();if(STATE.event)renderAdminStale(e.message);else renderAdminError(e.message)}}
 function applyBootstrap(d,isAdmin){
   STATE.revision=Number(d.revision||STATE.revision||0);
   STATE.stations=d.stations||[];STATE.events=d.events||[];
@@ -248,30 +359,71 @@ function applyBootstrap(d,isAdmin){
   updateUrl();
 }
 function currentStation(){return STATE.event?.station||STATE.station||''}
+function currentStationLabel(){const key=currentStation();const found=(STATE.stations||[]).find(s=>String(s.key)===String(key));return STATE.event?.stationName||found?.name||key||''}
 function currentDate(){return STATE.event?.date||STATE.date}
 
-function renderLive(){
-  const ev=STATE.event;const v=STATE.mode;const m=v==='ALL'?'ОБЩИЙ':modeLabel(v);let rows=STATE.leaderboard||[];
-  $('liveView').innerHTML=`<div class="card pad context"><div class="contextLeft"><div class="eyebrow">NESCALIBUR · ПУБЛИЧНОЕ ТАБЛО</div><div class="eventName">${esc(ev?.name||'Ожидание турнира')}</div><div class="contextMeta"><span class="tag">${esc(currentStation()||'СТАНЦИЯ —')}</span><span class="tag">${esc(dateRu(currentDate()))}</span><span class="tag ${ev?.status==='FINAL'?'final':'live'}">${ev?(ev.status==='FINAL'?'ЗАВЕРШЕНО':'В ЭФИРЕ'):'ОЖИДАНИЕ'}</span></div></div><div class="actions"><button class="btn" onclick="openShare()">QR</button><button class="btn" onclick="screenMode()">НА ЭКРАН</button></div></div>
-  <div class="card pad"><div class="sectionHead"><div><div class="eyebrow">ЗАЧЁТ</div><h2>${esc(m)}</h2></div><div class="filters">${['ALL','POWER','SPEED','VOID','ASYM'].map(x=>`<button class="chip ${STATE.mode===x?'active':''}" onclick="setLiveMode('${x}')">${modeLabel(x)}</button>`).join('')}</div></div>
-  <div class="statGrid"><div class="stat"><div class="n">${STATE.stats.total}</div><div class="l">получено</div></div><div class="stat"><div class="n">${STATE.stats.assigned}</div><div class="l">в зачёте</div></div><div class="stat"><div class="n">${STATE.leaderboard.length}</div><div class="l">участников</div></div><div class="stat"><div class="n">${STATE.stats.unassigned}</div><div class="l">ждут назначения</div></div></div></div>
-  <div class="card leader">${rows.length?`<div class="leaderHead"><span>МЕСТО</span><span>СПОРТСМЕН</span><span>МЕТРИКА</span><span>БАЛЛ</span></div>${rows.map((r,i)=>leaderRow(r,i)).join('')}`:`<div class="empty"><h3>${ev?(STATE.stats.assigned?'Загрузка зачёта…':'Результаты получены, но ещё не назначены'):'Турнир не запущен'}</h3><p>${ev?`Получено ${STATE.stats.total}, в зачёте ${STATE.stats.assigned}. Администратор назначает результаты спортсменам.`:'На ПУЛЬТЕ выберите станцию и запустите событие.'}</p></div>`}</div>`;
+function captureLeaderboardPositions(){
+  const positions=new Map();
+  document.querySelectorAll('#liveView .leaderRow[data-row-key]').forEach(node=>{
+    const rect=node.getBoundingClientRect();
+    positions.set(node.dataset.rowKey,{top:rect.top,rank:node.dataset.rank,score:node.dataset.score,metric:node.dataset.metric});
+  });
+  return positions;
 }
-function leaderRow(r,i){const mm=STATE.mode==='ALL'?'ALL':STATE.mode;const [val,unit]=metric(r,mm);return `<div class="leaderRow ${i===0?'newLead':''}"><div class="place ${i<3?'top':''}">${esc(r.rank||i+1)}</div><div><div class="athName">${esc(r.name||'—')}</div><div class="athSub"><span>${esc(r.club||'')}</span>${r.modeScores?`<span>4D ${Object.values(r.modeScores).filter(Number.isFinite).length}/4</span>`:''}</div></div><div class="mainMetric"><b>${fmt(val,mm==='ALL'?1:(mm==='POWER'?1:0))}</b><small>${unit}</small></div><div class="score">${fmt(mm==='ALL'?r.overallScore:r.modeScore,1)}</div></div>`}
-function renderLiveError(msg){if(STATE.leaderboard.length||STATE.event){renderLive();toast('Связь временно недоступна. Последние данные сохранены.')}else $('liveView').innerHTML=`<div class="card pad empty"><h3>Не удалось связаться с сервером</h3><p>${esc(msg)}</p><button class="btn primary" onclick="bootstrapPublic()">ПОВТОРИТЬ</button></div>`}
-async function refreshLive(){try{const d=await jsonp('live',{eventId:STATE.event?.eventId||Q.get('event')||'',station:currentStation(),date:currentDate(),mode:STATE.mode},{timeout:11000});if(d.event)STATE.event=d.event;STATE.stats={total:Number(d.received||0),assigned:Number(d.assigned||0),unassigned:Number(d.unassigned||0),invalid:Number(d.invalid||0)};STATE.leaderboard=d.rows||[];STATE.revision=Number(d.revision||STATE.revision);if(STATE.event)saveEventLocal();updateUrl();renderLive();markSuccess()}catch(e){markFailure(true);renderLive()}}
-function setLiveMode(m){STATE.mode=m;updateUrl();refreshLive()}
+function animateLeaderboardRows(previous){
+  if(!previous||!previous.size||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.querySelectorAll('#liveView .leaderRow[data-row-key]').forEach(node=>{
+    const old=previous.get(node.dataset.rowKey);
+    if(!old){if(typeof node.animate==='function')node.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:420,easing:'cubic-bezier(.2,.78,.2,1)'});return;}
+    const rect=node.getBoundingClientRect(),dy=old.top-rect.top;
+    if(Math.abs(dy)>3&&typeof node.animate==='function'){
+      node.animate([{transform:'translate3d(0,'+dy+'px,0)'},{transform:'translate3d(0,0,0)'}],{duration:Math.min(620,420+Math.abs(dy)*0.12),easing:'cubic-bezier(.2,.78,.2,1)'});
+      node.classList.add('rank-updated');setTimeout(()=>node.classList.remove('rank-updated'),760);
+    }
+    if(old.score!==node.dataset.score||old.metric!==node.dataset.metric){
+      node.classList.add('value-updated');setTimeout(()=>node.classList.remove('value-updated'),620);
+    }
+  });
+}
+function renderLive(){
+  const previous=captureLeaderboardPositions();
+  const ev=STATE.event;const v=STATE.mode;const m=v==='ALL'?'ОБЩИЙ':modeLabel(v);let rows=STATE.leaderboard||[];
+  $('liveView').innerHTML=`<div class="card pad context"><div class="contextLeft"><div class="eyebrow">NESCALIBUR · ПУБЛИЧНОЕ ТАБЛО</div><div class="eventName">${esc(ev?.name||'Ожидание турнира')}</div><div class="contextMeta"><span class="tag">${esc(currentStationLabel()||'СТАНЦИЯ —')}</span><span class="tag">${esc(dateRu(currentDate()))}</span><span class="tag ${ev?.status==='FINAL'?'final':'live'}">${ev?(ev.status==='FINAL'?'ЗАВЕРШЕНО':'В ЭФИРЕ'):'ОЖИДАНИЕ'}</span></div></div><div class="actions"><button class="btn" onclick="openShare()">QR</button><button class="btn" onclick="screenMode()">НА ЭКРАН</button></div></div>
+  <div class="card pad"><div class="sectionHead"><div><div class="eyebrow">ЗАЧЁТ</div><h2>${esc(m)}</h2></div><div class="filters">${['ALL','POWER','SPEED','VOID','ASYM'].map(x=>`<button class="chip ${STATE.mode===x?'active':''}" onclick="setLiveMode('${x}')">${modeLabel(x)}</button>`).join('')}</div></div>${STATE.mode==='ASYM'?'<div class="note">В режиме ASYM процент — величина асимметрии (меньше означает более симметричный результат); рейтинг и балл рассчитываются по нормированной гармонической средней силы левой и правой сторон. Это два разных показателя.</div>':''}
+  <div class="statGrid"><div class="stat"><div class="n">${STATE.stats.total}</div><div class="l">получено</div></div><div class="stat"><div class="n">${STATE.stats.assigned}</div><div class="l">в зачёте</div></div><div class="stat"><div class="n">${STATE.leaderboard.length}</div><div class="l">участников</div></div><div class="stat"><div class="n">${STATE.stats.unassigned}</div><div class="l">ждут назначения</div></div></div></div>
+  <div class="card leader">${rows.length?`<div class="leaderHead"><span>МЕСТО</span><span>СПОРТСМЕН</span><span>${STATE.mode==='ALL'?'РЕЖИМЫ':'МЕТРИКА'}</span><span>БАЛЛ</span></div>${rows.map((r,i)=>leaderRow(r,i)).join('')}`:`<div class="empty"><h3>${ev?(STATE.stats.assigned?'Пока нет зачётных попыток':'Результаты получены, но ещё не назначены'):'Турнир не запущен'}</h3><p>${ev?`Получено ${STATE.stats.total}, в зачёте ${STATE.stats.assigned}. Ожидающие назначения отображаются отдельно ниже.`:'На ПУЛЬТЕ выберите станцию и запустите событие.'}</p></div>`}</div>
+  ${(STATE.unassigned||[]).length?`<div class="card pad"><div class="sectionHead"><div><div class="eyebrow">ПРОТОКОЛ ПОСТУПЛЕНИЙ</div><h2>Ожидают подтверждения</h2></div><span class="tag">не входят в рейтинг</span></div><div class="resultList">${STATE.unassigned.map(x=>`<div class="resultCard"><div class="modePill" style="--accent:${x.mode==='POWER'?'var(--red)':x.mode==='SPEED'?'var(--cyan)':x.mode==='VOID'?'var(--violet)':'var(--amber)'}">${modeLabel(x.mode)}</div><div class="rmain"><div class="rline"><b>Попытка · ${dateRu(String(x.timestamp||'').slice(0,10))}</b><span class="unassigned">ОЖИДАЕТ НАЗНАЧЕНИЯ</span></div><div class="rsub">Результат получен, но ещё не привязан к спортсмену</div></div><div class="rmetric"><b>${fmt(x.mode==='POWER'?x.peak:x.mode==='SPEED'?x.rt:x.mode==='VOID'?x.relax:x.asym,x.mode==='POWER'||x.mode==='ASYM'?1:0)}</b><small>${x.mode==='POWER'?'кг · ПИК':x.mode==='SPEED'?'мс · RT':x.mode==='VOID'?'мс · СПАД':'% · АСИ'}</small>${x.mode==='SPEED'&&Number.isFinite(x.rfd)?`<small>RFD ${fmt(x.rfd,0)} кг/с</small>`:''}${x.mode==='VOID'&&Number.isFinite(x.rt)?`<small>LAT ${fmt(x.rt,0)} мс</small>`:''}${x.mode==='ASYM'&&Number.isFinite(x.left)&&Number.isFinite(x.right)?`<small>L ${fmt(x.left,1)} / R ${fmt(x.right,1)} кг</small>`:''}</div></div>`).join('')}</div></div>`:''}`;
+  animateLeaderboardRows(previous);
+}
+function leaderRow(r,i){const mm=STATE.mode==='ALL'?'ALL':STATE.mode;const [val,unit]=metric(r,mm);const score=mm==='ALL'?r.overallScore:r.modeScore;const modeCount=Object.values(r.modeScores||{}).filter(Number.isFinite).length;const displayValue=mm==='ALL'?modeCount+'/4':fmt(val,mm==='POWER'?1:0);const displayUnit=mm==='ALL'?'ДИСЦИПЛИНЫ':unit;const extra=mm==='SPEED'&&Number.isFinite(r.rfd)?`<small>RFD ${fmt(r.rfd,0)} кг/с</small>`:mm==='VOID'&&Number.isFinite(r.rt)?`<small>LAT ${fmt(r.rt,0)} мс</small>`:mm==='ASYM'&&Number.isFinite(r.left)&&Number.isFinite(r.right)?`<small>L ${fmt(r.left,1)} / R ${fmt(r.right,1)} кг</small>`:'';const rowKey=r.rowKey||('fallback_'+String(r.name||'')+'_'+String(r.club||'')+'_'+String(r.mode||''));return `<div class="leaderRow" data-row-key="${esc(rowKey)}" data-rank="${esc(r.rank||i+1)}" data-score="${esc(score??'')}" data-metric="${esc(mm==='ALL'?modeCount:val??'')}"><div class="place ${i<3?'top':''}">${esc(r.rank||i+1)}</div><div><div class="athName">${esc(r.name||'—')}</div><div class="athSub"><span>${esc(r.club||'')}</span></div></div><div class="mainMetric"><b>${displayValue}</b><small>${displayUnit}</small>${extra}</div><div class="score">${fmt(score,1)}</div></div>`}
+function renderLiveError(msg){STATE.liveNeedsRefresh=true;if(STATE.leaderboard.length||STATE.event){renderLive();toast('Связь временно недоступна. Последние данные сохранены.')}else $('liveView').innerHTML=`<div class="card pad empty"><h3>Не удалось связаться с сервером</h3><p>${esc(msg)}</p><button class="btn primary" onclick="bootstrapPublic()">ПОВТОРИТЬ</button></div>`}
+async function refreshLive(){
+  const seq=++STATE.liveFetchSeq;
+  const params={eventId:STATE.event?.eventId||Q.get('event')||'',station:currentStation(),date:currentDate(),mode:STATE.mode};
+  try{
+    const d=await jsonp('live',params,{timeout:11000});
+    if(seq!==STATE.liveFetchSeq)return;
+    const incomingRevision=Number(d.revision||0);
+    if(incomingRevision<Number(STATE.revision||0)){STATE.liveNeedsRefresh=true;return;}
+    if(d.event&&STATE.view!=='admin')STATE.event=d.event;
+    STATE.stats={total:Number(d.received||0),assigned:Number(d.assigned||0),unassigned:Number(d.unassigned||0),invalid:Number(d.invalid||0)};
+    STATE.leaderboard=d.rows||[];STATE.unassigned=d.recentUnassigned||[];STATE.revision=incomingRevision||STATE.revision;
+    STATE.liveNeedsRefresh=false;
+    if(STATE.event)saveEventLocal();updateUrl();renderLive();markSuccess();
+  }catch(e){if(seq===STATE.liveFetchSeq){STATE.liveNeedsRefresh=true;markFailure(true);renderLive();}}
+}
+function setLiveMode(m){if(!['ALL','POWER','SPEED','VOID','ASYM'].includes(m)||STATE.mode===m)return;STATE.mode=m;updateUrl();renderLive();refreshLive()}
 
-async function loadAdminResults(reset=false){if(!STATE.event)return; if(reset){STATE.moreOffset=0;STATE.rows=[]}try{const d=await jsonp('admin_results',{session:STATE.session,eventId:STATE.event.eventId,date:STATE.date,station:currentStation(),mode:'ALL',status:STATE.status,q:'',offset:STATE.moreOffset,limit:80},{timeout:14000});STATE.rows=reset?(d.rows||[]):STATE.rows.concat(d.rows||[]);STATE.moreOffset=d.nextOffset??null;STATE.stats=d.stats||STATE.stats;STATE.leaderboard=d.leaderboard||STATE.leaderboard;STATE.revision=Number(d.revision||STATE.revision);renderAdmin();markSuccess()}catch(e){if(handleSessionError(e))returnmarkFailure(true);if(!STATE.event)renderAdminError(e.message)}}
+async function loadAdminResults(reset=false){if(!STATE.event)return; if(reset){STATE.moreOffset=0;STATE.rows=[]}try{const d=await jsonp('admin_results',{session:STATE.session,eventId:STATE.event.eventId,date:STATE.date,station:currentStation(),mode:'ALL',status:STATE.status,q:'',offset:STATE.moreOffset,limit:80},{timeout:14000});STATE.rows=reset?(d.rows||[]):STATE.rows.concat(d.rows||[]);STATE.moreOffset=d.nextOffset??null;STATE.stats=d.stats||STATE.stats;STATE.leaderboard=d.leaderboard||STATE.leaderboard;STATE.revision=Number(d.revision||STATE.revision);renderAdmin();markSuccess()}catch(e){if(handleSessionError(e))return;markFailure(true);if(!STATE.event)renderAdminError(e.message)}}
 function setStatusFilter(s){STATE.status=s;loadAdminResults(true)}
 function modeFilterAdmin(m){loadAdminResults(true)}
 function renderAdmin(){
   const ev=STATE.event;const active=ev&&['LIVE','PAUSED'].includes(ev.status);const stats=STATE.stats||{};
-  $('adminView').innerHTML=`<div class="card pad context"><div class="contextLeft"><div class="eyebrow">ПУЛЬТ · ТУРНИР</div><div class="eventName">${esc(ev?.name||'Турнир не запущен')}</div><div class="contextMeta"><span class="tag">${esc(currentStation()||'СТАНЦИЯ —')}</span><span class="tag">${esc(dateRu(currentDate()))}</span><span class="tag ${ev?.status==='FINAL'?'final':'live'}">${ev?(ev.status==='FINAL'?'ЗАВЕРШЕНО':ev.status==='PAUSED'?'ПАУЗА':'В ЭФИРЕ'):'НЕТ СОБЫТИЯ'}</span></div></div><div class="actions"><button class="btn" onclick="openStationPicker()">СТАНЦИЯ</button><label class="dateControl"><span>ДАТА</span><input id="adminDateInput" type="date" value="${esc(STATE.date)}" onchange="changeAdminDate(this.value)"></label><button class="btn" onclick="openShare()">QR</button><button class="btn" onclick="screenMode()">НА ЭКРАН</button></div></div>
+  $('adminView').innerHTML=`<div class="card pad context"><div class="contextLeft"><div class="eyebrow">ПУЛЬТ · ТУРНИР</div><div class="eventName">${esc(ev?.name||'Турнир не запущен')}</div><div class="contextMeta"><span class="tag">${esc(currentStationLabel()||'СТАНЦИЯ —')}</span><span class="tag">${esc(dateRu(currentDate()))}</span><span class="tag ${ev?.status==='FINAL'?'final':'live'}">${ev?(ev.status==='FINAL'?'ЗАВЕРШЕНО':ev.status==='PAUSED'?'ПАУЗА':'В ЭФИРЕ'):'НЕТ СОБЫТИЯ'}</span></div></div><div class="actions"><button class="btn" onclick="openStationPicker()">СТАНЦИЯ</button><label class="dateControl"><span>ДАТА</span><input id="adminDateInput" type="date" value="${esc(STATE.date)}" onchange="changeAdminDate(this.value)"></label><button class="btn" onclick="openShare()">QR</button><button class="btn" onclick="screenMode()">НА ЭКРАН</button></div></div>
   <div class="card pad">${!ev?`<div class="eyebrow">СТАРТОВАЯ ПАНЕЛЬ</div><div class="title">Станция → дата → старт</div><p class="subtitle">Предварительный список спортсменов не нужен. После измерения результат попадёт в очередь «Поступившие».</p><div class="toolbar"><button class="btn primary" onclick="openStart()">ЗАПУСТИТЬ ТУРНИР</button><button class="btn" onclick="openStationPicker()">ВЫБРАТЬ СТАНЦИЮ</button></div>`:`<div class="sectionHead"><div><div class="eyebrow">СОСТОЯНИЕ</div><h2>${active?'Турнир продолжается.':'Турнир завершён.'}</h2></div><div class="actions">${active?`<button class="btn" onclick="togglePause()">${ev.status==='PAUSED'?'ВОЗОБНОВИТЬ':'ПАУЗА'}</button><button class="btn danger" onclick="finishEvent()">ЗАВЕРШИТЬ</button>`:`<button class="btn primary" onclick="openStart()">НОВЫЙ ТУРНИР</button>`}</div></div><div class="statGrid"><div class="stat"><div class="n">${stats.total}</div><div class="l">получено</div></div><div class="stat"><div class="n">${stats.unassigned}</div><div class="l">поступившие</div></div><div class="stat"><div class="n">${stats.assigned}</div><div class="l">назначены</div></div><div class="stat"><div class="n">${stats.invalid}</div><div class="l">ошибки</div></div></div>`}</div>
-  ${ev?`<div class="twoPane"><div class="card pad"><div class="sectionHead"><div><div class="eyebrow">ОЧЕРЕДЬ И РЕЗУЛЬТАТЫ</div><h2>${STATE.status==='UNASSIGNED'?'Поступившие':'Все результаты'}</h2></div><div class="toolbar"><button class="btn" onclick="refreshAdmin()">ОБНОВИТЬ</button></div></div><div class="filters">${[['UNASSIGNED','ЖДУТ НАЗНАЧЕНИЯ'],['ASSIGNED','В ЗАЧЁТЕ'],['ALL','ВСЕ'],['INVALID','ОШИБКИ']].map(([s,l])=>`<button class="chip ${STATE.status===s?'active':''}" data-status="${s}" onclick="setStatusFilter('${s}')">${l}</button>`).join('')}</div><div style="height:10px"></div><div class="resultList">${STATE.rows.length?STATE.rows.map(adminResultCard).join(''):`<div class="empty"><h3>${STATE.status==='UNASSIGNED'?'Очередь пуста':'Нет результатов'}</h3><p>${stats.total?`Получено ${stats.total}, назначено ${stats.assigned}.`:'Ждём первое измерение от станции.'}</p></div>`}</div>${STATE.moreOffset!==null?`<div class="toolbar" style="margin-top:10px"><button class="btn" onclick="loadMore()">ПОКАЗАТЬ ЕЩЁ</button></div>`:''}</div><div class="sideStack"><div class="card pad"><div class="eyebrow">ЗАЧЁТ</div><div style="height:9px"></div>${(STATE.leaderboard||[]).slice(0,8).map(leaderMini).join('')||'<div class="note">В зачёте пока нет спортсменов.</div>'}</div><div class="card pad"><div class="eyebrow">ИНСТРУМЕНТЫ</div><div style="height:9px"></div><div class="toolbar"><button class="btn" onclick="showRules()">ПРАВИЛА</button><button class="btn" onclick="openProfilePicker()">ПРОФИЛЬ</button><button class="btn" onclick="openDuelPicker()">ДУЭЛЬ</button><button class="btn" onclick="openPredictionPicker()">ПРОГНОЗ</button><button class="btn" onclick="repairStations()">ПОЧИНИТЬ СТАНЦИИ</button></div></div></div></div>`:''}`;
+  ${ev?`<div class="twoPane"><div class="card pad"><div class="sectionHead"><div><div class="eyebrow">ОЧЕРЕДЬ И РЕЗУЛЬТАТЫ</div><h2>${STATE.status==='UNASSIGNED'?'Поступившие':'Все результаты'}</h2></div><div class="toolbar"><button class="btn" onclick="refreshAdmin()">ОБНОВИТЬ</button></div></div><div class="filters">${[['UNASSIGNED','ЖДУТ НАЗНАЧЕНИЯ'],['ASSIGNED','В ЗАЧЁТЕ'],['ALL','ВСЕ'],['INVALID','ОШИБКИ']].map(([s,l])=>`<button class="chip ${STATE.status===s?'active':''}" data-status="${s}" onclick="setStatusFilter('${s}')">${l}</button>`).join('')}</div><div style="height:10px"></div><div class="resultList">${STATE.rows.length?STATE.rows.map(adminResultCard).join(''):`<div class="empty"><h3>${STATE.status==='UNASSIGNED'?'Очередь пуста':'Нет результатов'}</h3><p>${stats.total?`Получено ${stats.total}, назначено ${stats.assigned}.`:'Ждём первое измерение от станции.'}</p></div>`}</div>${STATE.moreOffset!==null?`<div class="toolbar" style="margin-top:10px"><button class="btn" onclick="loadMore()">ПОКАЗАТЬ ЕЩЁ</button></div>`:''}</div><div class="sideStack"><div class="card pad"><div class="eyebrow">ЗАЧЁТ</div><div style="height:9px"></div>${(STATE.leaderboard||[]).slice(0,8).map(leaderMini).join('')||'<div class="note">В зачёте пока нет спортсменов.</div>'}</div><div class="card pad"><div class="eyebrow">ИНСТРУМЕНТЫ</div><div style="height:9px"></div><div class="toolbar"><button class="btn" onclick="showRules()">ПРАВИЛА</button><button class="btn" onclick="openProfilePicker()">ПРОФИЛЬ</button><button class="btn" onclick="openDuelPicker()">ДУЭЛЬ</button><button class="btn" onclick="openPredictionPicker()">ПРОГНОЗ</button><button class="btn" onclick="exportEventCsv()">CSV / ОТЧЁТ</button><button class="btn" onclick="repairStations()">ПОЧИНИТЬ СТАНЦИИ</button></div></div></div></div>`:''}`;
 }
-function adminResultCard(r){const acc=r.athleteId?`<span class="tag">${esc(r.name)}</span>`:`<span class="unassigned">НЕ НАЗНАЧЕН</span>`;const [v,u]=metric(r,r.mode);return `<div class="resultCard" data-id="${esc(r.resultKey)}"><input class="check" type="checkbox" ${STATE.selected.has(r.resultKey)?'checked':''} onchange="toggleSelected('${esc(r.resultKey)}',this.checked)"><div class="rmain"><div class="rline"><span class="modePill mode-${r.mode.toLowerCase()}" style="--accent:${r.mode==='POWER'?'var(--red)':r.mode==='SPEED'?'var(--cyan)':r.mode==='VOID'?'var(--violet)':'var(--amber)'}">${modeLabel(r.mode)}</span>${acc}</div><div class="rsub">${esc(new Date(r.timestamp).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'}))} · ${esc(r.sessionId||r.resultKey.slice(-10))}${r.counted?' · УЧИТЁН':''}</div></div><div class="rmetric"><b>${fmt(v,r.mode==='POWER'?1:0)}</b><small>${u}</small>${r.athleteId?`<button class="btn" style="margin-top:7px;min-height:37px" onclick="unassignOne('${esc(r.resultKey)}')">ОТКРЕПИТЬ</button>`:`<button class="btn primary" style="margin-top:7px;min-height:37px" onclick="openAssignOne('${esc(r.resultKey)}')">НАЗНАЧИТЬ</button>`}</div></div>`}
+function adminResultCard(r){const acc=r.athleteId?`<span class="tag">${esc(r.name)}</span>`:`<span class="unassigned">НЕ НАЗНАЧЕН</span>`;const [v,u]=metric(r,r.mode);return `<div class="resultCard" data-id="${esc(r.resultKey)}"><input class="check" type="checkbox" ${STATE.selected.has(r.resultKey)?'checked':''} onchange="toggleSelected('${esc(r.resultKey)}',this.checked)"><div class="rmain"><div class="rline"><span class="modePill mode-${r.mode.toLowerCase()}" style="--accent:${r.mode==='POWER'?'var(--red)':r.mode==='SPEED'?'var(--cyan)':r.mode==='VOID'?'var(--violet)':'var(--amber)'}">${modeLabel(r.mode)}</span>${acc}</div><div class="rsub">${esc(new Date(r.timestamp).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'}))} · ${esc(r.sessionId||r.resultKey.slice(-10))}${r.counted?' · УЧИТЁН':''}</div>${r.mode==='SPEED'&&Number.isFinite(r.rfd)?`<div class="rsub">RFD ${fmt(r.rfd,0)} кг/с</div>`:''}${r.mode==='VOID'&&Number.isFinite(r.rt)?`<div class="rsub">Латентность ${fmt(r.rt,0)} мс</div>`:''}${r.mode==='ASYM'&&Number.isFinite(r.left)&&Number.isFinite(r.right)?`<div class="rsub">L ${fmt(r.left,1)} / R ${fmt(r.right,1)} кг</div>`:''}</div><div class="rmetric"><b>${fmt(v,r.mode==='POWER'?1:0)}</b><small>${u}</small>${r.athleteId?`<button class="btn" style="margin-top:7px;min-height:37px" onclick="unassignOne('${esc(r.resultKey)}')">ОТКРЕПИТЬ</button>`:`<button class="btn primary" style="margin-top:7px;min-height:37px" onclick="openAssignOne('${esc(r.resultKey)}')">НАЗНАЧИТЬ</button>`}</div></div>`}
 function leaderMini(r,i){return `<div style="display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(39,43,52,.7)"><b>${r.rank||i+1}</b><div><div class="athName">${esc(r.name)}</div><div class="rsub">${esc(r.club||'')}</div></div><b>${fmt(r.overallScore,1)}</b></div>`}
 function renderAdminError(msg){$('adminView').innerHTML=`<div class="card pad empty"><h3>ПУЛЬТ не получил данные</h3><p>${esc(msg)}</p><button class="btn primary" onclick="bootstrapAdmin()">ПОВТОРИТЬ</button></div>`}
 function renderAdminStale(msg){renderAdmin();toast('Связь прервалась. Показаны последние подтверждённые данные. ' + msg)}
@@ -284,7 +436,7 @@ async function refreshAdmin(){await loadAdminResults(true)}
 function renderSticky(view){const bar=$('stickyBar');if(view==='admin'){bar.innerHTML=`<button class="btn" onclick="setStatusFilter('UNASSIGNED')">ПОСТУПИВШИЕ <span class="countBadge">${STATE.stats.unassigned||0}</span></button><button class="btn primary" onclick="assignSelected()" ${STATE.selected.size?'':'disabled'}>НАЗНАЧИТЬ ${STATE.selected.size?'<span class="countBadge">'+STATE.selected.size+'</span>':''}</button><button class="btn" onclick="switchView('athletes')">СПОРТСМЕНЫ</button>`}else if(view==='live'){bar.innerHTML=`<button class="btn" onclick="setLiveMode('ALL')">ОБЩИЙ</button><button class="btn primary" onclick="screenMode()">НА ЭКРАН</button><button class="btn" onclick="openShare()">QR</button>`}else{bar.innerHTML=`<button class="btn" onclick="openNewAthleteForm(false)">+ НОВЫЙ</button><button class="btn primary" onclick="loadAthletes()">ОБНОВИТЬ</button><button class="btn" onclick="switchView('admin')">ПУЛЬТ</button>`}}
 
 function openStationPicker(){const box=$('stationList');box.innerHTML=STATE.stations.length?STATE.stations.map(s=>`<button class="athItem" onclick="chooseStation('${esc(s.key)}')"><div class="athTop"><span class="athName2">${esc(s.name||s.key)}</span><span class="tag">${esc(s.key)}</span></div><div class="athMeta">${s.zone?esc(s.zone)+' · ':''}${s.count||0} измерений · ${s.lastSeen?esc(new Date(s.lastSeen).toLocaleDateString('ru-RU')):'нет данных'}</div></button>`).join(''):'<div class="empty"><h3>Канонических станций нет</h3><p>Каталог строится только из валидных MAC. Никаких строк device-info в него не попадает.</p></div>';openSheet('stationOverlay')}
-async function chooseStation(key){STATE.station=key;STATE.event=null;STATE.date=STATE.date||new Date().toISOString().slice(0,10);closeSheet('stationOverlay');updateUrl();if(STATE.view==='admin'){await bootstrapAdmin()}else{await bootstrapPublic()}}
+async function chooseStation(key){STATE.station=key;STATE.event=null;STATE.date=STATE.date||localDateKey();closeSheet('stationOverlay');updateUrl();if(STATE.view==='admin'){await bootstrapAdmin()}else{await bootstrapPublic()}}
 function openStart(){if(!requireAdmin())return;if(!STATE.station&&STATE.stations.length===1)STATE.station=STATE.stations[0].key;$('startContext').textContent=`Станция: ${STATE.station||'не выбрана'} · дата: ${dateRu(STATE.date)}. При наличии уже активного события сервер откроет его вместо создания второго.`;$('eventNameInput').value='';openSheet('startOverlay')}
 async function startEvent(){const btn=$('startBtn');const done=setLoading(btn,'ЗАПУСКАЮ…');try{if(!STATE.station)throw new Error('Сначала выберите станцию.');const d=await mutate('start_event',{station:STATE.station,date:STATE.date,name:$('eventNameInput').value.trim()},{timeout:20000});STATE.event=d.event;saveEventLocal();closeSheet('startOverlay');updateUrl();await loadAdminResults(true);renderAdmin();toast(d.resumed?'Продолжающийся турнир открыт.':'Турнир запущен.')}catch(e){toast(e.message)}finally{done()}}
 async function togglePause(){if(!STATE.event)return;const next=STATE.event.status==='PAUSED'?'LIVE':'PAUSED';await guardedMutation('event_status',{eventId:STATE.event.eventId,status:next},'ОБНОВЛЯЮ…',()=>{STATE.event.status=next;renderAdmin()})}
@@ -293,49 +445,55 @@ async function guardedMutation(action,params,label,onDone){const btn=document.ac
 
 function openAssignOne(resultKey){STATE.selected.clear();STATE.selected.add(resultKey);renderSticky('admin');openAssignDrawer(1)}
 function assignSelected(){if(!STATE.selected.size)return;openAssignDrawer(STATE.selected.size)}
-function openAssignDrawer(n){$('assignTitle').textContent=`Назначение · ${n} результат${n===1?'':'ов'}`;$('assignNote').textContent=`Выбрано: ${n}. После подтверждения вес участия сохраняется отдельно в событии и не переписывает профиль спортсмена.`;$('athSearch').value='';$('assignWeight').value='';openSheet('assignOverlay');loadAssignAthletes()}
-async function loadAssignAthletes(){try{const d=await jsonp('athletes',{session:STATE.session,q:$('athSearch').value.trim(),limit:60,offset:0},{timeout:9000});STATE.athletes=d.athletes||[];renderAssignAthletes()}catch(e){$('assignAthletes').innerHTML=`<div class="empty"><h3>Список спортсменов не загрузился</h3><p>${esc(e.message)}</p></div>`}}
-function setAssignBusy(flag){
-  STATE.assignBusy=!!flag;
-  const overlay=$('assignOverlay'); if(overlay) overlay.classList.toggle('busy',STATE.assignBusy);
-  document.querySelectorAll('#assignAthletes .athItem').forEach(b=>{b.disabled=STATE.assignBusy;});
-  const search=$('athSearch'), weight=$('assignWeight');
-  if(search) search.disabled=STATE.assignBusy;
-  if(weight) weight.disabled=STATE.assignBusy;
-}
-
-function renderAssignAthletes(){$('assignAthletes').innerHTML=STATE.athletes.length?STATE.athletes.map(a=>`<button class="athItem" ${STATE.assignBusy?'disabled':''} onclick="assignToAthlete('${esc(a.athleteId)}',this)"><div class="athTop"><span class="athName2">${esc(a.name)}</span><span class="tag">${esc(a.sex)} · ${fmt(a.currentWeight,1)} кг</span></div><div class="athMeta">${esc(a.club||'без клуба')} · ${a.tests||0} тестов · ${esc(a.athleteId)}</div></button>`).join(''):'<div class="empty"><h3>Не найдено</h3><p>Создайте нового спортсмена прямо здесь.</p></div>';setAssignBusy(STATE.assignBusy)}
+function openAssignDrawer(n){$('assignWeightDetails').classList.remove('hidden');$('assignWeightDetails').open=false;$('assignWeight').value='';$('assignTitle').textContent=`Назначить · ${n} результат${n===1?'':'ов'}`;$('assignNote').textContent=`Выбрано: ${n}. Вес профиля используется автоматически. Вес события меняется только при явном вводе исключения.`;$('athSearch').value='';$('assignWeight').value='';$('assignAthletes').innerHTML='<div class="empty"><div class="opSpinner" style="margin:auto"></div><p>Загружаю реестр спортсменов…</p></div>';openSheet('assignOverlay');loadAssignAthletes()}
+async function loadAssignAthletes(){const seq=++STATE.assignSearchSequence;const query=$('athSearch').value.trim();try{const d=await jsonp('athletes',{session:STATE.session,q:query,limit:60,offset:0},{timeout:9000});if(seq!==STATE.assignSearchSequence||query!==$('athSearch').value.trim())return;STATE.athletes=d.athletes||[];renderAssignAthletes()}catch(e){if(seq!==STATE.assignSearchSequence)return;$('assignAthletes').innerHTML=`<div class="empty"><h3>Список спортсменов не загрузился</h3><p>${esc(e.message)}</p></div>`}}
+function renderAssignAthletes(){$('assignAthletes').innerHTML=STATE.athletes.length?STATE.athletes.map(a=>`<button class="athItem" onclick="assignToAthlete('${esc(a.athleteId)}',this)"><div class="athTop"><span class="athName2">${esc(a.name)}</span><span class="tag">${esc(a.sex)} · ${Number(a.currentWeight)>0?fmt(a.currentWeight,1)+' кг':'ВЕС НЕ УКАЗАН'}</span></div><div class="athMeta">${esc(a.club||'без клуба')} · ${a.tests||0} тестов · ${esc(a.athleteId)}<br>${Number(a.currentWeight)>0?'Возьмём вес из профиля':'Назначение без веса разрешено; зависимая от массы нормировка будет недоступна'}</div></button>`).join(''):'<div class="empty"><h3>Не найдено</h3><p>Создайте нового спортсмена прямо здесь.</p></div>'}
 async function assignToAthlete(athleteId,btn){
   const a=STATE.athletes.find(x=>x.athleteId===athleteId);if(!a)return;
-  const weight=Number($('assignWeight').value||0);
-  if(!(weight>0)){toast('Сначала укажите вес участия.');$('assignWeight').focus();return}
+  const weightText=$('assignWeight').value.trim();
+  const overrideWeight=weightText===''?0:Number(weightText);
+  if(weightText!==''&&!(overrideWeight>0)){toast('Вес-исключение должен быть положительным числом.');$('assignWeight').focus();return}
+  const weight=overrideWeight>0?overrideWeight:(Number(a.currentWeight)>0?Number(a.currentWeight):0);
   const ids=Array.from(STATE.selected);if(!ids.length)return;
   const done=setLoading(btn,'НАЗНАЧАЮ…');
-  setAssignBusy(true);
   let doneN=0;
   try{
     for(let i=0;i<ids.length;i+=20){
       const chunk=ids.slice(i,i+20);
-      btn.textContent=`НАЗНАЧАЮ ${doneN}/${ids.length}…`;
-      await mutate('assign',{eventId:STATE.event.eventId,athleteId,eventWeight:weight,resultKeys:JSON.stringify(chunk)});
-      doneN+=chunk.length;
+      btn.textContent=`НАЗНАЧАЮ ${doneN}/${ids.length}…`;updateOperation('НАЗНАЧЕНИЕ РЕЗУЛЬТАТОВ',`Обработано ${doneN} из ${ids.length}. Не нажимайте повторно.`,doneN/ids.length);
+      await mutate('assign',{eventId:STATE.event.eventId,athleteId,eventWeight:weight>0?weight:'',resultKeys:JSON.stringify(chunk)});
+      doneN+=chunk.length;if(doneN<ids.length)showOperation('НАЗНАЧЕНИЕ РЕЗУЛЬТАТОВ',`Обработано ${doneN} из ${ids.length}.`,doneN/ids.length);
     }
-    STATE.selected.clear();closeSheet('assignOverlay');await loadAdminResults(true);toast(`Назначено: ${doneN} · ${a.name} · ${fmt(weight,1)} кг`);
+    STATE.selected.clear();STATE.status='ASSIGNED';closeSheet('assignOverlay');renderAdmin();showOperation('ОБНОВЛЯЮ ТАБЛИЦУ','Назначение сохранено. Перечитываю подтверждённое состояние.',null);await loadAdminResults(true);toast(`Назначено: ${doneN} · ${a.name} · ${weight>0?fmt(weight,1)+' кг':'без сохранённого веса'}`);
   }catch(e){
     toast(`Операция остановлена после ${doneN} из ${ids.length}. ${e.message}`);
     await loadAdminResults(true);
-  }finally{setAssignBusy(false);done()}
+  }finally{done();hideOperation()}
 }
 
 async function unassignOne(id){confirmAction('ОТКРЕПИТЬ РЕЗУЛЬТАТ','Назначение будет деактивировано, сам результат не удалится.',async()=>{await mutate('unassign',{eventId:STATE.event.eventId,resultKeys:JSON.stringify([id])});await loadAdminResults(true);toast('Результат откреплён.')})}
-function openNewAthleteForm(forAssign){STATE.createThenAssign=!!forAssign;$('athleteFormEy').textContent=forAssign?'СОЗДАТЬ И НАЗНАЧИТЬ':'СПОРТСМЕН';$('athleteFormTitle').textContent=forAssign?'Новый спортсмен · назначить выбранные':'Новый спортсмен';$('athleteId').value='';$('athNameInput').value='';$('athSex').value='М';$('athWeight').value='';$('athClub').value='';$('athTitle').value='';$('athBackground').value='';closeSheet('assignOverlay');openSheet('athleteOverlay')}
-async function saveAthleteForm(){const btn=$('saveAthBtn'),done=setLoading(btn,'СОХРАНЯЮ…');try{const p={name:$('athNameInput').value.trim(),sex:$('athSex').value,currentWeight:Number($('athWeight').value||0),club:$('athClub').value.trim(),title:$('athTitle').value.trim(),background:$('athBackground').value.trim(),athleteId:$('athleteId').value||''};if(!p.name)throw new Error('Введите имя.');let d;if(STATE.createThenAssign&&STATE.event&&STATE.selected.size)d=await mutate('create_and_assign',Object.assign(p,{eventId:STATE.event.eventId,eventWeight:p.currentWeight,resultKeys:JSON.stringify(Array.from(STATE.selected))}));else d=await mutate('athlete_save',p);closeSheet('athleteOverlay');STATE.selected.clear();if(STATE.view==='athletes')await loadAthletes();else await loadAdminResults(true);toast(d.count?`Создано и назначено: ${d.count}`:'Спортсмен сохранён.')}catch(e){toast(e.message)}finally{done()}}
+function openNewAthleteForm(forAssign){
+  STATE.createThenAssign=!!forAssign;$('athleteFormEy').textContent=forAssign?'СОЗДАТЬ И НАЗНАЧИТЬ':'СПОРТСМЕН';$('athleteFormTitle').textContent=forAssign?'Новый спортсмен · назначить выбранные':'Новый спортсмен';$('athleteId').value='';$('athNameInput').value='';$('athSex').value='М';$('athWeight').value='';$('athClub').value='';$('athTitle').value='';$('athBackground').value='';$('athPublicProfile').checked=false;
+  if(forAssign){
+    try{
+      const recovery=JSON.parse(localStorage.getItem('nsc13_recovery_create_and_assign')||'null');
+      if(recovery&&recovery.params&&recovery.params.eventId===STATE.event?.eventId){
+        const p=recovery.params;$('athleteFormEy').textContent='ВОССТАНОВЛЕНИЕ ОПЕРАЦИИ';$('athleteFormTitle').textContent='Продолжить создание и назначение';
+        $('athNameInput').value=p.name||'';$('athSex').value=p.sex||'М';$('athWeight').value=p.currentWeight||'';$('athClub').value=p.club||'';$('athTitle').value=p.title||'';$('athBackground').value=p.background||'';$('athPublicProfile').checked=!!p.publicProfile;
+        try{STATE.selected=new Set(JSON.parse(p.resultKeys||'[]').map(String))}catch(e){}
+        toast('Восстановлен черновик незавершённой операции. Повтор сохранит прежний requestId.');
+      }
+    }catch(e){}
+  }
+  closeSheet('assignOverlay');openSheet('athleteOverlay')
+}
+async function saveAthleteForm(){const btn=$('saveAthBtn'),done=setLoading(btn,'СОХРАНЯЮ…');try{const p={name:$('athNameInput').value.trim(),sex:$('athSex').value,currentWeight:Number($('athWeight').value||0),club:$('athClub').value.trim(),title:$('athTitle').value.trim(),background:$('athBackground').value.trim(),publicProfile:$('athPublicProfile').checked,athleteId:$('athleteId').value||''};if(!p.name)throw new Error('Введите имя.');let d;if(STATE.createThenAssign&&STATE.event&&STATE.selected.size)d=await mutate('create_and_assign',Object.assign(p,{eventId:STATE.event.eventId,eventWeight:p.currentWeight,resultKeys:JSON.stringify(Array.from(STATE.selected))}));else d=await mutate('athlete_save',p);closeSheet('athleteOverlay');STATE.selected.clear();if(STATE.view==='athletes')await loadAthletes();else await loadAdminResults(true);toast(d.count?`Создано и назначено: ${d.count}`:'Спортсмен сохранён.')}catch(e){toast(e.message)}finally{done()}}
 
-async function loadAthletes(){try{const d=await jsonp('athletes',{session:STATE.session,q:'',limit:100,offset:0,includeArchived:'YES'},{timeout:10000});STATE.athletes=d.athletes||[];renderAthletes();markSuccess()}catch(e){if(handleSessionError(e))returnmarkFailure();$('athletesView').innerHTML=`<div class="card pad empty"><h3>Реестр недоступен</h3><p>${esc(e.message)}</p></div>`}}
+async function loadAthletes(){try{const d=await jsonp('athletes',{session:STATE.session,q:'',limit:100,offset:0,includeArchived:'YES'},{timeout:10000});STATE.athletes=d.athletes||[];renderAthletes();markSuccess()}catch(e){if(handleSessionError(e))return;markFailure();$('athletesView').innerHTML=`<div class="card pad empty"><h3>Реестр недоступен</h3><p>${esc(e.message)}</p></div>`}}
 function renderAthletes(){const active=STATE.athletes.filter(a=>a.active),arch=STATE.athletes.filter(a=>!a.active);$('athletesView').innerHTML=`<div class="card pad context"><div><div class="eyebrow">РЕЕСТР</div><div class="title">Спортсмены</div><div class="subtitle">ATHLETE_ID — постоянная идентичность. «Удаление» — архивирование, чтобы история турниров не ломалась.</div></div><div class="actions"><button class="btn primary" onclick="openNewAthleteForm(false)">+ НОВЫЙ</button></div></div><div class="card pad"><div class="sectionHead"><h2>Активные · ${active.length}</h2><div class="field" style="min-width:min(320px,100%)"><input id="athRegistrySearch" type="search" placeholder="Поиск по имени / клубу / ID" oninput="filterAthRegistry()"></div></div><div id="athRegistryList" class="athList">${athleteRegistryItems(active)}</div></div><div class="card pad"><div class="sectionHead"><h2>Архив · ${arch.length}</h2></div><div class="athList">${arch.length?athleteRegistryItems(arch):'<div class="note">Архив пуст.</div>'}</div></div>`}
 function athleteRegistryItems(list){return list.map(a=>`<div class="athItem" data-ath-text="${esc([a.name,a.club,a.athleteId].join(' ').toLowerCase())}"><div class="athTop"><span class="athName2">${esc(a.name)}</span><span class="tag">${esc(a.sex)} · ${fmt(a.currentWeight,1)} кг</span></div><div class="athMeta">${esc(a.club||'без клуба')} · ${a.tests||0} тестов · ${esc(a.athleteId)}</div><div class="athActions">${a.active?`<button class="btn" onclick="openEditAthlete('${esc(a.athleteId)}')">ИЗМЕНИТЬ</button><button class="btn danger" onclick="archiveAthlete('${esc(a.athleteId)}')">УДАЛИТЬ ИЗ РЕЕСТРА</button>`:`<button class="btn" onclick="restoreAthlete('${esc(a.athleteId)}')">ВОССТАНОВИТЬ</button>`}<button class="btn" onclick="openProfile('${esc(a.athleteId)}')">ПРОФИЛЬ</button></div></div>`).join('')}
 function filterAthRegistry(){const q=$('athRegistrySearch').value.toLowerCase();document.querySelectorAll('#athRegistryList .athItem').forEach(x=>x.classList.toggle('hidden',q&&!x.dataset.athText.includes(q)))}
-function openEditAthlete(id){const a=STATE.athletes.find(x=>x.athleteId===id);if(!a)return;$('athleteFormEy').textContent='РЕДАКТИРОВАНИЕ';$('athleteFormTitle').textContent=a.name;$('athleteId').value=a.athleteId;$('athNameInput').value=a.name;$('athSex').value=a.sex;$('athWeight').value=a.currentWeight||'';$('athClub').value=a.club||'';$('athTitle').value=a.title||'';$('athBackground').value=a.background||'';STATE.createThenAssign=false;openSheet('athleteOverlay')}
+function openEditAthlete(id){const a=STATE.athletes.find(x=>x.athleteId===id);if(!a)return;$('athleteFormEy').textContent='РЕДАКТИРОВАНИЕ';$('athleteFormTitle').textContent=a.name;$('athleteId').value=a.athleteId;$('athNameInput').value=a.name;$('athSex').value=a.sex;$('athWeight').value=a.currentWeight||'';$('athClub').value=a.club||'';$('athTitle').value=a.title||'';$('athBackground').value=a.background||'';$('athPublicProfile').checked=!!a.publicProfile;STATE.createThenAssign=false;openSheet('athleteOverlay')}
 function archiveAthlete(id){const a=STATE.athletes.find(x=>x.athleteId===id);if(!a)return;confirmAction('АРХИВИРОВАТЬ СПОРТСМЕНА',`История ${a.name} сохранится. Спортсмен перестанет появляться в обычном выборе.`,async()=>{await mutate('athlete_archive',{athleteId:id});await loadAthletes();toast('Спортсмен архивирован.')})}
 function restoreAthlete(id){mutate('athlete_restore',{athleteId:id}).then(()=>{loadAthletes();toast('Спортсмен восстановлен.')}).catch(e=>toast(e.message))}
 
@@ -345,11 +503,22 @@ function profileModeCard(m,x){return `<div class="profileMode mode-${m.toLowerCa
 function formatSeriesValue(s){const [v,u]=metric(s,s.mode);return fmt(v,s.mode==='POWER'?1:0)+' '+u}
 function openReplayForLatest(){const s=STATE.profile?.series?.slice(-1)[0];if(!s)return toast('Нет результата.');openReplay(s.resultKey)}
 async function openReplay(id){try{const d=await jsonp('replay',{session:STATE.session,resultKey:id},{timeout:12000});STATE.replay=d;drawReplay(d);openSheet('replayOverlay')}catch(e){toast(e.message)}}
-function drawReplay(d){const c=$('replayCanvas'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='#0a0c10';ctx.fillRect(0,0,c.width,c.height);if(!d.graph||d.graph.length<3){ctx.fillStyle='#858d9d';ctx.font='600 18px system-ui';ctx.fillText('Кривая не сохранена в исходном результате',28,60);$('replayStats').innerHTML='<div class="stat"><div class="n">—</div><div class="l">graph</div></div>';return}const W=c.width,H=c.height,p=32,xs=d.graph.map(x=>x[0]),ys=d.graph.map(x=>x[1]),xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(0,...ys),ymax=Math.max(...ys)||1;ctx.strokeStyle='#2d3340';ctx.lineWidth=1;for(let i=0;i<5;i++){const y=p+(H-2*p)*i/4;ctx.beginPath();ctx.moveTo(p,y);ctx.lineTo(W-p,y);ctx.stroke()}ctx.strokeStyle='#f5f7fb';ctx.lineWidth=3;ctx.beginPath();d.graph.forEach((pt,i)=>{const x=p+(W-2*p)*(pt[0]-xmin)/Math.max(1,xmax-xmin),y=H-p-(H-2*p)*(pt[1]-ymin)/Math.max(1,ymax-ymin);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();$('replayStats').innerHTML=[['ПИК',d.peak,'кг'],['RT',d.rt,'мс'],['F100',d.f100,'кг'],['RELAX',d.relax,'мс']].map(x=>`<div class="stat"><div class="n">${fmt(x[1],x[2]==='мс'?0:1)}</div><div class="l">${x[0]} ${x[2]}</div></div>`).join('')}
-function openAB(){const s=STATE.profile?.series||[];if(s.length<2)return toast('Для A/B нужны минимум два сопоставимых теста.');const a=s[s.length-2],b=s[s.length-1];let html='<div class="statGrid">';['POWER','SPEED','VOID','ASYM'].forEach(m=>{const va=metric(a,m)[0],vb=metric(b,m)[0];const delta=Number.isFinite(Number(va))&&Number.isFinite(Number(vb))?Number(vb)-Number(va):null;html+=`<div class="stat"><div class="n">${fmt(delta,m==='POWER'?1:0)}</div><div class="l">Δ ${modeLabel(m)}</div></div>`});html+='</div><div class="note">A/B показывает изменение между двумя измерениями. Это сравнение наблюдения, а не доказательство причинного эффекта тренировки.</div>';$('momentBody').innerHTML=html;openSheet('momentOverlay')}
+function drawReplay(d){
+  const c=$('replayCanvas'),ctx=c.getContext('2d'),W=c.width,H=c.height,p=32;ctx.clearRect(0,0,W,H);ctx.fillStyle='#0a0c10';ctx.fillRect(0,0,W,H);
+  const pts=(d.graph||[]).filter(pt=>Array.isArray(pt)&&pt.length>=2&&((pt[0]===null&&pt[1]===null)||(pt[0]!==null&&pt[1]!==null&&pt[0]!==''&&pt[1]!==''&&Number.isFinite(Number(pt[0]))&&Number.isFinite(Number(pt[1])))));
+  const finite=pts.filter(pt=>pt[0]!==null&&pt[1]!==null&&pt[0]!==''&&pt[1]!==''&&Number.isFinite(Number(pt[0]))&&Number.isFinite(Number(pt[1])));
+  if(finite.length<3){ctx.fillStyle='#858d9d';ctx.font='600 18px system-ui';ctx.fillText('В источнике нет пригодной кривой',28,60);$('replayStats').innerHTML='<div class="stat"><div class="n">—</div><div class="l">graph</div></div>';return;}
+  const xs=finite.map(x=>Number(x[0])),ys=finite.map(x=>Number(x[1])),xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(0,...ys),ymax=Math.max(...ys)||1;
+  ctx.strokeStyle='#2d3340';ctx.lineWidth=1;for(let i=0;i<5;i++){const y=p+(H-2*p)*i/4;ctx.beginPath();ctx.moveTo(p,y);ctx.lineTo(W-p,y);ctx.stroke();}
+  ctx.strokeStyle='#00f3ff';ctx.lineWidth=3;ctx.lineJoin='round';ctx.lineCap='round';let started=false;ctx.beginPath();
+  pts.forEach(pt=>{if(pt[0]===null||pt[1]===null){started=false;return;}const x=p+(W-2*p)*(Number(pt[0])-xmin)/Math.max(1,xmax-xmin),y=H-p-(H-2*p)*(Number(pt[1])-ymin)/Math.max(1,ymax-ymin);if(!started){ctx.moveTo(x,y);started=true;}else ctx.lineTo(x,y);});ctx.stroke();
+  $('replayStats').innerHTML=metricCardsForMode(d.mode,d);
+}
+
+function openAB(){const s=STATE.profile?.series||[];if(s.length<2)return toast('Для A/B нужны минимум два сопоставимых теста.');const a=s[s.length-2],b=s[s.length-1];let html='<div class="statGrid">';['POWER','SPEED','VOID','ASYM'].forEach(m=>{const va=metric(a,m)[0],vb=metric(b,m)[0];const delta=va!==null&&va!==undefined&&va!==''&&vb!==null&&vb!==undefined&&vb!==''&&Number.isFinite(Number(va))&&Number.isFinite(Number(vb))?Number(vb)-Number(va):null;html+=`<div class="stat"><div class="n">${fmt(delta,m==='POWER'?1:0)}</div><div class="l">Δ ${modeLabel(m)}</div></div>`});html+='</div><div class="note">A/B показывает изменение между двумя измерениями. Это сравнение наблюдения, а не доказательство причинного эффекта тренировки.</div>';$('momentBody').innerHTML=html;openSheet('momentOverlay')}
 function openChangeImprint(){const s=STATE.profile?.series||[];if(s.length<4)return toast('Нужно больше истории для отпечатка изменения.');const recent=s.slice(-2),prior=s.slice(-4,-2);let html='<div class="eyebrow">ОТПЕЧАТОК ИЗМЕНЕНИЯ</div><div class="statGrid">';['POWER','SPEED','VOID','ASYM'].forEach(m=>{const a=median_(prior.map(x=>metric(x,m)[0]).filter(Number.isFinite)),b=median_(recent.map(x=>metric(x,m)[0]).filter(Number.isFinite));const pct=Number.isFinite(a)&&a!==0&&Number.isFinite(b)?100*(b-a)/Math.abs(a):null;html+=`<div class="stat"><div class="n">${fmt(pct,1)}%</div><div class="l">${modeLabel(m)}</div></div>`});html+='</div><div class="note">Сравнение блоков до/после по доступным последним измерениям. Система не утверждает причинность.</div>';$('momentBody').innerHTML=html;openSheet('momentOverlay')}
 function median_(a){a=a.filter(Number.isFinite).sort((x,y)=>x-y);if(!a.length)return null;const m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2}
-function shareProfile(id){const u=new URL(location.href);u.search='';u.searchParams.set('view','passport');u.searchParams.set('athlete',id);navigator.clipboard?.writeText(u.toString());$('shareUrl')?.setAttribute('value',u.toString());toast('Публичная ссылка скопирована.');}
+function shareProfile(id){if(!STATE.profile?.athlete?.publicProfile){toast('Публичный паспорт закрыт. Откройте карточку спортсмена → ИЗМЕНИТЬ и включите публикацию с его разрешения.');return}const u=new URL(location.href);u.search='';u.searchParams.set('view','passport');u.searchParams.set('athlete',id);navigator.clipboard?.writeText(u.toString());toast('Публичная ссылка скопирована.');}
 
 async function changeAdminDate(date){
   const d=String(date||'').trim();if(!d)return;
@@ -365,56 +534,36 @@ async function openChallenge(athleteId){
   }catch(e){if(!handleSessionError(e))toast(e.message)}
 }
 
-async function renderDuelResult(athleteA, athleteB){
-  try{
-    const [a,bp]=await Promise.all([jsonp('profile',{session:STATE.session,athleteId:athleteA},{timeout:14000}),jsonp('profile',{session:STATE.session,athleteId:athleteB},{timeout:14000})]);
-    const rows=['POWER','SPEED','VOID','ASYM'].map(m=>{const av=Number(a.modes?.[m]?.latest),bv=Number(bp.modes?.[m]?.latest);const au=m==='POWER'?'кг':m==='ASYM'?'%':'мс';return `<div class="stat"><div class="n">${fmt(av,m==='POWER'?1:0)} / ${fmt(bv,m==='POWER'?1:0)}</div><div class="l">${modeLabel(m)} · ${au}</div></div>`}).join('');
-    $('momentBody').innerHTML=`<div class="eyebrow">СРАВНЕНИЕ / ДУЭЛЬ</div><div class="profileName">${esc(a.athlete.name)} <span style="color:#687181">VS</span> ${esc(bp.athlete.name)}</div><div class="statGrid">${rows}</div><div class="note">Сравнение актуальных значений профиля. Разные режимы сохраняют свои физические единицы; общий соревновательный балл сравнивается отдельно, когда он сформирован.</div>`;
-    openSheet('momentOverlay');
-  }catch(e){if(!handleSessionError(e))toast(e.message)}
+async function openDuel(athleteA){
+  const active=(STATE.athletes||[]).filter(x=>x.active&&x.athleteId!==athleteA);
+  if(!active.length){if(!STATE.athletes.length)await loadAthletes();}
+  const choices=(STATE.athletes||[]).filter(x=>x.active&&x.athleteId!==athleteA);
+  if(!choices.length)return toast('Нет второго активного спортсмена для сравнения.');
+  $('momentBody').innerHTML=`<div class="eyebrow">СРАВНЕНИЕ / ДУЭЛЬ</div><div class="field"><label>Второй спортсмен</label><select id="duelSecond">${choices.map(a=>`<option value="${esc(a.athleteId)}">${esc(a.name)} · ${esc(a.club||'без клуба')} · ${esc(a.athleteId)}</option>`).join('')}</select></div><div class="modalActions"><button class="btn primary" onclick="runDuel('${esc(athleteA)}')">СРАВНИТЬ</button></div>`;openSheet('momentOverlay');
 }
+async function runDuel(athleteA){const athleteB=$('duelSecond')?.value;if(!athleteB)return;try{const [a,bp]=await Promise.all([jsonp('profile',{session:STATE.session,athleteId:athleteA},{timeout:14000}),jsonp('profile',{session:STATE.session,athleteId:athleteB},{timeout:14000})]);const rows=['POWER','SPEED','VOID','ASYM'].map(m=>{const av=a.modes?.[m]?.latest,bv=bp.modes?.[m]?.latest,unit=m==='POWER'?'кг':m==='ASYM'?'%':'мс';return `<div class="stat"><div class="n">${fmt(av,m==='POWER'?1:0)} / ${fmt(bv,m==='POWER'?1:0)}</div><div class="l">${modeLabel(m)} · ${unit}</div></div>`}).join('');$('momentBody').innerHTML=`<div class="eyebrow">СРАВНЕНИЕ / ДУЭЛЬ</div><div class="profileName">${esc(a.athlete.name)} <span style="color:#687181">VS</span> ${esc(bp.athlete.name)}</div><div class="statGrid">${rows}</div><div class="note">Сравнение актуальных значений профиля. Физические единицы сохранены; баллы сравниваются отдельно.</div>`;}catch(e){if(!handleSessionError(e))toast(e.message)}}
 
-function openDuel(athleteA){
-  if(!athleteA)return;
-  STATE.duelFirst=athleteA;
-  const active=STATE.athletes.filter(x=>x.active&&x.athleteId!==athleteA);
-  $('assignTitle').textContent='Дуэль · выбрать соперника';
-  $('assignNote').textContent='Сначала выбран спортсмен A. Теперь выберите спортсмена B.';
-  $('athSearch').value='';
-  $('assignWeight').value='';
-  $('athSearch').disabled=false;
-  $('assignAthletes').innerHTML=active.length?active.map(a=>`<button class="athItem" onclick="chooseDuelSecond('${esc(a.athleteId)}')"><div class="athTop"><span class="athName2">${esc(a.name)}</span><span class="tag">${esc(a.sex)} · ${fmt(a.currentWeight,1)} кг</span></div><div class="athMeta">${esc(a.club||'без клуба')} · ${a.tests||0} тестов · ${esc(a.athleteId)}</div></button>`).join(''):'<div class="empty"><h3>Нет соперников</h3><p>Нужен ещё один активный спортсмен.</p></div>';
-  openSheet('assignOverlay');
-}
-function chooseDuelSecond(id){const a=STATE.duelFirst;if(!a)return;closeSheet('assignOverlay');renderDuelResult(a,id);STATE.duelFirst=null;}
 function openDuelPicker(){
   const active=STATE.athletes.filter(x=>x.active);if(!active.length)return toast('Нет спортсменов.');
-  STATE.duelFirst=null;
-  $('assignTitle').textContent='Дуэль · спортсмен A';
-  $('assignNote').textContent='Выберите первого спортсмена. Следующим шагом выберете соперника.';
-  $('athSearch').value='';$('assignWeight').value='';
-  $('assignAthletes').innerHTML=active.map(a=>`<button class="athItem" onclick="openDuel('${esc(a.athleteId)}')"><div class="athTop"><span class="athName2">${esc(a.name)}</span><span class="tag">${esc(a.sex)} · ${fmt(a.currentWeight,1)} кг</span></div><div class="athMeta">${esc(a.club||'без клуба')} · ${a.tests||0} тестов · ${esc(a.athleteId)}</div></button>`).join('');
-  openSheet('assignOverlay');
+  $('assignTitle').textContent='ДУЭЛЬ · первый спортсмен';$('assignNote').textContent='Выберите первого участника. Второго выберете в следующем шаге.';
+  $('assignAthletes').innerHTML=active.slice(0,80).map(x=>`<button class="athItem" onclick="selectDuelAthlete('${esc(x.athleteId)}')"><div class="athTop"><span class="athName2">${esc(x.name)}</span><span class="tag">${esc(x.sex)} · ${fmt(x.currentWeight,1)} кг</span></div><div class="athMeta">${esc(x.club||'без клуба')} · ${esc(x.athleteId)}</div></button>`).join('');openSheet('assignOverlay');
 }
+function selectDuelAthlete(id){closeSheet('assignOverlay');openDuel(id)}
 
-function openPredictionPicker(){if(!STATE.event)return toast('Сначала запустите турнир.');if(!STATE.athletes.length)return loadAthletes().then(()=>openPredictionPicker());const a=STATE.athletes.filter(x=>x.active).slice(0,40);$('assignAthletes').innerHTML=a.map(x=>`<button class="athItem" onclick="openPredictionFor('${esc(x.athleteId)}')"><div class="athTop"><span class="athName2">${esc(x.name)}</span><span class="tag">${esc(x.sex)} · ${fmt(x.currentWeight,1)} кг</span></div></button>`).join('');$('assignTitle').textContent='Предтестовый прогноз';$('assignNote').textContent='Запишите ожидание ДО измерения. При последующем назначении результата система сравнит прогноз с фактом.';closeSheet('athleteOverlay');openSheet('assignOverlay')}
+function openPredictionPicker(){if(!STATE.event)return toast('Сначала запустите турнир.');if(!STATE.athletes.length)return loadAthletes().then(()=>openPredictionPicker());const a=STATE.athletes.filter(x=>x.active).slice(0,80);$('assignAthletes').innerHTML=a.map(x=>`<button class="athItem" onclick="openPredictionFor('${esc(x.athleteId)}')"><div class="athTop"><span class="athName2">${esc(x.name)}</span><span class="tag">${esc(x.sex)} · ${fmt(x.currentWeight,1)} кг</span></div><div class="athMeta">${esc(x.club||'без клуба')} · ${esc(x.athleteId)}</div></button>`).join('');$('assignTitle').textContent='Предтестовый прогноз';$('assignNote').textContent='Запишите ожидание ДО измерения. Результат позже сравнивается с прогнозом. Выберите спортсмена.';closeSheet('athleteOverlay');openSheet('assignOverlay')}
 function openPredictionFor(id){
-  const a=STATE.athletes.find(x=>x.athleteId===id);if(!a)return;
-  STATE.predictionAthleteId=id;
-  $('momentBody').innerHTML=`<div class="eyebrow">ПРЕДТЕСТОВЫЙ ПРОГНОЗ</div><div class="profileName">${esc(a.name)}</div><div class="formGrid"><div class="field"><label>Режим</label><select id="predictionMode"><option value="POWER">СИЛА · кг</option><option value="SPEED">СКОРОСТЬ · мс</option><option value="VOID">ДЕАКТИВАЦИЯ · мс</option><option value="ASYM">АСИММЕТРИЯ · %</option></select></div><div class="field"><label>Прогноз</label><input id="predictionValue" type="number" step="0.1" inputmode="decimal" placeholder="Введите ожидаемое значение"></div></div><div class="modalActions"><button class="btn" onclick="closeSheet('momentOverlay')">ОТМЕНА</button><button class="btn primary" id="predictionSaveBtn" onclick="savePredictionForm()">СОХРАНИТЬ ПРОГНОЗ</button></div><div class="note">Прогноз фиксируется до измерения. После назначения результата система сравнит ожидание с фактом.</div>`;
+  const a=STATE.athletes.find(x=>x.athleteId===id);if(!a||!STATE.event)return;
+  $('momentBody').innerHTML=`<div class="eyebrow">ПРОГНОЗ ДО ИЗМЕРЕНИЯ</div><div class="profileName">${esc(a.name)}</div><div class="field"><label>Режим</label><select id="predictionMode" onchange="updatePredictionUnit()"><option value="POWER">СИЛА · кг</option><option value="SPEED">СКОРОСТЬ · мс реакции</option><option value="VOID">ДЕАКТИВАЦИЯ · мс спада</option><option value="ASYM">АСИММЕТРИЯ · %</option></select></div><div class="field"><label id="predictionValueLabel">Прогноз, кг</label><input id="predictionValue" type="number" inputmode="decimal" step="any" placeholder="Введите прогноз"></div><div class="note">Прогноз сохраняется до теста. Не является результатом измерения.</div><div class="modalActions"><button class="btn" onclick="closeSheet('momentOverlay')">ОТМЕНА</button><button class="btn primary" onclick="savePrediction('${esc(id)}')">СОХРАНИТЬ ПРОГНОЗ</button></div>`;
   closeSheet('assignOverlay');openSheet('momentOverlay');
 }
-async function savePredictionForm(){
-  if(!STATE.event||!STATE.predictionAthleteId)return toast('Турнир не запущен.');
-  const mode=$('predictionMode').value,val=Number($('predictionValue').value||NaN),btn=$('predictionSaveBtn');
-  if(!Number.isFinite(val))return toast('Введите прогноз.');
-  const done=setLoading(btn,'СОХРАНЯЮ…');
-  try{await mutate('prediction_save',{eventId:STATE.event.eventId,athleteId:STATE.predictionAthleteId,mode,predictedValue:val});closeSheet('momentOverlay');toast('Прогноз сохранён ДО теста.');}catch(e){if(!handleSessionError(e))toast(e.message)}finally{done();STATE.predictionAthleteId=null;}
-}
+function updatePredictionUnit(){const m=$('predictionMode')?.value;const unit=m==='POWER'?'кг':m==='SPEED'?'мс реакции':m==='VOID'?'мс спада':'%';$('predictionValueLabel').textContent='Прогноз, '+unit;$('predictionValue').placeholder=m==='POWER'?'Например 100':m==='SPEED'?'Например 180':m==='VOID'?'Например 130':'Например 12'}
+async function savePrediction(id){const mode=$('predictionMode')?.value,value=Number($('predictionValue')?.value);if(!Number.isFinite(value)||$('predictionValue').value.trim()==='')return toast('Введите численное значение прогноза.');const btn=document.querySelector('#momentBody .btn.primary'),done=setLoading(btn,'СОХРАНЯЮ…');showOperation('СОХРАНЕНИЕ ПРОГНОЗА','Записываю прогноз до теста…',null);try{await mutate('prediction_save',{eventId:STATE.event.eventId,athleteId:id,mode,predictedValue:value});closeSheet('momentOverlay');toast('Прогноз сохранён до измерения.')}catch(e){toast(e.message)}finally{done();hideOperation()}}
 
-function openProfilePicker(){const a=STATE.athletes.filter(x=>x.active);if(!a.length)return toast('Нет спортсменов.');$('athSearch').value='';$('assignTitle').textContent='Профиль спортсмена';$('assignNote').textContent='Выберите спортсмена.';renderAssignAthletes();openSheet('assignOverlay');document.querySelectorAll('#assignAthletes .athItem').forEach((b,i)=>{b.onclick=()=>{const x=STATE.athletes.filter(a=>a.active)[i];closeSheet('assignOverlay');if(x)openProfile(x.athleteId)}})}
+async function exportEventCsv(){if(!STATE.event)return toast('Нет активного события.');const btn=document.activeElement instanceof HTMLButtonElement?document.activeElement:null;const done=setLoading(btn,'ГОТОВЛЮ CSV…');showOperation('ФОРМИРОВАНИЕ ОТЧЁТА','Собираю строки события и баллы…',null);try{const d=await jsonp('export',{session:STATE.session,eventId:STATE.event.eventId},{timeout:25000});const blob=new Blob(['\ufeff',d.csv||''],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=d.filename||'NESCALIBUR_TOURNAMENT.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('CSV выгружен · строк: '+(d.count||0))}catch(e){if(!handleSessionError(e))toast(e.message)}finally{done();hideOperation()}}
 
-function showRules(){const r=STATE.event?.rules||{};$('momentBody').innerHTML=`<div class="note"><b>СИЛА:</b> peak нормируется по массе/полу.<br><b>СКОРОСТЬ:</b> реакция + ранняя сила, геометрическое объединение.<br><b>ДЕАКТИВАЦИЯ:</b> реакция + время расслабления, геометрическое объединение.<br><b>АСИММЕТРИЯ:</b> гармоническое среднее левой/правой силы с нормировкой.<br><b>ОБЩИЙ:</b> геометрическое объединение четырёх баллов; по умолчанию нужны все 4.<br><br>1–2 теста: базы нет. 3–4: ранняя. 5–7: рабочая. 8+: стабильная.<br><br>${esc(r.normalisationMode||'OWN_DATA')}</div>`;openSheet('momentOverlay')}
+function openProfilePicker(){$('assignWeightDetails').classList.add('hidden');const a=STATE.athletes.filter(x=>x.active);if(!a.length)return toast('Нет спортсменов.');$('athSearch').value='';$('assignTitle').textContent='Профиль спортсмена';$('assignNote').textContent='Выберите спортсмена.';renderAssignAthletes();openSheet('assignOverlay');document.querySelectorAll('#assignAthletes .athItem').forEach((b,i)=>{b.onclick=()=>{const x=STATE.athletes.filter(a=>a.active)[i];closeSheet('assignOverlay');if(x)openProfile(x.athleteId)}})}
+
+function showRules(){const r=STATE.event?.rules||{};$('momentBody').innerHTML=`<div class="note"><b>СИЛА:</b> peak нормируется по массе/полу.<br><b>СКОРОСТЬ:</b> время реакции + нормированный RFD (кг/с), геометрическое объединение. Прошивка 2.9.x не передаёт F100 отдельно, поэтому F100 не подменяется догадкой.<br><b>ДЕАКТИВАЦИЯ:</b> реакция + время расслабления, геометрическое объединение.<br><b>АСИММЕТРИЯ:</b> гармоническое среднее левой/правой силы с нормировкой.<br><b>ОБЩИЙ:</b> геометрическое объединение четырёх баллов; по умолчанию нужны все 4.<br><br>1–2 теста: базы нет. 3–4: ранняя. 5–7: рабочая. 8+: стабильная.<br><br>${esc(r.normalisationMode||'OWN_DATA')}</div>`;openSheet('momentOverlay')}
 async function repairStations(){const btn=document.activeElement instanceof HTMLButtonElement?document.activeElement:null;const done=setLoading(btn,'ПРОВЕРЯЮ…');try{const d=await mutate('repair',{mode:'stations'});STATE.stations=(d.stations||[]);await bootstrapAdmin();toast('Каталог станций пересобран.')}catch(e){toast(e.message)}finally{done()}}
 
 function openShare(){const u=new URL(location.href);u.search='';if(STATE.event?.eventId){u.searchParams.set('event',STATE.event.eventId)}else{u.searchParams.set('view','live');if(currentStation())u.searchParams.set('station',currentStation());if(currentDate())u.searchParams.set('date',currentDate())}if(STATE.mode!=='ALL')u.searchParams.set('mode',STATE.mode);$('shareUrl').value=u.toString();const qbox=$('qrBox');qbox.innerHTML='';try{if(typeof qrcode!=='function')throw 0;const qr=qrcode(0,'M');qr.addData(u.toString());qr.make();qbox.innerHTML=qr.createSvgTag({cellSize:5,margin:0})}catch(e){qbox.innerHTML='<div style="color:#222;text-align:center;padding:25px">QR-библиотека недоступна.<br>Используйте кнопку КОПИРОВАТЬ.</div>'}openSheet('shareOverlay')}
@@ -425,11 +574,40 @@ function exitScreen(){document.body.classList.remove('screenMode');$('screenExit
 function confirmAction(title,text,fn){$('confirmTitle').textContent=title;$('confirmText').textContent=text;const b=$('confirmBtn');b.onclick=async()=>{const done=setLoading(b,'ВЫПОЛНЯЮ…');try{await fn();closeSheet('confirmOverlay')}catch(e){toast(e.message)}finally{done()}};openSheet('confirmOverlay')}
 function toast(msg){let el=document.getElementById('toast');if(!el){el=document.createElement('div');el.id='toast';el.style.cssText='position:fixed;z-index:120;left:50%;bottom:82px;transform:translateX(-50%);max-width:min(92vw,560px);padding:12px 15px;background:#f0f2f5;color:#0b0c0e;border-radius:12px;font-weight:850;box-shadow:0 12px 40px rgba(0,0,0,.4)';document.body.appendChild(el)}el.textContent=msg;clearTimeout(el._t);el._t=setTimeout(()=>el.remove(),3300)}
 
-async function heartbeat(){if(document.hidden)return;try{const d=await jsonp('pulse',{}, {timeout:7500});markSuccess();const rev=Number(d.revision||0);if(rev!==STATE.revision){STATE.revision=rev;if(STATE.view==='live'){await refreshLive()}else if(STATE.view==='admin'&&STATE.event){await loadAdminResults(true)}else if(STATE.view==='athletes'){await loadAthletes()}}}catch(e){markFailure(true)}}
-function startPulse(){clearInterval(STATE.pulseTimer);STATE.pulseTimer=setInterval(heartbeat,10000)}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)heartbeat()});
+let heartbeatBusy=false;
+let pulseGeneration=0;
+function pulseDelay(){
+  if(STATE.failCount>0){const ladder=[1800,3200,5200,8500,14000,20000];return ladder[Math.min(Math.max(0,STATE.failCount-1),ladder.length-1)];}
+  if(STATE.view==='live')return document.body.classList.contains('screenMode')?1450:1700;
+  if(STATE.view==='admin')return 2400;
+  return 5000;
+}
+async function heartbeat(){
+  if(document.hidden||heartbeatBusy||!apiReady())return;
+  heartbeatBusy=true;
+  try{
+    const d=await jsonp('pulse',{}, {timeout:7500});markSuccess();
+    const rev=Number(d.revision||0),known=Number(STATE.revision||0);
+    if(STATE.view==='live'&&(rev>known||STATE.liveNeedsRefresh))await refreshLive();
+    else if(rev>known&&STATE.view==='admin'&&STATE.event)await loadAdminResults(true);
+    else if(rev>known&&STATE.view==='athletes')await loadAthletes();
+    else if(rev>known)STATE.revision=rev;
+  }catch(e){markFailure(true)}finally{heartbeatBusy=false}
+}
+function startPulse(){
+  const generation=++pulseGeneration;
+  clearTimeout(STATE.pulseTimer);
+  const tick=async()=>{
+    if(generation!==pulseGeneration||document.hidden)return;
+    await heartbeat();
+    if(generation===pulseGeneration&&!document.hidden)STATE.pulseTimer=setTimeout(tick,pulseDelay());
+  };
+  tick();
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)startPulse();else{pulseGeneration++;clearTimeout(STATE.pulseTimer);STATE.pulseTimer=null;}});
+window.addEventListener('pagehide',()=>{pulseGeneration++;clearTimeout(STATE.pulseTimer);STATE.pulseTimer=null;});
 
-window.changeAdminDate=changeAdminDate;window.openChallenge=openChallenge;window.openDuel=openDuel;window.openDuelPicker=openDuelPicker;window.chooseDuelSecond=chooseDuelSecond;window.savePredictionForm=savePredictionForm;
+window.changeAdminDate=changeAdminDate;window.openChallenge=openChallenge;window.openDuel=openDuel;window.openDuelPicker=openDuelPicker;window.selectDuelAthlete=selectDuelAthlete;window.updatePredictionUnit=updatePredictionUnit;window.savePrediction=savePrediction;window.exportEventCsv=exportEventCsv;
 window.addEventListener('load',()=>{boot().catch(e=>{setConnection('offline','ОШИБКА');toast(e.message)})});
 </script>
 </body>

@@ -120,7 +120,7 @@
           <div id="content-container">
             <!-- 1. РАНГ С ШИРОКИМ ТРЕКИНГОМ -->
             <div class="rank-box">
-              <div class="rank-text" id="pRank">ПРОФИЛЬ // ПРИМЕР</div>
+              <div class="rank-text" id="pRank">ПРОФИЛЬ // ПРИМЕР</div><div class="demo-label">ДЕМО-ДАННЫЕ · НЕ РЕЗУЛЬТАТ УЧАСТНИКА</div>
             </div>
             
             <!-- 2. ГЛАВНАЯ ЦИФРА И ЕДИНИЦА С ПРЕМИАЛЬНЫМИ ОТСТУПАМИ -->
@@ -546,13 +546,13 @@
       voidCanvas.style.display = 'none';
       chartCanvas.style.display = 'block';
 
-      rEl.innerText = 'РАНГ // ТИТАН';
+      rEl.innerText = 'ПРОФИЛЬ // ДЕМО';
       animateValue('pHeroVal', 126.4, true);
-      unitEl.innerHTML = 'КИЛОГРАММ // ПИКОВАЯ ТЯГА';
+      unitEl.innerHTML = 'КГ // ПИКОВОЕ УСИЛИЕ';
 
-      hudTag.innerText = 'НЕЙРОМЫШЕЧНЫЙ ПОТОЛОК // МПС';
-      hudDesc.innerText = 'Предельная изометрическая мобилизация моторной коры и высокопороговых волокон задней цепи без читинга и инерции штанги.';
-      hudTarget.innerText = 'ЦЕЛЕВОЙ ФАКТОР: СТРУКТУРНАЯ СИЛА (MVC)';
+      hudTag.innerText = 'ПИКОВОЕ ИЗОМЕТРИЧЕСКОЕ УСИЛИЕ';
+      hudDesc.innerText = 'Регистрируется максимальное усилие в заданном изометрическом протоколе. При повторном тесте по той же процедуре значение можно сопоставить с собственными результатами.';
+      hudTarget.innerText = 'ПОКАЗАТЕЛЬ: ПИКОВОЕ УСИЛИЕ';
 
       gridEl.innerHTML = `
         <div class="stat-cell"><div class="s-lbl">ТОННАЖ (ИМПУЛЬС)</div><div class="s-val">438 кг·с</div></div>
@@ -572,13 +572,13 @@
       voidCanvas.style.display = 'none';
       chartCanvas.style.display = 'block';
 
-      rEl.innerText = 'РАНГ // КОБРА';
+      rEl.innerText = 'ПРОФИЛЬ // ДЕМО';
       animateValue('pHeroVal', 172, false);
       unitEl.innerHTML = 'МИЛЛИСЕКУНД // ВРЕМЯ РЕАКЦИИ';
 
-      hudTag.innerText = 'СЕНСОМОТОРНАЯ РЕЗКОСТЬ // БАЛЛИСТИКА';
-      hudDesc.innerText = 'Скорость зрительного отклика моторной коры и преодоление электромеханической задержки (EMD) жестким сухожильным комплексом.';
-      hudTarget.innerText = 'ЦЕЛЕВОЙ ФАКТОР: ВЗРЫВНОЙ ИМПУЛЬС (iRFD)';
+      hudTag.innerText = 'ВРЕМЯ РЕАКЦИИ // СИЛОВОЙ ОТВЕТ';
+      hudDesc.innerText = 'Время от сигнала до начала зарегистрированного силового ответа. Показатель относится к конкретному протоколу и условиям выполнения попытки.';
+      hudTarget.innerText = 'ПОКАЗАТЕЛЬ: ВРЕМЯ РЕАКЦИИ И РАННЯЯ ФАЗА УСИЛИЯ';
 
       gridEl.innerHTML = `
         <div class="stat-cell" style="border-color:#2a1c22;"><div class="s-lbl">СУХОЖИЛЬНЫЙ ЛАГ</div><div class="s-val">22 мс</div></div>
@@ -598,17 +598,17 @@
       chartCanvas.style.display = 'none';
       voidCanvas.style.display = 'block';
       
-      rEl.innerText = 'РАНГ // ЭЛИТА';
+      rEl.innerText = 'ПРОФИЛЬ // ДЕМО';
       animateValue('pHeroVal', 108, false);
-      unitEl.innerHTML = 'МИЛЛИСЕКУНД // СКОРОСТЬ СБРОСА ТОНУСА';
+      unitEl.innerHTML = 'МС // СНИЖЕНИЕ УСИЛИЯ';
 
-      hudTag.innerText = 'ИНГИБИТОРНЫЙ КОНТРОЛЬ // РЕЛАКСАЦИЯ';
-      hudDesc.innerText = 'Скорость выключения мышц-антагонистов. Экспресс-маркер утомления пирамидного тракта, гипертонуса и риска травмы.';
-      hudTarget.innerText = 'ЦЕЛЕВОЙ ФАКТОР: ТЕМП ДЕАКТИВАЦИИ (nRATE)';
+      hudTag.innerText = 'СНИЖЕНИЕ УСИЛИЯ // ПОСЛЕ СИГНАЛА';
+      hudDesc.innerText = 'Регистрируется время реакции на сигнал и снижение усилия после него. Эти значения описывают конкретную попытку, а не тонус ЦНС или медицинскую оценку утомления.';
+      hudTarget.innerText = 'ПОКАЗАТЕЛЬ: ВРЕМЯ СНИЖЕНИЯ УСИЛИЯ';
 
       gridEl.innerHTML = `
         <div class="stat-cell" style="border-color:#332914;"><div class="s-lbl">КОЭФФИЦИЕНТ ДЕАКТИВАЦИИ</div><div class="s-val">7.4 s⁻¹</div></div>
-        <div class="stat-cell" style="border-color:#332914;"><div class="s-lbl">ОТКЛИК ТОРМОЖЕНИЯ ЦНС</div><div class="s-val">224 мс</div></div>
+        <div class="stat-cell" style="border-color:#332914;"><div class="s-lbl">ВРЕМЯ СНИЖЕНИЯ УСИЛИЯ</div><div class="s-val">224 мс</div></div>
       `;
 
       applyCardTheme(card, rEl, valEl, themeColor);
@@ -624,11 +624,11 @@
 
       rEl.innerHTML = 'СТАТУС // БАЛАНС';
       animateValue('pHeroVal', 6.8, true, '%');
-      unitEl.innerHTML = 'БИЛАТЕРАЛЬНЫЙ ДИСБАЛАНС (ASI)';
+      unitEl.innerHTML = 'СРАВНЕНИЕ СТОРОН // ASI';
 
-      hudTag.innerText = 'БИЛАТЕРАЛЬНЫЙ БАЛАНС // СИММЕТРИЯ ТЯГИ';
-      hudDesc.innerText = 'Выявление скрытого силового перекоса конечностей. Разница более 10% формирует опасный ротационный момент в позвоночнике.';
-      hudTarget.innerText = 'ЦЕЛЕВОЙ ФАКТОР: ИНДЕКС ASI (<10% НОРМА)';
+      hudTag.innerText = 'ЛЕВАЯ И ПРАВАЯ СТОРОНА';
+      hudDesc.innerText = 'Сопоставляется зарегистрированное усилие левой и правой стороны. Разница — повод проверить условия попытки и повторить тест по тому же протоколу, а не готовый диагноз.';
+      hudTarget.innerText = 'ПОКАЗАТЕЛЬ: РАЗНИЦА МЕЖДУ СТОРОНАМИ';
 
       gridEl.innerHTML = `
         <div class="stat-cell" style="border-color:${COL_LEFT_HAND}; background:rgba(0,243,255,0.04);"><div class="s-lbl" style="color:${COL_LEFT_HAND};">ЛЕВАЯ РУКА</div><div class="s-val" style="color:${COL_LEFT_HAND};">117.8 кг</div></div>

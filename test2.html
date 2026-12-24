@@ -555,7 +555,7 @@
         <div class="stat-cell"><div class="s-lbl">ИНТЕГРАЛ СИЛА–ВРЕМЯ</div><div class="s-val">438 кг·с</div></div>
         <div class="stat-cell"><div class="s-lbl">СКОРОСТЬ НАРАСТАНИЯ RFD</div><div class="s-val">184 кг/с</div></div>
         <div class="stat-cell"><div class="s-lbl">ВРЕМЯ ДО ПИКА</div><div class="s-val">2.85 с</div></div>
-        <div class="stat-cell"><div class="s-lbl">ИНДЕКС RFI</div><div class="s-val">1.58x ВТ</div></div>
+        <div class="stat-cell"><div class="s-lbl">ОТНОСИТЕЛЬНАЯ СИЛА (RFI)</div><div class="s-val">1.58x ВТ</div></div>
       `;
 
       applyCardTheme(card, rEl, valEl, themeColor);
@@ -578,10 +578,9 @@
       hudTarget.innerText = 'ПОКАЗАТЕЛЬ: ВРЕМЯ РЕАКЦИИ';
 
       gridEl.innerHTML = `
-        <div class="stat-cell" style="border-color:#2a1c22;"><div class="s-lbl">ДОПОЛНИТЕЛЬНЫЙ ИНТЕРВАЛ</div><div class="s-val">22 мс</div></div>
         <div class="stat-cell" style="border-color:#2a1c22;"><div class="s-lbl">ПИКОВОЕ УСИЛИЕ</div><div class="s-val">126.4 кг</div></div>
         <div class="stat-cell" style="border-color:#2a1c22;"><div class="s-lbl">СКОРОСТЬ НАРАСТАНИЯ УСИЛИЯ</div><div class="s-val">184 кг/с</div></div>
-        <div class="stat-cell" style="border-color:#2a1c22;"><div class="s-lbl">ИМПУЛЬС В НАЧАЛЕ ПОПЫТКИ</div><div class="s-val">0.64 кг·с</div></div>
+        <div class="stat-cell" style="border-color:#2a1c22;grid-column:1 / -1;"><div class="s-lbl">ИМПУЛЬС В НАЧАЛЕ ПОПЫТКИ</div><div class="s-val">0.64 кг·с</div></div>
       `;
 
       applyCardTheme(card, rEl, valEl, themeColor);

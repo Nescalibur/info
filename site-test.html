@@ -555,10 +555,10 @@
       hudTarget.innerText = 'ПОКАЗАТЕЛЬ: ПИКОВОЕ УСИЛИЕ';
 
       gridEl.innerHTML = `
-        <div class="stat-cell"><div class="s-lbl">ТОННАЖ (ИМПУЛЬС)</div><div class="s-val">438 кг·с</div></div>
-        <div class="stat-cell"><div class="s-lbl">ВЗРЫВ iRFD</div><div class="s-val">184 кг/с</div></div>
-        <div class="stat-cell"><div class="s-lbl">ВРЕМЯ ПИКА (TTP)</div><div class="s-val">2.85 с</div></div>
-        <div class="stat-cell"><div class="s-lbl">ОТН. СИЛА (RFI)</div><div class="s-val">1.58x ВТ</div></div>
+        <div class="stat-cell"><div class="s-lbl">ИНТЕГРАЛ СИЛА–ВРЕМЯ</div><div class="s-val">438 кг·с</div></div>
+        <div class="stat-cell"><div class="s-lbl">RFD · СКОРОСТЬ НАРАСТАНИЯ</div><div class="s-val">184 кг/с</div></div>
+        <div class="stat-cell"><div class="s-lbl">ВРЕМЯ ДО ПИКА (TTP)</div><div class="s-val">2.85 с</div></div>
+        <div class="stat-cell"><div class="s-lbl">ДОПОЛНИТЕЛЬНЫЙ ПОКАЗАТЕЛЬ</div><div class="s-val">1.58x ВТ</div></div>
       `;
 
       applyCardTheme(card, rEl, valEl, themeColor);
@@ -581,10 +581,10 @@
       hudTarget.innerText = 'ПОКАЗАТЕЛЬ: ВРЕМЯ РЕАКЦИИ И РАННЯЯ ФАЗА УСИЛИЯ';
 
       gridEl.innerHTML = `
-        <div class="stat-cell" style="border-color:#2a1c22;"><div class="s-lbl">СУХОЖИЛЬНЫЙ ЛАГ</div><div class="s-val">22 мс</div></div>
-        <div class="stat-cell" style="border-color:#2a1c22;"><div class="s-lbl">ПИКОВАЯ ТЯГА</div><div class="s-val">126.4 кг</div></div>
-        <div class="stat-cell" style="border-color:#2a1c22;"><div class="s-lbl">ВЗРЫВНОЙ ГРАДИЕНТ</div><div class="s-val">184 кг/с</div></div>
-        <div class="stat-cell" style="border-color:#2a1c22;"><div class="s-lbl">СТАРТОВЫЙ ИМПУЛЬС</div><div class="s-val">0.64 кг·с</div></div>
+        <div class="stat-cell" style="border-color:#2a1c22;"><div class="s-lbl">ДОПОЛНИТЕЛЬНЫЙ ИНТЕРВАЛ</div><div class="s-val">22 мс</div></div>
+        <div class="stat-cell" style="border-color:#2a1c22;"><div class="s-lbl">ПИКОВОЕ УСИЛИЕ</div><div class="s-val">126.4 кг</div></div>
+        <div class="stat-cell" style="border-color:#2a1c22;"><div class="s-lbl">РАННЯЯ ФАЗА УСИЛИЯ</div><div class="s-val">184 кг/с</div></div>
+        <div class="stat-cell" style="border-color:#2a1c22;"><div class="s-lbl">ДОПОЛНИТЕЛЬНЫЙ ПОКАЗАТЕЛЬ</div><div class="s-val">0.64 кг·с</div></div>
       `;
 
       applyCardTheme(card, rEl, valEl, themeColor);
@@ -607,7 +607,7 @@
       hudTarget.innerText = 'ПОКАЗАТЕЛЬ: ВРЕМЯ СНИЖЕНИЯ УСИЛИЯ';
 
       gridEl.innerHTML = `
-        <div class="stat-cell" style="border-color:#332914;"><div class="s-lbl">КОЭФФИЦИЕНТ ДЕАКТИВАЦИИ</div><div class="s-val">7.4 s⁻¹</div></div>
+        <div class="stat-cell" style="border-color:#332914;"><div class="s-lbl">ПРОФИЛЬ СНИЖЕНИЯ УСИЛИЯ</div><div class="s-val">7.4 s⁻¹</div></div>
         <div class="stat-cell" style="border-color:#332914;"><div class="s-lbl">ВРЕМЯ СНИЖЕНИЯ УСИЛИЯ</div><div class="s-val">224 мс</div></div>
       `;
 
@@ -615,7 +615,7 @@
       initVoidFractalEngine(108, themeColor);
     }
     // ==========================================
-    // 4. АСИММЕТРИЯ: СТАТУС // БАЛАНС (ЗОЛОТО)
+    // 4. АСИММЕТРИЯ: ПРОФИЛЬ // ДЕМО (ЗОЛОТО)
     // ==========================================
     else if (m === 'ASYM') {
       themeColor = V_GOLD;
@@ -631,10 +631,10 @@
       hudTarget.innerText = 'ПОКАЗАТЕЛЬ: РАЗНИЦА МЕЖДУ СТОРОНАМИ';
 
       gridEl.innerHTML = `
-        <div class="stat-cell" style="border-color:${COL_LEFT_HAND}; background:rgba(0,243,255,0.04);"><div class="s-lbl" style="color:${COL_LEFT_HAND};">ЛЕВАЯ РУКА</div><div class="s-val" style="color:${COL_LEFT_HAND};">117.8 кг</div></div>
-        <div class="stat-cell" style="border-color:${COL_RIGHT_HAND}; background:rgba(255,159,10,0.04);"><div class="s-lbl" style="color:${COL_RIGHT_HAND};">ПРАВАЯ РУКА</div><div class="s-val" style="color:${COL_RIGHT_HAND};">126.4 кг</div></div>
-        <div class="stat-cell" style="border-color:#2a2516;"><div class="s-lbl">РАЗРЫВ iRFD</div><div class="s-val">8.4%</div></div>
-        <div class="stat-cell" style="border-color:#2a2516;"><div class="s-lbl">СДВИГ ПИКА</div><div class="s-val">140 мс</div></div>
+        <div class="stat-cell" style="border-color:${COL_LEFT_HAND}; background:rgba(0,243,255,0.04);"><div class="s-lbl" style="color:${COL_LEFT_HAND};">СТОРОНА A</div><div class="s-val" style="color:${COL_LEFT_HAND};">117.8 кг</div></div>
+        <div class="stat-cell" style="border-color:${COL_RIGHT_HAND}; background:rgba(255,159,10,0.04);"><div class="s-lbl" style="color:${COL_RIGHT_HAND};">СТОРОНА B</div><div class="s-val" style="color:${COL_RIGHT_HAND};">126.4 кг</div></div>
+        <div class="stat-cell" style="border-color:#2a2516;"><div class="s-lbl">РАЗНИЦА МЕЖДУ СТОРОНАМИ</div><div class="s-val">8.4%</div></div>
+        <div class="stat-cell" style="border-color:#2a2516;"><div class="s-lbl">РАЗНИЦА ВО ВРЕМЕНИ ПИКА</div><div class="s-val">140 мс</div></div>
       `;
 
       applyCardTheme(card, rEl, valEl, themeColor);

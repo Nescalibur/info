@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#07090d">
+  <title>NESCALIBUR — результат попытки</title>
+  <style>
+    :root{color-scheme:dark;--bg:#07090d;--panel:#111720;--line:#344454;--text:#edf3f7;--muted:#91a0ad;--accent:#72c9d8}
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;height:100%;min-height:100%;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+    .shell{height:100%;min-height:100%;display:flex;flex-direction:column}
+    .top{height:54px;min-height:54px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;border-bottom:1px solid #27333e;background:#090d12}
+    .brand{font-weight:800;letter-spacing:1.7px;font-size:13px}.brand span{color:var(--accent)}
+    .actions{display:flex;align-items:center;gap:8px}
+    .btn{appearance:none;border:1px solid #4b6875;border-radius:7px;background:#172630;color:#edf5f8;padding:9px 13px;font-size:10px;font-weight:700;letter-spacing:.7px;cursor:pointer}
+    .btn:hover{border-color:var(--accent);background:#1d3440}
+    .btn:disabled{opacity:.55;cursor:default}
+    .frame-wrap{position:relative;flex:1;min-height:0;background:#07090d}
+    iframe{display:block;width:100%;height:100%;min-height:420px;border:0;background:#07090d}
+    .message{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;background:#07090d}
+    .message.show{display:flex}
+    .message-inner{max-width:520px}
+    .message h1{font-size:20px;margin:0 0 12px}
+    .message p{font-size:13px;line-height:1.65;color:var(--muted);margin:0 0 18px}
+    .message code{color:var(--accent);overflow-wrap:anywhere}
+    .foot{font-size:10px;color:#778693;line-height:1.5;padding:8px 14px;text-align:center;border-top:1px solid #1d2831}
+    @media(max-width:520px){.top{padding:0 10px}.brand{font-size:11px}.btn{padding:8px 9px;font-size:9px}.foot{font-size:9px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand">NESCALIBUR <span>· РЕЗУЛЬТАТ</span></div>
+      <div class="actions">
+        <button class="btn" id="shareBtn" type="button">ПОДЕЛИТЬСЯ</button>
+        <a class="btn" id="directLink" href="#" target="_blank" rel="noopener" style="text-decoration:none">ОТКРЫТЬ ОТДЕЛЬНО</a>
+      </div>
+    </header>
+    <section class="frame-wrap">
+      <iframe id="resultFrame" title="Карточка результата NESCALIBUR" referrerpolicy="unsafe-url" allow="clipboard-read; clipboard-write"></iframe>
+      <div class="message show" id="message">
+        <div class="message-inner">
+          <h1 id="messageTitle">Загружаем результат</h1>
+          <p id="messageText">Проверяем идентификатор попытки и открываем сохранённую карточку NESCALIBUR.</p>
+        </div>
+      </div>
+    </section>
+    <footer class="foot">Ссылка содержит идентификатор попытки. Не публикуйте её, если не хотите делиться результатом.</footer>
+  </main>
+<script>
+'use strict';
+const APPS_SCRIPT_EXEC = 'https://script.google.com/macros/s/AKfycbxfEk1OCVqGtNhKR2vrBoFfj3J709niGvWgLlvc-yYMDkUf9rWWWrvJ4NMDCIHPPeTx/exec';
+const $ = id => document.getElementById(id);
+function showMessage(title, text) {
+  $('messageTitle').textContent = title;
+  $('messageText').textContent = text;
+  $('message').classList.add('show');
+}
+function readAttemptId(search) {
+  const params = new URLSearchParams(search);
+  const values = params.getAll('id');
+  if (values.length !== 1) return {ok:false,reason:values.length ? 'duplicate' : 'missing'};
+  const raw = values[0].trim();
+  if (!/^S[0-9A-F]{7}$/i.test(raw)) return {ok:false,reason:'invalid'};
+  return {ok:true,id:raw.toUpperCase()};
+}
+const parsed = readAttemptId(window.location.search);
+if (!parsed.ok) {
+  showMessage('Ссылка на результат неполная', parsed.reason==='missing'
+    ? 'В адресе нет идентификатора попытки. Откройте QR-код NESCALIBUR целиком.'
+    : parsed.reason==='duplicate'
+      ? 'В адресе указано несколько идентификаторов. Используйте одну ссылку из QR-кода.'
+      : 'Формат идентификатора не распознан. Ожидается код вида S и семь шестнадцатеричных символов.');
+  $('shareBtn').disabled = true;
+  $('directLink').style.display = 'none';
+} else {
+  const canonical = window.location.origin + window.location.pathname + '?id=' + encodeURIComponent(parsed.id);
+  const source = APPS_SCRIPT_EXEC + '?id=' + encodeURIComponent(parsed.id);
+  $('directLink').href = source;
+  $('resultFrame').src = source;
+  $('resultFrame').addEventListener('load', () => $('message').classList.remove('show'));
+  $('resultFrame').addEventListener('error', () => showMessage('Не удалось открыть карточку', 'Сервер результата не ответил. Попробуйте открыть карточку отдельно или повторите попытку позже.'));
+  const timeout = window.setTimeout(() => {
+    if (!$('resultFrame').dataset.loaded) showMessage('Сервер отвечает дольше обычного', 'Карточка ещё загружается. Можно открыть исходную страницу результата отдельно.');
+  }, 20000);
+  $('resultFrame').addEventListener('load', () => {
+    $('resultFrame').dataset.loaded = '1';
+    window.clearTimeout(timeout);
+    $('message').classList.remove('show');
+  });
+  $('shareBtn').addEventListener('click', async () => {
+    const title = 'NESCALIBUR · результат попытки';
+    try {
+      if (navigator.share) await navigator.share({title, url:canonical});
+      else if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(canonical);
+        $('shareBtn').textContent = 'ССЫЛКА СКОПИРОВАНА';
+      } else {
+        const field=document.createElement('textarea');
+        field.value=canonical;field.setAttribute('readonly','');
+        field.style.position='fixed';field.style.opacity='0';
+        document.body.appendChild(field);field.select();
+        const ok=document.execCommand('copy');field.remove();
+        $('shareBtn').textContent=ok?'ССЫЛКА СКОПИРОВАНА':'СКОПИРУЙТЕ АДРЕС ИЗ СТРОКИ БРАУЗЕРА';
+      }
+    } catch (e) {
+      if (e && e.name!=='AbortError') $('shareBtn').textContent='НЕ УДАЛОСЬ ПОДЕЛИТЬСЯ';
+    }
+  });
+}
+</script>
+</body>
+</html>

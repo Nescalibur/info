@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NESCALIBUR — инструментальный чек-ап функционального ресурса</title>
+  <meta name="description" content="Инструментальный чек-ап функционального ресурса. NESCALIBUR фиксирует скоростно-силовые показатели и ход попытки для атлетов, тренеров и спортивных клубов.">
+  <!-- FAVICONS -->
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png"> <!-- Для иконок на iPhone -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Space+Grotesk:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+<style id="test5-visual-system">
+:root{--nsc-violet:#a66bff;--nsc-violet-soft:#c29aff}
+.hero-v5{min-height:min(100svh,960px);padding:70px 0 42px;background-image:radial-gradient(ellipse at 74% 58%,rgba(105,54,164,.13),transparent 34%),url('hero-cyber.jpg');background-position:center;background-size:cover}
+.hero-v5::before{background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.62) 43%,rgba(0,0,0,.40) 100%)}
+.hero-layout{position:relative;z-index:1;width:min(1240px,100%);margin:0 auto;padding:42px 28px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,460px);gap:clamp(28px,5vw,76px);align-items:center}
+.hero-copy{max-width:590px;min-width:0;text-align:left}
+.hero-eyebrow{display:block;max-width:520px;color:#c7a6f5;font:600 10px/1.65 'JetBrains Mono',monospace;letter-spacing:.19em;opacity:.9}
+.hero-v5 .main-logo{display:block;width:min(390px,100%);max-width:100%;margin:28px 0 26px;opacity:.94;filter:brightness(1.12) contrast(1.08)}
+.hero-v5 .hero-sub{max-width:440px;margin:0;color:#eee8f5;font:500 clamp(18px,2vw,24px)/1.45 'Space Grotesk',sans-serif;letter-spacing:.01em;opacity:.95}
+.hero-product-figure{margin:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-self:center}
+.hero-product-stage{position:relative;isolation:isolate;overflow:visible;width:min(382px,41.6svh);aspect-ratio:1449/2576;margin:0 auto;border-radius:8px;filter:drop-shadow(0 26px 52px rgba(0,0,0,.55))}
+.hero-product-stage::before{content:"";position:absolute;z-index:-1;inset:30% -12% 4%;border-radius:50%;background:radial-gradient(ellipse,rgba(135,67,211,.13),rgba(83,41,134,.06) 43%,transparent 72%);filter:blur(22px)}
+.hero-product-stage>img{display:block;width:100%;height:100%;border-radius:8px;object-fit:cover;object-position:center;filter:brightness(.94) contrast(1.05) saturate(.94)}
+.reactor-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;mix-blend-mode:screen}
+.reactor-aura{opacity:.32;animation:reactorAuraPulse 7.4s cubic-bezier(.44,.02,.28,1) infinite}
+.reactor-faces{mix-blend-mode:screen}
+.reactor-front{opacity:.36;animation:reactorFrontPulse 6.8s cubic-bezier(.35,.03,.24,1) infinite}
+.reactor-side{opacity:.28;animation:reactorSidePulse 8.6s cubic-bezier(.4,.02,.2,1) infinite}
+.reactor-top{opacity:.22;animation:reactorTopPulse 5.9s cubic-bezier(.45,.02,.2,1) infinite}
+.reactor-lattice{opacity:.32;animation:reactorLatticePulse 7.8s cubic-bezier(.4,.02,.2,1) infinite}
+@keyframes reactorAuraPulse{0%,100%{opacity:.18;transform:scale(.97)}23%{opacity:.34;transform:scale(1.015)}51%{opacity:.22;transform:scale(.985)}73%{opacity:.46;transform:scale(1.035)}}
+@keyframes reactorFrontPulse{0%,100%{opacity:.26}31%{opacity:.52}56%{opacity:.30}78%{opacity:.61}}
+@keyframes reactorSidePulse{0%,100%{opacity:.19}38%{opacity:.42}67%{opacity:.25}84%{opacity:.48}}
+@keyframes reactorTopPulse{0%,100%{opacity:.14}44%{opacity:.38}69%{opacity:.20}}
+@keyframes reactorLatticePulse{0%,100%{opacity:.19}28%{opacity:.42}55%{opacity:.24}77%{opacity:.50}}
+.reactor-status{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid rgba(206,173,244,.24);border-radius:4px;color:#e4d7f4;background:rgba(7,7,12,.54);backdrop-filter:blur(6px);font:600 8px 'JetBrains Mono',monospace;letter-spacing:.13em;text-shadow:0 0 10px rgba(177,111,255,.18)}
+.reactor-status i{width:5px;height:5px;border-radius:50%;background:#bc8bff;box-shadow:0 0 9px rgba(177,111,255,.8)}
+.hero-photo-caption{width:min(382px,41.6svh);display:flex;justify-content:space-between;gap:8px;margin-top:9px;color:rgba(224,211,240,.55);font:7px 'JetBrains Mono',monospace;letter-spacing:.12em}
+#what-it-is .section-header h2{font-size:36px}
+#what-it-is .section-text{max-width:880px;font-size:clamp(17px,1.8vw,20px);line-height:1.75;color:#d5d4dc}
+.audience-grid .card{min-height:220px}
+.audience-grid .card .metric{color:#b79ae0}
+#modes .section-header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sample-mark{margin-left:auto;padding:5px 8px;border:1px solid rgba(185,147,232,.28);border-radius:4px;color:#bca2dc;font:8px 'JetBrains Mono',monospace;letter-spacing:.14em}
+.m-btn-sub{line-height:1.45}
+#principles .card{min-height:225px}
+#principles .card:nth-child(3) .metric{color:#c4a0f4}
+#partnership .partnership-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+#partnership .partner-card{min-height:100%}
+#partnership .partner-card.primary{transform:translateY(-8px);border-color:rgba(170,116,237,.56);background:radial-gradient(130% 130% at 50% 0%,#1d1730 0%,#080a0f 76%);box-shadow:0 0 32px rgba(139,76,205,.12)}
+#partnership .primary-tag{color:#c49bff}
+#partnership .primary-btn{background:linear-gradient(105deg,#b48af0,#8d5bcf)!important;color:#09060e!important;box-shadow:0 0 18px rgba(165,105,234,.16)}
+#faq .faq-question{scroll-margin-top:92px;gap:20px;font-size:clamp(16px,1.7vw,19px);line-height:1.4;overflow-anchor:none}
+#faq .faq-answer{max-height:0;overflow:hidden;overflow-anchor:none;transition:max-height .35s ease,opacity .28s ease;opacity:0}
+#faq .faq-item.active .faq-answer{opacity:1}
+#faq .faq-icon{flex:0 0 28px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(175,133,229,.36);border-radius:50%;color:#c09af2;font:500 19px/1 Arial,sans-serif;transition:background .2s ease,border-color .2s ease,color .2s ease;transform:none!important}
+#faq .faq-item.active .faq-icon{background:rgba(160,105,220,.13);border-color:rgba(185,145,235,.68);color:#e5d5fa}
+#faq .faq-answer p{padding-bottom:16px}
+#faq .tabs-nav{justify-content:flex-start;margin:4px 0 18px}
+#faq .tab-btn{padding:11px 15px;font-size:10px;border-color:rgba(255,255,255,.13)}
+#faq .tab-content-box{border-left-color:#9c6edb;padding:18px 20px}
+#faq .tab-content-box p{font-size:15px;line-height:1.7}
+#faq .research-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 6px}
+#faq .research-links a{display:block;min-width:0;padding:10px 12px;border:1px solid rgba(177,138,223,.22);border-radius:6px;color:#d8c4f1;background:rgba(129,82,181,.055);font:10px/1.45 'Inter',sans-serif;text-decoration:none}
+#faq .research-links a:hover{border-color:rgba(191,152,239,.58);background:rgba(129,82,181,.11)}
+#faq .research-note{color:#a59aaf;font-size:12px;line-height:1.6;margin:8px 0 0}
+@media(max-width:860px){
+ .hero-v5{min-height:auto;padding-bottom:38px}
+ .hero-v5::before{background:linear-gradient(180deg,rgba(0,0,0,.68),rgba(0,0,0,.38) 57%,rgba(0,0,0,.7))}
+ .hero-layout{grid-template-columns:1fr;gap:22px;padding:100px 18px 44px;text-align:center}
+ .hero-copy{margin:0 auto;text-align:center}
+ .hero-eyebrow{margin:0 auto;font-size:9px;letter-spacing:.14em}
+ .hero-v5 .main-logo{width:min(300px,78vw);margin:18px auto 16px}
+ .hero-v5 .hero-sub{margin:0 auto;font-size:18px}
+ .hero-product-stage{width:min(287px,31.4svh)}
+ .hero-photo-caption{width:min(287px,31.4svh)}
+ .scroll-indicator{display:none}
+ #partnership .partnership-grid{grid-template-columns:1fr}
+ #partnership .partner-card.primary{transform:none;order:0}
+}
+@media(max-width:560px){
+ #faq .research-links{grid-template-columns:1fr}
+ #faq .tabs-nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:7px;scrollbar-width:thin}
+ #faq .tab-btn{flex:0 0 auto}
+ #faq .tab-content-box{padding:15px}
+}
+@media(prefers-reduced-motion:reduce){.reactor-aura,.reactor-front,.reactor-side,.reactor-top,.reactor-lattice{animation:none!important}}
+</style>
+<meta name="robots" content="noindex,nofollow"></head>
+
+<body>
+
+<div class="noise"></div>
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="#" class="nav-brand">
+    <img src="StoneLogo.jpg" alt="NESCALIBUR" style="height: 48px;">
+  </a>
+  <div class="nav-links">
+    <a href="#what-it-is" class="nav-link">Что это</a>
+    <a href="#modes" class="nav-link">Режимы</a>
+    <a href="#principles" class="nav-link">Принципы</a>
+    <a href="#partnership" class="nav-link">Сотрудничество</a>
+    <a href="#faq" class="nav-link">Вопросы</a>
+    <a href="#partnership" class="nav-link" style="background: rgba(255, 59, 59, 0.1); color: #fff; border: 1px solid var(--accent); padding: 8px 14px; border-radius: 6px; text-decoration:none;">СОТРУДНИЧЕСТВО</a>
+  </div>
+</nav>
+  
+<!-- HERO -->
+<section class="hero hero-v5">
+  <div class="hero-layout">
+    <div class="hero-copy">
+      <span class="eyebrow hero-eyebrow">Инструментальный чек-ап функционального ресурса</span>
+      <img src="logo-sword.png" alt="NESCALIBUR" class="main-logo">
+      <p class="hero-sub">Фиксирует состояние. Помогает увидеть изменения.</p>
+    </div>
+    <figure class="hero-product-figure">
+      <div class="hero-product-stage">
+        <img src="nescalibur_27.12.26.jpg" alt="Станция NESCALIBUR: экран, силовая рукоять и световой измерительный куб" width="1449" height="2576" fetchpriority="high">
+        <svg class="reactor-overlay" viewBox="0 0 1449 2576" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="reactorAura"><stop offset="0" stop-color="#b66cff" stop-opacity=".42"/><stop offset=".48" stop-color="#8739ed" stop-opacity=".22"/><stop offset="1" stop-color="#8739ed" stop-opacity="0"/></radialGradient>
+            <linearGradient id="reactorFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7a4ff" stop-opacity=".25"/><stop offset=".48" stop-color="#a24cff" stop-opacity=".38"/><stop offset="1" stop-color="#6c27ca" stop-opacity=".17"/></linearGradient>
+            <linearGradient id="reactorSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ae65ff" stop-opacity=".30"/><stop offset="1" stop-color="#7834d1" stop-opacity=".24"/></linearGradient>
+            <filter id="reactorBloom" x="-60%" y="-50%" width="220%" height="200%"><feGaussianBlur stdDeviation="30"/></filter>
+            <filter id="reactorEdgeGlow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <ellipse class="reactor-aura" cx="795" cy="1800" rx="245" ry="250" fill="url(#reactorAura)" filter="url(#reactorBloom)"/>
+          <g class="reactor-faces">
+            <polygon class="reactor-front" points="640,1690 892,1672 915,1902 647,1935" fill="url(#reactorFront)"/>
+            <polygon class="reactor-side" points="895,1675 975,1708 974,1882 916,1905" fill="url(#reactorSide)"/>
+            <polygon class="reactor-top" points="638,1650 892,1627 980,1678 898,1702" fill="#b46aff" fill-opacity=".12"/>
+          </g>
+          <g class="reactor-lattice" fill="none" stroke="#d7b1ff" stroke-width="2.2" stroke-linejoin="round" filter="url(#reactorEdgeGlow)">
+            <path d="M640 1690 L892 1672 L915 1902 L647 1935 Z"/>
+            <path d="M684 1730 L851 1718 L868 1877 L687 1895 Z" opacity=".56"/>
+            <path d="M765 1724 L778 1909 M649 1813 L906 1795" opacity=".34"/>
+            <path d="M892 1672 L975 1708 L974 1882 L915 1902" opacity=".7"/>
+            <path d="M638 1650 L892 1627 L980 1678 L898 1702" opacity=".4"/>
+            <path d="M765 1724 L898 1702 L915 1902 L778 1909 Z" opacity=".24"/>
+          </g>
+        </svg>
+        <span class="reactor-status"><i></i> NESCALIBUR / STATION</span>
+      </div>
+      <figcaption class="hero-photo-caption"><span>СИЛОВОЙ ИЗМЕРИТЕЛЬНЫЙ КОМПЛЕКС</span><span>01 / NESCALIBUR</span></figcaption>
+    </figure>
+  </div>
+  <div class="scroll-indicator"></div>
+</section></section>
+
+<div class="divider"></div>
+
+<!-- WHAT IT IS -->
+<section class="section" id="what-it-is">
+  <div class="section-header"><span class="section-index">01</span><h2>Что это</h2></div>
+  <p class="section-text">
+    NESCALIBUR — станция измерения скоростно-силовых характеристик. Она переводит ощущения в данные: фиксирует ход попытки и выводит результат на экран. Ощущения остаются частью тренировки; измерение добавляет к ним точку отсчёта — результат, к которому можно вернуться и с которым можно сравнить следующую попытку.
+  </p>
+</section></section>
+
+<div class="divider accent"></div>
+
+<!-- WHO -->
+<section class="section grid audience-grid">
+  <div class="card"><span class="metric">ДЛЯ АТЛЕТА</span><h3>Личный результат</h3><p>Увидеть свою попытку в цифрах и графике, получить ранг и вернуться к тесту, чтобы сравнить с предыдущим результатом. Это не общий вердикт о форме, а конкретная точка отсчёта.</p></div>
+  <div class="card"><span class="metric">ДЛЯ ТРЕНЕРА</span><h3>Картина попытки</h3><p>Помимо пикового значения видны ход усилия, время ответа и результаты каждой стороны. Повторный тест по тому же протоколу помогает заметить изменения; разницу между сторонами можно обсудить с учётом техники и задачи атлета.</p></div>
+  <div class="card"><span class="metric">ДЛЯ КЛУБА</span><h3>Зона тестирования</h3><p>Создать в клубе отдельную точку контакта со спортсменами и посетителями: знакомство с комплексом, испытание, личный результат, повторные челленджи и внутренние соревнования. Участник получает личный результат и повод вернуться к нему.</p></div>
+</section></section>
+
+<div class="divider"></div>
+
+<!-- SECTION 02: ТАКТИЧЕСКИЙ НЕЙРОМЫШЕЧНЫЙ ТЕРМИНАЛ -->
+<section class="section" id="modes" style="max-width: 980px; margin: 0 auto; padding: 40px 20px;">
+  <div class="section-header" style="margin-bottom: 22px;">
+    <span class="section-index" style="color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 13px;">02</span>
+    <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; margin: 0; color: #fff;">Режимы измерения</h2><span class="sample-mark">ПРИМЕР РЕЗУЛЬТАТА</span>
+  </div>
+
+  <p style="font-size:14px; line-height:1.6; color:var(--muted); max-width:760px; margin:-6px 0 18px;">
+    Каждый режим решает свою задачу и проводится отдельно. Для тренировки можно выбрать один тест; для клубного события или соревнования — собрать программу из нескольких режимов.
+  </p>
+  <div class="terminal-cockpit" id="cockpitContainer">
+    
+    <!-- ЛЕВАЯ КОЛОНКА: ОБСИДИАНОВАЯ ПЛИТА (КАРТОЧКА) -->
+    <div class="terminal-card-wrap">
+      <div class="monolith-perspective">
+        <div class="card-face card-front" id="main-card">
+          <div class="specular-glare" id="cardGlare"></div>
+
+          <div id="content-container">
+            <!-- 1. РАНГ С ШИРОКИМ ТРЕКИНГОМ -->
+            <div class="rank-box">
+              <div class="rank-text" id="pRank">РАНГ // ТИТАН</div>
+            </div>
+            
+            <!-- 2. ГЛАВНАЯ ЦИФРА И ЕДИНИЦА С ПРЕМИАЛЬНЫМИ ОТСТУПАМИ -->
+            <div class="card-hero-block" id="heroBox">
+              <div class="card-hero-val" id="pHeroVal">126.4</div>
+              <div class="card-hero-unit" id="pHeroUnit">КИЛОГРАММ // ПИКОВОЕ УСИЛИЕ</div>
+            </div>
+
+            <!-- 3. ЕДИНЫЙ ЦЕНТРАЛЬНЫЙ ВИЗУАЛЬНЫЙ СЛОЙ (190px) -->
+            <div class="chart-container" id="visualContainer">
+              <canvas id="pChart"></canvas>
+              <canvas id="voidCanvas" style="display:none;"></canvas>
+            </div>
+
+            <!-- 4. СПОРТИВНЫЙ ГРИД МЕТРИК СТРОГО ВНИЗУ -->
+            <div class="stats-grid" id="pStatsGrid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ПРАВАЯ КОЛОНКА: СЕЛЕКТОР И НАУЧНЫЙ ДЕШИФРАТОР -->
+    <div class="terminal-hud-panel">
+      <div class="mode-stack">
+        <button class="m-stack-btn active" id="btn-POWER" onclick="manualSelectMode('POWER')">
+          <div class="m-btn-top">
+            <span class="m-btn-title">СИЛА</span>
+            <span class="m-btn-code">ПИК // КГ</span>
+          </div>
+          <span class="m-btn-sub">Тяга неподвижной рукояти в заданной позиции</span>
+        </button>
+
+        <button class="m-stack-btn" id="btn-SPEED" onclick="manualSelectMode('SPEED')">
+          <div class="m-btn-top">
+            <span class="m-btn-title">СКОРОСТЬ</span>
+            <span class="m-btn-code">ОТКЛИК // МС</span>
+          </div>
+          <span class="m-btn-sub">Начало силового ответа после сигнала</span>
+        </button>
+
+        <button class="m-stack-btn" id="btn-VOID" onclick="manualSelectMode('VOID')">
+          <div class="m-btn-top">
+            <span class="m-btn-title">ДЕАКТИВАЦИЯ</span>
+            <span class="m-btn-code">СПАД // МС</span>
+          </div>
+          <span class="m-btn-sub">Скорость деактивации после сигнала</span>
+        </button>
+
+        <button class="m-stack-btn" id="btn-ASYM" onclick="manualSelectMode('ASYM')">
+          <div class="m-btn-top">
+            <span class="m-btn-title">АСИММЕТРИЯ</span>
+            <span class="m-btn-code">СТОРОНЫ // %</span>
+          </div>
+          <span class="m-btn-sub">Сопоставление левой и правой стороны</span>
+        </button>
+      </div>
+
+      <!-- НАУЧНЫЙ БИОМЕХАНИЧЕСКИЙ ДЕШИФРАТОР -->
+      <div class="telemetry-decoder" id="hudBox">
+        <div class="d-header">
+          <span class="d-indicator"></span>
+          <span class="d-tag" id="hudTag">ПИКОВОЕ ИЗОМЕТРИЧЕСКОЕ УСИЛИЕ</span>
+        </div>
+        <p class="d-body" id="hudDesc">
+          Участник тянет неподвижную рукоять в заданной позиции. Станция фиксирует максимальное усилие за попытку и показывает его изменение во времени.
+        </p>
+        <div class="d-footer">
+          <span class="d-param" id="hudTarget">РЕЗУЛЬТАТ: ПИКОВОЕ УСИЛИЕ</span>
+          <span class="d-status">ПРИМЕР</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .terminal-cockpit {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 30px;
+    align-items: center;
+  }
+
+  @media(max-width: 860px) {
+    .terminal-cockpit { grid-template-columns: 1fr; gap: 20px; }
+    .terminal-hud-panel { order: -1; }
+    .terminal-card-wrap { order: 1; }
+  }
+
+  .monolith-perspective {
+    perspective: 1400px;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  /* ОБСИДИАНОВАЯ ПЛИТА БЕЗ ПУСТОТЫ ВНИЗУ */
+  #modes #main-card {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    height: auto !important;
+    min-height: auto !important;
+    border-radius: 20px !important;
+    padding: 24px 22px 20px 22px !important;
+    background: radial-gradient(130% 130% at 50% 0%, #151821 0%, #0b0d12 60%, #050608 100%) !important;
+    background-image: none !important;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.18), inset 0 -1px 2px rgba(0,0,0,0.9), 0 25px 60px rgba(0,0,0,0.95) !important;
+    border: 1px solid rgba(255,255,255,0.12);
+    position: relative !important;
+    overflow: hidden !important;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.19, 1, 0.22, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  /* ТЯЖЕЛЫЙ 3D-ОТРЫВ МОНОЛИТА */
+  #main-card.monolith-flip {
+    transform: translateZ(55px) rotateY(-14deg) rotateX(6deg) scale(0.96) !important;
+    box-shadow: 0 35px 80px rgba(0,0,0,0.95), 0 0 50px var(--tab-accent, #bf5af2) !important;
+  }
+
+  .specular-glare {
+    position: absolute;
+    inset: -100%;
+    background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.06) 50%, transparent 60%);
+    pointer-events: none;
+    transform: translateX(-100%);
+    transition: transform 0.75s ease;
+  }
+  #main-card.monolith-flip .specular-glare {
+    transform: translateX(100%);
+  }
+
+  /* ПРЕМИАЛЬНЫЕ ПРОСТРАНСТВЕННЫЕ ОТСТУПЫ */
+  .rank-box {
+    text-align: center;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 5;
+  }
+  .rank-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    text-shadow: 0 0 20px currentColor;
+    letter-spacing: 3.5px;
+    line-height: 1.2;
+  }
+
+  .card-hero-block {
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    z-index: 5;
+    background: none !important;
+  }
+  .card-hero-val {
+    font-family: 'Orbitron', monospace;
+    font-size: 60px;
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    transition: color 0.3s ease;
+  }
+  .card-hero-unit {
+    font-size: 10px;
+    color: #7b8599;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 16px;
+  }
+
+  /* ЕДИНЫЙ КОНТЕЙНЕР ГРАФИКА / МОЛНИИ (190px) */
+  .chart-container {
+    height: 190px;
+    width: 100%;
+    position: relative;
+  }
+  #pChart, #voidCanvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #222;
+    position: relative;
+    z-index: 20;
+  }
+  .stat-cell {
+    background: #0d1017;
+    padding: 11px 8px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #1c2333;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .s-lbl {
+    font-size: 8px;
+    color: #778;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+  }
+  .s-val {
+    font-size: 14px;
+    font-weight: bold;
+    font-family: 'Orbitron', monospace;
+    color: #fff;
+  }
+
+  /* ПРАВАЯ ПАНЕЛЬ */
+  .terminal-hud-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .mode-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .m-stack-btn {
+    background: #080b10;
+    border: 1px solid #182030;
+    border-radius: 10px;
+    padding: 13px 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .m-stack-btn:hover {
+    border-color: #2a3854;
+    background: #0d121a;
+  }
+  .m-stack-btn.active {
+    background: #111722;
+    border-color: var(--tab-accent, #bf5af2);
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+  }
+  .m-btn-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+  }
+  .m-btn-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 1.5px;
+  }
+  .m-stack-btn.active .m-btn-title {
+    color: var(--tab-accent, #bf5af2);
+  }
+  .m-btn-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    color: #556277;
+    letter-spacing: 1px;
+  }
+  .m-btn-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: #7e8b9f;
+  }
+
+  .telemetry-decoder {
+    background: radial-gradient(120% 120% at 0% 0%, #121620 0%, #07090d 100%);
+    border: 1px solid #1b2436;
+    border-left: 3px solid var(--tab-accent, #bf5af2);
+    border-radius: 12px;
+    padding: 16px 18px;
+    transition: border-color 0.4s ease;
+  }
+  .d-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .d-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--tab-accent, #bf5af2);
+    box-shadow: 0 0 8px currentColor;
+  }
+  .d-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--tab-accent, #bf5af2);
+    letter-spacing: 1.5px;
+  }
+  .d-body {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: #cbd5e1;
+    line-height: 1.5;
+    margin: 0 0 10px 0;
+  }
+  .d-footer {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: #5d6b82;
+    border-top: 1px dashed rgba(255,255,255,0.06);
+    padding-top: 8px;
+  }
+</style>
+
+<script>
+  let activeCardChart = null;
+  let activeAnimReq = null;
+  let carouselTimer = null;
+  let tickerAnimTimer = null;
+  let userInteracted = false;
+
+  const MODES_LIST = ['POWER', 'SPEED', 'VOID', 'ASYM'];
+  let currentModeIdx = 0;
+
+  const V_PURPLE = '#bf5af2';
+  const V_RED    = '#ff3b30';
+  const V_GOLD   = '#ffd700';
+  const COL_LEFT_HAND  = '#00f3ff';
+  const COL_RIGHT_HAND = '#ff9f0a';
+
+  function manualSelectMode(m) {
+    if (!userInteracted) {
+      userInteracted = true;
+      stopAutoCarousel();
+    }
+    currentModeIdx = MODES_LIST.indexOf(m);
+    triggerMonolithFlip(() => applyModeData(m));
+  }
+
+  function startAutoCarousel() {
+    if (userInteracted) return;
+    carouselTimer = setInterval(() => {
+      currentModeIdx = (currentModeIdx + 1) % MODES_LIST.length;
+      triggerMonolithFlip(() => applyModeData(MODES_LIST[currentModeIdx]));
+    }, 7000);
+  }
+
+  function stopAutoCarousel() {
+    if (carouselTimer) { clearInterval(carouselTimer); carouselTimer = null; }
+  }
+
+  // ТЯЖЕЛАЯ 3D-КИНЕМАТИКА ОТРЫВА МОНОЛИТА (650мс)
+  function triggerMonolithFlip(callback) {
+    const card = document.getElementById('main-card');
+    card.classList.add('monolith-flip');
+    setTimeout(() => {
+      callback();
+      setTimeout(() => card.classList.remove('monolith-flip'), 240);
+    }, 220);
+  }
+
+  function animateValue(id, targetNum, isFloat, suffix = '') {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (tickerAnimTimer) clearInterval(tickerAnimTimer);
+
+    let start = 0;
+    const duration = 400;
+    const startTime = performance.now();
+
+    tickerAnimTimer = setInterval(() => {
+      const now = performance.now();
+      const progress = Math.min(1.0, (now - startTime) / duration);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      const current = start + (targetNum - start) * ease;
+
+      el.innerText = (isFloat ? current.toFixed(1) : Math.round(current)) + suffix;
+
+      if (progress >= 1.0) clearInterval(tickerAnimTimer);
+    }, 25);
+  }
+
+  function applyModeData(m) {
+    if (activeAnimReq) { cancelAnimationFrame(activeAnimReq); activeAnimReq = null; }
+    if (activeCardChart) { activeCardChart.destroy(); activeCardChart = null; }
+
+    document.querySelectorAll('.m-stack-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('btn-' + m).classList.add('active');
+
+    const card = document.getElementById('main-card');
+    const rEl = document.getElementById('pRank');
+    const valEl = document.getElementById('pHeroVal');
+    const unitEl = document.getElementById('pHeroUnit');
+    const gridEl = document.getElementById('pStatsGrid');
+    const hudTag = document.getElementById('hudTag');
+    const hudDesc = document.getElementById('hudDesc');
+    const hudTarget = document.getElementById('hudTarget');
+    const chartCanvas = document.getElementById('pChart');
+    const voidCanvas = document.getElementById('voidCanvas');
+
+    let themeColor = V_PURPLE;
+
+    // ==========================================
+    // 1. СИЛА: РАНГ // ТИТАН (126.4 кг / ПУРПУР)
+    // ==========================================
+    if (m === 'POWER') {
+      themeColor = V_PURPLE;
+      voidCanvas.style.display = 'none';
+      chartCanvas.style.display = 'block';
+
+      rEl.innerText = 'РАНГ // ТИТАН';
+      animateValue('pHeroVal', 126.4, true);
+      unitEl.innerHTML = 'КИЛОГРАММ // ПИКОВОЕ УСИЛИЕ';
+
+      hudTag.innerText = 'ПИКОВОЕ ИЗОМЕТРИЧЕСКОЕ УСИЛИЕ';
+      hudDesc.innerText = 'Атлет тянет неподвижную рукоять в заданном положении. Станция фиксирует максимум и ход усилия во времени. Это исходная точка для повторного теста по тому же протоколу.';
+      hudTarget.innerText = 'ПОКАЗАТЕЛЬ: ПИКОВОЕ УСИЛИЕ';
+
+      gridEl.innerHTML = `
+        <div class="stat-cell"><div class="s-lbl">ИНТЕГРАЛ СИЛА–ВРЕМЯ</div><div class="s-val">438 кг·с</div></div>
+        <div class="stat-cell"><div class="s-lbl">СКОРОСТЬ НАРАСТАНИЯ RFD</div><div class="s-val">184 кг/с</div></div>
+        <div class="stat-cell"><div class="s-lbl">ВРЕМЯ ДО ПИКА</div><div class="s-val">2.85 с</div></div>
+        <div class="stat-cell"><div class="s-lbl">ОТНОСИТЕЛЬНАЯ СИЛА (RFI)</div><div class="s-val">1.58x ВТ</div></div>
+      `;
+
+      applyCardTheme(card, rEl, valEl, themeColor);
+      renderPowerChart(themeColor);
+    }
+    // ==========================================
+    // 2. СКОРОСТЬ: РАНГ // КОБРА (172 мс / АЛЫЙ)
+    // ==========================================
+    else if (m === 'SPEED') {
+      themeColor = V_RED;
+      voidCanvas.style.display = 'none';
+      chartCanvas.style.display = 'block';
+
+      rEl.innerText = 'РАНГ // КОБРА';
+      animateValue('pHeroVal', 172, false);
+      unitEl.innerHTML = 'МИЛЛИСЕКУНД // ВРЕМЯ РЕАКЦИИ';
+
+      hudTag.innerText = 'ВРЕМЯ РЕАКЦИИ // НАЧАЛО СИЛОВОГО ОТВЕТА';
+      hudDesc.innerText = 'После сигнала атлет начинает тянуть рукоять. Измеряется время от сигнала до начала силового ответа; так можно отслеживать изменения скорости реакции в одинаковом протоколе.';
+      hudTarget.innerText = 'ПОКАЗАТЕЛЬ: ВРЕМЯ РЕАКЦИИ';
+
+      gridEl.innerHTML = `
+        <div class="stat-cell" style="border-color:#2a1c22;"><div class="s-lbl">ПИКОВОЕ УСИЛИЕ</div><div class="s-val">126.4 кг</div></div>
+        <div class="stat-cell" style="border-color:#2a1c22;"><div class="s-lbl">СКОРОСТЬ НАРАСТАНИЯ УСИЛИЯ</div><div class="s-val">184 кг/с</div></div>
+        <div class="stat-cell" style="border-color:#2a1c22;grid-column:1 / -1;"><div class="s-lbl">ИМПУЛЬС В НАЧАЛЕ ПОПЫТКИ</div><div class="s-val">0.64 кг·с</div></div>
+      `;
+
+      applyCardTheme(card, rEl, valEl, themeColor);
+      initSpeedKineticCollimator(172, 184, 0.64, themeColor);
+    }
+    // ==========================================
+    // 3. ДЕАКТИВАЦИЯ: РАНГ // ЭЛИТА (108 мс / ЗОЛОТО)
+    // ==========================================
+    else if (m === 'VOID') {
+      themeColor = V_GOLD;
+      chartCanvas.style.display = 'none';
+      voidCanvas.style.display = 'block';
+      
+      rEl.innerText = 'РАНГ // ЭЛИТА';
+      animateValue('pHeroVal', 108, false);
+      unitEl.innerHTML = 'МИЛЛИСЕКУНД // ВРЕМЯ ДЕАКТИВАЦИИ';
+
+      hudTag.innerText = 'СКОРОСТЬ ДЕАКТИВАЦИИ';
+      hudDesc.innerText = 'Атлет прекращает усилие по сигналу. Станция фиксирует, как быстро падает сила на рукояти. Это показатель силовой реакции в данной попытке, а не прямое измерение электрической активности мышцы или ЦНС.';
+      hudTarget.innerText = 'ПОКАЗАТЕЛЬ: СКОРОСТЬ ДЕАКТИВАЦИИ';
+
+      gridEl.innerHTML = `
+        <div class="stat-cell" style="border-color:#332914;"><div class="s-lbl">СКОРОСТЬ ДЕАКТИВАЦИИ</div><div class="s-val">7.4 s⁻¹</div></div>
+        <div class="stat-cell" style="border-color:#332914;"><div class="s-lbl">ВРЕМЯ СНИЖЕНИЯ УСИЛИЯ</div><div class="s-val">224 мс</div></div>
+      `;
+
+      applyCardTheme(card, rEl, valEl, themeColor);
+      initVoidFractalEngine(108, themeColor);
+    }
+    // ==========================================
+    // 4. АСИММЕТРИЯ: СТАТУС // БАЛАНС (ЗОЛОТО)
+    // ==========================================
+    else if (m === 'ASYM') {
+      themeColor = V_GOLD;
+      voidCanvas.style.display = 'none';
+      chartCanvas.style.display = 'block';
+
+      rEl.innerHTML = 'СТАТУС // БАЛАНС';
+      animateValue('pHeroVal', 6.8, true, '%');
+      unitEl.innerHTML = 'РАЗНИЦА МЕЖДУ СТОРОНАМИ // ASI';
+
+      hudTag.innerText = 'СРАВНЕНИЕ ЛЕВОЙ И ПРАВОЙ СТОРОНЫ';
+      hudDesc.innerText = 'Атлет выполняет отдельные попытки левой и правой стороной в одинаковом положении. Станция показывает величину усилия и разницу результатов; она описывает именно эти стороны и этот протокол.';
+      hudTarget.innerText = 'ПОКАЗАТЕЛЬ: РАЗНИЦА МЕЖДУ СТОРОНАМИ';
+
+      gridEl.innerHTML = `
+        <div class="stat-cell" style="border-color:${COL_LEFT_HAND}; background:rgba(0,243,255,0.04);"><div class="s-lbl" style="color:${COL_LEFT_HAND};">ЛЕВАЯ СТОРОНА</div><div class="s-val" style="color:${COL_LEFT_HAND};">117.8 кг</div></div>
+        <div class="stat-cell" style="border-color:${COL_RIGHT_HAND}; background:rgba(255,159,10,0.04);"><div class="s-lbl" style="color:${COL_RIGHT_HAND};">ПРАВАЯ СТОРОНА</div><div class="s-val" style="color:${COL_RIGHT_HAND};">126.4 кг</div></div>
+        <div class="stat-cell" style="border-color:#2a2516;"><div class="s-lbl">РАЗНИЦА В СКОРОСТИ НАРАСТАНИЯ</div><div class="s-val">8.4%</div></div>
+        <div class="stat-cell" style="border-color:#2a2516;"><div class="s-lbl">РАЗНИЦА ВО ВРЕМЕНИ ДО ПИКА</div><div class="s-val">140 мс</div></div>
+      `;
+
+      applyCardTheme(card, rEl, valEl, themeColor);
+      renderAsymChart();
+    }
+  }
+
+  function applyCardTheme(card, rEl, valEl, color) {
+    document.documentElement.style.setProperty('--tab-accent', color);
+    card.style.boxShadow = `0 10px 40px ${color}35, inset 0 1px 1px rgba(255,255,255,0.18)`;
+    card.style.borderColor = color;
+    rEl.style.color = color;
+    valEl.style.color = color;
+    valEl.style.textShadow = `0 0 30px ${color}50`;
+  }
+
+  function renderPowerChart(color) {
+    const canvas = document.getElementById('pChart');
+    const ctx = canvas.getContext('2d');
+    const grad = ctx.createLinearGradient(0, 0, 0, 190);
+    grad.addColorStop(0, color);
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+
+    const pts = [2, 4, 18, 52, 92, 118, 126.4, 126.0, 125.4, 124.8, 124.2];
+    const labels = pts.map((_, i) => (i * 0.5).toFixed(1) + 'с');
+
+    activeCardChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [{
+          data: pts,
+          borderColor: color,
+          backgroundColor: grad,
+          borderWidth: 3,
+          pointRadius: 0,
+          fill: true,
+          tension: 0.38
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 750, easing: 'easeOutQuart' },
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { display: false }, ticks: { maxTicksLimit: 5, color: '#556', font: { family: 'Roboto Mono' } } },
+          y: { beginAtZero: true, grid: { color: '#161922' }, ticks: { color: '#667', font: { family: 'Roboto Mono' } } }
+        }
+      }
+    });
+  }
+
+  function initSpeedKineticCollimator(rtMs, rfdVal, j100Val, color) {
+    const canvas = document.getElementById('pChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const container = canvas.parentElement;
+
+    const cW = container.clientWidth || 370;
+    const cH = 190;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = cW * dpr;
+    canvas.height = cH * dpr;
+    canvas.style.width = cW + 'px';
+    canvas.style.height = cH + 'px';
+    ctx.scale(dpr, dpr);
+
+    let frame = 0;
+    const totalFrames = 45;
+
+    function render() {
+      ctx.clearRect(0, 0, cW, cH);
+      const progress = Math.min(1.0, frame / totalFrames);
+      const ease = 1 - Math.pow(1 - progress, 3);
+
+      const cx = cW * 0.5, cy = cH * 0.52;
+      const maxR = Math.min(cW, cH) * 0.40;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, maxR, Math.PI * 0.75, Math.PI * 2.25);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.lineWidth = 9;
+      ctx.stroke();
+
+      const clampedRt = Math.min(Math.max(rtMs, 140), 400);
+      const fillPct = (400 - clampedRt) / 260.0;
+      const sweepAngle = Math.PI * 1.5 * fillPct;
+      const curAngle = Math.PI * 0.75 + sweepAngle * ease;
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, maxR, Math.PI * 0.75, curAngle);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 9;
+      ctx.shadowBlur = 14;
+      ctx.shadowColor = color;
+      ctx.stroke();
+      ctx.restore();
+
+      const rfdScale = Math.log10(1 + Math.min(Math.max(rfdVal, 30), 400) / 40.0) / Math.log10(11);
+      let activeR = Math.max(12 + rfdScale * (maxR * 0.42) * ease, 8);
+      activeR += Math.sin(frame * 0.08) * 1.2;
+
+      const grad = ctx.createRadialGradient(cx, cy, 1, cx, cy, activeR);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.3, '#ff9f0a');
+      grad.addColorStop(0.7, color);
+      grad.addColorStop(1, 'transparent');
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, activeR, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      for (let p = 0; p < 28; p++) {
+        const pSpeed = 0.02 + (p % 6) * 0.005;
+        const pAngle = (p / 28) * Math.PI * 2 + (frame * pSpeed);
+        const pDist = (activeR * 1.08) * (0.5 + 0.5 * Math.sin(frame * 0.07 + p * 1.7));
+        const px = cx + Math.cos(pAngle) * pDist;
+        const py = cy + Math.sin(pAngle) * pDist;
+
+        ctx.beginPath();
+        ctx.arc(px, py, 1.2, 0, Math.PI * 2);
+        ctx.fillStyle = (p % 2 === 0) ? '#ff9f0a' : color;
+        ctx.fill();
+      }
+      ctx.restore();
+
+      frame++;
+      activeAnimReq = requestAnimationFrame(render);
+    }
+    render();
+  }
+
+  // СТОХАСТИЧЕСКАЯ ФРАКТАЛЬНАЯ МОЛНИЯ (ФИЗИЧЕСКАЯ МОДЕЛЬ 8–10 ВЕТВЕЙ)
+  function initVoidFractalEngine(dropTime, color) {
+    const cvs = document.getElementById('voidCanvas');
+    if (!cvs) return;
+    const ctx = cvs.getContext('2d');
+    const container = cvs.parentElement;
+    const cW = container.clientWidth || 370;
+    const cH = 190;
+    const dpr = window.devicePixelRatio || 1;
+    cvs.width = cW * dpr;
+    cvs.height = cH * dpr;
+    cvs.style.width = cW + 'px';
+    cvs.style.height = cH + 'px';
+    ctx.scale(dpr, dpr);
+
+    const margin = 20;
+    const w = cW - (margin * 2);
+    const scaleY = 135; // ВЫРОВНЕНО В ЦЕНТРЕ ХОЛСТА 190PX
+    const barH = 16;
+
+    let targetX = margin + ((250 - dropTime) / 200) * w;
+    if (targetX < margin) targetX = margin;
+    if (targetX > margin + w) targetX = margin + w;
+
+    const segs = [
+      { w: 50/200, c: '#4a5568', t: 200 },
+      { w: 50/200, c: '#28c76f', t: 150 },
+      { w: 40/200, c: '#00f3ff', t: 110 },
+      { w: 30/200, c: '#ffd700', t: 80 },
+      { w: 30/200, c: '#ff3b30', t: 50 }
+    ];
+
+    let lightningTree = [];
+    let dischargeAlpha = 0;
+    let nextStrikeTime = performance.now() + 600;
+
+    // Рекурсивный физический генератор ветвления лидера
+    function generateSteppedLeader(x1, y1, x2, y2, depth) {
+      if (depth <= 0) return;
+      const midX = (x1 + x2) / 2 + (Math.random() - 0.5) * (depth * 10);
+      const midY = (y1 + y2) / 2 + (Math.random() - 0.5) * (depth * 6);
+
+      lightningTree.push({ x1, y1, x2: midX, y2: midY, w: depth });
+      generateSteppedLeader(midX, midY, x2, y2, depth - 1);
+
+      // Генерация 8–10 боковых разрядов-ветвей
+      if (Math.random() > 0.35 && depth > 1) {
+        const branchAngle = (Math.random() - 0.5) * 0.8;
+        const branchLen = 20 + Math.random() * 25;
+        const bx = midX + Math.sin(branchAngle) * branchLen;
+        const by = midY + Math.cos(branchAngle) * branchLen;
+        lightningTree.push({ x1: midX, y1: midY, x2: bx, y2: by, w: depth * 0.55 });
+        if (depth > 2) {
+          generateSteppedLeader(midX, midY, bx, by, depth - 2);
+        }
+      }
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, cW, cH);
+
+      // Отрисовка прецизионного рельса шкалы
+      let cx = margin;
+      ctx.font = '8px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+
+      // Теневой ложемент шкалы
+      ctx.fillStyle = '#06080e';
+      ctx.fillRect(margin - 2, scaleY - 2, w + 4, barH + 4);
+
+      segs.forEach(s => {
+        const sw = w * s.w;
+        ctx.globalAlpha = 0.8;
+        ctx.fillStyle = s.c;
+        ctx.fillRect(cx, scaleY, sw - 1, barH);
+
+        // Градуировочные насечки шкалы
+        if (s.t !== 50) {
+          ctx.fillStyle = '#556';
+          ctx.globalAlpha = 1;
+          ctx.fillRect(cx + sw - 1, scaleY + barH + 2, 1, 4);
+          ctx.fillText(s.t, cx + sw - 1, scaleY + barH + 13);
+        }
+        cx += sw;
+      });
+
+      const now = performance.now();
+
+      // СТОХАСТИЧЕСКИЙ РАЗРЯД (ПАУЗЫ 2.2–4.5 СЕКУНДЫ)
+      if (now >= nextStrikeTime) {
+        lightningTree = [];
+        // Старт сверху холста точно в прицел 108 мс
+        generateSteppedLeader(targetX + (Math.random() - 0.5) * 12, 4, targetX, scaleY, 5);
+        dischargeAlpha = 1.0;
+        nextStrikeTime = now + 2200 + Math.random() * 2300;
+      }
+
+      // Отрисовка ветвей молнии с горячим ядром
+      if (dischargeAlpha > 0.04) {
+        ctx.save();
+        ctx.globalAlpha = dischargeAlpha;
+        
+        // Внешняя ионизированная плазма
+        ctx.strokeStyle = '#ffd700';
+        ctx.shadowBlur = 18;
+        ctx.shadowColor = '#ffd700';
+        lightningTree.forEach(b => {
+          ctx.lineWidth = Math.max(1.2, b.w * 0.9);
+          ctx.beginPath();
+          ctx.moveTo(b.x1, b.y1);
+          ctx.lineTo(b.x2, b.y2);
+          ctx.stroke();
+        });
+
+        // Внутренний ослепительно белый ствол
+        ctx.strokeStyle = '#ffffff';
+        ctx.shadowBlur = 4;
+        ctx.shadowColor = '#ffffff';
+        lightningTree.forEach(b => {
+          ctx.lineWidth = Math.max(0.6, b.w * 0.35);
+          ctx.beginPath();
+          ctx.moveTo(b.x1, b.y1);
+          ctx.lineTo(b.x2, b.y2);
+          ctx.stroke();
+        });
+
+        ctx.restore();
+        dischargeAlpha *= 0.87; // Затухание за ~100 мс
+      }
+
+      // ПРИБОРНЫЙ ВИЗИР ЗАХВАТА ЦЕЛИ (108 MS)
+      ctx.save();
+      ctx.strokeStyle = '#ffd700';
+      ctx.lineWidth = 1.5;
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = '#ffd700';
+      // Верхняя и нижняя засечки прицела
+      ctx.strokeRect(targetX - 3, scaleY - 4, 6, barH + 8);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(targetX - 1, scaleY - 6, 2, barH + 12);
+      ctx.restore();
+
+      activeAnimReq = requestAnimationFrame(loop);
+    }
+    loop();
+  }
+
+  function renderAsymChart() {
+    const canvas = document.getElementById('pChart');
+    const ctx = canvas.getContext('2d');
+
+    const ptsR = [2, 12, 38, 76, 108, 122, 126.4, 126.0, 124.5, 123.0];
+    const ptsL = [2, 10, 30, 64, 96, 112, 117.8, 117.0, 115.2, 114.0];
+    const labels = ptsR.map((_, i) => (i * 0.35).toFixed(1) + 'с');
+
+    activeCardChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            label: 'Левая',
+            data: ptsL,
+            borderColor: COL_LEFT_HAND,
+            backgroundColor: 'rgba(0, 243, 255, 0.06)',
+            borderWidth: 2.5,
+            pointRadius: 0,
+            fill: true,
+            tension: 0.35
+          },
+          {
+            label: 'Правая',
+            data: ptsR,
+            borderColor: COL_RIGHT_HAND,
+            backgroundColor: 'rgba(255, 159, 10, 0.06)',
+            borderWidth: 2.5,
+            pointRadius: 0,
+            fill: true,
+            tension: 0.35
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 750, easing: 'easeOutQuart' },
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { grid: { color: '#161616' }, ticks: { maxTicksLimit: 6, color: '#556', font: { family: 'Roboto Mono' } } },
+          y: { beginAtZero: true, grid: { color: '#161922' }, ticks: { color: '#667', font: { family: 'Roboto Mono' } } }
+        }
+      }
+    });
+  }
+
+  setTimeout(() => {
+    applyModeData('POWER');
+    startAutoCarousel();
+  }, 100);
+</script>
+  
+<div class="divider"></div>
+
+<!-- PRINCIPLES -->
+<section class="section grid" id="principles">
+  <div class="card"><span class="metric">СОПОСТАВИМОСТЬ</span><h3>Один протокол — понятное сравнение</h3><p>Повторные попытки сравнивают при одинаковом положении, высоте рукояти, настройках станции и порядке действий. Если условия изменились, это отмечают отдельно: иначе разницу легко принять за изменение физической формы.</p></div>
+  <div class="card"><span class="metric">НЕСКОЛЬКО ЗАДАЧ</span><h3>Каждый режим — свой результат</h3><p>Сила, скорость реакции, деактивация и асимметрия отвечают на разные вопросы. Можно выбрать один тест или собрать программу из нескольких — без обязательного прохождения всех режимов и без искусственного общего балла.</p></div>
+  <div class="card"><span class="metric">УТОМЛЕНИЕ И БЕЗОПАСНОСТЬ</span><h3>Показатель — повод разобраться, не диагноз</h3><p>Изменение результата относительно личной базы может быть одним из сигналов накопившейся нагрузки, но отдельная попытка не определяет утомление или готовность к рекорду. Неподвижная рукоять исключает движение снаряда, но не отменяет интенсивного усилия: важны разминка, техника, самочувствие и ограничения атлета.</p></div>
+</section></section>
+<div class="divider accent"></div>
+
+<!-- SECTION 04: СОТРУДНИЧЕСТВО -->
+<section class="section" id="partnership" style="max-width: 960px; margin: 0 auto; padding: 40px 15px;">
+  <div class="section-header" style="margin-bottom: 25px;"><span class="section-index" style="color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 13px;">04</span><h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 28px; margin: 5px 0 0 0; color: #fff;">Сотрудничество</h2></div>
+  <div class="partnership-grid">
+    <div class="partner-card"><span class="partner-tag">КЛУБ / ЗНАКОМСТВО</span><h3>Демонстрация в клубе</h3><p>Привезти станцию на площадку, показать работу режимов тренерам и посетителям, провести пробные испытания. Такой формат помогает оценить, как зона тестирования впишется в пространство и работу клуба.</p><div class="partner-spec"><div>• Показ станции и протоколов</div><div>• Пробные тесты для команды и посетителей</div><div>• Обсуждение постоянной зоны тестирования</div></div><button type="button" onclick="openLeadModalWithGoal('Демонстрация в клубе')" class="partner-btn">ОБСУДИТЬ СОТРУДНИЧЕСТВО</button></div>
+    <div class="partner-card primary"><span class="partner-tag primary-tag">СПОРТИВНЫЕ СОБЫТИЯ</span><h3>Организация спортивного события</h3><p>Отдельная зона NESCALIBUR на турнире, фестивале или клубном событии. В программу можно включить четыре режима, отдельные зачёты, персональные карточки результатов, таблицу соревнования и брендированные жетоны.</p><div class="partner-spec"><div>• Сценарий зоны под площадку и поток участников</div><div>• Станция, оператор и инструктаж</div><div>• Личные результаты и соревновательная механика</div></div><button type="button" onclick="openLeadModalWithGoal('Организация спортивного события')" class="partner-btn primary-btn">ОБСУДИТЬ СОТРУДНИЧЕСТВО</button></div>
+    <div class="partner-card"><span class="partner-tag">ПОСТОЯННОЕ ОСНАЩЕНИЕ</span><h3>Зона NESCALIBUR в клубе</h3><p>Постоянное место для силового тестирования и работы тренеров с результатами. Зону можно использовать для вводных тестов, повторных проверок, личных челленджей и клубных соревнований.</p><div class="partner-spec"><div>• Станция и силовая оснастка</div><div>• Программная часть для регистрации попыток</div><div>• Обучение и техническое сопровождение</div></div><button type="button" onclick="openLeadModalWithGoal('Зона NESCALIBUR в клубе')" class="partner-btn">ОБСУДИТЬ СОТРУДНИЧЕСТВО</button></div>
+  </div>
+</section></section>
+
+<style>
+  .partnership-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media(max-width: 820px) { .partnership-grid { grid-template-columns: 1fr; } }
+
+  .partner-card {
+    background: #080a0f;
+    border: 1px solid #1a2233;
+    border-radius: 12px;
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .partner-card.primary {
+    border-color: rgba(255, 215, 0, 0.45);
+    background: radial-gradient(130% 130% at 50% 0%, #141a26 0%, #080a0f 100%);
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.05);
+  }
+  .partner-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    color: #6c7993;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .primary-tag { color: #ffd700; }
+  .partner-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    color: #fff;
+    margin: 0 0 10px 0;
+  }
+  .partner-card p {
+    font-size: 11px;
+    color: #8896ab;
+    line-height: 1.5;
+    margin: 0 0 16px 0;
+  }
+  .partner-spec {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 10px;
+    color: #cbd5e1;
+    font-family: 'Inter', sans-serif;
+    margin-bottom: 22px;
+    line-height: 1.4;
+  }
+  .partner-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid #243047;
+    color: #fff;
+    padding: 12px;
+    border-radius: 6px;
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.2s ease;
+  }
+  .partner-btn:hover { border-color: #fff; background: rgba(255,255,255,0.04); }
+  .primary-btn {
+    background: #ffd700 !important;
+    color: #000 !important;
+    border: none !important;
+  }
+  .primary-btn:hover { box-shadow: 0 0 15px rgba(255, 215, 0, 0.35); }
+</style>
+  
+<!-- FAQ SECTION -->
+<!-- FAQ SECTION -->
+<section class="section" id="faq">
+  <div class="section-header"><span class="section-index">05</span><h2>База знаний</h2></div>
+  <div class="faq-container">
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">Что измеряет станция и как это применить на практике?<span class="faq-icon" aria-hidden="true">+</span></button>
+      <div class="faq-answer"><p>В зависимости от протокола станция регистрирует пиковое усилие, время от сигнала до начала силового ответа, скорость снижения силы после команды или разницу между результатами сторон. Это данные о конкретной попытке. Их можно сопоставить с предыдущими тестами, техникой и задачей тренировки. По одной попытке нельзя определить общую готовность к рекорду или поставить диагноз.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">Почему изометрический тест безопаснее работы со штангой?<span class="faq-icon" aria-hidden="true">+</span></button>
+      <div class="faq-answer"><p>Корректнее говорить о другом характере нагрузки, а не о гарантированной безопасности. Атлет тянет неподвижную рукоять: снаряд не перемещается и его нельзя уронить на себя. Но максимальное усилие всё равно нагружает мышцы и суставы. Тест проводят в подходящем положении, после разминки и под контролем оператора. При боли, острой травме, плохом самочувствии или медицинских ограничениях попытку откладывают и отдельно уточняют допустимость нагрузки у специалиста.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">Почему высота цепи фиксирована и не подстраивается под рост?<span class="faq-icon" aria-hidden="true">+</span></button>
+      <div class="faq-answer"><p>В протоколе «Подколенная тяга» рабочая точка фиксирована на высоте 42 см. Это параметр выбранного протокола, который позволяет повторять исходное положение и сопоставлять попытки при одинаковых настройках. Но одна высота не создаёт одинаковые углы в суставах для людей разного телосложения. Оператор должен проверить исходное положение атлета; при изменении высоты результат уже относится к другому варианту протокола.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">В чём ценность тестирования для девушек?<span class="faq-icon" aria-hidden="true">+</span></button>
+      <div class="faq-answer"><p>В возможности получить собственную точку отсчёта и сравнивать результаты в одинаковых условиях. Показатели интерпретируют индивидуально — с учётом тренировочного опыта, самочувствия, нагрузки и, если это важно самому атлету, контекста цикла. Станция не определяет гормональные изменения, состояние связок или готовность организма к тяжёлой работе. Она фиксирует результат выбранного протокола, а не заменяет оценку специалиста.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">Как NESCALIBUR поможет достичь моей тренировочной цели?<span class="faq-icon" aria-hidden="true">+</span></button>
+      <div class="faq-answer goals-answer">
+        <div class="tabs-nav" role="tablist" aria-label="Тренировочные цели">
+          <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="tab-hypertrophy" data-tab="tab-hypertrophy">Набор массы</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-power" data-tab="tab-power">Рост силы</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-sports" data-tab="tab-sports">Спорт и единоборства</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-health" data-tab="tab-health">Рельеф</button>
+          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-safety" data-tab="tab-safety">Снижение травматизма</button>
+        </div>
+        <div class="tab-content active" id="tab-hypertrophy" role="tabpanel"><div class="tab-content-box"><p><strong>Гипертрофия и бодибилдинг.</strong> В программе набора массы важно отслеживать не только объём тренировок, но и изменение силовых показателей. Повторный тест POWER в том же положении даёт отдельную точку контроля пикового усилия. Он не измеряет рост мышц напрямую и не заменяет учёт тренировочного объёма, питания, массы тела и динамики рабочих весов.</p></div></div>
+        <div class="tab-content" id="tab-power" role="tabpanel"><div class="tab-content-box"><p><strong>Рост силы.</strong> Режим POWER помогает сравнивать пиковое усилие и форму силовой кривой в фиксированном положении. Это дополнительный показатель силовой подготовки, но не прямой эквивалент приседания, становой тяги или результата на одно повторение: динамические упражнения зависят от техники, амплитуды и координации.</p></div></div>
+        <div class="tab-content" id="tab-sports" role="tabpanel"><div class="tab-content-box"><p><strong>Спорт и единоборства.</strong> Режим SPEED показывает время от сигнала до начала силового ответа, а VOID — как быстро снижается сила после команды. Эти параметры можно отслеживать в одном протоколе. Они не воспроизводят решение соперника, выбор действия или реакцию на игровую ситуацию; для этого нужны профильные тесты конкретного вида спорта.</p></div></div>
+        <div class="tab-content" id="tab-health" role="tabpanel"><div class="tab-content-box"><p><strong>Рельеф и снижение массы тела.</strong> При изменении питания и массы тела полезно наблюдать, как меняются силовые показатели при одинаковых условиях тестирования. Результат NESCALIBUR не определяет запас гликогена, степень восстановления или допустимую интенсивность занятия. Его сопоставляют с динамикой массы тела, рабочими весами, объёмом нагрузки и самочувствием.</p></div></div>
+        <div class="tab-content" id="tab-safety" role="tabpanel"><div class="tab-content-box"><p><strong>Снижение травматизма.</strong> Режим ASYM помогает заметить разницу в результатах левой и правой стороны в выбранном тесте. Это повод проверить повторяемость результата, технику, историю нагрузок и, при необходимости, обратиться к профильному специалисту. Само значение асимметрии не предсказывает травму: для такого вывода нет универсального процента, подходящего всем спортсменам и всем тестам.</p></div></div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-question" type="button" aria-expanded="false">Это научный инструмент или эффектная игрушка?<span class="faq-icon" aria-hidden="true">+</span></button>
+      <div class="faq-answer">
+        <p>Здесь важно разделить два вопроса. Измерение усилия и времени в изометрическом тесте — реальная исследуемая методика, а не визуальный эффект. Для родственных тестов, например isometric mid-thigh pull, систематические обзоры показывают хорошую повторяемость измерения пиковой силы. Но это не означает, что опубликованные результаты автоматически подтверждают точность NESCALIBUR, его датчика, высоты 42 см и всех алгоритмов.</p>
+        <p>Исследования также показывают границы интерпретации. Изометрическая и динамическая сила не являются взаимозаменяемыми показателями; простая реакция на сигнал не равна спортивному принятию решения; межсторонняя асимметрия сама по себе не даёт универсального прогноза травмы. Поэтому NESCALIBUR следует рассматривать как спортивную измерительную станцию, а не медицинский диагностический прибор.</p>
+        <p>Чтобы подтвердить именно нашу систему, нужны собственные протоколы испытаний: проверка датчика относительно эталонной нагрузки, повторяемость между попытками и днями, погрешность измерения, минимальное обнаруживаемое изменение и чувствительность к тренировочным изменениям. Это отдельная программа валидации, а не вывод из чужих публикаций.</p>
+        <div class="research-links" aria-label="Научные публикации">
+          <a href="https://pubmed.ncbi.nlm.nih.gov/35309521/" target="_blank" rel="noopener">Систематический обзор повторяемости изометрической тяги · 2022</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/28631257/" target="_blank" rel="noopener">Валидность и чувствительность изометрических тестов · 2017</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/37741636/" target="_blank" rel="noopener">Метаанализ: изометрическая и динамическая сила · 2023</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/35263711/" target="_blank" rel="noopener">Систематический обзор тестов реакции у атлетов · 2022</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/35321131/" target="_blank" rel="noopener">Систематический обзор расчёта асимметрии · 2021</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/30367259/" target="_blank" rel="noopener">Исследование надёжности скорости расслабления мышцы · 2018</a>
+          <a href="https://pubmed.ncbi.nlm.nih.gov/40644670/" target="_blank" rel="noopener">Систематический обзор утомления при силовой тренировке · 2025</a>
+        </div>
+        <p class="research-note">Публикации подтверждают научную основу отдельных измерительных подходов и одновременно показывают, почему нельзя переносить выводы на конкретную станцию без проверки её протокола.</p>
+      </div>
+    </div>
+  </div>
+</section></section>
+
+  
+<footer>
+  <span class="metric">NESCALIBUR · 2026</span>
+</footer>
+<script>
+  // === 1. CINEMATIC SCROLL OBSERVER ===
+  // Заставляет элементы появляться красиво при скролле
+  const observerOptions = {
+    threshold: 0.1, // Срабатывает, когда показалось 10% элемента
+    rootMargin: "0px 0px -50px 0px"
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // observer.unobserve(entry.target); // Раскомментируй, если хочешь анимацию только 1 раз
+      }
+    });
+  }, observerOptions);
+
+  // Следим за всеми важными блоками
+  document.querySelectorAll('.section, .card, .product-showcase, .gallery-item, .hero-product-stage').forEach(el => {
+    observer.observe(el);
+  });
+
+  // === 2. MOUSE SPOTLIGHT (ФОНАРИК) ===
+  // Работает только на десктопе
+  if (window.matchMedia("(pointer: fine)").matches) {
+    const light = document.createElement('div');
+    light.classList.add('cursor-light');
+    document.body.appendChild(light);
+
+    document.addEventListener('mousemove', (e) => {
+      light.style.left = e.clientX + 'px';
+      light.style.top = e.clientY + 'px';
+    });
+  }
+// === 3. FAQ ACCORDION LOGIC ===
+  const faqItems = Array.from(document.querySelectorAll('.faq-item'));
+
+  function updateFaqHeight(item) {
+    if (!item || !item.classList.contains('active')) return;
+    const answer = item.querySelector('.faq-answer');
+    if (answer) answer.style.maxHeight = answer.scrollHeight + 'px';
+  }
+
+  faqItems.forEach(item => {
+    const btn = item.querySelector('.faq-question');
+    const icon = item.querySelector('.faq-icon');
+    const answer = item.querySelector('.faq-answer');
+    if (!btn || !answer) return;
+    btn.setAttribute('aria-expanded', 'false');
+    answer.style.maxHeight = '0px';
+    btn.addEventListener('click', () => {
+      const wasOpen = item.classList.contains('active');
+      faqItems.forEach(other => {
+        if (other !== item) {
+          other.classList.remove('active');
+          const otherBtn = other.querySelector('.faq-question');
+          const otherIcon = other.querySelector('.faq-icon');
+          const otherAnswer = other.querySelector('.faq-answer');
+          if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+          if (otherIcon) otherIcon.textContent = '+';
+          if (otherAnswer) otherAnswer.style.maxHeight = '0px';
+        }
+      });
+      item.classList.toggle('active', !wasOpen);
+      btn.setAttribute('aria-expanded', String(!wasOpen));
+      if (icon) icon.textContent = wasOpen ? '+' : '×';
+      if (!wasOpen) requestAnimationFrame(() => requestAnimationFrame(() => updateFaqHeight(item)));
+      else answer.style.maxHeight = '0px';
+    });
+  });
+
+  // === 4. TABS LOGIC (ВИЛКА ЦЕЛЕЙ) ===
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      tabContents.forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      const target = document.getElementById(btn.getAttribute('data-tab'));
+      if (target) target.classList.add('active');
+      const parentFaq = btn.closest('.faq-item');
+      requestAnimationFrame(() => requestAnimationFrame(() => updateFaqHeight(parentFaq)));
+    });
+  });
+  window.addEventListener('resize', () => faqItems.forEach(item => updateFaqHeight(item)));
+
+  // === 5. Прячем Navbar при скролле вниз (опционально, для большего экрана) ===
+  let lastScrollY = window.scrollY;
+  const navbar = document.querySelector('.navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > lastScrollY && window.scrollY > 100) {
+      navbar.style.transform = 'translateY(-100%)'; // Прячем
+    } else {
+      navbar.style.transform = 'translateY(0)'; // Показываем
+    }
+    lastScrollY = window.scrollY;
+  });
+  
+</script>
+
+  <!-- МОДАЛЬНОЕ ОКНО ЗАЯВКИ С ПРЯМОЙ ОТПРАВКОЙ НА ПОЧТУ И В ТАБЛИЦУ -->
+<div id="leadModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); z-index:99999; align-items:center; justify-content:center; padding:15px;" aria-hidden="true">
+  <div role="dialog" aria-modal="true" aria-labelledby="leadModalTitle" style="background:#0b0d12; border:1px solid rgba(255,255,255,0.15); border-radius:16px; padding:28px; width:100%; max-width:420px; box-shadow:0 25px 60px rgba(0,0,0,0.9); position:relative; font-family:'Inter', sans-serif;">
+    <button type="button" onclick="closeLeadModal()" aria-label="Закрыть окно" style="position:absolute; top:16px; right:16px; background:transparent; border:none; color:#888; font-size:20px; cursor:pointer;">✕</button>
+    <div id="leadModalTitle" style="font-family:'Space Grotesk', sans-serif; font-size:18px; font-weight:700; color:#fff; margin-bottom:10px;">СОТРУДНИЧЕСТВО</div>
+    <p id="lSelectedGoal" style="font-size:13px; color:#d5d9e0; line-height:1.5; margin:0 0 12px;"></p>
+    <p style="font-size:12px; color:#9aa3b2; line-height:1.6; margin:0 0 18px;">Это предварительная версия страницы. Форма обращения пока не подключена: имя и телефон не собираются, данные никуда не отправляются.</p>
+    <button type="button" onclick="closeLeadModal()" class="partner-btn" style="width:100%;">ЗАКРЫТЬ</button>
+  </div>
+</div>
+
+<script>
+  let lastLeadTrigger = null;
+
+  function showLeadModal(goalType) {
+    lastLeadTrigger = document.activeElement;
+    const modal = document.getElementById('leadModal');
+    const chosen = String(goalType || '').trim();
+    document.getElementById('lSelectedGoal').textContent = chosen
+      ? 'Выбранный формат: ' + chosen
+      : 'Общий вопрос по комплексу NESCALIBUR.';
+    modal.style.display = 'flex';
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    modal.querySelector('[aria-label="Закрыть окно"]').focus();
+  }
+
+  function openLeadModal() { showLeadModal(''); }
+  function openLeadModalWithGoal(goalType) { showLeadModal(goalType); }
+
+  function closeLeadModal() {
+    const modal = document.getElementById('leadModal');
+    modal.style.display = 'none';
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (lastLeadTrigger && typeof lastLeadTrigger.focus === 'function') lastLeadTrigger.focus();
+  }
+
+  document.getElementById('leadModal').addEventListener('click', function(event) {
+    if (event.target === this) closeLeadModal();
+  });
+
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape' && document.getElementById('leadModal').style.display === 'flex') closeLeadModal();
+  });
+</script>
+
+</body>
+</html>

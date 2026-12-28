@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>NESCALIBUR — дизайн-концепты шапки и основной фотографии</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060708;--panel:#0b0e11;--line:#252b31;--muted:#9ba3ab;--text:#f2f4f6;--red:#ee4545;--cyan:#25d8e8;--mono:'JetBrains Mono',monospace;--head:'Space Grotesk',sans-serif;--body:'Inter',sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--text);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);font-family:var(--body);font-weight:400;-webkit-font-smoothing:antialiased}
+button{font:inherit}
+.lab-head{max-width:1520px;margin:0 auto;padding:24px clamp(18px,4vw,56px) 20px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line)}
+.lab-brand{display:flex;align-items:center;gap:13px;font:500 11px/1.3 var(--mono);letter-spacing:.18em;color:#e8ebee;text-decoration:none}
+.lab-brand img{display:block;width:110px;height:34px;object-fit:contain}
+.lab-kicker,.lab-code{font:500 9px/1.5 var(--mono);letter-spacing:.16em;color:#848e98;text-transform:uppercase}
+.lab-intro{max-width:1520px;margin:0 auto;padding:clamp(34px,5vw,70px) clamp(18px,4vw,56px) 30px}
+.lab-intro .lab-kicker{color:#d3d7dc}
+.lab-intro h1{max-width:900px;margin:15px 0 14px;font:500 clamp(31px,4vw,55px)/1.08 var(--head);letter-spacing:-.045em}
+.lab-intro p{max-width:780px;margin:0;color:#aab1b8;font:400 14px/1.72 var(--body)}
+.lab-intro strong{color:#f3f5f7;font-weight:500}
+.study-controls{max-width:1520px;margin:0 auto;padding:0 clamp(18px,4vw,56px) 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.concept-tabs,.device-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.control-label{margin-right:5px;color:#79838d;font:500 9px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.tab-btn,.device-btn{appearance:none;display:inline-flex;align-items:center;gap:9px;min-height:38px;padding:8px 13px;border:1px solid #30373f;background:#0b0e11;color:#b9c0c7;border-radius:2px;cursor:pointer;font:500 10px/1.3 var(--mono);letter-spacing:.055em;transition:background .16s,border-color .16s,color .16s}
+.tab-btn:hover,.device-btn:hover{border-color:#6b747c;color:white}
+.tab-btn[aria-pressed=true],.device-btn[aria-pressed=true]{background:#e8ecef;color:#080a0c;border-color:#e8ecef}
+.tab-num{font-size:9px;opacity:.65}
+.concept-note{max-width:1520px;margin:0 auto;padding:0 clamp(18px,4vw,56px) 18px;display:flex;align-items:center;justify-content:space-between;gap:15px;color:#7f8992;font:400 10px/1.5 var(--mono)}
+.concept-note .note-right{color:#b4bdc5}
+.stage-wrap{max-width:1520px;margin:0 auto;padding:0 clamp(18px,2vw,30px)}
+.site-preview{width:100%;overflow:hidden;background:#050607;border:1px solid #20262c;box-shadow:0 24px 90px rgba(0,0,0,.42)}
+.concept-panel{display:none}
+.concept-panel.active{display:block}
+.desktop-view{display:block}
+.mobile-view{display:none}
+.site-nav{position:absolute;z-index:3;top:0;left:0;right:0;height:74px;padding:0 clamp(22px,5vw,70px);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.site-nav .site-logo{font:600 11px/1 var(--mono);letter-spacing:.19em;color:#f1f3f4}
+.site-nav .site-nav-meta{font:500 9px/1.3 var(--mono);letter-spacing:.12em;color:rgba(239,243,246,.62)}
+.hero-desktop{position:relative;width:100%;background:#030405;overflow:hidden}
+.hero-desktop .hero-art{display:block;width:100%;height:auto}
+.hero-desktop .hero-copy{position:absolute;z-index:2;left:7.2%;top:50%;transform:translateY(-44%);width:min(38%,520px);pointer-events:none}
+.hero-eyebrow{display:block;color:rgba(244,247,249,.9);font:500 9px/1.65 var(--mono);letter-spacing:.14em;text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.hero-copy h2{margin:24px 0 0;color:#f4f6f7;font:500 clamp(38px,4vw,58px)/1.12 var(--head);letter-spacing:-.045em;text-shadow:0 2px 22px rgba(0,0,0,.46)}
+.hero-copy h2 span{display:block;color:#bbc5cd}
+.hero-copy p{max-width:420px;margin:19px 0 0;color:rgba(241,245,247,.82);font:400 15px/1.62 var(--body);text-shadow:0 1px 12px rgba(0,0,0,.56)}
+.hero-link{display:inline-flex;align-items:center;gap:13px;margin-top:23px;padding:0 0 7px;border-bottom:1px solid rgba(255,255,255,.55);color:#fff;font:500 10px/1.4 var(--mono);letter-spacing:.05em}
+.hero-link b{font:400 16px/1 var(--body)}
+.hero-code{position:absolute;right:34px;bottom:22px;z-index:2;color:rgba(240,245,248,.42);font:500 8px/1.4 var(--mono);letter-spacing:.16em}
+.mobile-head{display:none}
+.image-chapter{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(440px,.9fr);align-items:stretch;min-height:850px;background:#060708;overflow:hidden}
+.image-copy{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:80px clamp(34px,7vw,100px)}
+.image-copy .lab-code{color:#c4cbd1}
+.image-copy h3{max-width:590px;margin:24px 0 16px;font:500 clamp(31px,3.3vw,48px)/1.14 var(--head);letter-spacing:-.035em;color:#f0f3f5}
+.image-copy p{max-width:520px;margin:0;color:#aeb6bd;font:400 14px/1.78 var(--body)}
+.image-copy .image-parts{display:flex;gap:14px 22px;flex-wrap:wrap;margin-top:31px;padding-top:18px;border-top:1px solid #252b31}
+.image-parts span{color:#d4d9dd;font:500 9px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.image-media{position:relative;min-width:0;min-height:850px;display:flex;align-items:stretch;justify-content:flex-end;overflow:hidden}
+.image-media::before{content:"";position:absolute;z-index:1;left:0;top:0;bottom:0;width:12%;background:linear-gradient(90deg,#060708 0%,rgba(6,7,8,.45) 52%,transparent 100%);pointer-events:none}
+.image-media img{display:block;height:100%;width:auto;max-width:none;object-fit:contain;object-position:right center}
+.image-caption{position:absolute;z-index:2;right:24px;bottom:22px;color:rgba(248,250,251,.64);font:500 8px/1.4 var(--mono);letter-spacing:.13em}
+.photo-first-follow{min-height:360px;padding:70px clamp(28px,6vw,84px);border-top:1px solid #21262b;background:#080a0c}
+.photo-first-follow .lab-code{color:#c3cbd2}
+.photo-first-follow h3{max-width:750px;margin:18px 0 12px;font:500 clamp(30px,3.1vw,44px)/1.16 var(--head);letter-spacing:-.035em}
+.photo-first-follow p{max-width:720px;color:#aab2b9;font:400 14px/1.75 var(--body)}
+.concept-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px 24px;border-top:1px solid #20262b;background:#07090a;color:#818b94;font:500 8px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.concept-footer strong{color:#d9dfe3;font-weight:500}
+.review-criteria{max-width:1520px;margin:0 auto;padding:44px clamp(18px,4vw,56px) 10px}
+.review-criteria h2{margin:0 0 20px;font:500 20px/1.25 var(--head);color:#f0f3f5}
+.criteria-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#252b31;border:1px solid #252b31}
+.criteria-grid div{min-height:105px;padding:17px 16px;background:#090c0f}
+.criteria-grid b{display:block;margin:0 0 8px;color:#dce1e5;font:500 9px/1.4 var(--mono);letter-spacing:.1em}
+.criteria-grid span{display:block;color:#919ba4;font:400 11px/1.55 var(--body)}
+.lab-foot{max-width:1520px;margin:0 auto;padding:30px clamp(18px,4vw,56px) 55px;color:#707a84;font:400 10px/1.65 var(--body)}
+.lab-foot strong{color:#d3d8dc;font-weight:500}
+@media(max-width:900px){
+ .image-chapter{grid-template-columns:minmax(0,1fr) minmax(360px,.9fr);min-height:740px}
+ .image-media{min-height:740px}
+ .image-copy{padding:55px 36px}
+}
+@media(max-width:720px){
+ .lab-head{padding:16px 18px}.lab-brand img{width:92px;height:29px}.lab-head .lab-kicker{display:none}
+ .lab-intro{padding:32px 18px 23px}.lab-intro h1{font-size:32px;line-height:1.12}.lab-intro p{font-size:13px}
+ .study-controls{padding:0 18px 18px;align-items:flex-start}
+ .concept-tabs{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .tab-btn{justify-content:center;min-width:0;padding:8px 5px;font-size:8px;gap:5px}
+ .tab-num{display:none}
+ .device-tabs{width:100%;justify-content:flex-start}
+ .concept-note{padding:0 18px 13px;font-size:8px}
+ .stage-wrap{padding:0}
+ .site-preview{border-left:0;border-right:0;box-shadow:none}
+ .desktop-view{display:none!important}.mobile-view{display:block}
+ .mobile-head{display:block;background:#050607;padding:0 0 18px}
+ .mobile-nav{height:62px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07)}
+ .mobile-nav .site-logo{font:600 10px/1 var(--mono);letter-spacing:.18em;color:#f1f3f4}
+ .mobile-nav .site-nav-meta{font:500 8px/1.3 var(--mono);letter-spacing:.1em;color:#79838c}
+ .mobile-copy{padding:23px 21px 24px}
+ .mobile-copy .hero-eyebrow{font-size:8px;line-height:1.55;letter-spacing:.12em}
+ .mobile-copy h2{margin:15px 0 0;color:#f4f6f7;font:500 clamp(31px,8.4vw,37px)/1.12 var(--head);letter-spacing:-.045em}
+ .mobile-copy h2 span{display:block;color:#bbc5cd}
+ .mobile-copy p{max-width:330px;margin:12px 0 0;color:#b6bec5;font:400 13px/1.55 var(--body)}
+ .mobile-copy .hero-link{margin-top:15px;font-size:8px}
+ .mobile-art{display:block;width:100%;height:auto}
+ .mobile-code{padding:9px 18px;background:#060708;color:#7f8992;font:500 8px/1.4 var(--mono);letter-spacing:.13em}
+ .image-chapter{display:block;min-height:0}
+ .image-copy{padding:38px 21px 30px}
+ .image-copy h3{font-size:31px;margin:17px 0 12px}
+ .image-copy p{font-size:13px;line-height:1.68}
+ .image-copy .image-parts{margin-top:19px;padding-top:13px;gap:11px 16px}
+ .image-parts span{font-size:8px}
+ .image-media{display:block;min-height:0;width:100%;overflow:visible}
+ .image-media::before{display:none}
+ .image-media img{display:block;width:100%;height:auto;max-width:100%;object-fit:initial}
+ .image-caption{right:15px;bottom:12px;font-size:7px}
+ .photo-first-follow{min-height:0;padding:42px 21px}
+ .photo-first-follow h3{font-size:30px}
+ .photo-first-follow p{font-size:13px}
+ .concept-footer{padding:13px 15px;font-size:7px}
+ .criteria-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .criteria-grid div{min-height:94px;padding:14px 12px}
+ .criteria-grid span{font-size:10px}
+ .lab-foot{padding:25px 18px 40px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="lab-head">
+  <a class="lab-brand" href="#" aria-label="NESCALIBUR"><img src="../StoneLogo.jpg" alt="NESCALIBUR"><span>DESIGN STUDY</span></a>
+  <span class="lab-kicker">HERO / PRODUCT IMAGE / ART DIRECTION · 28.12.2026</span>
+</header>
+
+<section class="lab-intro">
+  <span class="lab-kicker">ПРЕДПРОЕКТНАЯ ВИЗУАЛЬНАЯ СЕССИЯ / 01</span>
+  <h1>Свет задаёт сцену.<br>Станция остаётся главным объектом.</h1>
+  <p>Три направления для проверки шапки и основной фотографии. Два новых спектральных арт-направления показаны в тех пропорциях, в которых они были подготовлены: <strong>2880×1080 для широкого экрана и 1440×1920 для телефона</strong>. Третий вариант — контрольный, на реальном кадре станции. Ни один концепт не меняет действующую страницу.</p>
+</section>
+
+<div class="study-controls">
+  <div class="concept-tabs" role="group" aria-label="Выбрать визуальный концепт">
+    <button class="tab-btn" data-concept="diagonal" aria-pressed="true"><span class="tab-num">01</span> DIAGONAL</button>
+    <button class="tab-btn" data-concept="lameli" aria-pressed="false"><span class="tab-num">02</span> LAMELLA</button>
+    <button class="tab-btn" data-concept="object" aria-pressed="false"><span class="tab-num">03</span> OBJECT</button>
+  </div>
+  <div class="device-tabs" role="group" aria-label="Режим просмотра">
+    <span class="control-label">VIEWPORT</span>
+    <button class="device-btn" data-device="desktop" aria-pressed="true">ПК / 1440</button>
+    <button class="device-btn" data-device="mobile" aria-pressed="false">ТЕЛЕФОН / 390</button>
+  </div>
+</div>
+
+<div class="concept-note">
+  <span id="concept-description">01 / DIAGONAL — направленная световая композиция с широким тёмным полем под заголовок.</span>
+  <span class="note-right">ПРЕВЬЮ · НЕ ПРОДАКШЕН</span>
+</div>
+
+<div class="stage-wrap">
+<div class="site-preview" id="sitePreview" data-device="desktop">
+
+  <article class="concept-panel active" id="concept-diagonal">
+    <div class="desktop-view">
+      <section class="hero-desktop">
+        <img class="hero-art" src="../assets/design-lab/spektr-diagonal-desktop-1920.webp"
+          srcset="../assets/design-lab/spektr-diagonal-desktop-1440.webp 1440w, ../assets/design-lab/spektr-diagonal-desktop-1920.webp 1920w, ../assets/design-lab/spektr-diagonal-desktop-2560.webp 2560w"
+          sizes="100vw" width="2880" height="1080" alt="Диагональная световая композиция NESCALIBUR">
+        <div class="site-nav"><span class="site-logo">NESCALIBUR</span><span class="site-nav-meta">SPORT PERFORMANCE / INSTRUMENTAL TESTING</span></div>
+        <div class="hero-copy">
+          <span class="hero-eyebrow">ИНСТРУМЕНТАЛЬНЫЙ ЧЕК-АП ФУНКЦИОНАЛЬНОГО РЕСУРСА</span>
+          <h2>Фиксирует состояние.<span>Отслеживает прогресс.</span></h2>
+          <p>Короткие скоростно-силовые тесты с регистрацией усилия и реакции на сигнал.</p>
+          <span class="hero-link">ФОРМАТЫ ДЛЯ КЛУБА И СПОРТИВНЫХ СОБЫТИЙ <b>↘</b></span>
+        </div>
+        <span class="hero-code">01 / LIGHT IN MOTION</span>
+      </section>
+    </div>
+    <div class="mobile-view">
+      <div class="mobile-head">
+        <div class="mobile-nav"><span class="site-logo">NESCALIBUR</span><span class="site-nav-meta">SPORT / TESTING</span></div>
+        <div class="mobile-copy">
+          <span class="hero-eyebrow">ИНСТРУМЕНТАЛЬНЫЙ ЧЕК-АП ФУНКЦИОНАЛЬНОГО РЕСУРСА</span>
+          <h2>Фиксирует состояние.<span>Отслеживает прогресс.</span></h2>
+          <p>Короткие скоростно-силовые тесты с регистрацией усилия и реакции на сигнал.</p>
+          <span class="hero-link">ФОРМАТЫ ИНТЕГРАЦИИ <b>↘</b></span>
+        </div>
+      </div>
+      <img class="mobile-art" src="../assets/design-lab/spektr-diagonal-mobile-900.webp"
+        srcset="../assets/design-lab/spektr-diagonal-mobile-720.webp 720w, ../assets/design-lab/spektr-diagonal-mobile-900.webp 900w, ../assets/design-lab/spektr-diagonal-mobile-1080.webp 1080w"
+        sizes="100vw" width="1440" height="1920" alt="Вертикальная диагональная световая композиция">
+      <div class="mobile-code">01 / DIAGONAL · НАТИВНАЯ ВЕРТИКАЛЬНАЯ КОМПОЗИЦИЯ</div>
+    </div>
+    <section class="image-chapter">
+      <div class="desktop-view">
+        <div class="image-chapter">
+          <div class="image-copy">
+            <span class="lab-code">01 / THE INSTRUMENT</span>
+            <h3>Станция — не карточка.<br>Это самостоятельная сцена.</h3>
+            <p>Полный портрет оборудования занимает всю правую плоскость и доходит до края экрана. Никаких скруглений, теней, рамки или фоновой плашки. Кадр сохраняет исходные пропорции 1449×2576: дисплей, рукоять, куб и платформа не обрезаются.</p>
+            <div class="image-parts"><span>ПЛАТФОРМА</span><span>СВЕТОВОЙ КУБ</span><span>РУКОЯТЬ</span><span>ДИСПЛЕЙ</span></div>
+          </div>
+          <div class="image-media">
+            <img src="../assets/site/station-full-1440.webp" width="1449" height="2576" alt="Станция NESCALIBUR целиком на тёмной фактурной площадке">
+            <span class="image-caption">NESCALIBUR / FULL STATION</span>
+          </div>
+        </div>
+      </div>
+      <div class="mobile-view">
+        <div class="image-copy">
+          <span class="lab-code">01 / THE INSTRUMENT</span>
+          <h3>Не вставка.<br>Полный масштаб.</h3>
+          <p>Фотография выходит на всю ширину экрана. Сохраняется полный вертикальный кадр — без горизонтального окна, обрезания верхушки стойки или платформы.</p>
+          <div class="image-parts"><span>ПЛАТФОРМА</span><span>КУБ</span><span>РУКОЯТЬ</span><span>ДИСПЛЕЙ</span></div>
+        </div>
+        <div class="image-media">
+          <img src="../assets/site/station-full-1080.webp" width="1449" height="2576" alt="Станция NESCALIBUR целиком, вертикальный исходный кадр">
+          <span class="image-caption">NESCALIBUR / FULL STATION</span>
+        </div>
+      </div>
+    </section>
+    <div class="concept-footer"><span><strong>DIAGONAL</strong> / НАПРАВЛЕНИЕ И ДИНАМИКА</span><span>HERO 8:3 / MOBILE ART 3:4 / PRODUCT 9:16</span></div>
+  </article>
+
+  <article class="concept-panel" id="concept-lameli">
+    <div class="desktop-view">
+      <section class="hero-desktop">
+        <img class="hero-art" src="../assets/design-lab/spektr-lameli-desktop-1920.webp"
+          srcset="../assets/design-lab/spektr-lameli-desktop-1440.webp 1440w, ../assets/design-lab/spektr-lameli-desktop-1920.webp 1920w, ../assets/design-lab/spektr-lameli-desktop-2560.webp 2560w"
+          sizes="100vw" width="2880" height="1080" alt="Спектральная композиция из световых ламелей">
+        <div class="site-nav"><span class="site-logo">NESCALIBUR</span><span class="site-nav-meta">SPORT PERFORMANCE / INSTRUMENTAL TESTING</span></div>
+        <div class="hero-copy">
+          <span class="hero-eyebrow">ИНСТРУМЕНТАЛЬНЫЙ ЧЕК-АП ФУНКЦИОНАЛЬНОГО РЕСУРСА</span>
+          <h2>Фиксирует состояние.<span>Отслеживает прогресс.</span></h2>
+          <p>Короткие скоростно-силовые тесты с регистрацией усилия и реакции на сигнал.</p>
+          <span class="hero-link">ФОРМАТЫ ДЛЯ КЛУБА И СПОРТИВНЫХ СОБЫТИЙ <b>↘</b></span>
+        </div>
+        <span class="hero-code">02 / LIGHT ARCHITECTURE</span>
+      </section>
+    </div>
+    <div class="mobile-view">
+      <div class="mobile-head">
+        <div class="mobile-nav"><span class="site-logo">NESCALIBUR</span><span class="site-nav-meta">SPORT / TESTING</span></div>
+        <div class="mobile-copy">
+          <span class="hero-eyebrow">ИНСТРУМЕНТАЛЬНЫЙ ЧЕК-АП ФУНКЦИОНАЛЬНОГО РЕСУРСА</span>
+          <h2>Фиксирует состояние.<span>Отслеживает прогресс.</span></h2>
+          <p>Короткие скоростно-силовые тесты с регистрацией усилия и реакции на сигнал.</p>
+          <span class="hero-link">ФОРМАТЫ ИНТЕГРАЦИИ <b>↘</b></span>
+        </div>
+      </div>
+      <img class="mobile-art" src="../assets/design-lab/spektr-lameli-mobile-900.webp"
+        srcset="../assets/design-lab/spektr-lameli-mobile-720.webp 720w, ../assets/design-lab/spektr-lameli-mobile-900.webp 900w, ../assets/design-lab/spektr-lameli-mobile-1080.webp 1080w"
+        sizes="100vw" width="1440" height="1920" alt="Вертикальная композиция из световых ламелей">
+      <div class="mobile-code">02 / LAMELLA · НАТИВНАЯ ВЕРТИКАЛЬНАЯ КОМПОЗИЦИЯ</div>
+    </div>
+    <section class="image-chapter">
+      <div class="desktop-view">
+        <div class="image-chapter">
+          <div class="image-copy">
+            <span class="lab-code">01 / THE INSTRUMENT</span>
+            <h3>Станция — не карточка.<br>Это самостоятельная сцена.</h3>
+            <p>Полный портрет оборудования занимает всю правую плоскость и доходит до края экрана. Никаких скруглений, теней, рамки или фоновой плашки. Кадр сохраняет исходные пропорции 1449×2576: дисплей, рукоять, куб и платформа не обрезаются.</p>
+            <div class="image-parts"><span>ПЛАТФОРМА</span><span>СВЕТОВОЙ КУБ</span><span>РУКОЯТЬ</span><span>ДИСПЛЕЙ</span></div>
+          </div>
+          <div class="image-media">
+            <img src="../assets/site/station-full-1440.webp" width="1449" height="2576" alt="Станция NESCALIBUR целиком на тёмной фактурной площадке">
+            <span class="image-caption">NESCALIBUR / FULL STATION</span>
+          </div>
+        </div>
+      </div>
+      <div class="mobile-view">
+        <div class="image-copy">
+          <span class="lab-code">01 / THE INSTRUMENT</span>
+          <h3>Не вставка.<br>Полный масштаб.</h3>
+          <p>Фотография выходит на всю ширину экрана. Сохраняется полный вертикальный кадр — без горизонтального окна, обрезания верхушки стойки или платформы.</p>
+          <div class="image-parts"><span>ПЛАТФОРМА</span><span>КУБ</span><span>РУКОЯТЬ</span><span>ДИСПЛЕЙ</span></div>
+        </div>
+        <div class="image-media">
+          <img src="../assets/site/station-full-1080.webp" width="1449" height="2576" alt="Станция NESCALIBUR целиком, вертикальный исходный кадр">
+          <span class="image-caption">NESCALIBUR / FULL STATION</span>
+        </div>
+      </div>
+    </section>
+    <div class="concept-footer"><span><strong>LAMELLA</strong> / РИТМ И ТОЧНОСТЬ</span><span>HERO 8:3 / MOBILE ART 3:4 / PRODUCT 9:16</span></div>
+  </article>
+
+  <article class="concept-panel" id="concept-object">
+    <div class="desktop-view">
+      <section class="hero-desktop">
+        <img class="hero-art" src="../assets/site/hero-wide-1920.webp" width="3840" height="2160" alt="Реальный кадр NESCALIBUR: рука атлета на рукояти и световой измерительный куб">
+        <div class="site-nav"><span class="site-logo">NESCALIBUR</span><span class="site-nav-meta">REAL EQUIPMENT / REAL TEST</span></div>
+        <div class="hero-copy">
+          <span class="hero-eyebrow">ИНСТРУМЕНТАЛЬНЫЙ ЧЕК-АП ФУНКЦИОНАЛЬНОГО РЕСУРСА</span>
+          <h2>Фиксирует состояние.<span>Отслеживает прогресс.</span></h2>
+          <p>Короткие скоростно-силовые тесты с регистрацией усилия и реакции на сигнал.</p>
+          <span class="hero-link">ФОРМАТЫ ДЛЯ КЛУБА И СПОРТИВНЫХ СОБЫТИЙ <b>↘</b></span>
+        </div>
+        <span class="hero-code">03 / REAL FRAME · NO COMPOSITING</span>
+      </section>
+    </div>
+    <div class="mobile-view">
+      <div class="mobile-head">
+        <div class="mobile-nav"><span class="site-logo">NESCALIBUR</span><span class="site-nav-meta">REAL EQUIPMENT</span></div>
+        <div class="mobile-copy">
+          <span class="hero-eyebrow">ИНСТРУМЕНТАЛЬНЫЙ ЧЕК-АП ФУНКЦИОНАЛЬНОГО РЕСУРСА</span>
+          <h2>Фиксирует состояние.<span>Отслеживает прогресс.</span></h2>
+          <p>Короткие скоростно-силовые тесты с регистрацией усилия и реакции на сигнал.</p>
+        </div>
+      </div>
+      <img class="mobile-art" src="../assets/site/station-full-1080.webp" width="1449" height="2576" alt="Станция NESCALIBUR целиком, исходный вертикальный фотокадр">
+      <div class="mobile-code">03 / REAL OBJECT · VERTICAL ORIGINAL</div>
+    </div>
+    <section class="photo-first-follow">
+      <span class="lab-code">THE OBJECT BEFORE THE EXPLANATION</span>
+      <h3>Сначала увидеть станцию целиком.<br>Затем разобраться в измерении.</h3>
+      <p>Контрольный вариант: фотография оборудования сама открывает страницу. На телефоне используется отдельный вертикальный исходный кадр станции, а не поворот или принудительный кроп горизонтального видео.</p>
+    </section>
+    <div class="concept-footer"><span><strong>OBJECT</strong> / РЕАЛЬНАЯ СЪЁМКА</span><span>HERO 16:9 / MOBILE ORIGINAL 9:16</span></div>
+  </article>
+</div>
+</div>
+
+<section class="review-criteria">
+  <h2>Что здесь принципиально проверяем</h2>
+  <div class="criteria-grid">
+    <div><b>01 / МАСШТАБ</b><span>Изображение не ужимается в маленькое окно; масштаб задаёт сам кадр.</span></div>
+    <div><b>02 / ГЕОМЕТРИЯ</b><span>Ни один исходник не поворачивается. Вертикальная версия — самостоятельный вертикальный файл.</span></div>
+    <div><b>03 / ПЛАСТИКА</b><span>Нет скруглённых карточек, теней, псевдо-неоновой рамки и декоративной подложки.</span></div>
+    <div><b>04 / АДАПТАЦИЯ</b><span>Desktop и mobile используют отдельные арт-дирекционные исходники и собственные пропорции.</span></div>
+  </div>
+</section>
+<footer class="lab-foot">
+  <strong>Это отдельный дизайн-превью.</strong> Основная страница, её HTML, логотип, текущие CSS и тексты не редактировались. Все фотографии и спектральные композиции взяты из библиотеки проекта; цвет, геометрия оборудования и реальные детали не дорисовывались.
+</footer>
+
+<script>
+(function(){
+  const tabs=[...document.querySelectorAll("[data-concept]")];
+  const panels=[...document.querySelectorAll(".concept-panel")];
+  const viewButtons=[...document.querySelectorAll("[data-device]")];
+  const preview=document.getElementById("sitePreview");
+  const description=document.getElementById("concept-description");
+  const descriptions={
+    diagonal:"01 / DIAGONAL — направленная световая композиция, оставляет широкое тёмное поле под заголовок.",
+    lameli:"02 / LAMELLA — более архитектурный ритм; световые панели формируют глубину и вертикальный темп.",
+    object:"03 / OBJECT — контрольный вариант на реальной фотографии: оборудование сразу становится главным изображением."
+  };
+  function setConcept(name){
+    tabs.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.concept===name)));
+    panels.forEach(p=>p.classList.toggle("active",p.id==="concept-"+name));
+    description.textContent=descriptions[name]||"";
+  }
+  function setDevice(name){
+    preview.dataset.device=name;
+    viewButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.device===name)));
+  }
+  tabs.forEach(b=>b.addEventListener("click",()=>setConcept(b.dataset.concept)));
+  viewButtons.forEach(b=>b.addEventListener("click",()=>setDevice(b.dataset.device)));
+  setDevice(window.matchMedia("(max-width:720px)").matches?"mobile":"desktop");
+  setConcept("diagonal");
+})();
+</script>
+</body>
+</html>

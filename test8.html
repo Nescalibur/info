@@ -111,6 +111,17 @@
 .principles-v8{padding-top:72px;padding-bottom:72px}.principles-v8 .section-header{margin-bottom:28px}.principles-v8 .card{min-height:220px}
 @media(max-width:860px){.hero-v8{min-height:auto;padding:78px 0 30px}.hero-v8-montage{height:auto;padding:0 14px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;gap:8px}.hero-v8-main{grid-column:1 / -1;grid-row:1;aspect-ratio:1.48/1}.hero-v8-detail-top{grid-column:1;grid-row:2;aspect-ratio:1.06/1}.hero-v8-detail-bottom{grid-column:2;grid-row:2;aspect-ratio:1.06/1}#what-it-is .what-layout{grid-template-columns:1fr;gap:22px}#what-it-is .what-visual{height:min(64svh,440px);width:auto;max-width:82vw;aspect-ratio:1449/2576}.principles-v8{padding-top:52px;padding-bottom:52px}}
 </style>
+<style id="test8-faq-typography">
+#faq .faq-question{font-family:'Space Grotesk',sans-serif!important;font-size:clamp(18px,1.8vw,20px)!important;line-height:1.38!important;font-weight:500;letter-spacing:-.012em;padding:19px 0}
+#faq .faq-answer p,#faq .tab-content-box p{font-family:'Inter',sans-serif!important;font-size:16px!important;line-height:1.72!important;color:#b6b8bf!important}
+#faq .faq-answer p{margin:0 0 12px;padding-bottom:12px}#faq .faq-answer p:last-child{margin-bottom:0}
+#faq .tab-content-box{padding:20px 22px}#faq .tab-content-box p{margin:0}
+#faq .tabs-nav{gap:8px;margin:4px 0 18px;justify-content:flex-start}
+#faq .tab-btn{font-family:'JetBrains Mono',monospace!important;font-size:11px!important;line-height:1.35;padding:12px 14px;text-transform:none;letter-spacing:0}
+#faq .research-links a{font-family:'Inter',sans-serif!important;font-size:12px!important;line-height:1.45}
+#faq .research-note{font-family:'Inter',sans-serif!important;font-size:13px!important;line-height:1.6;color:#9da1aa!important}
+@media(max-width:560px){#faq .faq-question{font-size:18px!important;gap:14px}#faq .faq-answer p,#faq .tab-content-box p{font-size:15px!important;line-height:1.68!important}#faq .tab-content-box{padding:16px 15px}#faq .research-links{grid-template-columns:1fr}#faq .tabs-nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:7px;scrollbar-width:thin}#faq .tab-btn{flex:0 0 auto}}
+</style>
 </head>
 
 <body>
@@ -1132,217 +1143,78 @@
   
 <!-- FAQ SECTION -->
 <!-- FAQ SECTION -->
-<section class="section" id="faq">
-  <div class="section-header"><span class="section-index">05</span><h2>База знаний</h2></div>
-  <div class="faq-container">
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">Что измеряет станция и как это применить на практике?<span class="faq-icon" aria-hidden="true">+</span></button>
-      <div class="faq-answer"><p>В зависимости от протокола станция регистрирует пиковое усилие, время от сигнала до начала силового ответа, скорость снижения силы после команды или разницу между результатами сторон. Это данные о конкретной попытке. Их можно сопоставить с предыдущими тестами, техникой и задачей тренировки. По одной попытке нельзя определить общую готовность к рекорду или поставить диагноз.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">Почему изометрический тест безопаснее работы со штангой?<span class="faq-icon" aria-hidden="true">+</span></button>
-      <div class="faq-answer"><p>Корректнее говорить о другом характере нагрузки, а не о гарантированной безопасности. Атлет тянет неподвижную рукоять: снаряд не перемещается и его нельзя уронить на себя. Но максимальное усилие всё равно нагружает мышцы и суставы. Тест проводят в подходящем положении, после разминки и под контролем оператора. При боли, острой травме, плохом самочувствии или медицинских ограничениях попытку откладывают и отдельно уточняют допустимость нагрузки у специалиста.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">Почему высота цепи фиксирована и не подстраивается под рост?<span class="faq-icon" aria-hidden="true">+</span></button>
-      <div class="faq-answer"><p>В протоколе «Подколенная тяга» рабочая точка фиксирована на высоте 42 см. Это параметр выбранного протокола, который позволяет повторять исходное положение и сопоставлять попытки при одинаковых настройках. Но одна высота не создаёт одинаковые углы в суставах для людей разного телосложения. Оператор должен проверить исходное положение атлета; при изменении высоты результат уже относится к другому варианту протокола.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">В чем ценность тестирования для девушек?<span class="faq-icon" aria-hidden="true">+</span></button>
-      <div class="faq-answer"><p>В возможности получить собственную точку отсчёта и сравнивать результаты в одинаковых условиях. Показатели интерпретируют индивидуально — с учётом тренировочного опыта, самочувствия, нагрузки и, если это важно самому атлету, контекста цикла. Станция не определяет гормональные изменения, состояние связок или готовность организма к тяжёлой работе. Она фиксирует результат выбранного протокола, а не заменяет оценку специалиста.</p></div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">Как NESCALIBUR поможет достичь моей тренировочной цели?<span class="faq-icon" aria-hidden="true">+</span></button>
-      <div class="faq-answer goals-answer">
-        <div class="tabs-nav" role="tablist" aria-label="Тренировочные цели">
-          <button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="tab-hypertrophy" data-tab="tab-hypertrophy">Набор массы</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-power" data-tab="tab-power">Рост силы</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-sports" data-tab="tab-sports">Спорт и единоборства</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-health" data-tab="tab-health">Рельеф</button>
-          <button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-safety" data-tab="tab-safety">Снижение травматизма</button>
-        </div>
-        <div class="tab-content active" id="tab-hypertrophy" role="tabpanel"><div class="tab-content-box"><p><strong>Гипертрофия и бодибилдинг.</strong> В программе набора массы важно отслеживать не только объём тренировок, но и изменение силовых показателей. Повторный тест POWER в том же положении даёт отдельную точку контроля пикового усилия. Он не измеряет рост мышц напрямую и не заменяет учёт тренировочного объёма, питания, массы тела и динамики рабочих весов.</p></div></div>
-        <div class="tab-content" id="tab-power" role="tabpanel"><div class="tab-content-box"><p><strong>Рост силы.</strong> Режим POWER помогает сравнивать пиковое усилие и форму силовой кривой в фиксированном положении. Это дополнительный показатель силовой подготовки, но не прямой эквивалент приседания, становой тяги или результата на одно повторение: динамические упражнения зависят от техники, амплитуды и координации.</p></div></div>
-        <div class="tab-content" id="tab-sports" role="tabpanel"><div class="tab-content-box"><p><strong>Спорт и единоборства.</strong> Режим SPEED показывает время от сигнала до начала силового ответа, а VOID — как быстро снижается сила после команды. Эти параметры можно отслеживать в одном протоколе. Они не воспроизводят решение соперника, выбор действия или реакцию на игровую ситуацию; для этого нужны профильные тесты конкретного вида спорта.</p></div></div>
-        <div class="tab-content" id="tab-health" role="tabpanel"><div class="tab-content-box"><p><strong>Рельеф и снижение массы тела.</strong> При изменении питания и массы тела полезно наблюдать, как меняются силовые показатели при одинаковых условиях тестирования. Результат NESCALIBUR не определяет запас гликогена, степень восстановления или допустимую интенсивность занятия. Его сопоставляют с динамикой массы тела, рабочими весами, объёмом нагрузки и самочувствием.</p></div></div>
-        <div class="tab-content" id="tab-safety" role="tabpanel"><div class="tab-content-box"><p><strong>Снижение травматизма.</strong> Режим ASYM помогает заметить разницу в результатах левой и правой стороны в выбранном тесте. Это повод проверить повторяемость результата, технику, историю нагрузок и, при необходимости, обратиться к профильному специалисту. Само значение асимметрии не предсказывает травму: для такого вывода нет универсального процента, подходящего всем спортсменам и всем тестам.</p></div></div>
-      </div>
-    </div>
-    <div class="faq-item">
-      <button class="faq-question" type="button" aria-expanded="false">Это научный инструмент или эффектная игрушка?<span class="faq-icon" aria-hidden="true">+</span></button>
-      <div class="faq-answer">
-        <p>Здесь важно разделить два вопроса. Измерение усилия и времени в изометрическом тесте — реальная исследуемая методика, а не визуальный эффект. Для родственных тестов, например isometric mid-thigh pull, систематические обзоры показывают хорошую повторяемость измерения пиковой силы. Но это не означает, что опубликованные результаты автоматически подтверждают точность NESCALIBUR, его датчика, высоты 42 см и всех алгоритмов.</p>
-        <p>Исследования также показывают границы интерпретации. Изометрическая и динамическая сила не являются взаимозаменяемыми показателями; простая реакция на сигнал не равна спортивному принятию решения; межсторонняя асимметрия сама по себе не даёт универсального прогноза травмы. Поэтому NESCALIBUR следует рассматривать как спортивную измерительную станцию, а не медицинский диагностический прибор.</p>
-        <p>Чтобы подтвердить именно нашу систему, нужны собственные протоколы испытаний: проверка датчика относительно эталонной нагрузки, повторяемость между попытками и днями, погрешность измерения, минимальное обнаруживаемое изменение и чувствительность к тренировочным изменениям. Это отдельная программа валидации, а не вывод из чужих публикаций.</p>
-        <div class="research-links" aria-label="Научные публикации">
-          <a href="https://pubmed.ncbi.nlm.nih.gov/35309521/" target="_blank" rel="noopener">Систематический обзор повторяемости изометрической тяги · 2022</a>
-          <a href="https://pubmed.ncbi.nlm.nih.gov/28631257/" target="_blank" rel="noopener">Обзор валидности и отклика изометрических тестов · 2017</a>
-          <a href="https://pubmed.ncbi.nlm.nih.gov/37741636/" target="_blank" rel="noopener">Метаанализ: изометрическая и динамическая сила · 2023</a>
-          <a href="https://pubmed.ncbi.nlm.nih.gov/35263711/" target="_blank" rel="noopener">Систематический обзор тестов реакции у атлетов · 2022</a>
-          <a href="https://pubmed.ncbi.nlm.nih.gov/35321131/" target="_blank" rel="noopener">Систематический обзор расчёта асимметрии · 2021</a>
-          <a href="https://pubmed.ncbi.nlm.nih.gov/30367259/" target="_blank" rel="noopener">Исследование надёжности скорости расслабления мышцы · 2019</a>
-          <a href="https://pubmed.ncbi.nlm.nih.gov/40644670/" target="_blank" rel="noopener">Систематический обзор утомления при силовой тренировке · 2025</a>
-        </div>
-        <p class="research-note">Публикации подтверждают научную основу отдельных измерительных подходов и одновременно показывают, почему нельзя переносить выводы на конкретную станцию без проверки её протокола.</p>
-      </div>
-    </div>
-  </div>
-</section></section>
-
-  
-<footer>
-  <span class="metric">NESCALIBUR · 2026</span>
-  <p class="legal-disclaimer">NESCALIBUR предназначен для спортивно-тренировочного тестирования и регистрации результатов выбранных протоколов. Система не предназначена для медицинской диагностики, профилактики или лечения заболеваний. Результаты не являются медицинским заключением и не заменяют консультацию специалиста. Тестирование предполагает физическое усилие; перед выполнением учитывайте самочувствие, ограничения и рекомендации профильного специалиста.</p>
-</footer>
-<script>
-  // === 1. CINEMATIC SCROLL OBSERVER ===
-  // Заставляет элементы появляться красиво при скролле
-  const observerOptions = {
-    threshold: 0.1, // Срабатывает, когда показалось 10% элемента
-    rootMargin: "0px 0px -50px 0px"
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        // observer.unobserve(entry.target); // Раскомментируй, если хочешь анимацию только 1 раз
-      }
-    });
-  }, observerOptions);
-
-  // Следим за всеми важными блоками
-  document.querySelectorAll('.section, .card, .product-showcase, .gallery-item, .hero-product-stage').forEach(el => {
-    observer.observe(el);
-  });
-
-  // === 2. MOUSE SPOTLIGHT (ФОНАРИК) ===
-  // Работает только на десктопе
-  if (window.matchMedia("(pointer: fine)").matches) {
-    const light = document.createElement('div');
-    light.classList.add('cursor-light');
-    document.body.appendChild(light);
-
-    document.addEventListener('mousemove', (e) => {
-      light.style.left = e.clientX + 'px';
-      light.style.top = e.clientY + 'px';
-    });
-  }
-// === 3. FAQ ACCORDION LOGIC ===
-  const faqItems = Array.from(document.querySelectorAll('.faq-item'));
-
-  function updateFaqHeight(item) {
-    if (!item || !item.classList.contains('active')) return;
-    const answer = item.querySelector('.faq-answer');
-    if (answer) answer.style.maxHeight = answer.scrollHeight + 'px';
-  }
-
-  faqItems.forEach(item => {
-    const btn = item.querySelector('.faq-question');
-    const icon = item.querySelector('.faq-icon');
-    const answer = item.querySelector('.faq-answer');
-    if (!btn || !answer) return;
-    btn.setAttribute('aria-expanded', 'false');
-    answer.style.maxHeight = '0px';
-    btn.addEventListener('click', () => {
-      const wasOpen = item.classList.contains('active');
-      faqItems.forEach(other => {
-        if (other !== item) {
-          other.classList.remove('active');
-          const otherBtn = other.querySelector('.faq-question');
-          const otherIcon = other.querySelector('.faq-icon');
-          const otherAnswer = other.querySelector('.faq-answer');
-          if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
-          if (otherIcon) otherIcon.textContent = '+';
-          if (otherAnswer) otherAnswer.style.maxHeight = '0px';
-        }
-      });
-      item.classList.toggle('active', !wasOpen);
-      btn.setAttribute('aria-expanded', String(!wasOpen));
-      if (icon) icon.textContent = wasOpen ? '+' : '×';
-      if (!wasOpen) requestAnimationFrame(() => requestAnimationFrame(() => updateFaqHeight(item)));
-      else answer.style.maxHeight = '0px';
-    });
-  });
-
-  // === 4. TABS LOGIC (ВИЛКА ЦЕЛЕЙ) ===
-  const tabBtns = document.querySelectorAll('.tab-btn');
-  const tabContents = document.querySelectorAll('.tab-content');
-  tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
-      tabContents.forEach(c => c.classList.remove('active'));
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
-      const target = document.getElementById(btn.getAttribute('data-tab'));
-      if (target) target.classList.add('active');
-      const parentFaq = btn.closest('.faq-item');
-      requestAnimationFrame(() => requestAnimationFrame(() => updateFaqHeight(parentFaq)));
-    });
-  });
-  window.addEventListener('resize', () => faqItems.forEach(item => updateFaqHeight(item)));
-
-  // === 5. Прячем Navbar при скролле вниз (опционально, для большего экрана) ===
-  let lastScrollY = window.scrollY;
-  const navbar = document.querySelector('.navbar');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > lastScrollY && window.scrollY > 100) {
-      navbar.style.transform = 'translateY(-100%)'; // Прячем
-    } else {
-      navbar.style.transform = 'translateY(0)'; // Показываем
-    }
-    lastScrollY = window.scrollY;
-  });
-  
-</script>
-
-  <!-- МОДАЛЬНОЕ ОКНО ЗАЯВКИ С ПРЯМОЙ ОТПРАВКОЙ НА ПОЧТУ И В ТАБЛИЦУ -->
-<div id="leadModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); z-index:99999; align-items:center; justify-content:center; padding:15px;" aria-hidden="true">
-  <div role="dialog" aria-modal="true" aria-labelledby="leadModalTitle" style="background:#0b0d12; border:1px solid rgba(255,255,255,0.15); border-radius:16px; padding:28px; width:100%; max-width:420px; box-shadow:0 25px 60px rgba(0,0,0,0.9); position:relative; font-family:'Inter', sans-serif;">
-    <button type="button" onclick="closeLeadModal()" aria-label="Закрыть окно" style="position:absolute; top:16px; right:16px; background:transparent; border:none; color:#888; font-size:20px; cursor:pointer;">✕</button>
-    <div id="leadModalTitle" style="font-family:'Space Grotesk', sans-serif; font-size:18px; font-weight:700; color:#fff; margin-bottom:10px;">СОТРУДНИЧЕСТВО</div>
-    <p id="lSelectedGoal" style="font-size:13px; color:#d5d9e0; line-height:1.5; margin:0 0 12px;"></p>
-    <p style="font-size:12px; color:#9aa3b2; line-height:1.6; margin:0 0 18px;">Это предварительная версия страницы. Форма обращения пока не подключена: имя и телефон не собираются, данные никуда не отправляются.</p>
-    <button type="button" onclick="closeLeadModal()" class="partner-btn" style="width:100%;">ЗАКРЫТЬ</button>
-  </div>
+<!-- FAQ SECTION / VERSION 8 -->
+<section class="section faq-v8" id="faq">
+<div class="section-header"><span class="section-index">05</span><h2>База знаний</h2></div>
+<div class="faq-container">
+<div class="faq-item">
+<button class="faq-question" type="button" aria-expanded="false">Что измеряет станция и как это применить на практике?<span class="faq-icon" aria-hidden="true">+</span></button>
+<div class="faq-answer">
+<p>Станция регистрирует не абстрактную «форму», а результат конкретной попытки. В зависимости от выбранного режима это пиковое изометрическое усилие, время от зрительного сигнала до начала силового ответа, скорость нарастания усилия, скорость его снижения после команды или различие результатов левой и правой стороны.</p>
+<p>Практическая ценность появляется при повторении одного протокола. Вы видите не только итоговую цифру, но и ход попытки, можете сопоставить результат с предыдущими тестами и предметно обсудить изменение с тренером. Это не заменяет самочувствие и наблюдение за тренировкой, а добавляет к ним измеряемую точку отсчёта. Одна попытка не объясняет причину изменения — её оценивают вместе с техникой, нагрузкой и контекстом подготовки.</p>
+</div></div>
+<div class="faq-item">
+<button class="faq-question" type="button" aria-expanded="false">Чем изометрический тест отличается от работы со штангой?<span class="faq-icon" aria-hidden="true">+</span></button>
+<div class="faq-answer">
+<p>Это другой формат силовой нагрузки. Рукоять закреплена и не перемещается: атлет создаёт усилие в заданном положении, а станция регистрирует его изменение во времени. Нет движения свободного снаряда, его разгона и необходимости контролировать опускание штанги. Поэтому можно отдельно проверить усилие в выбранной позиции, не подменяя таким тестом полноценное упражнение.</p>
+<p>Изометрия не означает отсутствия нагрузки или гарантированной безопасности. Сильное усилие по-прежнему нагружает мышцы, сухожилия и суставы. Нужны разминка, правильная настройка станции, проверка исходного положения и контроль оператора. При боли, острой травме, плохом самочувствии или медицинских ограничениях тест откладывают и отдельно уточняют допустимость нагрузки у профильного специалиста.</p>
+</div></div>
+<div class="faq-item">
+<button class="faq-question" type="button" aria-expanded="false">Почему высота цепи фиксирована и не подстраивается под рост?<span class="faq-icon" aria-hidden="true">+</span></button>
+<div class="faq-answer">
+<p>В протоколе «Подколенная тяга» рабочая точка фиксирована на высоте 42 см. Это не попытка подобрать универсально идеальную высоту для любого тела, а условие повторяемости конкретного теста: одинаковая точка крепления помогает возвращаться к тому же варианту исходного положения.</p>
+<p>При этом фиксированная высота не создаёт одинаковые углы в суставах для людей разного телосложения. Оператор должен проверить положение атлета и корректность выполнения. Если изменить высоту или существенно поменять исходную позу, результат уже относится к другому варианту протокола и не должен напрямую сравниваться с предыдущими попытками.</p>
+</div></div>
+<div class="faq-item">
+<button class="faq-question" type="button" aria-expanded="false">В чём ценность тестирования для девушек?<span class="faq-icon" aria-hidden="true">+</span></button>
+<div class="faq-answer">
+<p>Возможность получить собственную точку отсчёта и наблюдать изменения при повторении одного протокола. Результаты можно сопоставлять с рабочими весами, объёмом тренировок и самочувствием — без сведения прогресса только к цифре на весах.</p>
+<p>Станция не измеряет гормональные изменения, состояние связок или фазу цикла. Если сама атлет считает цикл значимым для своей тренировочной динамики, его можно учитывать в дневнике как контекст. Но результат теста остаётся результатом выбранной силовой пробы, а не заключением о физиологическом состоянии организма.</p>
+</div></div>
+<div class="faq-item">
+<button class="faq-question" type="button" aria-expanded="false">Как NESCALIBUR поможет достичь моей тренировочной цели?<span class="faq-icon" aria-hidden="true">+</span></button>
+<div class="faq-answer goals-answer">
+<div class="tabs-nav" role="tablist" aria-label="Тренировочные цели">
+<button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="tab-hypertrophy" data-tab="tab-hypertrophy">Набор массы</button>
+<button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-power" data-tab="tab-power">Рост силы</button>
+<button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-sports" data-tab="tab-sports">Спорт и единоборства</button>
+<button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-health" data-tab="tab-health">Рельеф</button>
+<button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-safety" data-tab="tab-safety">Снижение травматизма</button>
 </div>
-
-<script>
-  let lastLeadTrigger = null;
-
-  function showLeadModal(goalType) {
-    lastLeadTrigger = document.activeElement;
-    const modal = document.getElementById('leadModal');
-    const chosen = String(goalType || '').trim();
-    document.getElementById('lSelectedGoal').textContent = chosen
-      ? 'Выбранный формат: ' + chosen
-      : 'Общий вопрос по комплексу NESCALIBUR.';
-    modal.style.display = 'flex';
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-    modal.querySelector('[aria-label="Закрыть окно"]').focus();
-  }
-
-  function openLeadModal() { showLeadModal(''); }
-  function openLeadModalWithGoal(goalType) { showLeadModal(goalType); }
-
-  function closeLeadModal() {
-    const modal = document.getElementById('leadModal');
-    modal.style.display = 'none';
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (lastLeadTrigger && typeof lastLeadTrigger.focus === 'function') lastLeadTrigger.focus();
-  }
-
-  document.getElementById('leadModal').addEventListener('click', function(event) {
-    if (event.target === this) closeLeadModal();
-  });
-
-  document.addEventListener('keydown', function(event) {
-    if (event.key === 'Escape' && document.getElementById('leadModal').style.display === 'flex') closeLeadModal();
-  });
-</script>
-
+<div class="tab-content active" id="tab-hypertrophy" role="tabpanel"><div class="tab-content-box">
+<p><strong>Набор мышечной массы.</strong> На этапе набора важно понимать, растут ли силовые показатели и как меняется результат при одинаковых условиях. Повторная проба в режиме «Сила» даёт отдельную точку контроля пикового усилия; режим «Скорость» добавляет сведения о начале и нарастании силового ответа. Это не измерение роста мышц напрямую: его оценивают по динамике массы тела, объёмов, тренировочного объёма, питания и восстановлению.</p>
+</div></div>
+<div class="tab-content" id="tab-power" role="tabpanel"><div class="tab-content-box">
+<p><strong>Рост силы.</strong> Изометрическая тяга в фиксированном положении позволяет отслеживать пиковое усилие и форму силовой кривой. Это самостоятельный показатель силовой подготовки, который может дополнить рабочие веса и результаты основных упражнений. Но он не является эквивалентом приседания, становой тяги или максимума на одно повторение: динамические движения зависят от техники, амплитуды, координации и специфики упражнения.</p>
+</div></div>
+<div class="tab-content" id="tab-sports" role="tabpanel"><div class="tab-content-box">
+<p><strong>Спорт и единоборства.</strong> Режим «Скорость» позволяет отдельно наблюдать время от зрительного сигнала до силового ответа и скорость нарастания усилия в начале попытки. «Деактивация» показывает, как меняется силовой сигнал после команды прекратить тягу. Это полезные контролируемые пробы для отслеживания отдельных качеств, но они не воспроизводят выбор действия, чтение соперника или реакцию в игровой ситуации. Для этого нужны тесты, специфичные для конкретного вида спорта.</p>
+</div></div>
+<div class="tab-content" id="tab-health" role="tabpanel"><div class="tab-content-box">
+<p><strong>Рельеф и снижение массы тела.</strong> При изменении питания и массы тела можно наблюдать, как ведут себя силовые показатели при одинаковых условиях тестирования. Это помогает не терять из виду силовую составляющую подготовки на фоне снижения веса. Станция не измеряет запасы гликогена, степень восстановления или допустимую интенсивность занятия. Результат сопоставляют с динамикой массы тела, рабочими весами, объёмом нагрузки и самочувствием.</p>
+</div></div>
+<div class="tab-content" id="tab-safety" role="tabpanel"><div class="tab-content-box">
+<p><strong>Снижение риска травм.</strong> Режим «Асимметрия» помогает заметить разницу в пиковых результатах левой и правой стороны в выбранной позиции. Это повод повторить тест, проверить исходное положение, технику и историю нагрузки, а при устойчивом или неожиданном изменении — обсудить его со специалистом. Само значение асимметрии не предсказывает травму: научные обзоры отмечают ограничения расчётов и отсутствие универсального порога, который одинаково работал бы для всех спортсменов, тестов и видов спорта.</p>
+</div></div>
+</div></div>
+<div class="faq-item">
+<button class="faq-question" type="button" aria-expanded="false">На каком научном основании построены измерения?<span class="faq-icon" aria-hidden="true">+</span></button>
+<div class="faq-answer">
+<p>В основе NESCALIBUR — не один универсальный «индекс готовности», а несколько отдельных измерительных задач. Пиковое изометрическое усилие, скорость нарастания силы, время реакции на сигнал, скорость снижения усилия и межсторонняя разница изучаются в спортивной науке как разные показатели. Для стандартизированных вариантов изометрической тяги опубликованы данные о хорошей повторяемости измерения пиковой силы. Это обоснование самого подхода, а не автоматическое подтверждение точности любой станции.</p>
+<p>Важно различать научную основу метода и валидацию конкретного устройства. Публикации по изометрической тяге не доказывают точность датчика NESCALIBUR, его механики, высоты крепления, программного фильтра или расчётных показателей. Для этого нужны отдельные испытания самой станции: сравнение с эталонной нагрузкой, повторяемость между попытками и днями, оценка погрешности и минимального обнаруживаемого изменения.</p>
+<p>Особенно аккуратно следует читать раннюю скорость нарастания усилия: она чувствительна к частоте регистрации, определению начала ответа, предварительному натяжению и обработке сигнала. Поэтому показатель NESCALIBUR полезно сравнивать прежде всего в рамках одного и того же протокола и на одной системе. Без отдельной проверки его нельзя объявлять эквивалентом лабораторных значений RFD.</p>
+<p>Практический вывод не в том, что станция уже прошла лабораторную сертификацию. Её сильная сторона — короткая стандартизированная проба, запись хода попытки и возможность возвращаться к собственным результатам. Это инструмент спортивного тестирования и наблюдения за динамикой, а не медицинская диагностика и не автоматическое решение за тренера.</p>
+<div class="research-links" aria-label="Научные публикации">
+<a href="https://pubmed.ncbi.nlm.nih.gov/35309521/" target="_blank" rel="noopener">Повторяемость пиковой силы в изометрической тяге · систематический обзор, 2022</a>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4875063/" target="_blank" rel="noopener">Скорость нарастания силы: физиология и методика измерения · 2016</a>
+<a href="https://pubmed.ncbi.nlm.nih.gov/30367259/" target="_blank" rel="noopener">Надёжность измерения скорости снижения силы · 2019</a>
+<a href="https://pubmed.ncbi.nlm.nih.gov/35263711/" target="_blank" rel="noopener">Тесты времени реакции у атлетов: систематический обзор · 2022</a>
+<a href="https://pubmed.ncbi.nlm.nih.gov/35321131/" target="_blank" rel="noopener">Расчёт и пороги межсторонней асимметрии · систематический обзор, 2021</a>
+<a href="https://pubmed.ncbi.nlm.nih.gov/37741636/" target="_blank" rel="noopener">Связь изометрической и динамической силы · метаанализ, 2024</a>
+</div>
+<p class="research-note">Научные публикации подтверждают, что такие показатели можно исследовать и применять в спортивной практике при стандартизированных процедурах. Они не заменяют собственную проверку повторяемости и точности NESCALIBUR.</p>
+</div></div>
+</div></section>
 <style id="test6-targeted-overrides">
 .hero-v6{min-height:min(100svh,1040px);padding:66px 0 38px;background-color:#090a0d;background-image:radial-gradient(ellipse at 76% 53%,rgba(72,118,180,.11),transparent 38%),linear-gradient(90deg,#090a0d 0%,#101216 100%);background-position:center;background-size:cover}
 .hero-v6::before{background:linear-gradient(90deg,rgba(0,0,0,.84) 0%,rgba(0,0,0,.70) 39%,rgba(0,0,0,.22) 100%)}

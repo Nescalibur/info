@@ -47,8 +47,8 @@ button{font:inherit}
 .site-nav{position:absolute;z-index:3;top:0;left:0;right:0;height:76px;padding:0 clamp(24px,5vw,74px);display:flex;align-items:center;justify-content:space-between}
 .site-logo{color:#f4f6f7;font:600 12px/1 var(--body);letter-spacing:.2em}
 .site-nav-links{display:flex;align-items:center;gap:clamp(16px,2.4vw,34px)}
-.site-nav-links a{color:rgba(242,245,247,.8);text-decoration:none;font:400 11px/1.3 var(--body);transition:color .18s}
-.site-nav-links a:hover{color:#fff}
+.site-nav-links span{color:rgba(242,245,247,.8);text-decoration:none;font:400 11px/1.3 var(--body);transition:color .18s}
+.site-nav-links span:hover{color:#fff}
 .desktop-view{display:block}
 .mobile-view{display:none}
 .hero-desktop{position:relative;width:100%;overflow:hidden;background:#030405}
@@ -149,7 +149,7 @@ button{font:inherit}
 }
 @media(max-width:820px){
  .site-nav{height:62px;padding:0 22px}
- .site-nav-links{gap:15px}.site-nav-links a{font-size:10px}
+ .site-nav-links{gap:15px}.site-nav-links span{font-size:10px}
  .hero-copy{left:6%;width:45%}.hero-copy h2{font-size:clamp(34px,5vw,46px)}
  .product-section[data-layout="portrait"] .product-inner{grid-template-columns:minmax(0,1fr) 310px;gap:26px}
  .product-section[data-layout="portrait"] .product-photo{max-height:620px;max-width:310px}
@@ -263,7 +263,7 @@ button{font:inherit}
   </picture>
   <nav class="site-nav" aria-label="Навигация">
    <span class="site-logo">NESCALIBUR</span>
-   <div class="site-nav-links"><a href="#product">Что это</a><a href="#modes">Режимы</a><a href="#principles">Принципы</a><a href="#contact">Связаться</a></div>
+   <div class="site-nav-links"><span>Что это</span><span>Режимы</span><span>Принципы</span><span>Интеграция</span></div>
   </nav>
   <div class="hero-copy">
    <h2>Фиксирует состояние.<span>Отслеживает прогресс.</span></h2>

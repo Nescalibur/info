@@ -1317,5 +1317,69 @@
 }
 @media(prefers-reduced-motion:reduce){#partnership .partner-card.primary .partner-btn::before{animation:none!important}}
 </style>
+<script id="faq-interactions-v8">
+(function(){
+  const faqRoot = document.getElementById('faq');
+  if (!faqRoot) return;
+  const items = Array.from(faqRoot.querySelectorAll('.faq-item'));
+
+  function updateHeight(item) {
+    if (!item || !item.classList.contains('active')) return;
+    const answer = item.querySelector('.faq-answer');
+    if (answer) answer.style.maxHeight = answer.scrollHeight + 'px';
+  }
+
+  items.forEach(item => {
+    const button = item.querySelector('.faq-question');
+    const icon = item.querySelector('.faq-icon');
+    const answer = item.querySelector('.faq-answer');
+    if (!button || !answer) return;
+    button.setAttribute('aria-expanded', 'false');
+    answer.style.maxHeight = '0px';
+    button.addEventListener('click', () => {
+      const wasOpen = item.classList.contains('active');
+      items.forEach(other => {
+        if (other === item) return;
+        other.classList.remove('active');
+        const otherButton = other.querySelector('.faq-question');
+        const otherIcon = other.querySelector('.faq-icon');
+        const otherAnswer = other.querySelector('.faq-answer');
+        if (otherButton) otherButton.setAttribute('aria-expanded', 'false');
+        if (otherIcon) otherIcon.textContent = '+';
+        if (otherAnswer) otherAnswer.style.maxHeight = '0px';
+      });
+      item.classList.toggle('active', !wasOpen);
+      button.setAttribute('aria-expanded', String(!wasOpen));
+      if (icon) icon.textContent = wasOpen ? '+' : '×';
+      if (wasOpen) answer.style.maxHeight = '0px';
+      else requestAnimationFrame(() => requestAnimationFrame(() => updateHeight(item)));
+    });
+  });
+
+  const goals = faqRoot.querySelector('.goals-answer');
+  if (goals) {
+    const buttons = Array.from(goals.querySelectorAll('.tab-btn'));
+    const panels = Array.from(goals.querySelectorAll('.tab-content'));
+    buttons.forEach(button => {
+      button.addEventListener('click', () => {
+        buttons.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        panels.forEach(panel => panel.classList.remove('active'));
+        button.classList.add('active');
+        button.setAttribute('aria-selected', 'true');
+        const target = goals.querySelector('#' + button.getAttribute('data-tab'));
+        if (target) target.classList.add('active');
+        const parentItem = button.closest('.faq-item');
+        requestAnimationFrame(() => requestAnimationFrame(() => updateHeight(parentItem)));
+      });
+    });
+  }
+
+  window.addEventListener('resize', () => items.forEach(updateHeight));
+})();
+</script>
+
 </body>
 </html>

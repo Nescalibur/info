@@ -113,17 +113,22 @@ button{font:inherit}
 .concept-readout{display:flex;gap:12px;align-items:flex-start;max-width:1200px;margin:0 auto;padding:16px clamp(22px,5.5vw,82px) 24px;border-top:1px solid rgba(255,255,255,.12);color:#98a5ac;font:10px/1.55 var(--mono)}
 .concept-readout strong{color:#e9eef0;font-weight:500}
 .concept-readout .readout-no{color:var(--cyan);min-width:25px}
-/* 01 — CONTOUR FLOW: a cut-out object interrupts a single reading flow; text wraps around the physical silhouette. */
-.what-zone[data-concept="contour"] .what-composition{max-width:1660px;margin:0 auto;min-height:0;padding-top:20px}
+/* 01 — NEGATIVE OBJECT: the station is cut from its photographed wall and stands in front of oversized type. */
+.what-zone[data-concept="contour"] .what-composition{min-height:1660px;padding:24px 0 92px;background:#0b0f11}
 .what-zone[data-concept="contour"] .what-visual{
- float:right;width:min(51%,780px);max-width:calc(1449px / var(--device-pixel-ratio,1));
- margin:0 0 28px clamp(24px,3.8vw,60px);
- shape-outside:polygon(60.5% 2%,76.5% 2.5%,76.5% 17.5%,69% 18.5%,68% 47.5%,72% 48.5%,72% 56%,67% 58%,66% 67%,95% 78%,95% 94%,9% 88%,9% 82%,39% 66%,40% 62%,45% 60%,51% 56%,54% 50%,52% 47%,52% 36%,55% 35%,60% 35%);
- shape-margin:22px;
+ position:absolute;z-index:2;top:1%;left:50%;width:min(58%,840px);max-width:calc(1449px / var(--device-pixel-ratio,1));
+ transform:translateX(-10%);margin:0;
 }
-.what-zone[data-concept="contour"] .what-copy{padding-top:2px}
-.what-zone[data-concept="contour"] .what-copy p{max-width:1140px;font-size:clamp(17px,1.42cqw,21px);line-height:1.76}
-.what-zone[data-concept="contour"] .concept-stamp{left:0;bottom:4%;writing-mode:vertical-rl;transform:rotate(180deg)}
+.what-zone[data-concept="contour"] .concept-ghost{
+ left:3%;top:15%;z-index:1;color:rgba(235,240,243,.13);font-size:clamp(110px,18cqw,270px);
+ line-height:.74;letter-spacing:-.105em;white-space:normal;width:95%;
+}
+.what-zone[data-concept="contour"] .concept-ghost span:last-child{margin-left:17%}
+.what-zone[data-concept="contour"] .what-copy{
+ position:absolute;z-index:3;left:6%;right:7%;bottom:7%;width:87%;padding:0;
+}
+.what-zone[data-concept="contour"] .what-copy p{max-width:1250px;margin-left:auto;font-size:clamp(16px,1.28cqw,19px);line-height:1.68;color:#e3e8eb}
+.what-zone[data-concept="contour"] .concept-stamp{left:6%;bottom:7%;writing-mode:vertical-rl;transform:none}
 /* 02 — FOLD: the real wall/floor boundary becomes one cut; type follows the crease rather than sitting in a neighbouring panel. */
 .what-zone[data-concept="fold"] .what-composition{min-height:2010px;background:#111719;padding:30px 0 100px}
 .what-zone[data-concept="fold"] .what-visual{
@@ -242,6 +247,10 @@ button{font:inherit}
  .what-zone[data-concept="cutup"] .concept-ghost{font-size:70px;bottom:0;left:0}
  .what-zone[data-concept="cutup"] .concept-stamp{display:none}
  .what-zone[data-concept="cutup"] .what-intro{padding:28px 19px 10px}
+ .principles-photo-stage{aspect-ratio:auto;min-height:0;padding-bottom:22px}
+ .principles-photo-stage>img{object-position:29% 52%;height:240px;bottom:auto;object-fit:cover}
+ .principles-photo-stage #principles{padding-top:150px}
+ .principles-photo-stage #principles .card{background:rgba(6,9,12,.94)!important}
 }
 @media(max-width:650px){
  .preview[data-device="mobile"]{width:100%;max-width:none;margin:0;border:0;box-shadow:none}

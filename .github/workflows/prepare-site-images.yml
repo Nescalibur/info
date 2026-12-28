@@ -11,6 +11,7 @@ on:
       - "For_header/spektr_diagonal_mobile.jpg"
       - "For_header/spektr_lameli_desktop.jpg"
       - "For_header/spektr_lameli_mobile.jpg"
+      - "For_header/_C0071.MP4_snapshot_00.04.680.jpg"
       - "nescalibur_27.12.26.jpg"
   workflow_dispatch:
 

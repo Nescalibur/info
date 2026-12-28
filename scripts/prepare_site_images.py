@@ -12,6 +12,7 @@ SPEKTRAL = {
 }
 HERO = ROOT / "For_header" / "_C0071.MP4_snapshot_00.04.680.jpg"
 STATION = ROOT / "nescalibur_27.12.26.jpg"
+ACTION = ROOT / "For_header" / "_C0071.MP4_snapshot_00.04.680.jpg"
 
 def open_rgb(path: Path) -> Image.Image:
     if not path.is_file():
@@ -76,6 +77,11 @@ def main() -> None:
         save_webp(mobile, f"hero-mobile-{width}.webp", width, 81)
 
     prepare_art_direction()
+
+    # A real in-use detail frame: keep its original 16:9 composition intact.
+    action = open_rgb(ACTION)
+    for width in (2560, 1920, 1440):
+        save_design_webp(action, f"action-moment-desktop-{width}.webp", width, 84)
 
     station = open_rgb(STATION)
     # Keep the entire station photograph and its natural portrait ratio.

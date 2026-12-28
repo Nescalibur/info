@@ -178,7 +178,7 @@ button{font:inherit}
     <button class="control-btn" type="button" data-what-choice="seam" aria-pressed="false">02 · ТЕКТОНИЧЕСКИЙ РАЗРЕЗ</button>
     <button class="control-btn" type="button" data-what-choice="lens" aria-pressed="false">03 · ОПТИЧЕСКОЕ ОКНО</button>
    </div>
-   <div class="control-caption" id="what-caption">Фотография проявляется только внутри букв. Текст и изображение работают как одна типографическая форма.</div>
+   <div class="control-caption" id="what-caption">Фотография проявляется только внутри букв. Фактура кадра проявляется внутри слова, а не в отдельной фотографии.</div>
    <div class="fixed-note">ЕДИНСТВЕННЫЙ ФОТОИСТОЧНИК: C0071 · 00:08.823 · 3840 × 2160 px · без апскейла</div>
    <div class="slider-row" id="lens-control">
     <span>ПОЛОЖЕНИЕ МАСКИ</span>
@@ -228,15 +228,16 @@ button{font:inherit}
      </mask>
      <mask id="mask-seam" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
       <rect x="0" y="0" width="1600" height="900" fill="black"/>
-      <path d="M-40 65 L1540 0 L1600 170 L30 275 Z" fill="white"/>
-      <path d="M0 685 L1085 450 L1605 545 L1605 760 L310 900 L0 900 Z" fill="white"/>
-      <path d="M1250 285 L1600 230 L1600 350 L1310 410 Z" fill="white"/>
+      <path d="M0 0 L320 0 L505 900 L0 900 Z" fill="white"/>
+      <path d="M350 380 L640 350 L720 755 L365 790 Z" fill="white"/>
+      <path d="M1040 0 L1600 0 L1600 495 L1430 535 L1260 430 L1090 455 Z" fill="white"/>
      </mask>
      <mask id="mask-lens" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
       <rect x="0" y="0" width="1600" height="900" fill="black"/>
       <g id="lens-moving" transform="translate(0 0)">
-       <path d="M420 95 L1325 18 L1515 205 L1380 570 L475 650 L280 420 Z" fill="white"/>
-       <path d="M710 0 L1000 0 L955 70 L680 95 Z" fill="white"/>
+       <path d="M365 380 L640 350 L720 755 L365 790 Z" fill="white"/>
+       <path d="M640 350 L765 310 L815 700 L720 755 Z" fill="white"/>
+       <path d="M365 380 L475 340 L765 310 L640 350 Z" fill="white"/>
       </g>
      </mask>
     </defs>
@@ -275,13 +276,13 @@ button{font:inherit}
  const caption=document.getElementById("what-caption");
  const descriptions={
   type:"Фотография проявляется только внутри букв. Станция становится фактурой самой типографической формы, а не картинкой рядом с текстом.",
-  seam:"Один кадр разрезан на неравные диагональные плоскости. Текст занимает центральный отрицательный промежуток, а не соседнюю колонку.",
-  lens:"Кубообразная оптическая маска открывает только выбранную область кадра. Положение окна можно перемещать вручную; автоскролла и второго слоя фото нет."
+  seam:"Кадр раскрывается только в участках, соответствующих реальным деталям исходника: протектор стопы, световая грань куба и захват рукояти. Абзац занимает естественное тёмное поле между ними — без подложки и карточки.",
+  lens:"Три грани реального куба становятся оптической апертурой. Она открывает только фактуру светового объекта, сохраняя исходную перспективу и тёмное поле вокруг. Окно перемещается вручную."
  };
  function setPressed(items,attr,value){items.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset[attr]===value)))}
  function setLens(value){
   const n=Math.max(0,Math.min(100,Number(value)||0));
-  const dx=-240+(n/100)*480;
+  const dx=-90+(n/100)*180;
   lensGroup.setAttribute("transform","translate("+dx.toFixed(1)+" 0)");
   sliderOutput.value=n+"%";sliderOutput.textContent=n+"%";
  }

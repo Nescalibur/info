@@ -163,6 +163,7 @@ button{font:inherit}
  .sequence-portrait{padding:0 0 30px}
  .aperture-copy{padding:25px 21px 0}
  .principles-photo-stage{min-height:0}
+ .principles-photo-stage .principles-v10 .section-header h2{font-size:28px}
 }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
@@ -281,9 +282,9 @@ button{font:inherit}
  const aperture=document.getElementById("aperture-window");
  const slider=document.getElementById("reveal-slider");
  const output=document.getElementById("reveal-value");
- const whatButtons=[...document.querySelectorAll("[data-what]")];
- const frameButtons=[...document.querySelectorAll("[data-frame]")];
- const deviceButtons=[...document.querySelectorAll("[data-device]")];
+ const whatButtons=[...document.querySelectorAll(".control-btn[data-what]")];
+ const frameButtons=[...document.querySelectorAll(".control-btn[data-frame]")];
+ const deviceButtons=[...document.querySelectorAll(".device-btn[data-device]")];
  const whatCaption=document.getElementById("what-caption");
  const frameCaption=document.getElementById("frame-caption");
  const stage=document.getElementById("principles-stage");

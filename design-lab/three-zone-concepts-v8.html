@@ -125,7 +125,7 @@ button{font:inherit}
 .what-zone[data-concept="contour"] .what-copy p{max-width:1140px;font-size:clamp(17px,1.42cqw,21px);line-height:1.76}
 .what-zone[data-concept="contour"] .concept-stamp{left:0;bottom:4%;writing-mode:vertical-rl;transform:rotate(180deg)}
 /* 02 — FOLD: the real wall/floor boundary becomes one cut; type follows the crease rather than sitting in a neighbouring panel. */
-.what-zone[data-concept="fold"] .what-composition{min-height:1250px;background:#111719;padding:30px 0 100px}
+.what-zone[data-concept="fold"] .what-composition{min-height:2010px;background:#111719;padding:30px 0 100px}
 .what-zone[data-concept="fold"] .what-visual{
  position:absolute;top:0;left:50%;width:min(76%,1040px);max-width:calc(1449px / var(--device-pixel-ratio,1));
  transform:translateX(-50%) rotate(-2.2deg);transform-origin:53% 43%;
@@ -141,7 +141,7 @@ button{font:inherit}
 .what-zone[data-concept="fold"] .what-intro h2{font-size:clamp(36px,4.2cqw,60px)}
 .what-zone[data-concept="fold"] .concept-stamp{right:7%;bottom:4%;writing-mode:vertical-rl}
 /* 03 — ANATOMY: one continuous source seen through three connected apertures aligned to the station's real vertical construction. */
-.what-zone[data-concept="anatomy"] .what-composition{min-height:1370px;padding-top:25px}
+.what-zone[data-concept="anatomy"] .what-composition{min-height:1740px;padding-top:25px}
 .what-zone[data-concept="anatomy"] .what-visual{
  position:absolute;top:-3%;left:50%;width:min(62%,900px);max-width:calc(1449px / var(--device-pixel-ratio,1));
  transform:translateX(-50%);clip-path:polygon(54% 0,78% 0,74% 40%,83% 46%,96% 78%,94% 95%,9% 90%,7% 76%,39% 62%,40% 57%,48% 51%,45% 46%,50% 34%);
@@ -154,7 +154,7 @@ button{font:inherit}
 .what-zone[data-concept="anatomy"] .concept-ghost{right:-2%;bottom:2%;font-size:clamp(90px,18cqw,270px);writing-mode:vertical-rl}
 .what-zone[data-concept="anatomy"] .concept-stamp{right:6%;top:9%;writing-mode:vertical-rl}
 /* 04 — HOOLIGAN / OVERPRINT: oversized typography collides with the photograph; image remains one coherent source. */
-.what-zone[data-concept="overprint"] .what-composition{min-height:1300px;padding:0 0 100px;background:#050607}
+.what-zone[data-concept="overprint"] .what-composition{min-height:1660px;padding:0 0 100px;background:#050607}
 .what-zone[data-concept="overprint"] .what-visual{
  position:absolute;z-index:2;top:2%;left:50%;width:min(58%,840px);max-width:calc(1449px / var(--device-pixel-ratio,1));
  transform:translateX(-50%) rotate(5deg);transform-origin:center top;
@@ -171,12 +171,12 @@ button{font:inherit}
 .what-zone[data-concept="overprint"] .what-copy{
  position:absolute;z-index:5;left:7%;right:7%;bottom:9%;width:86%;padding:18px 22px 20px;
  border-top:2px solid var(--acid);border-bottom:2px solid var(--acid);
- transform:rotate(-1.4deg);background:rgba(5,7,8,.86);
+ transform:rotate(-1.4deg);background:transparent;text-shadow:0 2px 12px rgba(0,0,0,.9);
 }
 .what-zone[data-concept="overprint"] .what-copy p{max-width:1160px;font-size:clamp(15px,1.25cqw,18px);line-height:1.62;color:#f4f0e5}
 .what-zone[data-concept="overprint"] .concept-stamp{right:5%;top:8%;color:var(--acid);transform:rotate(90deg);transform-origin:right top}
 /* 05 — HOOLIGAN / CUT-UP: the source is interrupted by hard slits; there is still one image, aligned to itself. */
-.what-zone[data-concept="cutup"] .what-composition{min-height:1430px;padding:10px 0 100px;background:#e6e1d7;color:#090b0d}
+.what-zone[data-concept="cutup"] .what-composition{min-height:1740px;padding:10px 0 100px;background:#e6e1d7;color:#090b0d}
 .what-zone[data-concept="cutup"] .what-intro{color:#090b0d}
 .what-zone[data-concept="cutup"] .what-intro h2{color:#090b0d}
 .what-zone[data-concept="cutup"] .what-intro .section-index{color:#090b0d}
@@ -269,13 +269,13 @@ button{font:inherit}
   <div class="control">
    <span class="control-label">02 / ЧТО ЭТО — ПЯТЬ РАЗНЫХ КОМПОЗИЦИОННЫХ СИСТЕМ</span>
    <div class="control-row" role="group" aria-label="Выбрать концепцию блока Что это">
-    <button class="control-btn" type="button" data-concept-choice="contour" aria-pressed="true"><span class="tab-no">01</span>КОНТУР</button>
+    <button class="control-btn" type="button" data-concept-choice="contour" aria-pressed="true"><span class="tab-no">01</span>НЕГАТИВ</button>
     <button class="control-btn" type="button" data-concept-choice="fold" aria-pressed="false"><span class="tab-no">02</span>ФАЛЬЦ</button>
     <button class="control-btn" type="button" data-concept-choice="anatomy" aria-pressed="false"><span class="tab-no">03</span>АНАТОМИЯ</button>
     <button class="control-btn" type="button" data-concept-choice="overprint" aria-pressed="false"><span class="tab-no">04</span>НАКАТ <span class="tab-tag">ХУЛИГАНСКИЙ</span></button>
     <button class="control-btn" type="button" data-concept-choice="cutup" aria-pressed="false"><span class="tab-no">05</span>РАЗРЕЗ <span class="tab-tag">ХУЛИГАНСКИЙ</span></button>
    </div>
-   <div class="control-caption" id="concept-caption">Форма фотографии следует за реальной вертикалью станции; текст огибает объект единым потоком, а не стоит в соседней колонке.</div>
+   <div class="control-caption" id="concept-caption">Станция вырезана из исходной стены единым контуром и проходит перед крупной типографикой. Физический объект остаётся цельным; фон не перерисовывается.</div>
    <div class="lab-assetline"><span><strong>A-001</strong> ПОЛНАЯ СТАНЦИЯ · 1449 × 2576 PX</span><span><strong>A-004</strong> СТОПЫ · ВАРИАНТ 03 · ЗАФИКСИРОВАНО</span></div>
    <div class="lab-slider" id="fold-control">
     <span>ЛИНИЯ ФАЛЬЦА</span><input id="fold-slider" type="range" min="0" max="100" step="1" value="50" aria-label="Положение линии фальца"><output id="fold-value">50%</output>
@@ -333,7 +333,7 @@ button{font:inherit}
        <path d="M0 950 L520 910" fill="none" stroke="#fff" stroke-width="9"/>
       </mask>
       <mask id="mask-anatomy" maskUnits="userSpaceOnUse" x="0" y="160" width="1449" height="2160">
-       <rect x="0" y="160" width="1449" height="2160" fill="#000"/>
+       <rect x="0" y="160" width="1449" height="2160" fill="#4a4a4a"/>
        <path d="M825 190 L1190 205 L1110 1110 L785 1132 L758 1060 L795 470 Z" fill="#fff"/>
        <path d="M730 970 L1075 1008 L1010 1548 L660 1492 L682 1250 Z" fill="#fff"/>
        <path d="M520 1420 L1415 1745 L1414 2235 L105 2125 L115 1990 Z" fill="#fff"/>
@@ -344,7 +344,7 @@ button{font:inherit}
        <text x="30" y="735" textLength="760" lengthAdjust="spacingAndGlyphs" fill="#000" font-family="Space Grotesk,Arial,sans-serif" font-size="160" font-weight="700" letter-spacing="-8" transform="rotate(-13 30 735)">NESCALIBUR</text>
       </mask>
       <mask id="mask-cutup" maskUnits="userSpaceOnUse" x="0" y="160" width="1449" height="2160">
-       <rect x="0" y="160" width="1449" height="2160" fill="#000"/>
+       <rect x="0" y="160" width="1449" height="2160" fill="#666"/>
        <path d="M205 170 L1290 160 L1300 385 L180 430 Z" fill="#fff"/>
        <path d="M125 472 L1375 400 L1385 760 L105 830 Z" fill="#fff"/>
        <path d="M120 900 L1375 820 L1385 1215 L95 1290 Z" fill="#fff"/>
@@ -394,7 +394,7 @@ button{font:inherit}
  const descriptions={
   contour:{
    caption:"Форма фотографии следует за реальной вертикалью станции; текст огибает объект единым потоком, а не стоит в соседней колонке.",
-   readout:"КОНТУР / TEXT WRAP. Станция не помещена в карточку: фотография вырезана по единому контуру физического объекта, а абзац обтекает этот контур как единый редакционный поток.",
+   readout:"НЕГАТИВ / OBJECT CUT-OUT. Реальная станция освобождена от плоскости стены и вынесена перед крупной типографикой. Надпись проходит за объектом; фотография остаётся единственным источником геометрии и деталей.",
    mask:"mask-contour",stamp:"A-001 / OBJECT CONTOUR / EDITORIAL FLOW"
   },
   fold:{

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NESCALIBUR — Visual Study 07</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Исследовательский визуальный стенд NESCALIBUR: DIAGONAL, три масочные композиции блока Что это и зафиксированные Принципы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+:root{
+ --ink:#f2f4f5;--muted:#a9b1b7;--cyan:#49d9ec;--display:"Space Grotesk",sans-serif;
+ --body:"Inter",sans-serif;--mono:"JetBrains Mono",monospace;--black:#050708;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--black)}
+body{margin:0;background:var(--black);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit}
+.lab-bar{
+ position:sticky;top:0;z-index:60;padding:12px clamp(12px,2.1vw,30px) 11px;
+ background:rgba(5,7,8,.97);border-bottom:1px solid rgba(255,255,255,.13);backdrop-filter:blur(16px)
+}
+.lab-bar-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:10px}
+.lab-title{font:500 11px/1.35 var(--mono);letter-spacing:.14em;color:#eef2f4}
+.lab-title span{color:var(--cyan)}
+.lab-note{color:#87939a;font:9px/1.45 var(--mono);letter-spacing:.09em;text-align:right}
+.lab-controls{display:grid;grid-template-columns:minmax(360px,1.35fr) minmax(230px,.8fr) auto;gap:12px;align-items:end}
+.control{min-width:0}
+.control-label{display:block;color:#8f9ba2;font:9px/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.control-row{display:flex;gap:5px;flex-wrap:wrap}
+.control-btn,.device-btn,.reset-btn{
+ min-height:32px;padding:7px 10px;border:1px solid rgba(255,255,255,.17);border-radius:2px;
+ background:#0b0f11;color:#b8c2c8;cursor:pointer;font:10px/1.25 var(--mono);
+ transition:border-color .18s ease,background .18s ease,color .18s ease
+}
+.control-btn:hover,.device-btn:hover,.reset-btn:hover{color:#fff;border-color:rgba(73,217,236,.58)}
+.control-btn[aria-pressed="true"],.device-btn[aria-pressed="true"]{color:#fff;border-color:var(--cyan);background:rgba(73,217,236,.09)}
+.control-caption{min-height:14px;margin-top:5px;color:#89959c;font:9px/1.4 var(--mono)}
+.slider-row{display:none;align-items:center;gap:9px;margin-top:8px;color:#aab5bb;font:9px/1.3 var(--mono)}
+.slider-row input{width:min(220px,40vw);accent-color:var(--cyan)}
+.slider-row output{min-width:30px;color:#f1f5f6}
+.device-wrap{display:flex;align-items:flex-end;justify-content:flex-end;gap:7px}
+.reset-btn{background:transparent}
+.fixed-note{color:#77858d;font:9px/1.4 var(--mono);margin-top:5px}
+@media(max-width:1050px){
+ .lab-controls{grid-template-columns:1fr 1fr}
+ .device-wrap{justify-content:flex-start}
+}
+@media(max-width:650px){
+ .lab-bar{position:relative;padding:10px 12px}
+ .lab-bar-top{align-items:flex-start}
+ .lab-title{font-size:9px}
+ .lab-note{font-size:8px;max-width:46%}
+ .lab-controls{grid-template-columns:1fr;gap:8px}
+ .control-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;scrollbar-width:thin}
+ .control-btn,.device-btn{flex:0 0 auto;white-space:nowrap}
+ .device-wrap{justify-content:flex-start}
+ .slider-row input{width:125px}
+}
+.preview{
+ position:relative;width:100%;max-width:1920px;margin:0 auto;
+ container-type:inline-size;container-name:preview;overflow:hidden;background:#050708
+}
+.preview[data-device="mobile"]{width:min(390px,calc(100vw - 24px));max-width:390px;margin:22px auto;border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 70px rgba(0,0,0,.48)}
+/* ───────── 01 / HERO — unchanged from Visual Study 06 ───────── */
+.site-hero{position:relative;isolation:isolate;width:100%;overflow:hidden;background:#020304}
+.hero-art{display:block;width:100%;height:auto}
+.site-nav{position:absolute;z-index:4;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(22px,5.5vw,84px)}
+.site-brand{display:inline-flex;align-items:center;line-height:0}
+.site-brand img{display:block;width:auto;height:35px;max-width:190px;object-fit:contain}
+.site-nav-links{display:flex;align-items:center;gap:clamp(16px,2.4vw,34px)}
+.site-nav-links a{color:rgba(245,248,250,.75);text-decoration:none;font:500 11px/1.2 var(--body);transition:color .18s ease}
+.site-nav-links a:hover{color:#fff}
+.hero-copy{position:absolute;z-index:3;left:7.1%;top:51%;transform:translateY(-42%);width:min(43%,600px)}
+.hero-eyebrow{display:block;margin-bottom:15px;color:rgba(225,237,241,.76);font:500 9px/1.5 var(--mono);letter-spacing:.18em}
+.hero-copy h1{margin:0;color:#f4f6f7;font:500 clamp(40px,4.35cqw,62px)/1.08 var(--display);letter-spacing:-.05em}
+.hero-copy h1 span{display:block;color:#cbd3d8}
+.hero-copy p{max-width:460px;margin:18px 0 0;color:rgba(244,247,249,.85);font:400 15px/1.62 var(--body)}
+.hero-cta{display:inline-flex;align-items:center;gap:11px;margin-top:22px;padding:0 0 7px;border-bottom:1px solid rgba(255,255,255,.5);color:#fff;text-decoration:none;font:500 11px/1.35 var(--body)}
+.hero-cta span{font-size:17px}
+@container preview (max-width:700px){
+ .site-nav{padding:14px 17px}
+ .site-brand img{height:27px;max-width:140px}
+ .site-nav-links{display:none}
+ .hero-copy{left:5.5%;right:5.5%;top:auto;bottom:7%;width:auto;transform:none}
+ .hero-eyebrow{font-size:8px;letter-spacing:.12em;margin-bottom:9px}
+ .hero-copy h1{font-size:clamp(27px,7.1cqw,32px);line-height:1.04}
+ .hero-copy p{max-width:340px;margin-top:10px;font-size:12px;line-height:1.5}
+ .hero-cta{margin-top:13px;font-size:10px}
+}
+/* ───────── 02 / WHAT IT IS — one image node, three masking systems ───────── */
+.what-zone{position:relative;isolation:isolate;overflow:hidden;background:#111517;color:#f1f3f4}
+.what-heading{display:flex;align-items:baseline;gap:20px;padding:clamp(46px,5.8cqw,82px) clamp(22px,6vw,92px) 22px}
+.what-heading .section-index{color:var(--cyan);font:500 19px/1.2 var(--mono)}
+.what-heading h2{margin:0;color:#fff;font:600 clamp(28px,2.5cqw,36px)/1.2 var(--display);letter-spacing:-.02em}
+.what-artboard{
+ position:relative;isolation:isolate;overflow:hidden;width:min(100%,1600px);margin:0 auto;
+ aspect-ratio:16/9;background:#05090c
+}
+.what-mask-svg{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
+.what-mask-svg image{width:100%;height:100%}
+.what-copy-frame{
+ position:absolute;z-index:3;color:#e1e6e9;background:#070b0e;
+ padding:clamp(20px,2.2cqw,34px) clamp(22px,3cqw,46px);
+ clip-path:polygon(0 0,100% 0,97% 100%,2% 100%);
+}
+.what-copy-frame p{max-width:790px;margin:0;color:#dbe1e4;font:400 clamp(14px,1.15cqw,17px)/1.72 var(--body);letter-spacing:-.008em}
+.what-copy-frame strong{font-weight:500;color:#fff}
+.what-copy-index{display:block;margin-bottom:12px;color:#78ddea;font:500 9px/1.4 var(--mono);letter-spacing:.16em}
+/* V01 — the photo is not a backdrop: it exists only inside the word-form. */
+.preview[data-what="type"] .what-copy-frame{left:11%;right:11%;bottom:6%;padding-top:24px;padding-bottom:26px}
+.preview[data-what="type"] .what-copy-frame p{max-width:980px}
+.preview[data-what="type"] #mask-type{display:block}
+/* V02 — asymmetrical photographic cuts leave a deliberate central negative field for the copy. */
+.preview[data-what="seam"] .what-copy-frame{left:14%;right:14%;top:32%;padding-top:28px;padding-bottom:31px}
+.preview[data-what="seam"] .what-copy-frame p{max-width:880px}
+.preview[data-what="seam"] #mask-seam{display:block}
+/* V03 — one cube-derived inspection aperture moves across the source frame; no scroll-trigger. */
+.preview[data-what="lens"] .what-copy-frame{left:8%;right:8%;bottom:5%;padding-top:22px;padding-bottom:24px}
+.preview[data-what="lens"] .what-copy-frame p{max-width:880px}
+.preview[data-what="lens"] #mask-lens{display:block}
+.preview[data-what="lens"] .slider-row{display:flex}
+/* Only a single SVG image exists in this block. Only one mask can be active. */
+.what-copy-frame{pointer-events:none}
+.what-copy-frame p{pointer-events:auto}
+/* ───────── 03 / PRINCIPLES — exact v10 section markup, fixed feet photograph ───────── */
+.principles-photo-stage{position:relative;isolation:isolate;overflow:hidden;min-height:720px;background:#050708}
+.principles-photo-stage>img{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:39% 52%;filter:brightness(.80) contrast(1.055) saturate(.84)}
+.principles-photo-stage::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(3,5,7,.10),rgba(3,5,7,.24) 48%,rgba(3,5,7,.34))}
+.principles-photo-stage #principles{position:relative;z-index:2;max-width:960px;margin:0 auto;background:transparent}
+.principles-photo-stage #principles .section-header h2{font-family:var(--display);font-size:clamp(28px,2.5vw,36px);font-weight:600;line-height:1.2;letter-spacing:-.02em;color:#fff}
+.principles-photo-stage #principles .section-index{font-size:19px}
+.principles-photo-stage #principles .card{min-height:225px;background:rgba(6,9,12,.90)!important;border-color:rgba(255,255,255,.13)!important;box-shadow:none!important}
+.principles-photo-stage #principles .card .metric{color:var(--muted)!important}
+@media(max-width:768px){
+ .principles-photo-stage{min-height:0}
+ .principles-photo-stage>img{object-position:29% 52%}
+ .principles-photo-stage::after{background:linear-gradient(180deg,rgba(3,5,7,.12),rgba(3,5,7,.24) 48%,rgba(3,5,7,.40))}
+}
+@container preview (max-width:700px){
+ .what-heading{gap:14px;padding:34px 20px 16px}
+ .what-heading .section-index{font-size:15px}
+ .what-heading h2{font-size:29px}
+ .what-artboard{aspect-ratio:16/9;width:100%;overflow:hidden}
+ .what-copy-frame{
+  position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+  width:100%;padding:24px 20px 30px;clip-path:none;background:#070b0e
+ }
+ .what-copy-frame p{font-size:13px;line-height:1.67}
+ .what-copy-index{font-size:8px;margin-bottom:9px}
+ .preview[data-what="type"] .what-copy-frame{padding-top:23px}
+ .preview[data-what="seam"] .what-copy-frame{padding-top:23px}
+ .preview[data-what="lens"] .what-copy-frame{padding-top:23px}
+ .principles-photo-stage{min-height:0}
+ .principles-photo-stage #principles .section-header h2{font-size:28px}
+ .principles-photo-stage #principles .card{background:rgba(6,9,12,.92)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="lab-bar" aria-label="Управление визуальным концептом">
+ <div class="lab-bar-top">
+  <div class="lab-title">NESCALIBUR <span>/ VISUAL STUDY 07</span></div>
+  <div class="lab-note">ХЭДЕР И ПРИНЦИПЫ ЗАФИКСИРОВАНЫ · МЕНЯЕТСЯ ТОЛЬКО «ЧТО ЭТО»</div>
+ </div>
+ <div class="lab-controls">
+  <div class="control">
+   <span class="control-label">02 / ЧТО ЭТО — АРТ-ДИРЕКШЕН</span>
+   <div class="control-row" role="group" aria-label="Выбор художественной композиции блока Что это">
+    <button class="control-btn" type="button" data-what-choice="type" aria-pressed="true">01 · ТИПОГРАФИЧЕСКАЯ МАСКА</button>
+    <button class="control-btn" type="button" data-what-choice="seam" aria-pressed="false">02 · ТЕКТОНИЧЕСКИЙ РАЗРЕЗ</button>
+    <button class="control-btn" type="button" data-what-choice="lens" aria-pressed="false">03 · ОПТИЧЕСКОЕ ОКНО</button>
+   </div>
+   <div class="control-caption" id="what-caption">Фотография проявляется только внутри букв. Текст и изображение работают как одна типографическая форма.</div>
+   <div class="fixed-note">ЕДИНСТВЕННЫЙ ФОТОИСТОЧНИК: C0071 · 00:08.823 · 3840 × 2160 px · без апскейла</div>
+   <div class="slider-row" id="lens-control">
+    <span>ПОЛОЖЕНИЕ МАСКИ</span>
+    <input id="lens-position" type="range" min="0" max="100" step="1" value="50" aria-label="Положение оптического окна">
+    <output id="lens-value">50%</output>
+   </div>
+  </div>
+  <div class="control">
+   <span class="control-label">ПРОСМОТР</span>
+   <div class="control-row">
+    <button class="device-btn" type="button" data-device-choice="desktop" aria-pressed="false">ПК</button>
+    <button class="device-btn" type="button" data-device-choice="mobile" aria-pressed="false">ТЕЛЕФОН · 390</button>
+   </div>
+   <div class="control-caption">Отдельное поведение масок и текста на узком экране.</div>
+  </div>
+  <div class="device-wrap">
+   <button class="reset-btn" id="reset-lab" type="button">СБРОСИТЬ</button>
+  </div>
+ </div>
+</div>
+
+<main class="preview" id="preview" data-device="desktop" data-what="type">
+ <!-- 01 / HERO: copied unchanged from Visual Study 06 -->
+ <section class="site-hero" aria-label="DIAGONAL — вступительная композиция NESCALIBUR">
+  <img class="hero-art" id="hero-art" src="../assets/design-lab/spektr-diagonal-desktop-1920.webp" srcset="../assets/design-lab/spektr-diagonal-desktop-1440.webp 1440w, ../assets/design-lab/spektr-diagonal-desktop-1920.webp 1920w, ../assets/design-lab/spektr-diagonal-desktop-2560.webp 2560w" sizes="100vw" width="1920" height="720" fetchpriority="high" decoding="async" alt="Диагональная световая композиция NESCALIBUR с рассечёнными световыми плоскостями">
+  <nav class="site-nav" aria-label="Навигация по трём блокам">
+   <a class="site-brand" href="#top" aria-label="NESCALIBUR — начало"><img src="../StoneLogo.jpg" alt="NESCALIBUR"></a>
+   <div class="site-nav-links"><a href="#what-it-is">Что это</a><a href="#principles">Принципы</a></div>
+  </nav>
+  <div class="hero-copy" id="top">
+   <span class="hero-eyebrow">ИНСТРУМЕНТАЛЬНЫЙ ЧЕК-АП ФУНКЦИОНАЛЬНОГО РЕСУРСА</span>
+   <h1>Фиксирует состояние.<span>Отслеживает прогресс.</span></h1>
+   <p>Короткие скоростно-силовые тесты с регистрацией усилия и реакции на сигнал.</p>
+   <a class="hero-cta" href="#what-it-is">Посмотреть станцию <span aria-hidden="true">↘</span></a>
+  </div>
+ </section>
+
+ <!-- 02 / WHAT IT IS: one SVG image; variant changes only its mask and the negative-space composition -->
+ <section class="what-zone" id="what-it-is" aria-label="Что такое NESCALIBUR">
+  <div class="what-heading"><span class="section-index">01</span><h2>Что это</h2></div>
+  <div class="what-artboard" id="what-artboard">
+   <svg class="what-mask-svg" viewBox="0 0 1600 900" preserveAspectRatio="none" role="img" aria-label="Фотографический фрагмент станции NESCALIBUR, показанный через выбранную художественную маску">
+    <defs>
+     <mask id="mask-type" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+      <rect x="0" y="0" width="1600" height="900" fill="black"/>
+      <text x="800" y="505" text-anchor="middle" dominant-baseline="middle" fill="white" font-family="Space Grotesk, Arial, sans-serif" font-size="265" font-weight="600" letter-spacing="-13" textLength="1450" lengthAdjust="spacingAndGlyphs">СТАНЦИЯ</text>
+     </mask>
+     <mask id="mask-seam" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+      <rect x="0" y="0" width="1600" height="900" fill="black"/>
+      <path d="M-40 65 L1540 0 L1600 170 L30 275 Z" fill="white"/>
+      <path d="M0 685 L1085 450 L1605 545 L1605 760 L310 900 L0 900 Z" fill="white"/>
+      <path d="M1250 285 L1600 230 L1600 350 L1310 410 Z" fill="white"/>
+     </mask>
+     <mask id="mask-lens" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+      <rect x="0" y="0" width="1600" height="900" fill="black"/>
+      <g id="lens-moving" transform="translate(0 0)">
+       <path d="M420 95 L1325 18 L1515 205 L1380 570 L475 650 L280 420 Z" fill="white"/>
+       <path d="M710 0 L1000 0 L955 70 L680 95 Z" fill="white"/>
+      </g>
+     </mask>
+    </defs>
+    <image id="what-image" href="../For_header/_C0071.MP4_snapshot_00.08.823.jpg" x="0" y="0" width="1600" height="900" preserveAspectRatio="xMidYMid slice" mask="url(#mask-type)"/>
+   </svg>
+   <div class="what-copy-frame" id="what-copy-frame">
+    <span class="what-copy-index">NESCALIBUR / ИНСТРУМЕНТАЛЬНЫЙ ЧЕК-АП</span>
+    <p>NESCALIBUR — измерительная станция для коротких скоростно-силовых тестов. Атлет выполняет отдельную пробу в заданном положении или отвечает усилием на сигнал. Станция выводит результат на экран и позволяет рассматривать не только достигнутую величину, но и ход попытки. Один тест занимает 10–60 секунд в зависимости от выбранного режима. Это дополнительный источник информации для атлета и тренера — не замена упражнениям, наблюдению за техникой или профессиональному решению.</p>
+   </div>
+  </div>
+ </section>
+
+ <!-- 03 / PRINCIPLES: exact test10 section markup, fixed photograph with feet -->
+ <div class="principles-photo-stage" id="principles-stage">
+  <img id="principles-photo" src="../For_header/_C0071.MP4_snapshot_00.05.530.jpg" width="3840" height="2160" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <section class="section principles-v9" id="principles">
+<div class="section-header"><span class="section-index">03</span><h2>Принципы</h2></div>
+<div class="grid principles-grid">
+<div class="card"><span class="metric">СОПОСТАВИМОСТЬ</span><h3>Один протокол — понятное сравнение</h3><p>Повторные попытки сравнивают при одинаковом положении, настройках станции и порядке действий. Так проще увидеть реальные изменения, а не разницу в условиях теста.</p></div>
+<div class="card"><span class="metric">МНОГОФУНКЦИОНАЛЬНОСТЬ</span><h3>Каждый режим — отдельный результат</h3><p>Сила, скорость, деактивация и асимметрия отвечают на разные вопросы. Атлет проходит именно те тесты, которые нужны для текущей задачи.</p></div>
+<div class="card"><span class="metric">БЕЗОПАСНОСТЬ</span><h3>Показатель — срез состояния</h3><p>Рост результата может говорить о развитии измеряемого качества; снижение — быть одним из маркеров накопившейся нагрузки или недостаточного восстановления. Причину изменений оценивают вместе с самочувствием, объёмом тренировок и условиями теста.</p></div>
+</div></section>
+ </div>
+</main>
+
+<script>
+(function(){
+ const preview=document.getElementById("preview");
+ const hero=document.getElementById("hero-art");
+ const photo=document.getElementById("what-image");
+ const lensGroup=document.getElementById("lens-moving");
+ const slider=document.getElementById("lens-position");
+ const sliderOutput=document.getElementById("lens-value");
+ const whatButtons=[...document.querySelectorAll(".control-btn[data-what-choice]")];
+ const deviceButtons=[...document.querySelectorAll(".device-btn[data-device-choice]")];
+ const caption=document.getElementById("what-caption");
+ const descriptions={
+  type:"Фотография проявляется только внутри букв. Станция становится фактурой самой типографической формы, а не картинкой рядом с текстом.",
+  seam:"Один кадр разрезан на неравные диагональные плоскости. Текст занимает центральный отрицательный промежуток, а не соседнюю колонку.",
+  lens:"Кубообразная оптическая маска открывает только выбранную область кадра. Положение окна можно перемещать вручную; автоскролла и второго слоя фото нет."
+ };
+ function setPressed(items,attr,value){items.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset[attr]===value)))}
+ function setLens(value){
+  const n=Math.max(0,Math.min(100,Number(value)||0));
+  const dx=-240+(n/100)*480;
+  lensGroup.setAttribute("transform","translate("+dx.toFixed(1)+" 0)");
+  sliderOutput.value=n+"%";sliderOutput.textContent=n+"%";
+ }
+ function setWhat(value){
+  preview.dataset.what=value;
+  photo.setAttribute("mask","url(#mask-"+value+")");
+  setPressed(whatButtons,"whatChoice",value);
+  caption.textContent=descriptions[value];
+  const control=document.getElementById("lens-control");
+  control.style.display=value==="lens"?"flex":"none";
+ }
+ function setDevice(value){
+  preview.dataset.device=value;
+  setPressed(deviceButtons,"deviceChoice",value);
+  if(value==="mobile"){
+   hero.src="../assets/design-lab/spektr-diagonal-mobile-900.webp";
+   hero.srcset="../assets/design-lab/spektr-diagonal-mobile-720.webp 720w, ../assets/design-lab/spektr-diagonal-mobile-900.webp 900w, ../assets/design-lab/spektr-diagonal-mobile-1080.webp 1080w";
+   hero.width=900;hero.height=1200;
+  }else{
+   hero.src="../assets/design-lab/spektr-diagonal-desktop-1920.webp";
+   hero.srcset="../assets/design-lab/spektr-diagonal-desktop-1440.webp 1440w, ../assets/design-lab/spektr-diagonal-desktop-1920.webp 1920w, ../assets/design-lab/spektr-diagonal-desktop-2560.webp 2560w";
+   hero.width=1920;hero.height=720;
+  }
+ }
+ whatButtons.forEach(b=>b.addEventListener("click",()=>setWhat(b.dataset.whatChoice)));
+ deviceButtons.forEach(b=>b.addEventListener("click",()=>setDevice(b.dataset.deviceChoice)));
+ slider.addEventListener("input",()=>setLens(slider.value));
+ document.getElementById("reset-lab").addEventListener("click",()=>{
+  setWhat("type");setLens(50);slider.value=50;
+  setDevice(window.matchMedia("(max-width:650px)").matches?"mobile":"desktop");
+ });
+ setWhat("type");setLens(50);
+ setDevice(window.matchMedia("(max-width:650px)").matches?"mobile":"desktop");
+})();
+</script>
+</body>
+</html>

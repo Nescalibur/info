@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NESCALIBUR — Visual Study 08 / Five Directions</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Пять независимых арт-направлений для блока «Что это» NESCALIBUR. DIAGONAL и «Принципы» зафиксированы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+:root{
+ --ink:#f2f4f5;--muted:#a9b1b7;--cyan:#49d9ec;--display:"Space Grotesk",sans-serif;
+ --body:"Inter",sans-serif;--mono:"JetBrains Mono",monospace;--black:#050708;
+ --paper:#e6e1d7;--acid:#d8ff3f;--red:#f04c37;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--black)}
+body{margin:0;background:var(--black);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit}
+.lab-bar{
+ position:sticky;top:0;z-index:60;padding:12px clamp(12px,2.1vw,30px) 11px;
+ background:rgba(5,7,8,.97);border-bottom:1px solid rgba(255,255,255,.13);backdrop-filter:blur(16px)
+}
+.lab-bar-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:10px}
+.lab-title{font:500 11px/1.35 var(--mono);letter-spacing:.14em;color:#eef2f4}
+.lab-title span{color:var(--cyan)}
+.lab-note{color:#87939a;font:9px/1.5 var(--mono);letter-spacing:.08em;text-align:right}
+.lab-controls{display:grid;grid-template-columns:minmax(430px,1.65fr) minmax(210px,.7fr) auto;gap:12px;align-items:end}
+.control{min-width:0}
+.control-label{display:block;color:#8f9ba2;font:9px/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.control-row{display:flex;gap:5px;flex-wrap:wrap}
+.control-btn,.device-btn,.reset-btn{
+ min-height:34px;padding:7px 10px;border:1px solid rgba(255,255,255,.17);border-radius:2px;
+ background:#0b0f11;color:#b8c2c8;cursor:pointer;font:10px/1.25 var(--mono);
+ transition:border-color .18s ease,background .18s ease,color .18s ease,transform .18s ease
+}
+.control-btn:hover,.device-btn:hover,.reset-btn:hover{color:#fff;border-color:rgba(73,217,236,.58)}
+.control-btn[aria-pressed="true"],.device-btn[aria-pressed="true"]{color:#fff;border-color:var(--cyan);background:rgba(73,217,236,.09)}
+.control-btn .tab-no{opacity:.55;margin-right:5px}
+.control-btn .tab-tag{margin-left:5px;color:var(--acid);font-size:8px}
+.control-caption{min-height:14px;margin-top:6px;color:#89959c;font:9px/1.4 var(--mono)}
+.device-wrap{display:flex;align-items:flex-end;justify-content:flex-end;gap:7px}
+.reset-btn{background:transparent}
+.lab-assetline{display:flex;flex-wrap:wrap;gap:10px;margin-top:7px;color:#829097;font:8px/1.4 var(--mono);letter-spacing:.06em}
+.lab-assetline strong{color:#dbe3e7;font-weight:500}
+.lab-slider{display:none;align-items:center;gap:9px;margin-top:8px;color:#aab5bb;font:9px/1.3 var(--mono)}
+.lab-slider input{width:min(190px,32vw);accent-color:var(--cyan)}
+.lab-slider output{min-width:34px;color:#f1f5f6}
+@media(max-width:1050px){
+ .lab-controls{grid-template-columns:1fr 1fr}
+ .device-wrap{justify-content:flex-start}
+}
+@media(max-width:650px){
+ .lab-bar{position:relative;padding:10px 12px}
+ .lab-bar-top{align-items:flex-start}
+ .lab-title{font-size:9px}
+ .lab-note{font-size:8px;max-width:44%}
+ .lab-controls{grid-template-columns:1fr;gap:9px}
+ .control-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;scrollbar-width:thin}
+ .control-btn,.device-btn{flex:0 0 auto;white-space:nowrap}
+ .device-wrap{justify-content:flex-start}
+ .lab-slider input{width:125px}
+}
+.preview{
+ position:relative;width:100%;max-width:1920px;margin:0 auto;
+ container-type:inline-size;container-name:preview;overflow:hidden;background:#050708
+}
+.preview[data-device="mobile"]{width:min(390px,calc(100vw - 24px));max-width:390px;margin:22px auto;border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 70px rgba(0,0,0,.48)}
+/* ───────── 01 / HERO — locked DIAGONAL from approved v6/v3-v4 ───────── */
+.site-hero{position:relative;isolation:isolate;width:100%;overflow:hidden;background:#020304}
+.hero-art{display:block;width:100%;height:auto}
+.site-nav{position:absolute;z-index:4;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(22px,5.5vw,84px)}
+.site-brand{display:inline-flex;align-items:center;line-height:0}
+.site-brand img{display:block;width:auto;height:35px;max-width:190px;object-fit:contain}
+.site-nav-links{display:flex;align-items:center;gap:clamp(16px,2.4vw,34px)}
+.site-nav-links a{color:rgba(245,248,250,.75);text-decoration:none;font:500 11px/1.2 var(--body);transition:color .18s ease}
+.site-nav-links a:hover{color:#fff}
+.hero-copy{position:absolute;z-index:3;left:7.1%;top:51%;transform:translateY(-42%);width:min(43%,600px)}
+.hero-eyebrow{display:block;margin-bottom:15px;color:rgba(225,237,241,.76);font:500 9px/1.5 var(--mono);letter-spacing:.18em}
+.hero-copy h1{margin:0;color:#f4f6f7;font:500 clamp(40px,4.35cqw,62px)/1.08 var(--display);letter-spacing:-.05em}
+.hero-copy h1 span{display:block;color:#cbd3d8}
+.hero-copy p{max-width:460px;margin:18px 0 0;color:rgba(244,247,249,.85);font:400 15px/1.62 var(--body)}
+.hero-cta{display:inline-flex;align-items:center;gap:11px;margin-top:22px;padding:0 0 7px;border-bottom:1px solid rgba(255,255,255,.5);color:#fff;text-decoration:none;font:500 11px/1.35 var(--body)}
+.hero-cta span{font-size:17px}
+@container preview (max-width:700px){
+ .site-nav{padding:14px 17px}
+ .site-brand img{height:27px;max-width:140px}
+ .site-nav-links{display:none}
+ .hero-copy{left:5.5%;right:5.5%;top:auto;bottom:7%;width:auto;transform:none}
+ .hero-eyebrow{font-size:8px;letter-spacing:.12em;margin-bottom:9px}
+ .hero-copy h1{font-size:clamp(27px,7.1cqw,32px);line-height:1.04}
+ .hero-copy p{max-width:340px;margin-top:10px;font-size:12px;line-height:1.5}
+ .hero-cta{margin-top:13px;font-size:10px}
+}
+/* ───────── 02 / WHAT IT IS — 5 distinct art-direction grammars ───────── */
+.what-zone{position:relative;isolation:isolate;overflow:hidden;background:#090d10;color:#f1f3f4}
+.what-intro{position:relative;z-index:5;display:flex;align-items:baseline;gap:18px;padding:clamp(38px,4.4cqw,64px) clamp(22px,5.5vw,82px) 15px}
+.what-intro .section-index{color:var(--cyan);font:500 17px/1.2 var(--mono)}
+.what-intro h2{margin:0;color:#fff;font:600 clamp(30px,3vw,44px)/1.05 var(--display);letter-spacing:-.04em}
+.what-composition{position:relative;isolation:isolate;width:100%;min-height:980px;padding:clamp(18px,2vw,32px) clamp(22px,5.5vw,82px) clamp(70px,8cqw,116px);overflow:hidden}
+.what-visual{position:relative;z-index:1;margin:0;line-height:0}
+.station-svg{display:block;width:100%;height:auto;overflow:visible}
+#station-source{width:1449px;height:2576px;image-rendering:auto}
+.what-copy{position:relative;z-index:3;color:#dce2e5}
+.what-copy p{margin:0;max-width:850px;font:400 clamp(15px,1.22cqw,18px)/1.72 var(--body);letter-spacing:-.008em;text-wrap:pretty}
+.what-copy strong{font-weight:600;color:#fff}
+.concept-stamp{position:absolute;z-index:4;color:rgba(220,229,234,.52);font:500 9px/1.4 var(--mono);letter-spacing:.17em}
+.concept-ghost{position:absolute;z-index:0;color:rgba(255,255,255,.045);font:700 clamp(80px,15cqw,220px)/.8 var(--display);letter-spacing:-.09em;white-space:nowrap;pointer-events:none}
+.concept-ghost span{display:block}
+.concept-readout{display:flex;gap:12px;align-items:flex-start;max-width:1200px;margin:0 auto;padding:16px clamp(22px,5.5vw,82px) 24px;border-top:1px solid rgba(255,255,255,.12);color:#98a5ac;font:10px/1.55 var(--mono)}
+.concept-readout strong{color:#e9eef0;font-weight:500}
+.concept-readout .readout-no{color:var(--cyan);min-width:25px}
+/* 01 — CONTOUR FLOW: a cut-out object interrupts a single reading flow; text wraps around the physical silhouette. */
+.preview[data-concept="contour"] .what-composition{max-width:1660px;margin:0 auto;min-height:0;padding-top:20px}
+.preview[data-concept="contour"] .what-visual{
+ float:right;width:min(51%,780px);max-width:calc(1449px / var(--device-pixel-ratio,1));
+ margin:0 0 28px clamp(24px,3.8vw,60px);
+ clip-path:polygon(60.5% 2%,76.5% 2.5%,76.5% 17.5%,69% 18.5%,68% 47.5%,72% 48.5%,72% 56%,67% 58%,66% 67%,95% 78%,95% 94%,9% 88%,9% 82%,39% 66%,40% 62%,45% 60%,51% 56%,54% 50%,52% 47%,52% 36%,55% 35%,60% 35%);
+ shape-outside:polygon(60.5% 2%,76.5% 2.5%,76.5% 17.5%,69% 18.5%,68% 47.5%,72% 48.5%,72% 56%,67% 58%,66% 67%,95% 78%,95% 94%,9% 88%,9% 82%,39% 66%,40% 62%,45% 60%,51% 56%,54% 50%,52% 47%,52% 36%,55% 35%,60% 35%);
+ shape-margin:22px;
+}
+.preview[data-concept="contour"] .what-copy{padding-top:2px}
+.preview[data-concept="contour"] .what-copy p{max-width:1140px;font-size:clamp(17px,1.42cqw,21px);line-height:1.76}
+.preview[data-concept="contour"] .concept-stamp{left:0;bottom:4%;writing-mode:vertical-rl;transform:rotate(180deg)}
+/* 02 — FOLD: the real wall/floor boundary becomes one cut; type follows the crease rather than sitting in a neighbouring panel. */
+.preview[data-concept="fold"] .what-composition{min-height:1250px;background:#111719;padding:30px 0 100px}
+.preview[data-concept="fold"] .what-visual{
+ position:absolute;top:0;left:50%;width:min(76%,1040px);max-width:calc(1449px / var(--device-pixel-ratio,1));
+ transform:translateX(-50%) rotate(-2.2deg);transform-origin:53% 43%;
+ clip-path:polygon(36% 0,96% 1%,100% 75%,83% 97%,6% 89%,0 28%);
+}
+.preview[data-concept="fold"] .what-copy{
+ position:absolute;z-index:4;left:5.5%;right:5.5%;top:42%;padding:20px 0 24px;
+ border-top:1px solid rgba(255,255,255,.55);border-bottom:1px solid rgba(255,255,255,.55);
+ transform:rotate(-2.2deg);transform-origin:left center;
+}
+.preview[data-concept="fold"] .what-copy p{max-width:780px;margin-left:4%;font-size:clamp(15px,1.12cqw,17px);line-height:1.66;color:#fff}
+.preview[data-concept="fold"] .what-intro{position:absolute;z-index:5;left:5.5%;top:8%;padding:0}
+.preview[data-concept="fold"] .what-intro h2{font-size:clamp(36px,4.2cqw,60px)}
+.preview[data-concept="fold"] .concept-stamp{right:7%;bottom:4%;writing-mode:vertical-rl}
+/* 03 — ANATOMY: one continuous source seen through three connected apertures aligned to the station's real vertical construction. */
+.preview[data-concept="anatomy"] .what-composition{min-height:1370px;padding-top:25px}
+.preview[data-concept="anatomy"] .what-visual{
+ position:absolute;top:-3%;left:50%;width:min(62%,900px);max-width:calc(1449px / var(--device-pixel-ratio,1));
+ transform:translateX(-50%);clip-path:polygon(54% 0,78% 0,74% 40%,83% 46%,96% 78%,94% 95%,9% 90%,7% 76%,39% 62%,40% 57%,48% 51%,45% 46%,50% 34%);
+}
+.preview[data-concept="anatomy"] .what-copy{
+ position:relative;z-index:4;width:min(45%,590px);margin:clamp(220px,24cqw,390px) 0 0 3%;
+ padding:18px 0 22px 24px;border-left:2px solid var(--cyan);
+}
+.preview[data-concept="anatomy"] .what-copy p{font-size:clamp(15px,1.1cqw,17px);line-height:1.72}
+.preview[data-concept="anatomy"] .concept-ghost{right:-2%;bottom:2%;font-size:clamp(90px,18cqw,270px);writing-mode:vertical-rl}
+.preview[data-concept="anatomy"] .concept-stamp{right:6%;top:9%;writing-mode:vertical-rl}
+/* 04 — HOOLIGAN / OVERPRINT: oversized typography collides with the photograph; image remains one coherent source. */
+.preview[data-concept="overprint"] .what-composition{min-height:1300px;padding:0 0 100px;background:#050607}
+.preview[data-concept="overprint"] .what-visual{
+ position:absolute;z-index:2;top:2%;left:50%;width:min(58%,840px);max-width:calc(1449px / var(--device-pixel-ratio,1));
+ transform:translateX(-50%) rotate(5deg);transform-origin:center top;
+ clip-path:polygon(59% 0,79% 2%,77% 36%,71% 38%,71% 53%,67% 59%,65% 69%,96% 80%,94% 95%,8% 89%,9% 82%,41% 65%,40% 61%,49% 55%,51% 49%,50% 36%,54% 35%,59% 35%);
+}
+.preview[data-concept="overprint"] .concept-ghost{
+ z-index:1;left:-5%;top:12%;color:var(--paper);font-size:clamp(110px,19cqw,300px);line-height:.72;letter-spacing:-.12em;
+ transform:rotate(-13deg);transform-origin:left top;white-space:normal;width:120%;font-weight:700;
+}
+.preview[data-concept="overprint"] .concept-ghost span:last-child{margin-left:15%}
+.preview[data-concept="overprint"] .what-intro{position:absolute;z-index:5;left:5%;top:4%;padding:0;transform:rotate(-13deg)}
+.preview[data-concept="overprint"] .what-intro h2{font-size:clamp(42px,5cqw,76px);color:var(--acid)}
+.preview[data-concept="overprint"] .what-intro .section-index{color:var(--acid)}
+.preview[data-concept="overprint"] .what-copy{
+ position:absolute;z-index:5;left:7%;right:7%;bottom:9%;width:86%;padding:18px 22px 20px;
+ border-top:2px solid var(--acid);border-bottom:2px solid var(--acid);
+ transform:rotate(-1.4deg);background:rgba(5,7,8,.86);
+}
+.preview[data-concept="overprint"] .what-copy p{max-width:1160px;font-size:clamp(15px,1.25cqw,18px);line-height:1.62;color:#f4f0e5}
+.preview[data-concept="overprint"] .concept-stamp{right:5%;top:8%;color:var(--acid);transform:rotate(90deg);transform-origin:right top}
+/* 05 — HOOLIGAN / CUT-UP: the source is interrupted by hard slits; there is still one image, aligned to itself. */
+.preview[data-concept="cutup"] .what-composition{min-height:1430px;padding:10px 0 100px;background:#e6e1d7;color:#090b0d}
+.preview[data-concept="cutup"] .what-intro{color:#090b0d}
+.preview[data-concept="cutup"] .what-intro h2{color:#090b0d}
+.preview[data-concept="cutup"] .what-intro .section-index{color:#090b0d}
+.preview[data-concept="cutup"] .what-visual{
+ position:absolute;z-index:1;top:4%;left:50%;width:min(61%,900px);max-width:calc(1449px / var(--device-pixel-ratio,1));
+ transform:translateX(-50%) rotate(-3deg);transform-origin:52% 50%;
+}
+.preview[data-concept="cutup"] .what-copy{
+ position:absolute;z-index:4;left:3%;right:3%;top:47%;width:94%;
+ padding:18px clamp(15px,2.2vw,32px) 21px;background:var(--acid);color:#07090a;
+ transform:rotate(2.5deg);clip-path:polygon(0 3%,99% 0,100% 95%,2% 100%);
+}
+.preview[data-concept="cutup"] .what-copy p{max-width:1250px;font-size:clamp(14px,1.15cqw,17px);line-height:1.54;color:#07090a;font-weight:500}
+.preview[data-concept="cutup"] .concept-ghost{z-index:2;left:-2%;bottom:0;color:#090b0d;font-size:clamp(90px,17cqw,260px);letter-spacing:-.1em}
+.preview[data-concept="cutup"] .concept-stamp{right:4%;top:5%;color:#07090a;transform:rotate(90deg);transform-origin:right top}
+/* Controls and manual mask adjustment */
+.preview[data-concept="cutup"] .lab-slider{display:flex}
+.preview[data-concept="fold"] .lab-slider{display:flex}
+.preview[data-concept="fold"] .lab-slider input{accent-color:var(--cyan)}
+.preview[data-concept="cutup"] .lab-slider input{accent-color:#111}
+@container preview (max-width:700px){
+ .what-intro{gap:12px;padding:29px 19px 13px}
+ .what-intro .section-index{font-size:14px}
+ .what-intro h2{font-size:30px}
+ .what-composition{min-height:0;padding:16px 19px 42px}
+ .what-visual{max-width:100%!important}
+ .what-copy p{font-size:13px!important;line-height:1.67!important}
+ .preview[data-concept="contour"] .what-composition{padding:12px 19px 40px}
+ .preview[data-concept="contour"] .what-visual{
+  float:none;width:min(88%,410px);margin:0 auto 15px;shape-outside:none;clip-path:polygon(60.5% 2%,76.5% 2.5%,76.5% 17.5%,69% 18.5%,68% 47.5%,72% 48.5%,72% 56%,67% 58%,66% 67%,95% 78%,95% 94%,9% 88%,9% 82%,39% 66%,40% 62%,45% 60%,51% 56%,54% 50%,52% 47%,52% 36%,55% 35%,60% 35%);
+ }
+ .preview[data-concept="contour"] .what-copy{padding-top:0}
+ .preview[data-concept="fold"] .what-composition{min-height:0;padding:12px 0 42px}
+ .preview[data-concept="fold"] .what-intro{position:relative;left:auto;top:auto;padding:0 19px 12px}
+ .preview[data-concept="fold"] .what-visual{
+  position:relative;left:auto;top:auto;width:min(94%,390px);margin:0 auto;transform:rotate(-2deg);
+ }
+ .preview[data-concept="fold"] .what-copy{
+  position:relative;left:auto;right:auto;top:auto;width:auto;margin:8px 19px 0;padding:16px 0 18px;
+  transform:none;border-top:1px solid rgba(255,255,255,.6);border-bottom:1px solid rgba(255,255,255,.6)
+ }
+ .preview[data-concept="fold"] .what-copy p{margin-left:0}
+ .preview[data-concept="anatomy"] .what-composition{min-height:0;padding:12px 19px 42px}
+ .preview[data-concept="anatomy"] .what-visual{position:relative;left:auto;top:auto;width:min(88%,390px);margin:0 auto;transform:none}
+ .preview[data-concept="anatomy"] .what-copy{width:auto;margin:10px 0 0;padding:16px 0 0 16px}
+ .preview[data-concept="anatomy"] .concept-ghost{display:none}
+ .preview[data-concept="anatomy"] .concept-stamp{display:none}
+ .preview[data-concept="overprint"] .what-composition{min-height:0;padding:16px 0 42px}
+ .preview[data-concept="overprint"] .concept-ghost{font-size:clamp(70px,23cqw,100px);top:22%;left:-3%}
+ .preview[data-concept="overprint"] .what-intro{position:relative;left:auto;top:auto;margin:0 19px 12px;transform:rotate(-5deg)}
+ .preview[data-concept="overprint"] .what-intro h2{font-size:40px}
+ .preview[data-concept="overprint"] .what-visual{position:relative;left:auto;top:auto;width:min(87%,390px);margin:0 auto;transform:rotate(3deg)}
+ .preview[data-concept="overprint"] .what-copy{position:relative;left:auto;right:auto;bottom:auto;width:auto;margin:12px 14px 0;padding:14px 13px;transform:rotate(-1deg)}
+ .preview[data-concept="overprint"] .concept-stamp{display:none}
+ .preview[data-concept="cutup"] .what-composition{min-height:0;padding:14px 0 40px}
+ .preview[data-concept="cutup"] .what-visual{position:relative;left:auto;top:auto;width:min(88%,390px);margin:0 auto;transform:rotate(-2deg)}
+ .preview[data-concept="cutup"] .what-copy{position:relative;left:auto;right:auto;top:auto;width:auto;margin:12px 10px 0;padding:14px 12px;transform:rotate(1deg)}
+ .preview[data-concept="cutup"] .concept-ghost{font-size:70px;bottom:0;left:0}
+ .preview[data-concept="cutup"] .concept-stamp{display:none}
+ .preview[data-concept="cutup"] .what-intro{padding:28px 19px 10px}
+}
+@media(max-width:650px){
+ .preview[data-device="mobile"]{width:100%;max-width:none;margin:0;border:0;box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .control-btn,.device-btn,.reset-btn{transition:none}
+}
+/* ───────── 03 / PRINCIPLES — exact test10 section and locked A-004 feet close-up ───────── */
+.principles-photo-stage{position:relative;isolation:isolate;overflow:hidden;min-height:760px;aspect-ratio:16/9;background:#050708}
+.principles-photo-stage>img{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;filter:brightness(1.08) contrast(1.04) saturate(.94)}
+.principles-photo-stage #principles{position:relative;z-index:2;max-width:960px;margin:0 auto;background:transparent}
+.principles-photo-stage #principles .card{background:rgba(6,9,12,.92)!important;border-color:rgba(255,255,255,.14)!important;box-shadow:none!important}
+.principles-photo-stage #principles .card .metric{color:var(--muted)!important}
+@media(max-width:768px){
+ .principles-photo-stage{aspect-ratio:auto;min-height:0;padding-bottom:22px}
+ .principles-photo-stage>img{object-position:29% 52%;height:240px;bottom:auto;object-fit:cover}
+ .principles-photo-stage #principles{padding-top:150px}
+ .principles-photo-stage #principles .card{background:rgba(6,9,12,.94)!important}
+}
+</style>
+</head>
+<body>
+<div class="lab-bar" aria-label="Управление пятью концепциями блока Что это">
+ <div class="lab-bar-top">
+  <div class="lab-title">NESCALIBUR <span>/ VISUAL STUDY 08</span></div>
+  <div class="lab-note">01 DIAGONAL — LOCKED<br>03 ПРИНЦИПЫ — A-004 / LOCKED</div>
+ </div>
+ <div class="lab-controls">
+  <div class="control">
+   <span class="control-label">02 / ЧТО ЭТО — ПЯТЬ РАЗНЫХ КОМПОЗИЦИОННЫХ СИСТЕМ</span>
+   <div class="control-row" role="group" aria-label="Выбрать концепцию блока Что это">
+    <button class="control-btn" type="button" data-concept-choice="contour" aria-pressed="true"><span class="tab-no">01</span>КОНТУР</button>
+    <button class="control-btn" type="button" data-concept-choice="fold" aria-pressed="false"><span class="tab-no">02</span>ФАЛЬЦ</button>
+    <button class="control-btn" type="button" data-concept-choice="anatomy" aria-pressed="false"><span class="tab-no">03</span>АНАТОМИЯ</button>
+    <button class="control-btn" type="button" data-concept-choice="overprint" aria-pressed="false"><span class="tab-no">04</span>НАКАТ <span class="tab-tag">ХУЛИГАНСКИЙ</span></button>
+    <button class="control-btn" type="button" data-concept-choice="cutup" aria-pressed="false"><span class="tab-no">05</span>РАЗРЕЗ <span class="tab-tag">ХУЛИГАНСКИЙ</span></button>
+   </div>
+   <div class="control-caption" id="concept-caption">Форма фотографии следует за реальной вертикалью станции; текст огибает объект единым потоком, а не стоит в соседней колонке.</div>
+   <div class="lab-assetline"><span><strong>A-001</strong> ПОЛНАЯ СТАНЦИЯ · 1449 × 2576 PX</span><span><strong>A-004</strong> СТОПЫ · ВАРИАНТ 03 · ЗАФИКСИРОВАНО</span></div>
+   <div class="lab-slider" id="fold-control">
+    <span>ЛИНИЯ ФАЛЬЦА</span><input id="fold-slider" type="range" min="0" max="100" step="1" value="50" aria-label="Положение линии фальца"><output id="fold-value">50%</output>
+   </div>
+   <div class="lab-slider" id="cut-control">
+    <span>ШИРИНА РАЗРЕЗОВ</span><input id="cut-slider" type="range" min="8" max="64" step="2" value="24" aria-label="Ширина разрезов в концепции 05"><output id="cut-value">24 px</output>
+   </div>
+  </div>
+  <div class="control">
+   <span class="control-label">ПРОСМОТР</span>
+   <div class="control-row">
+    <button class="device-btn" type="button" data-device-choice="desktop" aria-pressed="false">ПК</button>
+    <button class="device-btn" type="button" data-device-choice="mobile" aria-pressed="false">ТЕЛЕФОН · 390</button>
+   </div>
+   <div class="control-caption">Самостоятельная mobile-подача.</div>
+  </div>
+  <div class="device-wrap">
+   <button class="reset-btn" id="reset-lab" type="button">СБРОСИТЬ</button>
+  </div>
+ </div>
+</div>
+
+<main class="preview" id="preview" data-device="desktop">
+ <!-- 01 / DIAGONAL header — unchanged -->
+ <section class="site-hero" aria-label="DIAGONAL — вступительная композиция NESCALIBUR">
+  <img class="hero-art" id="hero-art" src="../assets/design-lab/spektr-diagonal-desktop-1920.webp" srcset="../assets/design-lab/spektr-diagonal-desktop-1440.webp 1440w, ../assets/design-lab/spektr-diagonal-desktop-1920.webp 1920w, ../assets/design-lab/spektr-diagonal-desktop-2560.webp 2560w" sizes="100vw" width="1920" height="720" fetchpriority="high" decoding="async" alt="Диагональная световая композиция NESCALIBUR с рассечёнными световыми плоскостями">
+  <nav class="site-nav" aria-label="Навигация по трём блокам">
+   <a class="site-brand" href="#top" aria-label="NESCALIBUR — начало"><img src="../StoneLogo.jpg" alt="NESCALIBUR"></a>
+   <div class="site-nav-links"><a href="#what-it-is">Что это</a><a href="#principles">Принципы</a></div>
+  </nav>
+  <div class="hero-copy" id="top">
+   <span class="hero-eyebrow">ИНСТРУМЕНТАЛЬНЫЙ ЧЕК-АП ФУНКЦИОНАЛЬНОГО РЕСУРСА</span>
+   <h1>Фиксирует состояние.<span>Отслеживает прогресс.</span></h1>
+   <p>Короткие скоростно-силовые тесты с регистрацией усилия и реакции на сигнал.</p>
+   <a class="hero-cta" href="#what-it-is">Посмотреть станцию <span aria-hidden="true">↘</span></a>
+  </div>
+ </section>
+
+ <!-- 02 / WHAT IT IS — one image node, one paragraph node, five masks -->
+ <section class="what-zone" id="what-it-is" data-concept="contour" aria-label="Что такое NESCALIBUR — пять визуальных концепций">
+  <div class="what-intro" id="what-intro"><span class="section-index">01</span><h2>Что это</h2></div>
+  <div class="what-composition" id="what-composition">
+   <div class="concept-ghost" id="concept-ghost" aria-hidden="true"><span>NESCALI</span><span>BUR</span></div>
+   <figure class="what-visual" id="what-visual" aria-label="Полная фотография станции NESCALIBUR, A-001">
+    <svg class="station-svg" id="station-svg" viewBox="0 160 1449 2160" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Полная станция NESCALIBUR: дисплей, стойка, рукоять и цепь, световой куб и металлическая платформа">
+     <defs>
+      <mask id="mask-contour" maskUnits="userSpaceOnUse" x="0" y="160" width="1449" height="2160">
+       <rect x="0" y="160" width="1449" height="2160" fill="#000"/>
+       <path d="M870 376 L1110 386 L1106 545 L1000 557 L985 1128 L1028 1140 L1040 1160 L1035 1336 L1002 1364 L966 1384 L950 1578 L1374 1942 L1378 2225 L1318 2280 L125 2126 L122 2025 L575 1648 L585 1590 L644 1587 L737 1520 L779 1410 L755 1372 L752 1157 L777 1138 L875 1138 Z" fill="#fff"/>
+      </mask>
+      <mask id="mask-fold" maskUnits="userSpaceOnUse" x="0" y="160" width="1449" height="2160">
+       <rect x="0" y="160" width="1449" height="2160" fill="#000"/>
+       <path d="M320 168 L1355 160 L1440 2180 L130 2290 L82 1850 L360 1450 Z" fill="#fff"/>
+       <path id="fold-cut" d="M0 930 L1449 820" fill="none" stroke="#000" stroke-width="22"/>
+       <path d="M0 950 L520 910" fill="none" stroke="#fff" stroke-width="9"/>
+      </mask>
+      <mask id="mask-anatomy" maskUnits="userSpaceOnUse" x="0" y="160" width="1449" height="2160">
+       <rect x="0" y="160" width="1449" height="2160" fill="#000"/>
+       <path d="M825 190 L1190 205 L1110 1110 L785 1132 L758 1060 L795 470 Z" fill="#fff"/>
+       <path d="M730 970 L1075 1008 L1010 1548 L660 1492 L682 1250 Z" fill="#fff"/>
+       <path d="M520 1420 L1415 1745 L1414 2235 L105 2125 L115 1990 Z" fill="#fff"/>
+      </mask>
+      <mask id="mask-overprint" maskUnits="userSpaceOnUse" x="0" y="160" width="1449" height="2160">
+       <rect x="0" y="160" width="1449" height="2160" fill="#000"/>
+       <path d="M870 376 L1110 386 L1106 545 L1000 557 L985 1128 L1028 1140 L1040 1160 L1035 1336 L1002 1364 L966 1384 L950 1578 L1374 1942 L1378 2225 L1318 2280 L125 2126 L122 2025 L575 1648 L585 1590 L644 1587 L737 1520 L779 1410 L755 1372 L752 1157 L777 1138 L875 1138 Z" fill="#fff"/>
+       <text x="80" y="735" fill="#000" font-family="Space Grotesk,Arial,sans-serif" font-size="190" font-weight="700" letter-spacing="-14" transform="rotate(-13 80 735)">NESCALIBUR</text>
+      </mask>
+      <mask id="mask-cutup" maskUnits="userSpaceOnUse" x="0" y="160" width="1449" height="2160">
+       <rect x="0" y="160" width="1449" height="2160" fill="#000"/>
+       <path d="M205 170 L1290 160 L1300 385 L180 430 Z" fill="#fff"/>
+       <path d="M125 472 L1375 400 L1385 760 L105 830 Z" fill="#fff"/>
+       <path d="M120 900 L1375 820 L1385 1215 L95 1290 Z" fill="#fff"/>
+       <path d="M80 1370 L1425 1280 L1430 1740 L70 1805 Z" fill="#fff"/>
+       <path d="M90 1905 L1375 1830 L1380 2275 L105 2120 Z" fill="#fff"/>
+       <path id="cut-gap-line" d="M0 800 L1449 730 M0 1260 L1449 1185 M0 1770 L1449 1695" stroke="#000" stroke-width="24" fill="none"/>
+      </mask>
+     </defs>
+     <image id="station-source" href="../nescalibur_27.12.26.jpg" x="0" y="-160" width="1449" height="2576" preserveAspectRatio="none" mask="url(#mask-contour)" data-asset-id="A-001" data-source-sha="d8a3042adee0035d7ab2fb0cef2c7cf484c6bfe8"/>
+    </svg>
+   </figure>
+   <div class="what-copy" id="what-copy">
+    <p class="section-text">NESCALIBUR — измерительная станция для коротких скоростно-силовых тестов. Атлет выполняет отдельную пробу в заданном положении или отвечает усилием на сигнал. Станция выводит результат на экран и позволяет рассматривать не только достигнутую величину, но и ход попытки. Один тест занимает 10–60 секунд в зависимости от выбранного режима. Это дополнительный источник информации для атлета и тренера — не замена упражнениям, наблюдению за техникой или профессиональному решению.</p>
+   </div>
+   <span class="concept-stamp" id="concept-stamp">A-001 / FULL STATION / SOURCE LOCKED</span>
+  </div>
+  <div class="concept-readout" id="concept-readout"><span class="readout-no">01</span><span><strong>КОНТУР / TEXT WRAP.</strong> Станция не помещена в карточку: фотография вырезана по единому контуру физического объекта, а абзац обтекает этот контур как единый редакционный поток.</span></div>
+ </section>
+
+ <!-- 03 / PRINCIPLES — exact test10 markup, selected feet close-up A-004 -->
+ <div class="principles-photo-stage" id="principles-stage" data-asset-id="A-004" data-source-sha="a02e54fae1534d43f72cd867a907ca926f4492b3">
+  <img id="principles-photo" src="../For_header/_C0064.MP4_snapshot_00.07.826.jpg" width="3840" height="2160" alt="Крупный план со стопами у платформы из варианта 03 «Асимметричный монтаж»" loading="lazy" decoding="async">
+  <section class="section principles-v9" id="principles">
+<div class="section-header"><span class="section-index">03</span><h2>Принципы</h2></div>
+<div class="grid principles-grid">
+<div class="card"><span class="metric">СОПОСТАВИМОСТЬ</span><h3>Один протокол — понятное сравнение</h3><p>Повторные попытки сравнивают при одинаковом положении, настройках станции и порядке действий. Так проще увидеть реальные изменения, а не разницу в условиях теста.</p></div>
+<div class="card"><span class="metric">МНОГОФУНКЦИОНАЛЬНОСТЬ</span><h3>Каждый режим — отдельный результат</h3><p>Сила, скорость, деактивация и асимметрия отвечают на разные вопросы. Атлет проходит именно те тесты, которые нужны для текущей задачи.</p></div>
+<div class="card"><span class="metric">БЕЗОПАСНОСТЬ</span><h3>Показатель — срез состояния</h3><p>Рост результата может говорить о развитии измеряемого качества; снижение — быть одним из маркеров накопившейся нагрузки или недостаточного восстановления. Причину изменений оценивают вместе с самочувствием, объёмом тренировок и условиями теста.</p></div>
+</div></section>
+ </div>
+</main>
+
+<script>
+(function(){
+ const preview=document.getElementById("preview");
+ const what=document.getElementById("what-it-is");
+ const station=document.getElementById("station-source");
+ const header=document.getElementById("hero-art");
+ const conceptButtons=[...document.querySelectorAll("[data-concept-choice]")];
+ const deviceButtons=[...document.querySelectorAll("[data-device-choice]")];
+ const foldSlider=document.getElementById("fold-slider");
+ const foldOutput=document.getElementById("fold-value");
+ const cutSlider=document.getElementById("cut-slider");
+ const cutOutput=document.getElementById("cut-value");
+ const copy=document.getElementById("what-copy");
+ const descriptions={
+  contour:{
+   caption:"Форма фотографии следует за реальной вертикалью станции; текст огибает объект единым потоком, а не стоит в соседней колонке.",
+   readout:"КОНТУР / TEXT WRAP. Станция не помещена в карточку: фотография вырезана по единому контуру физического объекта, а абзац обтекает этот контур как единый редакционный поток.",
+   mask:"mask-contour",stamp:"A-001 / OBJECT CONTOUR / EDITORIAL FLOW"
+  },
+  fold:{
+   caption:"Кадр становится согнутой плоскостью: разрез проходит по реальной границе стены и пола, а текст занимает эту линию, не создавая соседнюю колонку.",
+   readout:"ФАЛЬЦ / FOLDED FIELD. Фотография остаётся одним непрерывным источником. Диагональный разрыв — не рамка, а физическая линия сгиба; текст вписан в разрез и меняет положение вместе с ним.",
+   mask:"mask-fold",stamp:"A-001 / WALL-FLOOR FOLD / MANUAL CONTROL"
+  },
+  anatomy:{
+   caption:"Три апертуры следуют вертикальной конструкции станции: дисплей и стойка, рукоять с цепью, куб и платформа. Это не три фотографии, а один кадр.",
+   readout:"АНАТОМИЯ / SINGLE-FRAME INDEX. Один исходник виден через три взаимосвязанных раскрытия, расположенных по реальной вертикали прибора. Текст встраивается в отрицательное поле между этими зонами.",
+   mask:"mask-anatomy",stamp:"A-001 / THREE APERTURES / ONE SOURCE"
+  },
+  overprint:{
+   caption:"Хулиганский вариант №1. Фотография прорезает крупную типографику; заголовок и изображение намеренно спорят за пространство, но станция остаётся цельным объектом.",
+   readout:"НАКАТ / OVERPRINT COLLISION. Крупная типографика пересекает изображение, а сама станция остаётся единым фотографическим объектом. Риск: если слово начинает мешать распознаванию прибора, это уже не смелость, а ошибка.",
+   mask:"mask-overprint",stamp:"A-001 / TYPE COLLISION / HOOLIGAN 01"
+  },
+  cutup:{
+   caption:"Хулиганский вариант №2. Один кадр разрезан на грубые печатные полосы; они остаются точно совмещены, а регулировка меняет только ширину прорезей.",
+   readout:"РАЗРЕЗ / CUT-UP PRINT. Фотография разобрана на полосы, но не раздвоена и не сдвинута: все фрагменты происходят из одного изображения и сохраняют исходную геометрию станции. Риск: потерять цельность, если разрезы станут главным содержанием.",
+   mask:"mask-cutup",stamp:"A-001 / CUT-UP / HOOLIGAN 02"
+  }
+ };
+ function setPressed(items,attr,value){items.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset[attr]===value)))}
+ function setConcept(value){
+  const cfg=descriptions[value]||descriptions.contour;
+  what.dataset.concept=value;
+  station.setAttribute("mask","url(#"+cfg.mask+")");
+  document.getElementById("concept-caption").textContent=cfg.caption;
+  document.getElementById("concept-stamp").textContent=cfg.stamp;
+  document.getElementById("concept-readout").innerHTML='<span class="readout-no">'+value.slice(0,2).toUpperCase()+'</span><span>'+cfg.readout+'</span>';
+  setPressed(conceptButtons,"conceptChoice",value);
+  document.getElementById("fold-control").style.display=value==="fold"?"flex":"none";
+  document.getElementById("cut-control").style.display=value==="cutup"?"flex":"none";
+ }
+ function setDevice(value){
+  preview.dataset.device=value;
+  setPressed(deviceButtons,"deviceChoice",value);
+  if(value==="mobile"){
+   header.src="../assets/design-lab/spektr-diagonal-mobile-900.webp";
+   header.srcset="../assets/design-lab/spektr-diagonal-mobile-720.webp 720w, ../assets/design-lab/spektr-diagonal-mobile-900.webp 900w, ../assets/design-lab/spektr-diagonal-mobile-1080.webp 1080w";
+   header.width=900;header.height=1200;
+  }else{
+   header.src="../assets/design-lab/spektr-diagonal-desktop-1920.webp";
+   header.srcset="../assets/design-lab/spektr-diagonal-desktop-1440.webp 1440w, ../assets/design-lab/spektr-diagonal-desktop-1920.webp 1920w, ../assets/design-lab/spektr-diagonal-desktop-2560.webp 2560w";
+   header.width=1920;header.height=720;
+  }
+ }
+ function setFold(value){
+  const n=Math.max(0,Math.min(100,Number(value)||0));
+  const y=930+(n-50)*2.1;
+  document.getElementById("fold-cut").setAttribute("d","M0 "+y+" L1449 "+(y-110));
+  foldOutput.value=n+"%";foldOutput.textContent=n+"%";
+ }
+ function setCut(value){
+  const n=Math.max(8,Math.min(64,Number(value)||24));
+  document.getElementById("cut-gap-line").setAttribute("stroke-width",String(n));
+  cutOutput.value=n+" px";cutOutput.textContent=n+" px";
+ }
+ conceptButtons.forEach(b=>b.addEventListener("click",()=>setConcept(b.dataset.conceptChoice)));
+ deviceButtons.forEach(b=>b.addEventListener("click",()=>setDevice(b.dataset.deviceChoice)));
+ foldSlider.addEventListener("input",()=>setFold(foldSlider.value));
+ cutSlider.addEventListener("input",()=>setCut(cutSlider.value));
+ document.getElementById("reset-lab").addEventListener("click",()=>{
+  setConcept("contour");setFold(50);foldSlider.value=50;setCut(24);cutSlider.value=24;
+  setDevice(window.matchMedia("(max-width:650px)").matches?"mobile":"desktop");
+ });
+ document.documentElement.style.setProperty("--device-pixel-ratio",String(Math.max(1,window.devicePixelRatio||1)));
+ setConcept("contour");setFold(50);setCut(24);
+ setDevice(window.matchMedia("(max-width:650px)").matches?"mobile":"desktop");
+})();
+</script>
+</body>
+</html>

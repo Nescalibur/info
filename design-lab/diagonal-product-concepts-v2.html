@@ -35,7 +35,13 @@ button{font:inherit}
 .device-label{margin-right:5px;color:#77818a;font:500 9px/1.4 var(--body);letter-spacing:.08em;text-transform:uppercase}
 .current-concept{max-width:1520px;margin:0 auto;padding:0 clamp(18px,4vw,56px) 12px;color:#838e97;font:400 11px/1.5 var(--body)}
 .stage-wrap{max-width:1520px;margin:0 auto;padding:0 clamp(18px,2vw,30px)}
-.site-preview{width:100%;overflow:hidden;background:var(--black);border:1px solid #20262b}
+.site-preview{width:100%;overflow:hidden;background:var(--black);border:1px solid #20262b;container-type:inline-size}
+#preview[data-device="desktop"]{width:100%;max-width:none;margin:0 auto}
+#preview[data-device="desktop"] .desktop-view{display:block!important}
+#preview[data-device="desktop"] .mobile-view{display:none!important}
+#preview[data-device="mobile"]{width:min(390px,100%);max-width:390px;margin:0 auto}
+#preview[data-device="mobile"] .desktop-view{display:none!important}
+#preview[data-device="mobile"] .mobile-view{display:block!important}
 .concept-panel{display:none}
 .concept-panel.active{display:block}
 .site-nav{position:absolute;z-index:3;top:0;left:0;right:0;height:76px;padding:0 clamp(24px,5vw,74px);display:flex;align-items:center;justify-content:space-between}
@@ -110,6 +116,36 @@ button{font:inherit}
 @container (max-width:900px){
  .product-section[data-layout="portrait"] .product-inner{grid-template-columns:minmax(0,1fr) 340px;gap:30px}
  .product-section[data-layout="mirror"] .product-inner{grid-template-columns:310px minmax(0,1fr);gap:36px}
+}
+@container (max-width:720px){
+ .product-section[data-layout="portrait"]{padding:34px 0 0;background:var(--warm)}
+ .product-section[data-layout="portrait"] .product-inner{display:flex;flex-direction:column;align-items:stretch;gap:0}
+ .product-section[data-layout="portrait"] .product-copy{padding:0 22px 23px}
+ .product-section[data-layout="portrait"] .product-copy h3{font-size:29px}
+ .product-section[data-layout="portrait"] .product-copy p{font-size:13px;line-height:1.67}
+ .product-section[data-layout="portrait"] .product-media{display:block;width:100%}
+ .product-section[data-layout="portrait"] .product-photo{display:block;width:100%;max-width:100%;height:auto;max-height:none}
+ .product-section[data-layout="center"]{padding:36px 0 0;text-align:left;background:#0b0e10}
+ .product-section[data-layout="center"] .product-copy{padding:0 22px 23px;margin:0}
+ .product-section[data-layout="center"] .product-copy h3{font-size:29px;margin:0}
+ .product-section[data-layout="center"] .product-copy p{font-size:13px;margin:12px 0 0}
+ .product-section[data-layout="center"] .product-media{display:block;width:100%}
+ .product-section[data-layout="center"] .product-photo{display:block;width:100%;max-width:100%;max-height:none;height:auto}
+ .product-section[data-layout="mirror"]{padding:0 0 0;background:#111619}
+ .product-section[data-layout="mirror"] .product-inner{display:flex;flex-direction:column-reverse;align-items:stretch;gap:0}
+ .product-section[data-layout="mirror"] .product-copy{padding:28px 22px 28px}
+ .product-section[data-layout="mirror"] .product-copy h3{font-size:29px}
+ .product-section[data-layout="mirror"] .product-copy p{font-size:13px}
+ .product-section[data-layout="mirror"] .product-media{display:block;width:100%}
+ .product-section[data-layout="mirror"] .product-photo{display:block;width:100%;max-width:100%;height:auto;max-height:none}
+ .product-section[data-layout="moment"] .moment-desktop{display:none}
+ .product-section[data-layout="moment"] .moment-mobile{display:block}
+ .product-section[data-layout="moment"] .moment-copy{position:static;transform:none;width:auto;padding:31px 22px 22px}
+ .product-section[data-layout="moment"] .moment-copy h3{font-size:29px}
+ .product-section[data-layout="moment"] .moment-copy p{font-size:13px;line-height:1.67}
+ .product-section[data-layout="moment"] .moment-mobile img{display:block;width:100%;height:auto}
+ .product-section[data-layout="moment"] .moment-after{padding:26px 22px 32px}
+ .product-section[data-layout="moment"] .moment-after p{text-align:left;font-size:13px}
 }
 @media(max-width:820px){
  .site-nav{height:62px;padding:0 22px}
@@ -244,7 +280,7 @@ button{font:inherit}
   <a class="hero-link" href="#product">Посмотреть станцию <span>↘</span></a>
  </div>
  <picture><source srcset="../assets/design-lab/spektr-diagonal-mobile-900.webp" type="image/webp">
-  <img class="hero-mobile-art" src="../assets/design-lab/spektr-diagonal-mobile-900.webp" width="1440" height="1920" alt="Вертикальная диагональная световая композиция"></picture>
+  <img class="hero-mobile-art" src="../assets/design-lab/spektr-diagonal-mobile-900.webp" width="1440" height="1920" fetchpriority="high" alt="Вертикальная диагональная световая композиция"></picture>
 </div>
 
 <!-- OPTION 01: complete portrait at a restrained, readable scale -->

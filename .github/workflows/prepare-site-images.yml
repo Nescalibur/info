@@ -7,6 +7,10 @@ on:
       - "scripts/prepare_site_images.py"
       - ".github/workflows/prepare-site-images.yml"
       - "For_header/_C0071.MP4_snapshot_00.04.680.jpg"
+      - "For_header/spektr_diagonal_desktop.jpg"
+      - "For_header/spektr_diagonal_mobile.jpg"
+      - "For_header/spektr_lameli_desktop.jpg"
+      - "For_header/spektr_lameli_mobile.jpg"
       - "nescalibur_27.12.26.jpg"
   workflow_dispatch:
 
@@ -31,7 +35,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/site
+          git add assets/site assets/design-lab
           if git diff --cached --quiet; then
             echo "Responsive assets are already up to date."
           else

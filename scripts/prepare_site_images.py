@@ -5,6 +5,11 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "site"
+DESIGN_OUT = ROOT / "assets" / "design-lab"
+SPEKTRAL = {
+    "diagonal": (ROOT / "For_header" / "spektr_diagonal_desktop.jpg", ROOT / "For_header" / "spektr_diagonal_mobile.jpg"),
+    "lameli": (ROOT / "For_header" / "spektr_lameli_desktop.jpg", ROOT / "For_header" / "spektr_lameli_mobile.jpg"),
+}
 HERO = ROOT / "For_header" / "_C0071.MP4_snapshot_00.04.680.jpg"
 STATION = ROOT / "nescalibur_27.12.26.jpg"
 
@@ -26,6 +31,32 @@ def save_webp(image: Image.Image, name: str, width: int, quality: int = 82) -> N
     rendered.save(path, "WEBP", quality=quality, method=6)
     print(f"{path.relative_to(ROOT)}: {rendered.width}x{rendered.height}, {path.stat().st_size:,} bytes")
 
+def save_design_webp(image: Image.Image, name: str, width: int, quality: int = 82) -> None:
+    if image.width > width:
+        ratio = width / image.width
+        target = (width, max(1, round(image.height * ratio)))
+        rendered = image.resize(target, Image.Resampling.LANCZOS)
+    else:
+        rendered = image.copy()
+    DESIGN_OUT.mkdir(parents=True, exist_ok=True)
+    path = DESIGN_OUT / name
+    rendered.save(path, "WEBP", quality=quality, method=6)
+    print(f"{path.relative_to(ROOT)}: {rendered.width}x{rendered.height}, {path.stat().st_size:,} bytes")
+
+
+def prepare_art_direction() -> None:
+    # These are already separately art-directed desktop and mobile compositions.
+    # Preserve their exact ratios and framing; never rotate or crop one into the other.
+    for name, (desktop_path, mobile_path) in SPEKTRAL.items():
+        desktop = open_rgb(desktop_path)
+        for width in (2560, 1920, 1440):
+            save_design_webp(desktop, f"spektr-{name}-desktop-{width}.webp", width, 83)
+
+        mobile = open_rgb(mobile_path)
+        for width in (1080, 900, 720):
+            save_design_webp(mobile, f"spektr-{name}-mobile-{width}.webp", width, 83)
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
 
@@ -43,6 +74,8 @@ def main() -> None:
     mobile = hero.crop((left, 0, left + crop_width, crop_height))
     for width in (900, 720, 540, 420):
         save_webp(mobile, f"hero-mobile-{width}.webp", width, 81)
+
+    prepare_art_direction()
 
     station = open_rgb(STATION)
     # Keep the entire station photograph and its natural portrait ratio.

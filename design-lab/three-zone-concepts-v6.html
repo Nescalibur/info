@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NESCALIBUR — Visual Study 06</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Визуальное исследование трёх последовательных блоков NESCALIBUR: DIAGONAL, предметная сцена и принципы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+:root{
+ --ink:#f2f4f5;--muted:#a9b1b7;--cyan:#49d9ec;--display:"Space Grotesk",sans-serif;
+ --body:"Inter",sans-serif;--mono:"JetBrains Mono",monospace;
+ --lab-black:#050708;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--lab-black)}
+body{margin:0;background:var(--lab-black);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit}
+.lab-bar{
+ position:sticky;top:0;z-index:60;padding:12px clamp(12px,2.1vw,30px) 11px;
+ background:rgba(5,7,8,.97);border-bottom:1px solid rgba(255,255,255,.13);backdrop-filter:blur(16px)
+}
+.lab-bar-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:10px}
+.lab-title{font:500 11px/1.35 var(--mono);letter-spacing:.14em;color:#eef2f4}
+.lab-title span{color:var(--cyan)}
+.lab-note{color:#87939a;font:9px/1.45 var(--mono);letter-spacing:.09em;text-align:right}
+.lab-controls{display:grid;grid-template-columns:minmax(260px,1.05fr) minmax(290px,1.15fr) minmax(245px,.9fr) auto;gap:11px;align-items:end}
+.control{min-width:0}
+.control-label{display:block;color:#8f9ba2;font:9px/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.control-row{display:flex;gap:5px;flex-wrap:wrap}
+.control-btn,.device-btn,.reset-btn{
+ min-height:32px;padding:7px 10px;border:1px solid rgba(255,255,255,.17);border-radius:2px;
+ background:#0b0f11;color:#b8c2c8;cursor:pointer;font:10px/1.25 var(--mono);
+ transition:border-color .18s ease,background .18s ease,color .18s ease
+}
+.control-btn:hover,.device-btn:hover,.reset-btn:hover{color:#fff;border-color:rgba(73,217,236,.58)}
+.control-btn[aria-pressed="true"],.device-btn[aria-pressed="true"]{color:#fff;border-color:var(--cyan);background:rgba(73,217,236,.09)}
+.control-caption{min-height:14px;margin-top:5px;color:#89959c;font:9px/1.4 var(--mono)}
+.resolution-note{display:inline-flex;align-items:center;gap:6px;margin-top:5px;color:#9da8ae;font:9px/1.4 var(--mono)}
+.resolution-note strong{color:#dbe4e8;font-weight:500}
+.device-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.reset-btn{background:transparent}
+.reveal-control{display:none;align-items:center;gap:8px;margin-top:7px;color:#aab5bb;font:9px/1.3 var(--mono)}
+.reveal-control input{width:128px;accent-color:var(--cyan)}
+#preview[data-what="aperture"]~*{}
+@media(max-width:1180px){
+ .lab-controls{grid-template-columns:1fr 1fr}
+ .device-wrap{align-items:flex-start}
+}
+@media(max-width:650px){
+ .lab-bar{position:relative;padding:10px 12px}
+ .lab-bar-top{align-items:flex-start}
+ .lab-title{font-size:9px}
+ .lab-note{font-size:8px;max-width:45%}
+ .lab-controls{grid-template-columns:1fr;gap:8px}
+ .control-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;scrollbar-width:thin}
+ .control-btn,.device-btn{flex:0 0 auto;white-space:nowrap}
+ .device-wrap{align-items:flex-start}
+ .reveal-control input{width:110px}
+}
+.preview{
+ position:relative;width:100%;max-width:1920px;margin:0 auto;
+ container-type:inline-size;container-name:preview;overflow:hidden;background:#050708
+}
+.preview[data-device="mobile"]{width:min(390px,calc(100vw - 24px));max-width:390px;margin:22px auto;border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 70px rgba(0,0,0,.48)}
+/* ───────── 01 / HERO — DIAGONAL direction is locked ───────── */
+.site-hero{position:relative;isolation:isolate;width:100%;overflow:hidden;background:#020304}
+.hero-art{display:block;width:100%;height:auto}
+.site-nav{position:absolute;z-index:4;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(22px,5.5vw,84px)}
+.site-brand{display:inline-flex;align-items:center;line-height:0}
+.site-brand img{display:block;width:auto;height:35px;max-width:190px;object-fit:contain}
+.site-nav-links{display:flex;align-items:center;gap:clamp(16px,2.4vw,34px)}
+.site-nav-links a{color:rgba(245,248,250,.75);text-decoration:none;font:500 11px/1.2 var(--body);transition:color .18s ease}
+.site-nav-links a:hover{color:#fff}
+.hero-copy{position:absolute;z-index:3;left:7.1%;top:51%;transform:translateY(-42%);width:min(43%,600px)}
+.hero-eyebrow{display:block;margin-bottom:15px;color:rgba(225,237,241,.76);font:500 9px/1.5 var(--mono);letter-spacing:.18em}
+.hero-copy h1{margin:0;color:#f4f6f7;font:500 clamp(40px,4.35cqw,62px)/1.08 var(--display);letter-spacing:-.05em}
+.hero-copy h1 span{display:block;color:#cbd3d8}
+.hero-copy p{max-width:460px;margin:18px 0 0;color:rgba(244,247,249,.85);font:400 15px/1.62 var(--body)}
+.hero-cta{display:inline-flex;align-items:center;gap:11px;margin-top:22px;padding:0 0 7px;border-bottom:1px solid rgba(255,255,255,.5);color:#fff;text-decoration:none;font:500 11px/1.35 var(--body)}
+.hero-cta span{font-size:17px}
+@container preview (max-width:700px){
+ .site-nav{padding:14px 17px}
+ .site-brand img{height:27px;max-width:140px}
+ .site-nav-links{display:none}
+ .hero-copy{left:5.5%;right:5.5%;top:auto;bottom:7%;width:auto;transform:none}
+ .hero-eyebrow{font-size:8px;letter-spacing:.12em;margin-bottom:9px}
+ .hero-copy h1{font-size:clamp(27px,7.1cqw,32px);line-height:1.04}
+ .hero-copy p{max-width:340px;margin-top:10px;font-size:12px;line-height:1.5}
+ .hero-cta{margin-top:13px;font-size:10px}
+}
+/* ───────── 02 / WHAT IT IS — three art directions, not three text positions ───────── */
+.what-zone{position:relative;isolation:isolate;overflow:hidden;background:#151719;color:#f1f3f4}
+.what-heading{position:relative;z-index:5;display:flex;align-items:baseline;gap:20px;padding:clamp(45px,5.6cqw,82px) clamp(22px,6vw,92px) 22px}
+.what-heading .section-index{color:#49d9ec;font:500 19px/1.2 var(--mono)}
+.what-heading h2{margin:0;color:#fff;font:600 clamp(28px,2.5cqw,36px)/1.2 var(--display);letter-spacing:-.02em}
+.what-copy{max-width:1020px;margin:0 auto;color:#d9dfe2;font:400 clamp(16px,1.35cqw,19px)/1.75 var(--body)}
+.what-copy p{margin:0}
+.what-copy strong{color:#fff;font-weight:500}
+.what-copy-band{padding:clamp(38px,5.5cqw,78px) clamp(22px,7vw,110px) clamp(54px,7cqw,100px)}
+/* A — wall/floor planes continue the actual photograph. The image is the only focal plane. */
+.what-scene{display:block}
+.scene-architecture{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(to bottom,#34312e 0%,#34312e 43.1%,#211f1d 43.1%,#211f1d 100%);
+}
+.scene-architecture figure{margin:0 auto;width:min(100%,var(--station-max-width,1449px));line-height:0}
+.scene-architecture img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;filter:none;border:0;border-radius:0;box-shadow:none}
+.scene-copy{position:relative;background:#211f1d;padding:0 clamp(22px,7vw,110px) clamp(54px,7cqw,100px)}
+.scene-copy .what-copy{padding-top:0}
+/* B — a real action still opens the sequence; the complete portrait resolves the whole instrument. */
+.what-sequence{display:none;background:#070a0c}
+.sequence-action{position:relative;margin:0;line-height:0;overflow:hidden;background:#020405}
+.sequence-action img{display:block;width:100%;height:auto;max-height:1050px;object-fit:contain;object-position:center}
+.sequence-caption{padding:clamp(32px,4.5cqw,64px) clamp(22px,7vw,110px);background:#101416}
+.sequence-caption .what-copy{max-width:1000px}
+.sequence-portrait{display:flex;justify-content:center;align-items:flex-start;padding:clamp(30px,4vw,58px) 0 clamp(48px,6vw,86px);background:#211f1d}
+.sequence-portrait img{display:block;width:min(100%,var(--station-max-width,1449px));height:auto;max-width:100%;object-fit:contain}
+.preview[data-device="mobile"] .sequence-action img{width:100%;height:auto;max-height:none;object-fit:contain}
+.preview[data-device="mobile"] .sequence-portrait img{width:100%}
+/* C — the same full photograph is revealed through a diagonal aperture that continues DIAGONAL. */
+.what-aperture{display:none;background:#06090b;padding:0 0 clamp(50px,7cqw,100px)}
+.aperture-stage{position:relative;display:flex;justify-content:center;align-items:flex-start;padding:0 clamp(10px,2vw,28px);overflow:hidden;background:#06090b}
+.aperture-window{width:min(100%,var(--station-max-width,1449px));overflow:hidden;line-height:0;clip-path:polygon(0 0,var(--reveal,22%) 0,min(100%,calc(var(--reveal,22%) + 18%)) 100%,0 100%);transition:clip-path .22s cubic-bezier(.16,.7,.2,1)}
+.aperture-window img{display:block;width:100%;height:auto;object-fit:contain}
+.aperture-copy{padding:clamp(35px,5vw,72px) clamp(22px,7vw,110px) 0}
+.aperture-copy .what-copy{max-width:1020px}
+.preview[data-what="scene"] .what-scene{display:block}
+.preview[data-what="sequence"] .what-sequence{display:block}
+.preview[data-what="aperture"] .what-aperture{display:block}
+.preview[data-what="aperture"] .reveal-control{display:flex}
+/* ───────── 03 / PRINCIPLES — exact v10 card markup and placement over real still ───────── */
+.principles-photo-stage{position:relative;isolation:isolate;overflow:hidden;min-height:720px;background:#050708}
+.principles-photo-stage>img{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;filter:brightness(.48) contrast(1.06) saturate(.78)}
+.principles-photo-stage::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(3,5,7,.16),rgba(3,5,7,.42) 48%,rgba(3,5,7,.62))}
+.principles-photo-stage[data-frame="feet"]>img{object-position:50% 54%}
+.principles-photo-stage[data-frame="hand"]>img{object-position:49% 53%}
+.principles-photo-stage[data-frame="cube"]>img{object-position:42% 52%}
+.principles-photo-stage .principles-v10{position:relative;z-index:2;max-width:960px;margin:0 auto;background:transparent}
+.principles-photo-stage .principles-v10 .section-header h2{font-family:var(--display);font-size:clamp(28px,2.5vw,36px);font-weight:600;line-height:1.2;letter-spacing:-.02em;color:#fff}
+.principles-photo-stage .principles-v10 .section-index{font-size:19px}
+.principles-photo-stage .principles-v10 .card{min-height:225px}
+.principles-photo-stage .principles-v10 .card .metric{color:#aeb5bd!important}
+/* Keep the same three-column desktop grid and the same stacked mobile grid as styles.css/test10. */
+@media(max-width:768px){
+ .principles-photo-stage{min-height:0}
+ .principles-photo-stage>img{object-position:24% 54%}
+ .principles-photo-stage[data-frame="hand"]>img{object-position:38% 52%}
+ .principles-photo-stage[data-frame="cube"]>img{object-position:42% 52%}
+}
+@container preview (max-width:700px){
+ .what-heading{gap:14px;padding:34px 20px 16px}
+ .what-heading .section-index{font-size:15px}
+ .what-heading h2{font-size:29px}
+ .what-copy{font-size:13px;line-height:1.65}
+ .what-copy-band,.scene-copy{padding:24px 21px 38px}
+ .scene-architecture{background:linear-gradient(to bottom,#34312e 0%,#34312e 43.1%,#211f1d 43.1%,#211f1d 100%)}
+ .sequence-caption{padding:27px 21px}
+ .sequence-portrait{padding:0 0 30px}
+ .aperture-copy{padding:25px 21px 0}
+ .principles-photo-stage{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .aperture-window{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="lab-bar" aria-label="Управление визуальным концептом">
+ <div class="lab-bar-top">
+  <div class="lab-title">NESCALIBUR <span>/ VISUAL STUDY 06</span></div>
+  <div class="lab-note">3 БЛОКА · АРТ-ДИРЕКШЕН · НЕ PRODUCTION</div>
+ </div>
+ <div class="lab-controls">
+  <div class="control">
+   <span class="control-label">02 / ЧТО ЭТО — АРТ-НАПРАВЛЕНИЕ</span>
+   <div class="control-row" role="group" aria-label="Выбор художественной композиции блока Что это">
+    <button class="control-btn" type="button" data-what="scene" aria-pressed="true">01 · СРЕДА</button>
+    <button class="control-btn" type="button" data-what="sequence" aria-pressed="false">02 · ПОСЛЕДОВАТЕЛЬНОСТЬ</button>
+    <button class="control-btn" type="button" data-what="aperture" aria-pressed="false">03 · ДИАГОНАЛЬ</button>
+   </div>
+   <div class="control-caption" id="what-caption">Фотография как непрерывная материальная среда. Полный исходный кадр.</div>
+   <div class="resolution-note"><strong>1449 × 2576 px</strong> — предел портретного оригинала; масштаб не повышаем.</div>
+   <div class="reveal-control" id="reveal-control">
+    <span>РАСКРЫТИЕ</span><input id="reveal-slider" type="range" min="0" max="100" step="1" value="22" aria-label="Степень диагонального раскрытия"><output id="reveal-value">22%</output>
+   </div>
+  </div>
+  <div class="control">
+   <span class="control-label">03 / ПРИНЦИПЫ — ФОТОГРАФИЯ ПОД ТЕМИ ЖЕ КАРТОЧКАМИ v10</span>
+   <div class="control-row" role="group" aria-label="Выбор стоп-кадра для принципов">
+    <button class="control-btn" type="button" data-frame="feet" aria-pressed="true">01 · СТОПЫ + КУБ</button>
+    <button class="control-btn" type="button" data-frame="hand" aria-pressed="false">02 · РУКА + КУБ</button>
+    <button class="control-btn" type="button" data-frame="cube" aria-pressed="false">03 · КРУПНЫЙ ПЛАН</button>
+   </div>
+   <div class="control-caption" id="frame-caption">C0071 · 00:05.530 — кадр со стопой, платформой, кубом и рукоятью.</div>
+  </div>
+  <div class="control">
+   <span class="control-label">ПРОСМОТР</span>
+   <div class="control-row">
+    <button class="device-btn" type="button" data-device="desktop" aria-pressed="false">ПК</button>
+    <button class="device-btn" type="button" data-device="mobile" aria-pressed="false">ТЕЛЕФОН · 390</button>
+   </div>
+   <div class="control-caption">Отдельная мобильная композиция.</div>
+  </div>
+  <div class="device-wrap">
+   <button class="reset-btn" id="reset-lab" type="button">СБРОСИТЬ</button>
+  </div>
+ </div>
+</div>
+
+<main class="preview" id="preview" data-device="desktop" data-what="scene">
+ <!-- 01 / DIAGONAL header — preserved from v3/v4 -->
+ <section class="site-hero" aria-label="DIAGONAL — вступительная композиция NESCALIBUR">
+  <img class="hero-art" id="hero-art" src="../assets/design-lab/spektr-diagonal-desktop-1920.webp" srcset="../assets/design-lab/spektr-diagonal-desktop-1440.webp 1440w, ../assets/design-lab/spektr-diagonal-desktop-1920.webp 1920w, ../assets/design-lab/spektr-diagonal-desktop-2560.webp 2560w" sizes="100vw" width="1920" height="720" fetchpriority="high" decoding="async" alt="Диагональная световая композиция NESCALIBUR с рассечёнными световыми плоскостями">
+  <nav class="site-nav" aria-label="Навигация по трём блокам">
+   <a class="site-brand" href="#top" aria-label="NESCALIBUR — начало"><img src="../StoneLogo.jpg" alt="NESCALIBUR"></a>
+   <div class="site-nav-links"><a href="#what-it-is">Что это</a><a href="#principles">Принципы</a></div>
+  </nav>
+  <div class="hero-copy" id="top">
+   <span class="hero-eyebrow">ИНСТРУМЕНТАЛЬНЫЙ ЧЕК-АП ФУНКЦИОНАЛЬНОГО РЕСУРСА</span>
+   <h1>Фиксирует состояние.<span>Отслеживает прогресс.</span></h1>
+   <p>Короткие скоростно-силовые тесты с регистрацией усилия и реакции на сигнал.</p>
+   <a class="hero-cta" href="#what-it-is">Посмотреть станцию <span aria-hidden="true">↘</span></a>
+  </div>
+ </section>
+
+ <!-- 02 / WHAT IT IS — original v10 text, new visual dramaturgy -->
+ <section class="what-zone" id="what-it-is" aria-label="Что такое NESCALIBUR">
+  <div class="what-heading"><span class="section-index">01</span><h2>Что это</h2></div>
+
+  <div class="what-scene">
+   <div class="scene-architecture">
+    <figure><img class="station-original" src="../nescalibur_27.12.26.jpg" width="1449" height="2576" alt="Полный вид станции NESCALIBUR: экран, тяговая рукоять, цепь, измерительный куб и платформа" loading="eager" decoding="async"></figure>
+   </div>
+   <div class="scene-copy">
+    <div class="what-copy"><p>NESCALIBUR — измерительная станция для коротких скоростно-силовых тестов. Атлет выполняет отдельную пробу в заданном положении или отвечает усилием на сигнал. Станция выводит результат на экран и позволяет рассматривать не только достигнутую величину, но и ход попытки. Один тест занимает 10–60 секунд в зависимости от выбранного режима. Это дополнительный источник информации для атлета и тренера — не замена упражнениям, наблюдению за техникой или профессиональному решению.</p></div>
+   </div>
+  </div>
+
+  <div class="what-sequence">
+   <figure class="sequence-action"><img src="../For_header/_C0071.MP4_snapshot_00.05.530.jpg" width="3840" height="2160" alt="Реальный момент выполнения теста: стопа на платформе, рукоять в руке и световой измерительный куб" loading="lazy" decoding="async"></figure>
+   <div class="sequence-caption">
+    <div class="what-copy"><p>NESCALIBUR — измерительная станция для коротких скоростно-силовых тестов. Атлет выполняет отдельную пробу в заданном положении или отвечает усилием на сигнал. Станция выводит результат на экран и позволяет рассматривать не только достигнутую величину, но и ход попытки. Один тест занимает 10–60 секунд в зависимости от выбранного режима. Это дополнительный источник информации для атлета и тренера — не замена упражнениям, наблюдению за техникой или профессиональному решению.</p></div>
+   </div>
+   <div class="sequence-portrait"><img src="../nescalibur_27.12.26.jpg" width="1449" height="2576" alt="Полная станция NESCALIBUR в реальном пространстве" loading="lazy" decoding="async"></div>
+  </div>
+
+  <div class="what-aperture">
+   <div class="aperture-stage">
+    <div class="aperture-window" id="aperture-window"><img src="../nescalibur_27.12.26.jpg" width="1449" height="2576" alt="Полный вид станции NESCALIBUR, раскрываемый диагональным проёмом" loading="lazy" decoding="async"></div>
+   </div>
+   <div class="aperture-copy">
+    <div class="what-copy"><p>NESCALIBUR — измерительная станция для коротких скоростно-силовых тестов. Атлет выполняет отдельную пробу в заданном положении или отвечает усилием на сигнал. Станция выводит результат на экран и позволяет рассматривать не только достигнутую величину, но и ход попытки. Один тест занимает 10–60 секунд в зависимости от выбранного режима. Это дополнительный источник информации для атлета и тренера — не замена упражнениям, наблюдению за техникой или профессиональному решению.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- 03 / PRINCIPLES — same v10 content, exact card order, grid, and section width -->
+ <div class="principles-photo-stage" id="principles-stage" data-frame="feet">
+  <img id="principles-photo" src="../For_header/_C0071.MP4_snapshot_00.05.530.jpg" width="3840" height="2160" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <section class="section principles-v9 principles-v10" id="principles">
+   <div class="section-header"><span class="section-index">03</span><h2>Принципы</h2></div>
+   <div class="grid principles-grid">
+    <div class="card"><span class="metric">СОПОСТАВИМОСТЬ</span><h3>Один протокол — понятное сравнение</h3><p>Повторные попытки сравнивают при одинаковом положении, настройках станции и порядке действий. Так проще увидеть реальные изменения, а не разницу в условиях теста.</p></div>
+    <div class="card"><span class="metric">МНОГОФУНКЦИОНАЛЬНОСТЬ</span><h3>Каждый режим — отдельный результат</h3><p>Сила, скорость, деактивация и асимметрия отвечают на разные вопросы. Атлет проходит именно те тесты, которые нужны для текущей задачи.</p></div>
+    <div class="card"><span class="metric">БЕЗОПАСНОСТЬ</span><h3>Показатель — срез состояния</h3><p>Рост результата может говорить о развитии измеряемого качества; снижение — быть одним из маркеров накопившейся нагрузки или недостаточного восстановления. Причину изменений оценивают вместе с самочувствием, объёмом тренировок и условиями теста.</p></div>
+   </div>
+  </section>
+ </div>
+</main>
+
+<script>
+(function(){
+ const preview=document.getElementById("preview");
+ const hero=document.getElementById("hero-art");
+ const aperture=document.getElementById("aperture-window");
+ const slider=document.getElementById("reveal-slider");
+ const output=document.getElementById("reveal-value");
+ const whatButtons=[...document.querySelectorAll("[data-what]")];
+ const frameButtons=[...document.querySelectorAll("[data-frame]")];
+ const deviceButtons=[...document.querySelectorAll("[data-device]")];
+ const whatCaption=document.getElementById("what-caption");
+ const frameCaption=document.getElementById("frame-caption");
+ const stage=document.getElementById("principles-stage");
+ const principlesPhoto=document.getElementById("principles-photo");
+ const whatText="Фотография как непрерывная материальная среда. Оригинал целиком, без увеличения, рамки и карточного обрамления.";
+ const descriptions={
+  scene:"Фотография как непрерывная материальная среда. Стена и пол из исходника продолжаются в сцену; текст следует после изображения, а не накладывается на него.",
+  sequence:"Сначала реальный момент действия в полном 4K-кадре, затем целая станция. Это последовательность «действие → инструмент», а не коллаж из карточек.",
+  aperture:"Геометрия DIAGONAL становится проёмом, через который открывается настоящий объект. Свет не дорисовывается; форма раскрытия повторяет диагональный ритм хедера."
+ };
+ const frames={
+  feet:{src:"../For_header/_C0071.MP4_snapshot_00.05.530.jpg",caption:"C0071 · 00:05.530 — кадр со стопой, платформой, кубом и рукоятью.",desktop:"50% 54%",mobile:"24% 54%"},
+  hand:{src:"../For_header/_C0071.MP4_snapshot_00.04.680.jpg",caption:"C0071 · 00:04.680 — рука на рукояти, куб и платформа.",desktop:"50% 52%",mobile:"38% 52%"},
+  cube:{src:"../For_header/_C0064.MP4_snapshot_00.08.150.jpg",caption:"C0064 · 00:08.150 — крупный план светового куба и фактуры платформы.",desktop:"42% 52%",mobile:"42% 52%"}
+ };
+ function press(buttons,attr,value){buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset[attr]===value)))}
+ function setWhat(value){
+  preview.dataset.what=value;
+  press(whatButtons,"what",value);
+  whatCaption.textContent=descriptions[value];
+  const control=document.getElementById("reveal-control");
+  control.style.display=value==="aperture"?"flex":"none";
+ }
+ function setFrame(value){
+  const f=frames[value]||frames.feet;
+  stage.dataset.frame=value;
+  principlesPhoto.src=f.src;
+  principlesPhoto.style.objectPosition=preview.dataset.device==="mobile"?f.mobile:f.desktop;
+  frameCaption.textContent=f.caption;
+  press(frameButtons,"frame",value);
+ }
+ function setDevice(value){
+  preview.dataset.device=value;
+  press(deviceButtons,"device",value);
+  if(value==="mobile"){
+   hero.src="../assets/design-lab/spektr-diagonal-mobile-900.webp";
+   hero.srcset="../assets/design-lab/spektr-diagonal-mobile-720.webp 720w, ../assets/design-lab/spektr-diagonal-mobile-900.webp 900w, ../assets/design-lab/spektr-diagonal-mobile-1080.webp 1080w";
+   hero.width=900;hero.height=1200;
+  }else{
+   hero.src="../assets/design-lab/spektr-diagonal-desktop-1920.webp";
+   hero.srcset="../assets/design-lab/spektr-diagonal-desktop-1440.webp 1440w, ../assets/design-lab/spektr-diagonal-desktop-1920.webp 1920w, ../assets/design-lab/spektr-diagonal-desktop-2560.webp 2560w";
+   hero.width=1920;hero.height=720;
+  }
+  setFrame(stage.dataset.frame||"feet");
+ }
+ function setReveal(value){
+  const v=Math.max(0,Math.min(100,Number(value)||0));
+  aperture.style.setProperty("--reveal",v+"%");
+  output.value=v+"%";
+  output.textContent=v+"%";
+ }
+ whatButtons.forEach(b=>b.addEventListener("click",()=>setWhat(b.dataset.what)));
+ frameButtons.forEach(b=>b.addEventListener("click",()=>setFrame(b.dataset.frame)));
+ deviceButtons.forEach(b=>b.addEventListener("click",()=>setDevice(b.dataset.device)));
+ slider.addEventListener("input",()=>setReveal(slider.value));
+ document.getElementById("reset-lab").addEventListener("click",()=>{
+  setWhat("scene");setFrame("feet");setReveal(22);slider.value=22;
+  setDevice(window.matchMedia("(max-width:650px)").matches?"mobile":"desktop");
+ });
+ const dpr=Math.max(1,window.devicePixelRatio||1);
+ document.documentElement.style.setProperty("--station-max-width",Math.floor(1449/dpr)+"px");
+ setWhat("scene");setFrame("feet");setReveal(22);
+ setDevice(window.matchMedia("(max-width:650px)").matches?"mobile":"desktop");
+})();
+</script>
+</body>
+</html>

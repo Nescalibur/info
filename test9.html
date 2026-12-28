@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
   <link rel="apple-touch-icon" href="favicon.png"> <!-- Для иконок на iPhone -->
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -704,44 +704,65 @@
     valEl.style.textShadow = `0 0 30px ${color}50`;
   }
 
-  function renderPowerChart(color) {
-    const canvas = document.getElementById('pChart');
-    const ctx = canvas.getContext('2d');
-    const grad = ctx.createLinearGradient(0, 0, 0, 190);
-    grad.addColorStop(0, color);
-    grad.addColorStop(1, 'rgba(0,0,0,0)');
-
-    const pts = [2, 4, 18, 52, 92, 118, 126.4, 126.0, 125.4, 124.8, 124.2];
-    const labels = pts.map((_, i) => (i * 0.5).toFixed(1) + 'с');
-
-    activeCardChart = new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels: labels,
-        datasets: [{
-          data: pts,
-          borderColor: color,
-          backgroundColor: grad,
-          borderWidth: 3,
-          pointRadius: 0,
-          fill: true,
-          tension: 0.38
-        }]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        animation: { duration: 750, easing: 'easeOutQuart' },
-        plugins: { legend: { display: false } },
-        scales: {
-          x: { grid: { display: false }, ticks: { maxTicksLimit: 5, color: '#556', font: { family: 'Roboto Mono' } } },
-          y: { beginAtZero: true, grid: { color: '#161922' }, ticks: { color: '#667', font: { family: 'Roboto Mono' } } }
-        }
-      }
-    });
+  function drawNativeLineChart(canvasId, series, maxValue) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const container = canvas.parentElement;
+  const width = Math.max(260, Math.floor((container && container.clientWidth) || 370));
+  const height = 190;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+  canvas.style.width = width + 'px';
+  canvas.style.height = height + 'px';
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+  const pad = { left: 36, right: 12, top: 16, bottom: 28 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+  const values = series.reduce((all, item) => all.concat(item.data || []), []);
+  const yMax = maxValue || Math.max(10, ...values) * 1.08;
+  ctx.font = '10px "Roboto Mono", monospace';
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for (let tick = 0; tick <= 4; tick++) {
+    const value = yMax * tick / 4;
+    const y = pad.top + plotH - plotH * tick / 4;
+    ctx.strokeStyle = 'rgba(255,255,255,0.085)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(width - pad.right, y); ctx.stroke();
+    ctx.fillStyle = '#68717e'; ctx.fillText(String(Math.round(value)), pad.left - 7, y);
   }
+  series.forEach((item, index) => {
+    const data = item.data || []; if (data.length < 2) return;
+    const points = data.map((value, i) => ({
+      x: pad.left + plotW * i / (data.length - 1),
+      y: pad.top + plotH - plotH * Math.max(0, value) / yMax
+    }));
+    if (index === 0 && item.fill) {
+      const fill = ctx.createLinearGradient(0, pad.top, 0, pad.top + plotH);
+      fill.addColorStop(0, item.fill); fill.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.beginPath(); points.forEach((point,i)=>i===0?ctx.moveTo(point.x,point.y):ctx.lineTo(point.x,point.y));
+      ctx.lineTo(points[points.length-1].x,pad.top+plotH); ctx.lineTo(points[0].x,pad.top+plotH);
+      ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+    }
+    ctx.beginPath(); points.forEach((point,i)=>i===0?ctx.moveTo(point.x,point.y):ctx.lineTo(point.x,point.y));
+    ctx.strokeStyle = item.color; ctx.lineWidth = 2.6; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.shadowColor = item.color; ctx.shadowBlur = 7; ctx.stroke(); ctx.shadowBlur = 0;
+  });
+  ctx.fillStyle = '#68717e'; ctx.font = '10px "Roboto Mono", monospace';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('НАЧАЛО', pad.left, pad.top + plotH + 8);
+  ctx.fillText('ПОПЫТКА', pad.left + plotW/2, pad.top + plotH + 8);
+  ctx.fillText('ФИНИШ', pad.left + plotW, pad.top + plotH + 8);
+}
 
-  function initSpeedKineticCollimator(rtMs, rfdVal, j100Val, color) {
+function renderPowerChart(color) {
+  const pts = [2, 4, 18, 52, 92, 118, 126.4, 126.0, 125.4, 124.8, 124.2];
+  drawNativeLineChart('pChart', [{data:pts,color:color,fill:'rgba(115,155,205,0.18)'}], 140);
+}
+
+function initSpeedKineticCollimator(rtMs, rfdVal, j100Val, color) {
     const canvas = document.getElementById('pChart');
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -972,54 +993,15 @@
   }
 
   function renderAsymChart() {
-    const canvas = document.getElementById('pChart');
-    const ctx = canvas.getContext('2d');
+  const ptsR = [2, 12, 38, 76, 108, 122, 126.4, 126.0, 124.5, 123.0];
+  const ptsL = [2, 10, 30, 64, 96, 112, 117.8, 117.0, 115.2, 114.0];
+  drawNativeLineChart('pChart', [
+    {data:ptsL,color:COL_LEFT_HAND,fill:'rgba(0,243,255,0.08)'},
+    {data:ptsR,color:COL_RIGHT_HAND}
+  ], 140);
+}
 
-    const ptsR = [2, 12, 38, 76, 108, 122, 126.4, 126.0, 124.5, 123.0];
-    const ptsL = [2, 10, 30, 64, 96, 112, 117.8, 117.0, 115.2, 114.0];
-    const labels = ptsR.map((_, i) => (i * 0.35).toFixed(1) + 'с');
-
-    activeCardChart = new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels: labels,
-        datasets: [
-          {
-            label: 'Левая',
-            data: ptsL,
-            borderColor: COL_LEFT_HAND,
-            backgroundColor: 'rgba(0, 243, 255, 0.06)',
-            borderWidth: 2.5,
-            pointRadius: 0,
-            fill: true,
-            tension: 0.35
-          },
-          {
-            label: 'Правая',
-            data: ptsR,
-            borderColor: COL_RIGHT_HAND,
-            backgroundColor: 'rgba(255, 159, 10, 0.06)',
-            borderWidth: 2.5,
-            pointRadius: 0,
-            fill: true,
-            tension: 0.35
-          }
-        ]
-      },
-      options: {
-        responsive: true,
-        maintainAspectRatio: false,
-        animation: { duration: 750, easing: 'easeOutQuart' },
-        plugins: { legend: { display: false } },
-        scales: {
-          x: { grid: { color: '#161616' }, ticks: { maxTicksLimit: 6, color: '#556', font: { family: 'Roboto Mono' } } },
-          y: { beginAtZero: true, grid: { color: '#161922' }, ticks: { color: '#667', font: { family: 'Roboto Mono' } } }
-        }
-      }
-    });
-  }
-
-  setTimeout(() => {
+setTimeout(() => {
     applyModeData('POWER');
     startAutoCarousel();
   }, 100);

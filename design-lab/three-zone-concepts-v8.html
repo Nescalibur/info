@@ -204,11 +204,16 @@ button{font:inherit}
  .what-composition{min-height:0;padding:16px 19px 42px}
  .what-visual{max-width:100%!important}
  .what-copy p{font-size:13px!important;line-height:1.67!important}
- .what-zone[data-concept="contour"] .what-composition{padding:12px 19px 40px}
+ .what-zone[data-concept="contour"] .what-composition{min-height:0;padding:14px 19px 40px}
  .what-zone[data-concept="contour"] .what-visual{
-  float:none;width:min(88%,410px);margin:0 auto 15px;shape-outside:none;clip-path:polygon(60.5% 2%,76.5% 2.5%,76.5% 17.5%,69% 18.5%,68% 47.5%,72% 48.5%,72% 56%,67% 58%,66% 67%,95% 78%,95% 94%,9% 88%,9% 82%,39% 66%,40% 62%,45% 60%,51% 56%,54% 50%,52% 47%,52% 36%,55% 35%,60% 35%);
+  position:relative;top:auto;left:auto;float:none;width:min(88%,410px);max-width:100%;
+  margin:0 auto;transform:none;clip-path:none;
  }
- .what-zone[data-concept="contour"] .what-copy{padding-top:0}
+ .what-zone[data-concept="contour"] .concept-ghost{display:none}
+ .what-zone[data-concept="contour"] .concept-stamp{display:none}
+ .what-zone[data-concept="contour"] .what-copy{
+  position:relative;left:auto;right:auto;bottom:auto;width:auto;margin:15px 0 0;padding:0;
+ }
  .what-zone[data-concept="fold"] .what-composition{min-height:0;padding:12px 0 42px}
  .what-zone[data-concept="fold"] .what-intro{position:relative;left:auto;top:auto;padding:0 19px 12px}
  .what-zone[data-concept="fold"] .what-visual{
@@ -276,7 +281,7 @@ button{font:inherit}
     <button class="control-btn" type="button" data-concept-choice="cutup" aria-pressed="false"><span class="tab-no">05</span>РАЗРЕЗ <span class="tab-tag">ХУЛИГАНСКИЙ</span></button>
    </div>
    <div class="control-caption" id="concept-caption">Станция вырезана из исходной стены единым контуром и проходит перед крупной типографикой. Физический объект остаётся цельным; фон не перерисовывается.</div>
-   <div class="lab-assetline"><span><strong>A-001</strong> ПОЛНАЯ СТАНЦИЯ · 1449 × 2576 PX</span><span><strong>A-004</strong> СТОПЫ · ВАРИАНТ 03 · ЗАФИКСИРОВАНО</span></div>
+   <div class="lab-assetline"><span><strong>A-001</strong> ПОЛНАЯ СТАНЦИЯ · 1449 × 2576 PX</span><span><strong>A-004</strong> КРУПНЫЙ ПЛАН СО СТОПАМИ · ВАРИАНТ 03 · ЗАФИКСИРОВАНО</span></div>
    <div class="lab-slider" id="fold-control">
     <span>ЛИНИЯ ФАЛЬЦА</span><input id="fold-slider" type="range" min="0" max="100" step="1" value="50" aria-label="Положение линии фальца"><output id="fold-value">50%</output>
    </div>
@@ -320,31 +325,31 @@ button{font:inherit}
   <div class="what-composition" id="what-composition">
    <div class="concept-ghost" id="concept-ghost" aria-hidden="true"><span>NESCALI</span><span>BUR</span></div>
    <figure class="what-visual" id="what-visual" aria-label="Полная фотография станции NESCALIBUR, A-001">
-    <svg class="station-svg" id="station-svg" viewBox="0 160 1449 2160" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Полная станция NESCALIBUR: дисплей, стойка, рукоять и цепь, световой куб и металлическая платформа">
+    <svg class="station-svg" id="station-svg" viewBox="0 0 1449 2576" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Полная станция NESCALIBUR: дисплей, стойка, рукоять и цепь, световой куб и металлическая платформа">
      <defs>
-      <mask id="mask-contour" maskUnits="userSpaceOnUse" x="0" y="160" width="1449" height="2160">
-       <rect x="0" y="160" width="1449" height="2160" fill="#000"/>
+      <mask id="mask-contour" maskUnits="userSpaceOnUse" x="0" y="0" width="1449" height="2576">
+       <rect x="0" y="0" width="1449" height="2576" fill="#000"/>
        <path d="M870 376 L1110 386 L1106 545 L1000 557 L985 1128 L1028 1140 L1040 1160 L1035 1336 L1002 1364 L966 1384 L950 1578 L1374 1942 L1378 2225 L1318 2280 L125 2126 L122 2025 L575 1648 L585 1590 L644 1587 L737 1520 L779 1410 L755 1372 L752 1157 L777 1138 L875 1138 Z" fill="#fff"/>
       </mask>
-      <mask id="mask-fold" maskUnits="userSpaceOnUse" x="0" y="160" width="1449" height="2160">
-       <rect x="0" y="160" width="1449" height="2160" fill="#000"/>
+      <mask id="mask-fold" maskUnits="userSpaceOnUse" x="0" y="0" width="1449" height="2576">
+       <rect x="0" y="0" width="1449" height="2576" fill="#000"/>
        <path d="M235 168 L1355 160 L1440 2180 L105 2290 L28 1840 L42 1510 L300 1450 Z" fill="#fff"/>
        <path id="fold-cut" d="M0 930 L690 878 M1030 851 L1449 820" fill="none" stroke="#000" stroke-width="22"/>
        <path d="M0 950 L520 910" fill="none" stroke="#fff" stroke-width="9"/>
       </mask>
-      <mask id="mask-anatomy" maskUnits="userSpaceOnUse" x="0" y="160" width="1449" height="2160">
-       <rect x="0" y="160" width="1449" height="2160" fill="#4a4a4a"/>
+      <mask id="mask-anatomy" maskUnits="userSpaceOnUse" x="0" y="0" width="1449" height="2576">
+       <rect x="0" y="0" width="1449" height="2576" fill="#4a4a4a"/>
        <path d="M825 190 L1190 205 L1110 1110 L785 1132 L758 1060 L795 470 Z" fill="#fff"/>
        <path d="M730 970 L1075 1008 L1010 1548 L660 1492 L682 1250 Z" fill="#fff"/>
        <path d="M520 1420 L1415 1745 L1414 2235 L105 2125 L115 1990 Z" fill="#fff"/>
       </mask>
-      <mask id="mask-overprint" maskUnits="userSpaceOnUse" x="0" y="160" width="1449" height="2160">
-       <rect x="0" y="160" width="1449" height="2160" fill="#000"/>
+      <mask id="mask-overprint" maskUnits="userSpaceOnUse" x="0" y="0" width="1449" height="2576">
+       <rect x="0" y="0" width="1449" height="2576" fill="#000"/>
        <path d="M870 376 L1110 386 L1106 545 L1000 557 L985 1128 L1028 1140 L1040 1160 L1035 1336 L1002 1364 L966 1384 L950 1578 L1374 1942 L1378 2225 L1318 2280 L125 2126 L122 2025 L575 1648 L585 1590 L644 1587 L737 1520 L779 1410 L755 1372 L752 1157 L777 1138 L875 1138 Z" fill="#fff"/>
        <text x="30" y="735" textLength="760" lengthAdjust="spacingAndGlyphs" fill="#000" font-family="Space Grotesk,Arial,sans-serif" font-size="160" font-weight="700" letter-spacing="-8" transform="rotate(-13 30 735)">NESCALIBUR</text>
       </mask>
-      <mask id="mask-cutup" maskUnits="userSpaceOnUse" x="0" y="160" width="1449" height="2160">
-       <rect x="0" y="160" width="1449" height="2160" fill="#666"/>
+      <mask id="mask-cutup" maskUnits="userSpaceOnUse" x="0" y="0" width="1449" height="2576">
+       <rect x="0" y="0" width="1449" height="2576" fill="#666"/>
        <path d="M205 170 L1290 160 L1300 385 L180 430 Z" fill="#fff"/>
        <path d="M125 472 L1375 400 L1385 760 L105 830 Z" fill="#fff"/>
        <path d="M120 900 L1375 820 L1385 1215 L95 1290 Z" fill="#fff"/>

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>NESCALIBUR — Premium DIAGONAL story concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--black:#050607;--paper:#f1f3f5;--muted:#aeb6bd;--line:#292e33;--display:'Space Grotesk',sans-serif;--body:'Inter',sans-serif;--wall:#292724;--floor:#1d1c1a}
+*{box-sizing:border-box}html{background:var(--black);color:var(--paper);scroll-behavior:smooth}
+body{margin:0;background:var(--black);font-family:var(--body);-webkit-font-smoothing:antialiased}button{font:inherit}
+.lab-head{max-width:1540px;margin:0 auto;padding:20px clamp(18px,4vw,58px);display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line)}
+.lab-brand{display:flex;align-items:center;gap:13px;color:#f0f3f5;text-decoration:none}.lab-brand img{display:block;width:112px;height:34px;object-fit:contain}
+.lab-brand span{color:#8e989f;font:400 10px/1.3 var(--body);letter-spacing:.08em}.lab-head-note{color:#75818a;font:400 10px/1.4 var(--body)}
+.lab-intro{max-width:1540px;margin:0 auto;padding:42px clamp(18px,4vw,58px) 25px}
+.lab-intro h1{max-width:940px;margin:0;color:#f3f5f6;font:500 clamp(32px,3.8vw,50px)/1.1 var(--display);letter-spacing:-.045em}
+.lab-intro p{max-width:850px;margin:15px 0 0;color:#aab3ba;font:400 14px/1.72 var(--body)}.lab-intro strong{font-weight:500;color:#f1f3f5}
+.controls{max-width:1540px;margin:0 auto;padding:0 clamp(18px,4vw,58px) 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.concept-buttons,.device-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.control-btn{appearance:none;min-height:42px;padding:9px 15px;border:1px solid #343b41;border-radius:2px;background:#0d1013;color:#b9c1c8;cursor:pointer;font:500 11px/1.3 var(--body);transition:background .18s,border-color .18s,color .18s}
+.control-btn:hover{border-color:#87919a;color:#fff}.control-btn[aria-pressed=true]{background:#edf0f2;color:#080a0c;border-color:#edf0f2}
+.control-kicker{margin-right:5px;color:#79838b;font:500 9px/1.4 var(--body);letter-spacing:.08em;text-transform:uppercase}
+.concept-explain{max-width:1540px;margin:0 auto;padding:0 clamp(18px,4vw,58px) 16px;color:#9ca6ae;font:400 12px/1.6 var(--body)}.concept-explain strong{color:#e8ecef;font-weight:500}
+.preview-shell{max-width:1540px;margin:0 auto;padding:0 clamp(18px,2vw,30px)}
+.preview{width:100%;overflow:hidden;border:1px solid #22282d;background:#050607;container-type:inline-size}
+.concept{display:none}.concept.active{display:block}.desktop-view{display:block}.mobile-view{display:none}
+.site-hero{position:relative;isolation:isolate;width:100%;overflow:hidden;background:#020304}
+.site-hero picture{display:block;width:100%;height:auto}.site-hero .diagonal-art{display:block;width:100%;height:auto}
+.site-nav{position:absolute;z-index:3;top:0;left:0;right:0;height:76px;padding:0 clamp(24px,5.2vw,76px);display:flex;align-items:center;justify-content:space-between}
+.site-wordmark{color:#f4f6f7;font:600 12px/1 var(--body);letter-spacing:.19em}
+.site-nav-links{display:flex;align-items:center;gap:clamp(17px,2.4vw,34px);color:rgba(244,247,249,.79);font:400 11px/1.35 var(--body)}
+.site-hero-copy{position:absolute;z-index:2;left:7.1%;top:50%;transform:translateY(-42%);width:min(43%,600px)}
+.site-hero-copy h1{margin:0;color:#f4f6f7;font:500 clamp(40px,4.35vw,62px)/1.1 var(--display);letter-spacing:-.05em;text-shadow:0 2px 18px rgba(0,0,0,.24)}
+.site-hero-copy h1 span{display:block;color:#c5cdd3}
+.site-hero-copy p{max-width:460px;margin:19px 0 0;color:rgba(244,247,249,.85);font:400 15px/1.62 var(--body)}
+.site-hero-copy a{display:inline-flex;align-items:center;gap:11px;margin-top:22px;padding:0 0 7px;border-bottom:1px solid rgba(255,255,255,.52);color:#fff;text-decoration:none;font:500 12px/1.3 var(--body)}
+.site-hero-copy a span{font-size:17px}
+.site-hero-mobile{position:relative;isolation:isolate;overflow:hidden;background:#020304}
+.site-hero-mobile picture,.site-hero-mobile picture img{display:block;width:100%;height:auto}
+.mobile-nav{position:absolute;z-index:4;top:0;left:0;right:0;height:51px;padding:0 19px;display:flex;align-items:center}
+.mobile-nav .site-wordmark{font-size:10px;letter-spacing:.18em}
+.mobile-hero-copy{position:absolute;z-index:3;left:5.5%;right:5.5%;top:8%;pointer-events:none}
+.mobile-hero-copy h1{margin:0;color:#fff;font:500 clamp(24px,7vw,31px)/1.02 var(--display);letter-spacing:-.045em}
+.mobile-hero-copy h1 span{display:block;color:#c9d2d8}.mobile-hero-copy p{display:none}
+.mobile-hero-copy.bottom{top:auto;bottom:4.5%}.mobile-hero-copy.bottom h1{font-size:clamp(25px,7.2vw,32px)}
+/* A — the photograph is the environment, with copy placed in its real negative space. */
+.scene-a{position:relative;display:grid;grid-template-columns:44% 56%;align-items:start;width:100%;overflow:hidden;background:linear-gradient(to bottom,var(--wall) 0%,#292724 42.5%,var(--floor) 43%,#191817 100%)}
+.scene-a::before{content:"";position:absolute;z-index:2;pointer-events:none;left:41.5%;top:0;bottom:0;width:5%;background:linear-gradient(90deg,var(--wall) 0%,rgba(41,39,36,.78) 38%,rgba(41,39,36,0) 100%)}
+.scene-a-photo{grid-column:2;grid-row:1;display:block;width:100%;height:auto;max-width:none;align-self:start;position:relative;z-index:1}
+.scene-a-copy{position:absolute;z-index:3;left:46.2%;top:6.5%;width:17.2%;color:#f5f3f0}
+.scene-a-copy h2{margin:0;font:500 clamp(29px,2.65vw,39px)/1.08 var(--display);letter-spacing:-.04em}
+.scene-a-copy p{max-width:100%;margin:16px 0 0;color:rgba(249,247,244,.82);font:400 14px/1.65 var(--body)}
+.scene-a-copy a{display:inline-block;margin-top:21px;padding-bottom:5px;border-bottom:1px solid rgba(255,255,255,.48);color:#fff;text-decoration:none;font:500 12px/1.35 var(--body)}
+/* B — the same scene is revealed diagonally; light is carried into the real cube. */
+.scene-b{position:relative;isolation:isolate;display:grid;grid-template-columns:44% 56%;align-items:start;width:100%;overflow:hidden;background:radial-gradient(ellipse at 63% 82%,rgba(20,151,192,.15),transparent 25%),linear-gradient(to bottom,var(--wall) 0%,#292724 42.5%,var(--floor) 43%,#191817 100%)}
+.scene-b::before{content:"";position:absolute;z-index:0;pointer-events:none;left:22%;top:-12%;height:112%;width:36%;transform:skewX(-19deg);background:linear-gradient(90deg,transparent 0%,rgba(25,190,219,.025) 27%,rgba(38,207,222,.11) 48%,rgba(28,186,219,.035) 71%,transparent 100%);filter:blur(18px)}
+.scene-b-photo{grid-column:2;grid-row:1;display:block;width:100%;height:auto;max-width:none;align-self:start;position:relative;z-index:1;clip-path:none}
+.scene-b-copy{position:absolute;z-index:3;left:46.2%;top:6.5%;width:17.2%;color:#f5f3f0}
+.scene-b-copy h2{margin:0;font:500 clamp(29px,2.65vw,39px)/1.08 var(--display);letter-spacing:-.04em}
+.scene-b-copy p{max-width:100%;margin:16px 0 0;color:rgba(249,247,244,.82);font:400 14px/1.65 var(--body)}
+.scene-b-copy a{display:inline-block;margin-top:21px;padding-bottom:5px;border-bottom:1px solid rgba(255,255,255,.48);color:#fff;text-decoration:none;font:500 12px/1.35 var(--body)}
+.scene-b::after{content:"";position:absolute;z-index:2;pointer-events:none;left:43.7%;top:38%;width:5.5%;height:28%;background:radial-gradient(ellipse at center,rgba(30,194,225,.19),rgba(30,194,225,.07) 34%,transparent 72%);filter:blur(19px);mix-blend-mode:screen}
+/* The horizontal action frame belongs to the principles chapter, not the hero/product image. */
+.principles-scene{position:relative;isolation:isolate;overflow:hidden;width:100%;background:#030506}
+.principles-scene>img{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.principles-overlay{position:absolute;z-index:2;inset:0;display:grid;grid-template-columns:1fr minmax(320px,35%);align-items:end;padding:0 6.5% 6%;background:linear-gradient(0deg,rgba(2,4,5,.88) 0%,rgba(2,4,5,.48) 28%,transparent 65%)}
+.principles-copy{grid-column:2;color:#f3f5f6}
+.principles-copy h2{margin:0 0 15px;font:500 clamp(30px,3.2vw,46px)/1.08 var(--display);letter-spacing:-.04em}
+.principles-copy p{margin:0;color:rgba(241,245,247,.82);font:400 14px/1.7 var(--body)}
+.principles-points{display:grid;gap:11px;margin-top:20px}
+.principles-points div{padding-top:10px;border-top:1px solid rgba(255,255,255,.22);color:#eceff1;font:400 13px/1.5 var(--body)}
+.story-tail{padding:54px clamp(24px,6vw,86px) 62px;background:#090c0e}
+.story-tail h2{max-width:780px;margin:0;color:#f0f3f5;font:500 clamp(28px,3.2vw,42px)/1.12 var(--display);letter-spacing:-.035em}
+.story-tail p{max-width:740px;margin:16px 0 0;color:#aeb7be;font:400 14px/1.7 var(--body)}
+.scene-captions{max-width:1520px;margin:0 auto;padding:33px clamp(18px,4vw,58px) 10px}
+.scene-captions h2{margin:0 0 18px;color:#eef1f3;font:500 21px/1.25 var(--display)}
+.scene-captions p{max-width:840px;margin:0;color:#a9b2b9;font:400 13px/1.7 var(--body)}
+.comparison-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#2c3339;border:1px solid #2c3339}
+.comparison-grid article{min-height:125px;padding:19px 18px;background:#0b0e11}
+.comparison-grid h3{margin:0 0 7px;color:#eff2f4;font:500 13px/1.4 var(--body)}
+.comparison-grid p{margin:0;color:#a8b1b8;font:400 12px/1.58 var(--body)}
+.questions{max-width:1520px;margin:0 auto;padding:35px clamp(18px,4vw,58px) 52px}
+.questions h2{margin:0 0 18px;font:500 22px/1.25 var(--display);color:#eef1f3}
+.question-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.question-list p{margin:0;padding:13px 0;border-top:1px solid #292f34;color:#cbd2d7;font:400 12px/1.6 var(--body)}
+.question-list strong{display:block;margin-bottom:4px;color:#f2f4f6;font-weight:500}
+/* Viewport simulator: toggles real art-directed markup, even on a desktop computer. */
+#preview[data-device="desktop"]{width:100%;max-width:none;margin:0 auto}
+#preview[data-device="desktop"] .desktop-view{display:block!important}
+#preview[data-device="desktop"] .mobile-view{display:none!important}
+#preview[data-device="mobile"]{width:min(390px,100%);max-width:390px;margin:0 auto}
+#preview[data-device="mobile"] .desktop-view{display:none!important}
+#preview[data-device="mobile"] .mobile-view{display:block!important}
+@container (max-width:900px){
+ .scene-a-copy,.scene-b-copy{top:5.5%}
+ .scene-a-copy h2,.scene-b-copy h2{font-size:clamp(25px,3.3vw,32px)}
+ .scene-a-copy p,.scene-b-copy p{font-size:12px}
+ .principles-overlay{grid-template-columns:1fr minmax(270px,38%);padding:0 5% 5%}
+}
+@container (max-width:720px){
+ .scene-a{display:block;background:var(--wall)}
+ .scene-a::before{display:none}
+ .scene-a-photo{width:100%;height:auto;display:block}
+ .scene-a-copy{left:5%;top:5.5%;width:32%;max-width:145px}
+ .scene-a-copy h2{font-size:clamp(20px,5.8vw,24px);line-height:1.04}
+ .scene-a-copy p{margin-top:9px;font-size:10px;line-height:1.45}
+ .scene-a-copy a{font-size:10px;margin-top:12px}
+ .scene-b{display:block;background:var(--wall)}
+ .scene-b::before{left:12%;top:0;height:100%;width:46%;filter:blur(12px)}
+ .scene-b::after{left:40%;top:72%;width:24%;height:15%}
+ .scene-b-photo{width:100%;height:auto;display:block}
+ .scene-b-copy{position:relative;left:auto;top:auto;width:auto;max-width:none;padding:26px 22px 30px;background:#101315}
+ .scene-b-copy h2{font-size:28px}.scene-b-copy p{font-size:13px;line-height:1.6}.scene-b-copy a{font-size:11px}
+ .principles-scene>img{width:100%;height:auto;aspect-ratio:16/9;object-fit:initial}
+ .principles-overlay{position:relative;inset:auto;display:block;padding:28px 22px 32px;background:#090c0e}
+ .principles-copy h2{font-size:29px;margin:0 0 12px}
+ .principles-copy p{font-size:13px;line-height:1.65}
+ .principles-points{margin-top:17px;gap:9px}.principles-points div{font-size:12px;padding-top:9px}
+ .story-tail{padding:38px 22px 44px}.story-tail h2{font-size:29px}.story-tail p{font-size:13px}
+}
+@supports(animation-timeline:view()){
+ .reveal-soft{animation:soft-enter linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+ @keyframes soft-enter{from{opacity:.55;translate:0 16px}to{opacity:1;translate:0 0}}
+ .scene-b-photo{animation:diagonal-enter linear both;animation-timeline:view();animation-range:entry 0% exit 75%}
+ @keyframes diagonal-enter{
+  0%{clip-path:polygon(0 16%,100% 0,100% 100%,0 100%);transform:translateY(4vh)}
+  65%{clip-path:polygon(0 5%,100% 0,100% 100%,0 100%);transform:translateY(0)}
+  100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transform:translateY(-2vh)}
+ }
+ .scene-b::before{animation:light-travel linear both;animation-timeline:view();animation-range:entry 0% exit 80%}
+ @keyframes light-travel{0%{translate:-8vw -8vh;opacity:.05}48%{translate:2vw 0;opacity:.45}100%{translate:15vw 10vh;opacity:.08}}
+}
+@media(max-width:720px){
+ .lab-head{padding:15px 18px}.lab-brand img{width:96px;height:30px}
+ .lab-brand span,.lab-head-note{display:none}
+ .lab-intro{padding:31px 18px 22px}.lab-intro h1{font-size:31px}.lab-intro p{font-size:13px}
+ .controls{padding:0 18px 15px;align-items:flex-start}
+ .concept-buttons{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .control-btn{min-width:0;padding:9px 7px;font-size:9px}.device-buttons{width:100%}
+ .concept-explain{padding:0 18px 12px;font-size:11px}
+ .preview-shell{padding:0}.preview{border-left:0;border-right:0}
+ .desktop-view{display:none!important}.mobile-view{display:block!important}
+ .site-hero-mobile{width:100%;overflow:hidden}
+ .mobile-nav{height:45px;padding:0 18px}.mobile-nav .site-wordmark{font-size:9px}
+ .mobile-hero-copy{top:8%;left:5%;right:5%}.mobile-hero-copy h1{font-size:clamp(24px,6.8vw,29px);line-height:1.02}
+ .mobile-hero-copy.bottom{top:auto;bottom:4%}.mobile-hero-copy.bottom h1{font-size:clamp(25px,7.2vw,31px)}
+ .principles-overlay{display:block}
+ .questions{padding:30px 18px 38px}.questions h2{font-size:20px}
+ .question-list{grid-template-columns:1fr}.question-list p{font-size:11px}
+ .scene-captions{padding:30px 18px 8px}.scene-captions h2{font-size:20px}.scene-captions p{font-size:12px}
+ .comparison-grid{grid-template-columns:1fr}.comparison-grid article{min-height:0;padding:14px}
+ .comparison-grid h3{font-size:12px}.comparison-grid p{font-size:11px}
+ .preview-foot{padding:0 18px 34px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}.reveal-soft,.scene-b-photo,.scene-b::before{animation:none!important;translate:none!important}
+}
+</style></head>
+<body>
+<header class="lab-head">
+ <a class="lab-brand" href="#" aria-label="NESCALIBUR"><img src="../StoneLogo.jpg" alt="NESCALIBUR"><span>Визуальная сессия · Премиальная подача</span></a>
+ <div class="lab-head-note">ДВА СЦЕНАРИЯ РАСКРЫТИЯ / НЕ PRODUCTION</div>
+</header>
+<section class="lab-intro">
+ <h1>DIAGONAL задаёт тон.<br>Фотография становится пространством.</h1>
+ <p>Два разных сценария премиального опыта. В обоих станция показана в <strong>своей реальной среде</strong>: стена, пол, перспектива и оборудование остаются одним кадром. Изображение не вырезано, не помещено в карточку и не перекрыто тенью. Разница — в том, где находится визуальная энергия и как она раскрывается при прокрутке.</p>
+</section>
+<div class="controls">
+ <div class="concept-buttons" role="group" aria-label="Выбрать сценарий">
+  <button class="control-btn" data-concept="scene" aria-pressed="true">А · ЭНЕРГИЯ В ШАПКЕ</button>
+  <button class="control-btn" data-concept="transfer" aria-pressed="false">Б · СВЕТ ПЕРЕХОДИТ В УСТРОЙСТВО</button>
+ </div>
+ <div class="device-buttons" role="group" aria-label="Выбрать формат просмотра">
+  <span class="control-kicker">Просмотр</span>
+  <button class="control-btn" data-device="desktop" aria-pressed="true">Компьютер</button>
+  <button class="control-btn" data-device="mobile" aria-pressed="false">Телефон</button>
+ </div>
+</div>
+<div class="concept-explain" id="concept-explain"><strong>А · Энергия в шапке.</strong> Спектральная диагональ создаёт первое впечатление. Затем свет уступает место реальной сцене станции — спокойно, без дополнительных эффектов.</div>
+<div class="preview-shell"><div class="preview" id="preview" data-device="desktop">
+<article class="concept active" id="concept-scene">
+<div class="desktop-view">
+<section class="site-hero">
+ <picture><img class="diagonal-art" src="../assets/design-lab/spektr-diagonal-desktop-1920.webp" srcset="../assets/design-lab/spektr-diagonal-desktop-1440.webp 1440w, ../assets/design-lab/spektr-diagonal-desktop-1920.webp 1920w, ../assets/design-lab/spektr-diagonal-desktop-2560.webp 2560w" sizes="100vw" width="2880" height="1080" fetchpriority="high" alt="Спектральная диагональная композиция NESCALIBUR"></picture>
+ <nav class="site-nav" aria-label="Основная навигация"><span class="site-wordmark">NESCALIBUR</span><div class="site-nav-links"><span>Что это</span><span>Режимы</span><span>Принципы</span><span>Интеграция</span></div></nav>
+ <div class="site-hero-copy"><h1>Фиксирует состояние.<span>Отслеживает прогресс.</span></h1><p>Короткие скоростно-силовые тесты с регистрацией усилия и реакции на сигнал.</p><a href="#scene-product-a">Увидеть станцию <span>↘</span></a></div>
+</section>
+<section class="scene-a" id="scene-product-a">
+ <img class="scene-a-photo" src="../assets/site/station-full-1440.webp" srcset="../assets/site/station-full-840.webp 840w, ../assets/site/station-full-1080.webp 1080w, ../assets/site/station-full-1440.webp 1440w" sizes="56vw" width="1449" height="2576" alt="Станция NESCALIBUR в реальном пространстве: дисплей, рукоять, световой куб и платформа">
+ <div class="scene-a-copy"><h2>Сначала увидеть всю систему.</h2><p>Стойка, рукоять, куб и платформа находятся в одном пространстве. Не отдельная предметная вырезка, а реальная сцена, которую можно рассмотреть при прокрутке.</p><a href="#principles-a">Как устроены тесты</a></div>
+</section>
+<section class="principles-scene" id="principles-a">
+ <img src="../assets/design-lab/action-moment-desktop-1920.webp" srcset="../assets/design-lab/action-moment-desktop-1440.webp 1440w, ../assets/design-lab/action-moment-desktop-1920.webp 1920w, ../assets/design-lab/action-moment-desktop-2560.webp 2560w" sizes="100vw" width="3840" height="2160" loading="lazy" alt="Реальный момент тестирования: рука на рукояти, световой куб и металлическая платформа">
+ <div class="principles-overlay"><div></div><div class="principles-copy"><h2>Принципы</h2><p>Один режим — одна измерительная задача. Результат имеет смысл при сопоставимом протоколе и рассматривается вместе с контекстом тренировки.</p><div class="principles-points"><div>Каждая проба проводится отдельно.</div><div>Условия повторения должны быть сопоставимы.</div><div>Измерение дополняет работу тренера, а не заменяет её.</div></div></div></div>
+</section>
+<section class="story-tail"><h2>Сначала — увидеть. Затем — понять, что именно измеряется.</h2><p>Световая композиция остаётся вступлением. Вся дальнейшая история строится на реальном оборудовании и реальных действиях.</p></section>
+</div>
+<div class="mobile-view">
+<section class="site-hero-mobile"><picture><img src="../assets/design-lab/spektr-diagonal-mobile-900.webp" width="1440" height="1920" fetchpriority="high" alt="Вертикальная диагональная световая композиция NESCALIBUR"></picture><div class="mobile-nav"><span class="site-wordmark">NESCALIBUR</span></div><div class="mobile-hero-copy"><h1>Фиксирует состояние.<span>Отслеживает прогресс.</span></h1></div></section>
+<section class="scene-a"><img class="scene-a-photo" src="../assets/site/station-full-1080.webp" width="1449" height="2576" loading="lazy" alt="Полный вертикальный кадр станции NESCALIBUR"><div class="scene-a-copy"><h2>Усилие. Реакция. Результат.</h2></div></section>
+<section class="principles-scene"><img src="../assets/design-lab/action-moment-desktop-1920.webp" width="3840" height="2160" loading="lazy" alt="Рука атлета на рукояти станции NESCALIBUR"><div class="principles-overlay"><div class="principles-copy"><h2>Принципы</h2><p>Каждый режим отвечает на отдельный вопрос. Для сравнения важны одинаковые условия теста.</p><div class="principles-points"><div>Отдельные пробы.</div><div>Сопоставимые условия.</div><div>Результат в контексте.</div></div></div></div></section>
+</div>
+</article>
+
+<article class="concept" id="concept-transfer">
+<div class="desktop-view">
+<section class="site-hero">
+ <picture><img class="diagonal-art" src="../assets/design-lab/spektr-diagonal-desktop-1920.webp" srcset="../assets/design-lab/spektr-diagonal-desktop-1440.webp 1440w, ../assets/design-lab/spektr-diagonal-desktop-1920.webp 1920w, ../assets/design-lab/spektr-diagonal-desktop-2560.webp 2560w" sizes="100vw" width="2880" height="1080" fetchpriority="high" alt="Спектральная диагональная композиция NESCALIBUR"></picture>
+ <nav class="site-nav" aria-label="Основная навигация"><span class="site-wordmark">NESCALIBUR</span><div class="site-nav-links"><span>Что это</span><span>Режимы</span><span>Принципы</span><span>Интеграция</span></div></nav>
+ <div class="site-hero-copy"><h1>Фиксирует состояние.<span>Отслеживает прогресс.</span></h1><p>Короткие скоростно-силовые тесты с регистрацией усилия и реакции на сигнал.</p><a href="#scene-product-b">Увидеть, как свет переходит в измерение <span>↘</span></a></div>
+</section>
+<section class="scene-b" id="scene-product-b">
+ <img class="scene-b-photo" src="../assets/site/station-full-1440.webp" srcset="../assets/site/station-full-840.webp 840w, ../assets/site/station-full-1080.webp 1080w, ../assets/site/station-full-1440.webp 1440w" sizes="56vw" width="1449" height="2576" alt="Станция NESCALIBUR в реальном пространстве: дисплей, рукоять, световой куб и платформа">
+ <div class="scene-b-copy"><h2>Свет ведёт к реальному объекту.</h2><p>Диагональное движение не заканчивается на первом экране. При прокрутке оно раскрывает фотографию, а его цветовой акцент находит естественное продолжение в световом кубе.</p><a href="#principles-b">Посмотреть в работе</a></div>
+</section>
+<section class="principles-scene" id="principles-b">
+ <img src="../assets/design-lab/action-moment-desktop-1920.webp" srcset="../assets/design-lab/action-moment-desktop-1440.webp 1440w, ../assets/design-lab/action-moment-desktop-1920.webp 1920w, ../assets/design-lab/action-moment-desktop-2560.webp 2560w" sizes="100vw" width="3840" height="2160" loading="lazy" alt="Реальный момент тестирования: рука на рукояти, световой куб и металлическая платформа">
+ <div class="principles-overlay"><div></div><div class="principles-copy"><h2>Принципы</h2><p>Визуальная энергия заканчивается там, где начинается конкретный тест. Дальше важны действие, протокол и понятный результат.</p><div class="principles-points"><div>Каждая проба проводится отдельно.</div><div>Условия повторения должны быть сопоставимы.</div><div>Измерение дополняет работу тренера, а не заменяет её.</div></div></div></div>
+</section>
+<section class="story-tail"><h2>Энергия приводит к объекту. Дальше говорит само измерение.</h2><p>Переход заканчивается на настоящем кубе. Никаких дополнительных псевдографиков или декоративных интерфейсов поверх фотографии.</p></section>
+</div>
+<div class="mobile-view">
+<section class="site-hero-mobile"><picture><img src="../assets/design-lab/spektr-diagonal-mobile-900.webp" width="1440" height="1920" fetchpriority="high" alt="Вертикальная диагональная световая композиция NESCALIBUR"></picture><div class="mobile-nav"><span class="site-wordmark">NESCALIBUR</span></div><div class="mobile-hero-copy bottom"><h1>Фиксирует состояние.<span>Отслеживает прогресс.</span></h1></div></section>
+<section class="scene-b"><div class="scene-b-copy"><h2>Свет переходит в настоящий куб.</h2><p>Не отдельная иллюстрация и не вырезка: полный кадр станции раскрывается в своей среде.</p></div><img class="scene-b-photo" src="../assets/site/station-full-1080.webp" width="1449" height="2576" loading="lazy" alt="Полный вертикальный кадр станции NESCALIBUR"></section>
+<section class="principles-scene"><img src="../assets/design-lab/action-moment-desktop-1920.webp" width="3840" height="2160" loading="lazy" alt="Рука атлета на рукояти станции NESCALIBUR"><div class="principles-overlay"><div class="principles-copy"><h2>Принципы</h2><p>Каждый режим отвечает на отдельный вопрос. Для сравнения важны одинаковые условия теста.</p><div class="principles-points"><div>Отдельные пробы.</div><div>Сопоставимые условия.</div><div>Результат в контексте.</div></div></div></div></section>
+</div>
+</article>
+</div></div>
+
+<section class="scene-captions">
+<h2>В чём принципиальная разница</h2>
+<div class="comparison-grid">
+<article><h3>А · Энергия в шапке</h3><p>Диагональная композиция — главный эмоциональный акцент. Затем она уступает место полноценной фотографии станции. Подача спокойнее, ближе к премиальной предметной съёмке.</p></article>
+<article><h3>Б · Свет переходит в устройство</h3><p>Переход становится частью истории: световой ход из шапки продолжается в прокрутке и приводит взгляд к световому кубу. Визуальная энергия переходит с графики на оборудование.</p></article>
+</div>
+<p style="margin-top:17px">В обоих вариантах горизонтальный кадр с рукой и рукоятью используется только как фон раздела «Принципы» — не вместо шапки и не вместо фотографии всей станции.</p>
+</section>
+<section class="questions">
+<h2>Ощущения, которые стоит сравнить</h2>
+<div class="question-list">
+<p><strong>1. Где появляется ощущение дорогого продукта?</strong>В мощном первом экране или в моменте, когда фотография станции раскрывается в общей сцене?</p>
+<p><strong>2. Как воспринимается сама станция?</strong>Как самостоятельный объект в реальном пространстве или как часть светового перехода?</p>
+<p><strong>3. Не слишком ли длинное раскрытие?</strong>Хочется проследить всю вертикальную фотографию прокруткой или лучше быстрее показать устройство целиком?</p>
+<p><strong>4. Какой мобильный опыт ближе?</strong>Текст на верхней свободной области световой композиции или заголовок в нижней тёмной части, после которой раскрывается станция?</p>
+</div>
+</section>
+<footer class="preview-foot"><strong>Предпроектный стенд.</strong> Действующие страницы и общий CSS проекта не изменялись. Используются исходные реальные фотографии и подготовленные адаптивные версии; геометрия оборудования не дорисовывалась. Scroll-driven animations работают как progressive enhancement: без поддержки браузером изображения остаются полностью доступными без обязательной анимации.</footer>
+<script>
+(function(){
+ const preview=document.getElementById("preview");
+ const conceptButtons=[...document.querySelectorAll("[data-concept]")];
+ const deviceButtons=[...document.querySelectorAll(".device-buttons [data-device]")];
+ const concepts=[...document.querySelectorAll(".concept")];
+ const explanation=document.getElementById("concept-explain");
+ const notes={
+  scene:"<strong>А · Энергия в шапке.</strong> Спектральная диагональ создаёт первое впечатление. Затем свет уступает место реальной сцене станции — спокойно, без дополнительных эффектов.",
+  transfer:"<strong>Б · Свет переходит в устройство.</strong> Диагональное движение продолжается в прокрутке и приводит взгляд к настоящему световому кубу."
+ };
+ function setConcept(name){
+  conceptButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.concept===name)));
+  concepts.forEach(c=>c.classList.toggle("active",c.id==="concept-"+name));
+  explanation.innerHTML=notes[name]||"";
+ }
+ function setDevice(name){
+  preview.dataset.device=name;
+  deviceButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.device===name)));
+  if(name==="desktop"&&window.innerWidth<900)document.querySelector(".preview-shell").scrollLeft=0;
+ }
+ conceptButtons.forEach(b=>b.addEventListener("click",()=>setConcept(b.dataset.concept)));
+ deviceButtons.forEach(b=>b.addEventListener("click",()=>setDevice(b.dataset.device)));
+ setConcept("scene");
+ setDevice(window.matchMedia("(max-width:720px)").matches?"mobile":"desktop");
+})();
+</script>
+</body></html>

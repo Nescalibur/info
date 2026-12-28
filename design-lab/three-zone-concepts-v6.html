@@ -115,7 +115,7 @@ button{font:inherit}
 /* B — a real action still opens the sequence; the complete portrait resolves the whole instrument. */
 .what-sequence{display:none;background:#070a0c}
 .sequence-action{position:relative;margin:0;line-height:0;overflow:hidden;background:#020405}
-.sequence-action img{display:block;width:100%;height:auto;max-height:1050px;object-fit:contain;object-position:center}
+.sequence-action img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center}
 .sequence-caption{padding:clamp(32px,4.5cqw,64px) clamp(22px,7vw,110px);background:#101416}
 .sequence-caption .what-copy{max-width:1000px}
 .sequence-portrait{display:flex;justify-content:center;align-items:flex-start;padding:clamp(30px,4vw,58px) 0 clamp(48px,6vw,86px);background:#211f1d}
@@ -140,11 +140,11 @@ button{font:inherit}
 .principles-photo-stage[data-frame="feet"]>img{object-position:50% 54%}
 .principles-photo-stage[data-frame="hand"]>img{object-position:49% 53%}
 .principles-photo-stage[data-frame="cube"]>img{object-position:42% 52%}
-.principles-photo-stage .principles-v10{position:relative;z-index:2;max-width:960px;margin:0 auto;background:transparent}
-.principles-photo-stage .principles-v10 .section-header h2{font-family:var(--display);font-size:clamp(28px,2.5vw,36px);font-weight:600;line-height:1.2;letter-spacing:-.02em;color:#fff}
-.principles-photo-stage .principles-v10 .section-index{font-size:19px}
-.principles-photo-stage .principles-v10 .card{min-height:225px}
-.principles-photo-stage .principles-v10 .card .metric{color:#aeb5bd!important}
+.principles-photo-stage #principles{position:relative;z-index:2;max-width:960px;margin:0 auto;background:transparent}
+.principles-photo-stage #principles .section-header h2{font-family:var(--display);font-size:clamp(28px,2.5vw,36px);font-weight:600;line-height:1.2;letter-spacing:-.02em;color:#fff}
+.principles-photo-stage #principles .section-index{font-size:19px}
+.principles-photo-stage #principles .card{min-height:225px}
+.principles-photo-stage #principles .card .metric{color:#aeb5bd!important}
 /* Keep the same three-column desktop grid and the same stacked mobile grid as styles.css/test10. */
 @media(max-width:768px){
  .principles-photo-stage{min-height:0}
@@ -264,7 +264,7 @@ button{font:inherit}
  <!-- 03 / PRINCIPLES — same v10 content, exact card order, grid, and section width -->
  <div class="principles-photo-stage" id="principles-stage" data-frame="feet">
   <img id="principles-photo" src="../For_header/_C0071.MP4_snapshot_00.05.530.jpg" width="3840" height="2160" alt="" aria-hidden="true" loading="lazy" decoding="async">
-  <section class="section principles-v9 principles-v10" id="principles">
+  <section class="section principles-v9" id="principles">
    <div class="section-header"><span class="section-index">03</span><h2>Принципы</h2></div>
    <div class="grid principles-grid">
     <div class="card"><span class="metric">СОПОСТАВИМОСТЬ</span><h3>Один протокол — понятное сравнение</h3><p>Повторные попытки сравнивают при одинаковом положении, настройках станции и порядке действий. Так проще увидеть реальные изменения, а не разницу в условиях теста.</p></div>

@@ -96,7 +96,7 @@ button{font:inherit}
 .product-story[data-layout="editorial"] .photo-frame{width:min(42vw,620px)}
 .product-story[data-layout="scroll"]{view-timeline-name:--product-story;view-timeline-axis:block}
 .product-story[data-layout="scroll"] .story-visual{position:sticky;top:0;height:100svh;align-items:center;overflow:hidden;padding:0}
-.product-story[data-layout="scroll"] .photo-frame{width:min(42vw,calc((100svh + 140px)*.5625));max-width:100%;height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.product-story[data-layout="scroll"] .photo-frame{width:min(42vw,calc(100svh * .5625));max-width:100%;height:auto;display:flex;align-items:center;justify-content:center;overflow:visible}
 .product-story[data-layout="scroll"] .station-photo{width:100%;height:auto;max-width:none;flex:none}
 .product-story[data-layout="scroll"] .visual-reflection{
  animation:reflection-travel 1s linear both;
@@ -114,9 +114,9 @@ button{font:inherit}
  animation-range:entry 0% exit 88%;
 }
 @keyframes product-photo-reveal{
- 0%{transform:translate3d(0,10px,0) scale(1.012);clip-path:polygon(0 5.5%,100% 0,100% 100%,0 100%)}
- 44%{transform:translate3d(0,0,0) scale(1.004);clip-path:polygon(0 2%,100% 0,100% 100%,0 100%)}
- 100%{transform:translate3d(0,-10px,0) scale(1);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+ 0%{transform:translate3d(0,18px,0) scale(1.025);clip-path:polygon(0 17%,100% 0,100% 100%,0 100%)}
+ 48%{transform:translate3d(0,2px,0) scale(1.008);clip-path:polygon(0 7%,100% 0,100% 100%,0 100%)}
+ 100%{transform:translate3d(0,-12px,0) scale(1);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
 }
 @keyframes reflection-travel{
  0%{transform:translate3d(-9%,8%,0) scale(.82);opacity:.22}
@@ -407,10 +407,10 @@ button{font:inherit}
    const r=story.getBoundingClientRect();
    const span=Math.max(1,r.height+innerHeight);
    const p=Math.max(0,Math.min(1,(innerHeight-r.top)/span));
-   const cut=5.5*(1-p);
-   const y=10-20*p;
+   const cut=17*(1-p);
+   const y=18-30*p;
    photo.style.clipPath="polygon(0 "+cut+"%,100% 0,100% 100%,0 100%)";
-   photo.style.transform="translate3d(0,"+y.toFixed(1)+"px,0) scale("+(1.012-.012*p).toFixed(4)+")";
+   photo.style.transform="translate3d(0,"+y.toFixed(1)+"px,0) scale("+(1.025-.025*p).toFixed(4)+")";
    reflection.style.opacity=String(.22+.46*Math.sin(Math.PI*p));
    spill.style.opacity=String(.13+.17*Math.sin(Math.PI*p));
    fallbackFrame=0;

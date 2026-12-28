@@ -236,19 +236,20 @@ footer {
 
 /* === 2026 VISUAL UPGRADE === */
 
-/* 1. CINEMATIC REVEAL (Скрываем элементы по умолчанию) */
+/* 1. CINEMATIC REVEAL — PROGRESSIVE ENHANCEMENT
+   Content is visible by default. JavaScript may add subtle motion, but never gates visibility. */
 .section, .card, .product-showcase, .gallery-item {
-  opacity: 0;
-  transform: translateY(30px);
-  filter: blur(10px);
-  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); /* Плавная физика Apple */
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: opacity 0.45s ease, transform 0.45s ease;
 }
 
-/* Класс, который делает их видимыми (добавляется JS-ом) */
+/* Observer enhancement: same visible state, never required for rendering. */
 .visible {
   opacity: 1;
   transform: translateY(0);
-  filter: blur(0);
+  filter: none;
 }
 
 /* 2. CUBE PULSATION ENGINE */

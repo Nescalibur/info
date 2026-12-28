@@ -1,0 +1,40 @@
+name: Prepare responsive site images
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/prepare_site_images.py"
+      - ".github/workflows/prepare-site-images.yml"
+      - "For_header/_C0071.MP4_snapshot_00.04.680.jpg"
+      - "nescalibur_27.12.26.jpg"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  prepare-images:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Pillow
+        run: python -m pip install --disable-pip-version-check pillow
+      - name: Generate responsive WebP assets
+        run: python scripts/prepare_site_images.py
+      - name: Commit generated assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/site
+          if git diff --cached --quiet; then
+            echo "Responsive assets are already up to date."
+          else
+            git commit -m "Generate responsive WebP site images [skip ci]"
+            git push
+          fi

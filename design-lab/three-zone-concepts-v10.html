@@ -840,7 +840,6 @@ body{margin:0;background:radial-gradient(circle at top,#14141a,#060608 70%);colo
  function setOpacity(value){
   const n=Math.max(45,Math.min(92,Number(value)||76));
   what.style.setProperty("--photo-opacity",(n/100).toFixed(2));
-  photo.style.opacity=(n/100).toFixed(2);
   opacityValue.value=n+"%";opacityValue.textContent=n+"%";
  }
  function setDevice(value){

@@ -86,10 +86,6 @@ body{margin:0;background:var(--nsc-bg);color:var(--nsc-text);font-family:var(--n
 /* ───────── CONCEPT 01 — WHITE ROOM ─────────
    The actual white photograph field becomes the room. No card, frame or added shadow. */
 .preview[data-concept="white-room"] .what-zone{background:#fff;color:#161719}
-.preview[data-concept="white-room"] .what-zone::before{
- content:"";position:absolute;z-index:0;left:0;right:0;top:0;height:74px;background:#fff;
- clip-path:polygon(0 42%,100% 0,100% 100%,0 100%);
-}
 .preview[data-concept="white-room"] .what-heading{
  padding:76px 0 0 7.2%;color:#191b1d;
 }
@@ -194,7 +190,7 @@ body{margin:0;background:var(--nsc-bg);color:var(--nsc-text);font-family:var(--n
  .preview[data-concept="object-action"] .what-copy p{font-size:15px;line-height:1.68}
  .preview[data-concept="object-action"] .station-product{width:100%;max-width:none}
  .preview[data-concept="object-action"] .action-shot{width:100%}
- .principles-stage{min-height:0}
+ .principles-stage{min-height:1180px}
  .principles-stage>img{object-position:50% 50%;height:100%}
  .principles-stage #principles .card{background:rgba(6,9,12,.92)!important}
 }

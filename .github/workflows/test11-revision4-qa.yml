@@ -55,6 +55,11 @@ jobs:
             desktop.on('pageerror', e=>errors.push('desktop pageerror: '+e.message));
             await desktop.goto(htmlUrl,{waitUntil:'domcontentloaded'});
             await desktop.waitForTimeout(1100);
+            await desktop.locator('#partnership .partnership-grid').scrollIntoViewIfNeeded();
+            await desktop.waitForTimeout(650);
+            await desktop.screenshot({path:'artifacts/rev4-desktop-integration.png'});
+            await desktop.evaluate(()=>window.scrollTo(0,0));
+            await desktop.waitForTimeout(350);
             await desktop.screenshot({path:'artifacts/rev4-desktop-full.png',fullPage:true});
             const desktopBase = await desktop.evaluate(()=>{
               const q=s=>document.querySelector(s);
@@ -79,7 +84,7 @@ jobs:
             assert(Math.abs(desktopBase.nav.height-70)<=1,'desktop nav 70px',String(desktopBase.nav.height));
             assert(desktopBase.nav.logoSrc==='StoneLogo.jpg' && desktopBase.nav.logoBlend==='screen','desktop nav uses cropped, blended StoneLogo',JSON.stringify(desktopBase.nav));
             assert(desktopBase.what.alpha>=0.8,'desktop what-copy translucent plaque restored',JSON.stringify(desktopBase.what));
-            assert(desktopBase.links.length>=5 && desktopBase.links.every(x=>x.background==='rgba(0, 0, 0, 0)' && x.border==='none' && x.decoration.includes('underline')),'research links render as unboxed bibliography',JSON.stringify(desktopBase.links));
+            assert(desktopBase.links.length>=5 && desktopBase.links.every(x=>x.background==='rgba(0, 0, 0, 0)' && x.border==='none' && x.decoration.includes('underline') && x.color!=='rgb(255, 180, 180)'),'research links render as neutral unboxed bibliography',JSON.stringify(desktopBase.links));
             for(const type of ['tag','title','paragraph','spec']){
               const tops=desktopBase.rows[type].map(r=>r.top);
               const spread=Math.max(...tops)-Math.min(...tops);
@@ -92,6 +97,7 @@ jobs:
 
             await desktop.locator('.nav-cooperation').click();
             await desktop.locator('#leadModal.is-open').waitFor();
+            await desktop.waitForTimeout(350);
             const formDesktop=await desktop.evaluate(()=>{
               const m=document.querySelector('#leadModal'),logo=m.querySelector('.nsc-lead-brand-mark img');
               return {visible:!!(m.getBoundingClientRect().width),text:m.innerText,logoSrc:logo.getAttribute('src'),logoBlend:getComputedStyle(logo).mixBlendMode,frameWidth:m.querySelector('.nsc-lead-brand-mark').getBoundingClientRect().width,imageWidth:logo.getBoundingClientRect().width};
@@ -135,6 +141,7 @@ jobs:
               if(width===390) await mobile.screenshot({path:'artifacts/rev4-mobile-full.png',fullPage:true});
               await mobile.locator('.nav-cooperation').click();
               await mobile.locator('#leadModal.is-open').waitFor();
+              await mobile.waitForTimeout(350);
               const text=await mobile.locator('#leadModal').innerText();
               assert(!/(DIRECT LINK|REQUEST TERMINAL|CONTACT PROTOCOL|CHANNEL \/ READY|CHANNEL \/ CONFIRMED|01 — НАПРАВЛЕНИЕ|02 — КОНТАКТ)/i.test(text),'mobile '+width+' form has no English pseudo-labels');
               await mobile.screenshot({path:'artifacts/rev4-mobile-form-'+width+'.png'});

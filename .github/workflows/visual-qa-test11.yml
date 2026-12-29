@@ -47,6 +47,8 @@ jobs:
           new=region(new,"<!-- SECTION 03: PRINCIPLES / STUDY 15 VISUAL -->","<!-- SECTION 04: СОТРУДНИЧЕСТВО -->","[APPROVED PRINCIPLES REGION]")
           new=new.replace('class="partner-card card primary"','class="partner-card primary"')
           new=new.replace('class="partner-card card"','class="partner-card"')
+          new=new.replace('class="partner-tag metric primary-tag"','class="partner-tag primary-tag"')
+          new=new.replace('class="partner-tag metric"','class="partner-tag"')
           if old!=new:
               import difflib
               diff="".join(list(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile="test10-normalized",tofile="test11-normalized"))[:80])
@@ -64,6 +66,7 @@ jobs:
           assert 'src="For_header/_C0064.MP4_snapshot_00.07.826.jpg"' in Path("test11.html").read_text(encoding="utf-8")
           assert 'srcset="For_header/_C0071.MP4_snapshot_00.04.680.jpg"' in Path("test11.html").read_text(encoding="utf-8")
           assert Path("test11.html").read_text(encoding="utf-8").count('class="partner-card card')==3
+          assert Path("test11.html").read_text(encoding="utf-8").count('class="partner-tag metric')==3
           assert Path("test11.html").read_text(encoding="utf-8").count('id="principles"')==1
           print("COPY / ASSETS / IDS: PASS")
           PY
@@ -155,6 +158,9 @@ jobs:
             console.log("CARD STYLE AFTER VISIBILITY:",JSON.stringify(settledCards));
             if(settledCards.integrationBg!==settledCards.principlesBg)throw new Error("Integration card fill differs from Principles after visibility");
             if(settledCards.integrationBorder!==settledCards.principlesBorder)throw new Error("Integration card border differs from Principles after visibility");
+            if(settledCards.integrationHeading.family!==settledCards.principlesHeading.family || settledCards.integrationHeading.size!==settledCards.principlesHeading.size || settledCards.integrationHeading.weight!==settledCards.principlesHeading.weight)throw new Error("Integration card heading typography differs from Principles");
+            if(settledCards.integrationBody.family!==settledCards.principlesBody.family || settledCards.integrationBody.size!==settledCards.principlesBody.size || settledCards.integrationBody.weight!==settledCards.principlesBody.weight)throw new Error("Integration card body typography differs from Principles");
+            if(settledCards.integrationTag.family!==settledCards.principlesMetric.family || settledCards.integrationTag.size!==settledCards.principlesMetric.size || settledCards.integrationTag.weight!==settledCards.principlesMetric.weight)throw new Error("Integration card metric label differs from Principles");
             await desktop.locator('.site-hero').screenshot({path:'qa11-header-desktop.png'});
             await desktop.locator('#what-it-is').screenshot({path:'qa11-what-desktop.png'});
             await desktop.locator('#principles-stage').screenshot({path:'qa11-principles-desktop.png'});

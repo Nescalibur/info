@@ -96,20 +96,9 @@
 <body>
 
 <div class="noise"></div>
-<!-- NAVBAR / STUDY 15 VISUAL -->
-<nav class="navbar nsc-study15-nav" aria-label="Основная навигация">
- <a href="#" class="nav-brand" aria-label="NESCALIBUR — начало страницы">
-  <span class="nav-brand-crop"><img src="logo-sword.png" alt="NESCALIBUR"></span>
- </a>
- <div class="nav-links">
-  <a href="#what-it-is" class="nav-link">Что это</a>
-  <a href="#modes" class="nav-link">Режимы</a>
-  <a href="#principles" class="nav-link">Принципы</a>
-  <a href="#partnership" class="nav-link">Интеграция</a>
-  <a href="#faq" class="nav-link">База знаний</a>
- </div>
-</nav>
-
+<!-- NAVBAR -->
+<nav class="navbar" aria-label="Основная навигация"><a href="#" class="nav-brand" aria-label="NESCALIBUR — начало страницы"><img src="logo-sword.png" alt="NESCALIBUR" style="height:48px;"></a><div class="nav-links"><a href="#what-it-is" class="nav-link">Что это</a><a href="#modes" class="nav-link">Режимы</a><a href="#principles" class="nav-link">Принципы</a><a href="#partnership" class="nav-link">Интеграция</a><a href="#faq" class="nav-link">База знаний</a></div></nav>
+  
 <!-- HERO / STUDY 15 DIAGONAL ART DIRECTION -->
 <section class="site-hero" aria-label="NESCALIBUR — вступительная композиция">
  <picture class="site-hero-media">
@@ -123,7 +112,7 @@
   <a class="site-hero-cta" href="#partnership">Форматы для клуба и спортивных событий <span aria-hidden="true">↘</span></a>
  </div>
 </section>
-<div class="divider"></div>
+<div class="divider hero-divider" aria-hidden="true"></div>
 
 <!-- WHAT IT IS / STUDY 15 PLATE -->
 <section class="section what-zone" id="what-it-is">
@@ -1024,9 +1013,9 @@ setTimeout(() => {
 <div class="divider accent"></div>
 <!-- SECTION 04: СОТРУДНИЧЕСТВО -->
 <section class="section partnership-v10" id="partnership"><div class="section-header"><span class="section-index">04</span><h2>Форматы интеграции</h2></div><p class="partnership-intro">Три сценария использования станции — от знакомства команды с измерением до отдельной зоны на соревновании или постоянного оснащения.</p><div class="partnership-grid">
-<article class="partner-card card"><span class="partner-tag metric">КЛУБНЫЙ ПИЛОТ</span><h3>Показать станцию в работе</h3><p>Пробная интеграция в клубе: размещение станции, вводный инструктаж команды и тестирование в согласованном формате в течение пилотного периода.</p><div class="partner-spec"><div>Размещение и проверка рабочего места</div><div>Знакомство тренеров с режимами измерения</div><div>Сбор обратной связи по итогам пилота</div></div><button type="button" onclick="openLeadModalWithGoal('Клубный пилот')" class="partner-btn">ВЫБРАТЬ КЛУБНЫЙ ПИЛОТ</button></article>
-<article class="partner-card card primary"><span class="partner-tag metric primary-tag">СПОРТИВНОЕ СОБЫТИЕ</span><h3>Зона NESCALIBUR на соревновании</h3><p>Мобильная точка тестирования в рамках турнира или клубного события. Участники проходят выбранную пробу, видят свой результат и могут включиться в личный или командный челлендж.</p><div class="partner-spec"><div>Подбор режимов под формат события</div><div>Демонстрация станции и работа оператора</div><div>Рейтинговая или призовая механика — по согласованию</div></div><button type="button" onclick="openLeadModalWithGoal('Спортивное событие')" class="partner-btn primary-btn">ВЫБРАТЬ ФОРМАТ СОБЫТИЯ</button></article>
-<article class="partner-card card"><span class="partner-tag metric">ПОСТОЯННОЕ ОСНАЩЕНИЕ</span><h3>Станция в клубе</h3><p>Обсуждение поставки и комплектации для постоянной работы в клубе, спортивной академии или на базе. Состав решения и условия сопровождения согласуются отдельно.</p><div class="partner-spec"><div>Подбор конфигурации под задачу площадки</div><div>Подготовка места и сценария работы</div><div>Согласование условий поставки и сопровождения</div></div><button type="button" onclick="openLeadModalWithGoal('Постоянное оснащение')" class="partner-btn">ВЫБРАТЬ ОСНАЩЕНИЕ</button></article>
+<article class="partner-card card"><span class="partner-tag metric">КЛУБНЫЙ ПИЛОТ · 7 ДНЕЙ</span><h3>Демонстрация в клубе</h3><p>Бесплатная недельная интеграция станции в ваш зал с обучением тренеров продаже персональных тренировок через объективные дефициты.</p><div class="partner-spec"><div>• Установка комплекса и воркшоп для тренерского состава</div><div>• Выявление асимметрии (ASI) на вводных инструктажах</div><div>• Оценка роста конверсии в продажи блоков ПТ</div></div><button type="button" onclick="openLeadModalWithGoal('Демонстрация в клубе')" class="partner-btn">ЗАПРОСИТЬ ПИЛОТ</button></article>
+<article class="partner-card card primary"><span class="partner-tag metric primary-tag">СПОРТИВНОЕ СОБЫТИЕ</span><h3>Зона NESCALIBUR на соревновании</h3><p>Мобильная точка тестирования в рамках турнира или клубного события. Участники проходят выбранную пробу, видят свой результат и могут включиться в личный или командный челлендж.</p><div class="partner-spec"><div>Подбор режимов под формат события</div><div>Демонстрация станции и работа оператора</div><div>Рейтинговая или призовая механика — по согласованию</div></div><button type="button" onclick="openLeadModalWithGoal('Спортивное событие')" class="partner-btn primary-btn"><span class="tournament-cta-label">ПРИГЛАСИТЬ НА ТУРНИР</span></button></article>
+<article class="partner-card card"><span class="partner-tag metric">ПОСТОЯННОЕ ОСНАЩЕНИЕ</span><h3>Зона NESCALIBUR в клубе</h3><p>Поставка стационарных комплексов для клубов, бойцовских академий и спортивных баз с пожизненным доступом к аналитическому ядру.</p><div class="partner-spec"><div>• Силовой контур 500 кг, платформа «Квинтет»</div><div>• Pro-дашборд тренера и облачная база клиентов</div><div>• Калибровочное и техническое сопровождение</div></div><button type="button" onclick="openLeadModalWithGoal('Зона NESCALIBUR в клубе')" class="partner-btn">УСЛОВИЯ ПОСТАВКИ</button></article>
 </div></section>
 
 <style>
@@ -1109,19 +1098,77 @@ setTimeout(() => {
 <!-- FAQ SECTION -->
 <!-- FAQ SECTION -->
 <!-- FAQ SECTION / VERSION 8 -->
-<section class="section faq-v10" id="faq"><div class="section-header"><span class="section-index">05</span><h2>База знаний</h2></div><p class="faq-intro">Коротко о том, что именно показывает станция, как использовать результат и где проходят границы измерения.</p>
-<nav class="faq-index" aria-label="Содержание базы знаний">
-<a href="#faq-result"><span>01</span><strong>Что я получу после теста?</strong></a><a href="#faq-duration"><span>02</span><strong>Сколько занимает тест?</strong></a><a href="#faq-compare"><span>03</span><strong>Чем измерение дополняет тренировку?</strong></a><a href="#faq-progress"><span>04</span><strong>Можно ли отслеживать прогресс?</strong></a><a href="#faq-audience"><span>05</span><strong>Кому подходит NESCALIBUR?</strong></a><a href="#faq-evidence"><span>06</span><strong>Насколько подтверждены измерения?</strong></a>
-</nav><div class="faq-container">
-<article class="faq-item" id="faq-result"><button class="faq-question" type="button" aria-expanded="false">Что я получу после теста?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-answer"><p>Каждый режим — отдельная измерительная задача и отдельный результат. В зависимости от выбранного теста станция показывает пиковое усилие, характеристики нарастания или снижения усилия после сигнала либо различие результатов левой и правой стороны. Для силовых попыток можно рассмотреть и сам ход усилия во времени.</p><p>Это не единый балл «готовности» и не заключение о состоянии здоровья. Вы получаете зафиксированный результат конкретной пробы, который можно обсудить с тренером и при необходимости повторить в тех же условиях.</p></div></article>
-<article class="faq-item" id="faq-duration"><button class="faq-question" type="button" aria-expanded="false">Сколько занимает тест и что нужно делать?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-answer"><p>Одна проба занимает примерно 10–60 секунд — в зависимости от режима. Оператор объясняет исходное положение и порядок выполнения, после чего атлет выполняет выбранное действие: создаёт усилие в неподвижной рукояти или реагирует на зрительный сигнал.</p><p>Не требуется проходить все режимы подряд. Для первого знакомства достаточно выбрать одну задачу и понять, как станция фиксирует именно этот результат.</p></div></article>
-<article class="faq-item" id="faq-compare"><button class="faq-question" type="button" aria-expanded="false">Чем измерение дополняет обычную тренировку?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-answer"><p>Обычное упражнение показывает, как вы работаете с отягощением, движением и техникой. NESCALIBUR добавляет короткую пробу в заданных условиях и регистрирует усилие во времени или реакцию на сигнал.</p><p>Это дополнительный ракурс, а не замена штанги, тренировочного плана, самочувствия или наблюдения тренера. Результаты разных типов тестирования нельзя автоматически считать взаимозаменяемыми.</p></div></article>
-<article class="faq-item" id="faq-progress"><button class="faq-question" type="button" aria-expanded="false">Можно ли отслеживать прогресс?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-answer"><p>Да, при повторении одного и того же режима по сопоставимому протоколу. Важно сохранять условия: настройку станции, исходное положение, инструкцию и порядок выполнения. Тогда результаты можно сравнивать между попытками и тренировочными днями.</p><p>Одна цифра сама по себе не объясняет причину изменения. Её рассматривают вместе с техникой, нагрузкой, самочувствием и контекстом подготовки. По одному тесту нельзя делать вывод о риске травмы или медицинской готовности.</p></div></article>
-<article class="faq-item" id="faq-audience"><button class="faq-question" type="button" aria-expanded="false">Кому и в каких форматах подходит NESCALIBUR?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-answer"><p>Атлету — чтобы увидеть и повторить результат выбранной пробы. Тренеру — чтобы добавить к наблюдению за тренировкой измеряемую характеристику конкретного действия. Клубу — чтобы организовать отдельную зону тестирования. Организатору — чтобы встроить станцию в турнир или спортивное событие.</p><p>Не нужно собирать «единый профиль» из всех режимов. Начать можно с одной задачи: например, измерения изометрического усилия, реакции на сигнал или сравнения сторон.</p><p><a href="#partnership">Посмотреть форматы интеграции и участия</a>.</p></div></article>
-<article class="faq-item" id="faq-evidence"><button class="faq-question" type="button" aria-expanded="false">Насколько подтверждены измерения?<span class="faq-icon" aria-hidden="true">+</span></button><div class="faq-answer"><p>Пиковая изометрическая сила, скорость нарастания усилия, скорость его снижения, время реакции и межсторонняя асимметрия изучаются в спортивной науке. Ниже приведены публикации о самих показателях и методах их измерения.</p><p>Важно отделять научную основу метода от валидации конкретной станции. Публикации об изометрической тяге или реакции не доказывают точность датчика, механики, калибровки и программной обработки NESCALIBUR. Для этого нужны отдельные испытания самой системы: сравнение с эталонной нагрузкой, проверка повторяемости и оценка погрешности. Поэтому станция здесь описывается как инструмент спортивного тестирования, а не медицинской диагностики.</p><div class="research-links" aria-label="Научные публикации">
-<a href="https://pubmed.ncbi.nlm.nih.gov/35309521/" target="_blank" rel="noopener">Пиковая сила в изометрической тяге: повторяемость измерений · обзор, 2022</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4875063/" target="_blank" rel="noopener">Скорость нарастания усилия: физиология и методика · обзор, 2016</a><a href="https://pubmed.ncbi.nlm.nih.gov/30367259/" target="_blank" rel="noopener">Скорость снижения усилия: метод и надёжность · 2019</a><a href="https://pubmed.ncbi.nlm.nih.gov/35263711/" target="_blank" rel="noopener">Тесты времени реакции у атлетов · систематический обзор, 2022</a><a href="https://pubmed.ncbi.nlm.nih.gov/35321131/" target="_blank" rel="noopener">Межсторонняя асимметрия силы: расчёт и пороги · обзор, 2021</a><a href="https://pubmed.ncbi.nlm.nih.gov/37741636/" target="_blank" rel="noopener">Связь изометрической и динамической силы · метаанализ, 2024</a>
-</div></div></article></div>
-<div class="faq-next-step"><p>Для первого знакомства выберите подходящий сценарий — клубный пилот, спортивное событие или постоянное оснащение.</p><a href="#partnership">Перейти к форматам интеграции <span aria-hidden="true">↗</span></a></div></section>
+<section class="section faq-v8" id="faq">
+<div class="section-header"><span class="section-index">05</span><h2>База знаний</h2></div>
+<div class="faq-container">
+<div class="faq-item">
+<button class="faq-question" type="button" aria-expanded="false">Что измеряет станция и как это применить на практике?<span class="faq-icon" aria-hidden="true">+</span></button>
+<div class="faq-answer">
+<p>Станция регистрирует не абстрактную «форму», а результат конкретной попытки. В зависимости от выбранного режима это пиковое изометрическое усилие, время от зрительного сигнала до начала силового ответа, скорость нарастания усилия, скорость его снижения после команды или различие результатов левой и правой стороны.</p>
+<p>Практическая ценность появляется при повторении одного протокола. Вы видите не только итоговую цифру, но и ход попытки, можете сопоставить результат с предыдущими тестами и предметно обсудить изменение с тренером. Это не заменяет самочувствие и наблюдение за тренировкой, а добавляет к ним измеряемую точку отсчёта. Одна попытка не объясняет причину изменения — её оценивают вместе с техникой, нагрузкой и контекстом подготовки.</p>
+</div></div>
+<div class="faq-item">
+<button class="faq-question" type="button" aria-expanded="false">Чем изометрический тест отличается от работы со штангой?<span class="faq-icon" aria-hidden="true">+</span></button>
+<div class="faq-answer">
+<p>Это другой формат силовой нагрузки. Рукоять закреплена и не перемещается: атлет создаёт усилие в заданном положении, а станция регистрирует его изменение во времени. Нет движения свободного снаряда, его разгона и необходимости контролировать опускание штанги. Поэтому можно отдельно проверить усилие в выбранной позиции, не подменяя таким тестом полноценное упражнение.</p>
+<p>Изометрия не означает отсутствия нагрузки или гарантированной безопасности. Сильное усилие по-прежнему нагружает мышцы, сухожилия и суставы. Нужны разминка, правильная настройка станции, проверка исходного положения и контроль оператора. При боли, острой травме, плохом самочувствии или медицинских ограничениях тест откладывают и отдельно уточняют допустимость нагрузки у профильного специалиста.</p>
+</div></div>
+<div class="faq-item">
+<button class="faq-question" type="button" aria-expanded="false">Почему высота цепи фиксирована и не подстраивается под рост?<span class="faq-icon" aria-hidden="true">+</span></button>
+<div class="faq-answer">
+<p>В протоколе «Подколенная тяга» рабочая точка фиксирована на высоте 42 см. Это не попытка подобрать универсально идеальную высоту для любого тела, а условие повторяемости конкретного теста: одинаковая точка крепления помогает возвращаться к тому же варианту исходного положения.</p>
+<p>При этом фиксированная высота не создаёт одинаковые углы в суставах для людей разного телосложения. Оператор должен проверить положение атлета и корректность выполнения. Если изменить высоту или существенно поменять исходную позу, результат уже относится к другому варианту протокола и не должен напрямую сравниваться с предыдущими попытками.</p>
+</div></div>
+<div class="faq-item">
+<button class="faq-question" type="button" aria-expanded="false">В чём ценность тестирования для девушек?<span class="faq-icon" aria-hidden="true">+</span></button>
+<div class="faq-answer">
+<p>Возможность получить собственную точку отсчёта и наблюдать изменения при повторении одного протокола. Результаты можно сопоставлять с рабочими весами, объёмом тренировок и самочувствием — без сведения прогресса только к цифре на весах.</p>
+<p>Станция не измеряет гормональные изменения, состояние связок или фазу цикла. Если сама атлет считает цикл значимым для своей тренировочной динамики, его можно учитывать в дневнике как контекст. Но результат теста остаётся результатом выбранной силовой пробы, а не заключением о физиологическом состоянии организма.</p>
+</div></div>
+<div class="faq-item">
+<button class="faq-question" type="button" aria-expanded="false">Как NESCALIBUR поможет достичь моей тренировочной цели?<span class="faq-icon" aria-hidden="true">+</span></button>
+<div class="faq-answer goals-answer">
+<div class="tabs-nav" role="tablist" aria-label="Тренировочные цели">
+<button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="tab-hypertrophy" data-tab="tab-hypertrophy">Набор массы</button>
+<button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-power" data-tab="tab-power">Рост силы</button>
+<button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-sports" data-tab="tab-sports">Спорт и единоборства</button>
+<button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-health" data-tab="tab-health">Рельеф</button>
+<button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-safety" data-tab="tab-safety">Снижение травматизма</button>
+</div>
+<div class="tab-content active" id="tab-hypertrophy" role="tabpanel"><div class="tab-content-box">
+<p><strong>Набор мышечной массы.</strong> На этапе набора важно понимать, растут ли силовые показатели и как меняется результат при одинаковых условиях. Повторная проба в режиме «Сила» даёт отдельную точку контроля пикового усилия; режим «Скорость» добавляет сведения о начале и нарастании силового ответа. Это не измерение роста мышц напрямую: его оценивают по динамике массы тела, объёмов, тренировочного объёма, питания и восстановлению.</p>
+</div></div>
+<div class="tab-content" id="tab-power" role="tabpanel"><div class="tab-content-box">
+<p><strong>Рост силы.</strong> Изометрическая тяга в фиксированном положении позволяет отслеживать пиковое усилие и форму силовой кривой. Это самостоятельный показатель силовой подготовки, который может дополнить рабочие веса и результаты основных упражнений. Но он не является эквивалентом приседания, становой тяги или максимума на одно повторение: динамические движения зависят от техники, амплитуды, координации и специфики упражнения.</p>
+</div></div>
+<div class="tab-content" id="tab-sports" role="tabpanel"><div class="tab-content-box">
+<p><strong>Спорт и единоборства.</strong> Режим «Скорость» позволяет отдельно наблюдать время от зрительного сигнала до силового ответа и скорость нарастания усилия в начале попытки. «Деактивация» показывает, как меняется силовой сигнал после команды прекратить тягу. Это полезные контролируемые пробы для отслеживания отдельных качеств, но они не воспроизводят выбор действия, чтение соперника или реакцию в игровой ситуации. Для этого нужны тесты, специфичные для конкретного вида спорта.</p>
+</div></div>
+<div class="tab-content" id="tab-health" role="tabpanel"><div class="tab-content-box">
+<p><strong>Рельеф и снижение массы тела.</strong> При изменении питания и массы тела можно наблюдать, как ведут себя силовые показатели при одинаковых условиях тестирования. Это помогает не терять из виду силовую составляющую подготовки на фоне снижения веса. Станция не измеряет запасы гликогена, степень восстановления или допустимую интенсивность занятия. Результат сопоставляют с динамикой массы тела, рабочими весами, объёмом нагрузки и самочувствием.</p>
+</div></div>
+<div class="tab-content" id="tab-safety" role="tabpanel"><div class="tab-content-box">
+<p><strong>Снижение риска травм.</strong> Режим «Асимметрия» помогает заметить разницу в пиковых результатах левой и правой стороны в выбранной позиции. Это повод повторить тест, проверить исходное положение, технику и историю нагрузки, а при устойчивом или неожиданном изменении — обсудить его со специалистом. Само значение асимметрии не предсказывает травму: научные обзоры отмечают ограничения расчётов и отсутствие универсального порога, который одинаково работал бы для всех спортсменов, тестов и видов спорта.</p>
+</div></div>
+</div></div>
+<div class="faq-item">
+<button class="faq-question" type="button" aria-expanded="false">На каком научном основании построены измерения?<span class="faq-icon" aria-hidden="true">+</span></button>
+<div class="faq-answer">
+<p>В основе NESCALIBUR — не один универсальный «индекс готовности», а несколько отдельных измерительных задач. Пиковое изометрическое усилие, скорость нарастания силы, время реакции на сигнал, скорость снижения усилия и межсторонняя разница изучаются в спортивной науке как разные показатели. Для стандартизированных вариантов изометрической тяги опубликованы данные о хорошей повторяемости измерения пиковой силы. Это обоснование самого подхода, а не автоматическое подтверждение точности любой станции.</p>
+<p>Важно различать научную основу метода и валидацию конкретного устройства. Публикации по изометрической тяге не доказывают точность датчика NESCALIBUR, его механики, высоты крепления, программного фильтра или расчётных показателей. Для этого нужны отдельные испытания самой станции: сравнение с эталонной нагрузкой, повторяемость между попытками и днями, оценка погрешности и минимального обнаруживаемого изменения.</p>
+<p>Особенно аккуратно следует читать раннюю скорость нарастания усилия: она чувствительна к частоте регистрации, определению начала ответа, предварительному натяжению и обработке сигнала. Поэтому показатель NESCALIBUR полезно сравнивать прежде всего в рамках одного и того же протокола и на одной системе. Без отдельной проверки его нельзя объявлять эквивалентом лабораторных значений RFD.</p>
+<p>Практический вывод не в том, что станция уже прошла лабораторную сертификацию. Её сильная сторона — короткая стандартизированная проба, запись хода попытки и возможность возвращаться к собственным результатам. Это инструмент спортивного тестирования и наблюдения за динамикой, а не медицинская диагностика и не автоматическое решение за тренера.</p>
+<div class="research-links" aria-label="Научные публикации">
+<a href="https://pubmed.ncbi.nlm.nih.gov/35309521/" target="_blank" rel="noopener">Повторяемость пиковой силы в изометрической тяге · систематический обзор, 2022</a>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4875063/" target="_blank" rel="noopener">Скорость нарастания силы: физиология и методика измерения · 2016</a>
+<a href="https://pubmed.ncbi.nlm.nih.gov/30367259/" target="_blank" rel="noopener">Надёжность измерения скорости снижения силы · 2019</a>
+<a href="https://pubmed.ncbi.nlm.nih.gov/35263711/" target="_blank" rel="noopener">Тесты времени реакции у атлетов: систематический обзор · 2022</a>
+<a href="https://pubmed.ncbi.nlm.nih.gov/35321131/" target="_blank" rel="noopener">Расчёт и пороги межсторонней асимметрии · систематический обзор, 2021</a>
+<a href="https://pubmed.ncbi.nlm.nih.gov/37741636/" target="_blank" rel="noopener">Связь изометрической и динамической силы · метаанализ, 2024</a>
+</div>
+<p class="research-note">Научные публикации подтверждают, что такие показатели можно исследовать и применять в спортивной практике при стандартизированных процедурах. Они не заменяют собственную проверку повторяемости и точности NESCALIBUR.</p>
+</div></div>
+</div></section>
 
   
 <footer>
@@ -1436,36 +1483,6 @@ setTimeout(() => {
 <style id="test11-study15-visual">
 /* ───────── TEST 11 — Study 15 visual transplant, scoped to approved areas ───────── */
 
-/* HEADER / DIAGONAL: all original navigation destinations remain available. */
-.nsc-study15-nav{
- position:fixed;top:0;left:0;right:0;z-index:1000;
- height:auto;min-height:62px;padding:12px clamp(18px,5.5vw,84px);
- background:linear-gradient(180deg,rgba(5,7,8,.35),rgba(5,7,8,0));
- border:0;backdrop-filter:none;-webkit-backdrop-filter:none;
- align-items:center;
-}
-.nsc-study15-nav .nav-brand{
- display:inline-flex;align-items:center;flex:0 0 auto;line-height:0;
-}
-.nsc-study15-nav .nav-brand-crop{
- display:block;height:37px;overflow:hidden;line-height:0;
-}
-.nsc-study15-nav .nav-brand-crop img{
- display:block;width:auto;height:44px;max-width:230px;
- object-fit:contain;object-position:center top;
- transform:translateY(-1px);
-}
-.nsc-study15-nav .nav-links{
- display:flex;align-items:center;gap:clamp(13px,2vw,28px);
- min-width:0;
-}
-.nsc-study15-nav .nav-link{
- color:rgba(245,248,250,.76);font:500 10px/1.2 'Inter',sans-serif;
- text-decoration:none;letter-spacing:.01em;text-transform:none;
- white-space:nowrap;
-}
-.nsc-study15-nav .nav-link:hover{color:#fff;text-shadow:none}
-
 /* The hero art scales as a field; the copy is constrained so it never drifts into the nav. */
 .site-hero{
  position:relative;isolation:isolate;width:100%;min-height:clamp(460px,37.5vw,680px);
@@ -1506,24 +1523,17 @@ setTimeout(() => {
  .site-hero-copy{top:52%;width:min(54%,520px)}
  .site-hero-copy h1{font-size:clamp(32px,4.1vw,40px)}
  .site-hero-summary{font-size:13px;max-width:440px}
- .nsc-study15-nav{padding-left:22px;padding-right:22px}
- .nsc-study15-nav .nav-links{gap:12px}
- .nsc-study15-nav .nav-link{font-size:9px}
+
+
+
 }
 @media(max-width:700px){
- .nsc-study15-nav{
-  height:56px;min-height:56px;padding:8px 12px;
-  background:linear-gradient(180deg,rgba(5,7,8,.42),rgba(5,7,8,0));
- }
- .nsc-study15-nav .nav-brand-crop{height:27px}
- .nsc-study15-nav .nav-brand-crop img{height:33px;max-width:160px}
- .nsc-study15-nav .nav-links{
-  flex:0 1 auto;max-width:calc(100vw - 150px);gap:10px;
-  overflow-x:auto;overflow-y:hidden;white-space:nowrap;
-  scrollbar-width:none;-webkit-overflow-scrolling:touch;
- }
- .nsc-study15-nav .nav-links::-webkit-scrollbar{display:none}
- .nsc-study15-nav .nav-link{font-size:8px}
+
+
+
+
+
+
  .site-hero{min-height:0;height:auto;aspect-ratio:3/4}
  .site-hero-media{position:absolute;inset:0;width:100%;height:100%}
  .site-hero-art{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
@@ -1542,7 +1552,7 @@ setTimeout(() => {
 #what-it-is.what-zone{
  position:relative;isolation:isolate;overflow:hidden;
  width:100%;max-width:none;margin:0;padding:0!important;
- background:#08090b;color:#f1f2f4;
+ background:transparent!important;color:#f1f2f4;
 }
 #what-it-is .what-heading{
  width:min(1440px,100%);margin:0 auto;
@@ -1553,7 +1563,7 @@ setTimeout(() => {
 }
 #what-it-is .what-stage{
  position:relative;width:100%;margin:0;aspect-ratio:3840/2161;
- overflow:hidden;background:#08090b;
+ overflow:hidden;background:transparent!important;
 }
 #what-it-is .what-photo{
  position:absolute;z-index:0;inset:0;display:block;width:100%;height:100%;
@@ -1566,8 +1576,8 @@ setTimeout(() => {
 #what-it-is .what-copy{
  position:absolute;z-index:3;left:6.4%;top:18%;
  width:min(39.5%,610px);min-width:0;margin:0;padding:clamp(25px,3vw,42px);
- background:rgba(6,9,12,.82);
- border:1px solid rgba(255,255,255,.14);
+ background:transparent!important;
+ border:0!important;
  border-radius:0;box-shadow:none;
  color:#d4d7dc;
 }
@@ -1657,7 +1667,7 @@ setTimeout(() => {
 }
 .principles-stage>.principles-media img{
  position:absolute;inset:0;object-fit:cover;object-position:0% 56%;
- filter:brightness(1.62) contrast(1.08) saturate(.92);
+ filter:none!important;
 }
 .principles-stage #principles{
  position:relative;z-index:2;width:100%;max-width:1240px;
@@ -1688,7 +1698,7 @@ setTimeout(() => {
   position:absolute;inset:auto;left:50%;top:50%;
   width:auto;height:calc(100vw + 22px);max-width:none;
   object-fit:cover;object-position:center;
-  filter:brightness(2.05) contrast(1.06) saturate(.98);
+  filter:none!important;
   transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center;
  }
  .principles-stage #principles{
@@ -1777,6 +1787,134 @@ setTimeout(() => {
 }
 @media(prefers-reduced-motion:reduce){
  .site-hero-cta,#partnership .partner-btn{transition:none!important}
+}
+
+/* FIXED NAVIGATION: Test 10 layout, with an opaque surface and the replacement logo. */
+.navbar{
+ background:rgba(11,11,13,1)!important;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+}
+
+/* SECTION DIVIDERS: consistent NESCALIBUR red accent. */
+.divider::after,
+.divider.accent::after{
+ background:linear-gradient(to bottom,transparent,var(--accent),transparent)!important;
+}
+.divider.hero-divider::after{
+ width:2px;height:60px;top:20px;
+ background:linear-gradient(to bottom,var(--accent),transparent)!important;
+ animation:scroll 2s infinite;
+ transform-origin:top center;
+}
+
+/* Fine crop: 2 source pixels from each horizontal edge of the 3840px source. */
+#what-it-is .what-photo img{
+ clip-path:inset(0 0.052083% 0 0.052083%);
+}
+#what-it-is .what-copy{
+ text-shadow:0 2px 14px rgba(0,0,0,.42);
+}
+
+/* Tournament CTA: a restrained premium light sweep. */
+#partnership .partner-card.primary .partner-btn.primary-btn{
+ position:relative;overflow:hidden;isolation:isolate;
+}
+#partnership .partner-card.primary .partner-btn.primary-btn::after{
+ content:"";position:absolute;z-index:1;top:-20%;bottom:-20%;left:-46%;width:34%;
+ pointer-events:none;transform:skewX(-18deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.06) 24%,rgba(255,255,255,.24) 50%,rgba(255,255,255,.06) 76%,transparent);
+ opacity:0;
+ animation:nsc-tournament-glint 6.4s cubic-bezier(.22,.61,.36,1) infinite;
+}
+#partnership .partner-card.primary .partner-btn.primary-btn .tournament-cta-label{
+ position:relative;z-index:2;
+}
+@keyframes nsc-tournament-glint{
+ 0%,58%{left:-46%;opacity:0}
+ 64%{opacity:.42}
+ 82%{left:122%;opacity:0}
+ 100%{left:122%;opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .divider.hero-divider::after{animation:none}
+ #partnership .partner-card.primary .partner-btn.primary-btn::after{animation:none;display:none}
+}
+
+
+</style>
+<style id="test11-faq-test9-restore">
+/* FAQ visual rules restored from test9.html; selectors scoped to #faq. */
+#faq .faq-question{scroll-margin-top:92px;gap:20px;font-size:clamp(16px,1.7vw,19px);line-height:1.4;overflow-anchor:none}
+#faq .faq-answer{max-height:0;overflow:hidden;overflow-anchor:none;transition:max-height .35s ease,opacity .28s ease;opacity:0}
+#faq .faq-item.active .faq-answer{opacity:1}
+#faq .faq-icon{flex:0 0 28px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(175,133,229,.36);border-radius:50%;color:#c09af2;font:500 19px/1 Arial,sans-serif;transition:background .2s ease,border-color .2s ease,color .2s ease;transform:none!important}
+#faq .faq-item.active .faq-icon{background:rgba(160,105,220,.13);border-color:rgba(185,145,235,.68);color:#e5d5fa}
+#faq .faq-answer p{padding-bottom:16px}
+#faq .tabs-nav{justify-content:flex-start;margin:4px 0 18px}
+#faq .tab-btn{padding:11px 15px;font-size:10px;border-color:rgba(255,255,255,.13)}
+#faq .tab-content-box{border-left-color:#9c6edb;padding:18px 20px}
+#faq .tab-content-box p{font-size:15px;line-height:1.7}
+#faq .research-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 6px}
+#faq .research-links a{display:block;min-width:0;padding:10px 12px;border:1px solid rgba(177,138,223,.22);border-radius:6px;color:#d8c4f1;background:rgba(129,82,181,.055);font:10px/1.45 'Inter',sans-serif;text-decoration:none}
+#faq .research-links a:hover{border-color:rgba(191,152,239,.58);background:rgba(129,82,181,.11)}
+#faq .research-note{color:#a59aaf;font-size:12px;line-height:1.6;margin:8px 0 0}
+@media(max-width:560px){
+#faq .research-links{grid-template-columns:1fr}
+#faq .tabs-nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:7px;scrollbar-width:thin}
+#faq .tab-btn{flex:0 0 auto}
+#faq .tab-content-box{padding:15px}
+}
+
+
+
+#faq .faq-question:hover,
+#faq .faq-question:focus-visible,
+#faq .faq-item.active .faq-question{color:var(--text)!important}
+#faq .faq-icon{flex:0 0 22px;width:22px;height:22px;border:0!important;border-radius:0!important;background:transparent!important;color:var(--muted)!important;font:400 22px/1 'Inter',sans-serif;transition:color .18s ease;transform:none!important;box-shadow:none!important}
+#faq .faq-item.active .faq-icon{color:var(--text)!important;border:0!important;background:transparent!important;transform:none!important}
+#faq .faq-question:hover .faq-icon{color:var(--muted)!important}
+
+#faq .section-index{font-size:19px!important}
+#faq .section-header h2{font-family:'Space Grotesk',sans-serif!important;font-size:clamp(28px,2.5vw,34px)!important;font-weight:600!important;line-height:1.2!important;letter-spacing:-.02em!important;color:#fff!important}
+#faq .faq-question{color:var(--text);transition:color .2s ease}
+#faq .faq-question:hover{color:var(--accent)!important}
+#faq .faq-question:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+#faq .faq-item.active .faq-question{color:var(--text)!important}
+#faq .faq-icon,
+#faq .faq-item.active .faq-icon{flex:0 0 26px;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border:0!important;border-radius:0!important;background:transparent!important;color:var(--accent)!important;font:400 24px/1 Arial,sans-serif;transition:none!important;transform:none!important;box-shadow:none!important}
+#faq .faq-question:hover .faq-icon{color:var(--accent)!important}
+#faq .tab-btn:hover{background:rgba(255,255,255,.08);color:var(--text)}
+#faq .tab-btn.active{background:rgba(255,59,59,.10)!important;border-color:var(--accent)!important;color:var(--accent)!important;box-shadow:0 0 20px rgba(255,59,59,.20)!important}
+#faq .tab-content-box{border-left-color:var(--accent)!important}
+#faq .research-links a{border-color:rgba(255,59,59,.24)!important;color:#ffb4b4!important;background:rgba(255,59,59,.045)!important}
+#faq .research-links a:hover{border-color:rgba(255,59,59,.62)!important;color:#fff!important;background:rgba(255,59,59,.09)!important}
+@media(max-width:560px){
+#faq .research-links{grid-template-columns:1fr}
+#faq .tabs-nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:7px;scrollbar-width:thin}
+#faq .tab-btn{flex:0 0 auto}
+#faq .tab-content-box{padding:15px}
+}
+
+#faq .faq-question{font-family:'Space Grotesk',sans-serif!important;font-size:clamp(18px,1.8vw,20px)!important;line-height:1.38!important;font-weight:500;letter-spacing:-.012em;padding:19px 0}
+#faq .faq-answer p,
+#faq .tab-content-box p{font-family:'Inter',sans-serif!important;font-size:16px!important;line-height:1.72!important;color:#b6b8bf!important}
+#faq .faq-answer p{margin:0 0 12px;padding-bottom:12px}
+#faq .faq-answer p:last-child{margin-bottom:0}
+#faq .tab-content-box{padding:20px 22px}
+#faq .tab-content-box p{margin:0}
+#faq .tabs-nav{gap:8px;margin:4px 0 18px;justify-content:flex-start}
+#faq .tab-btn{font-family:'JetBrains Mono',monospace!important;font-size:11px!important;line-height:1.35;padding:12px 14px;text-transform:none;letter-spacing:0}
+#faq .research-links a{font-family:'Inter',sans-serif!important;font-size:12px!important;line-height:1.45}
+#faq .research-note{font-family:'Inter',sans-serif!important;font-size:13px!important;line-height:1.6;color:#9da1aa!important}
+@media(max-width:560px){
+#faq .faq-question{font-size:18px!important;gap:14px}
+#faq .faq-answer p,
+#faq .tab-content-box p{font-size:15px!important;line-height:1.68!important}
+#faq .tab-content-box{padding:16px 15px}
+#faq .research-links{grid-template-columns:1fr}
+#faq .tabs-nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:7px;scrollbar-width:thin}
+#faq .tab-btn{flex:0 0 auto}
 }
 
 </style>

@@ -33,9 +33,11 @@ jobs:
           marker="/* ───────── TEST 11 — Study 15 visual transplant, scoped to approved areas ───────── */"
           k=new.find(marker)
           if k<0: raise AssertionError("TEST 11 CSS layer missing")
+          style_open=new.rfind('<style id="test11-study15-visual">',0,k)
+          if style_open<0: raise AssertionError("TEST 11 final style wrapper missing")
           close=new.find("</style>",k)
           if close<0: raise AssertionError("final style close not found")
-          new=new[:k]+new[close:]
+          new=new[:style_open]+new[close+len("</style>"):]
           # Normalize only the explicitly replaced regions.
           old=region(old,"<!-- NAVBAR -->","<!-- WHAT IT IS -->","[APPROVED HEADER REGION]")
           new=region(new,"<!-- NAVBAR / STUDY 15 VISUAL -->","<!-- WHAT IT IS / STUDY 15 PLATE -->","[APPROVED HEADER REGION]")

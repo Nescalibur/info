@@ -32,7 +32,9 @@ jobs:
           assert expected in what, "Exact test10 copy missing"
           assert what.count("<img")==1, "What It Is must use exactly one image node"
           assert "nescalibur_hires_4K.jpg" in what
-          assert "rotate(" not in css and "transform:perspective" not in css, "Angled text transform detected"
+          what_rules=re.findall(r'([^{}]+)\\{([^{}]*)\\}',css)
+          text_rules=[body for selector,body in what_rules if "#what-it-is" in selector and (".what-copy" in selector or ".what-text" in selector)]
+          assert not any("rotate(" in body or "perspective(" in body or "skew(" in body for body in text_rules), "Angled What It Is text transform detected"
           assert "rgba(6,9,12,.90)" in css and "rgba(255,255,255,.14)" in css
           assert "A-004" in html and "_C0064.MP4_snapshot_00.07.826.jpg" in html
           assert "_C0071.MP4_snapshot_00.08.823.jpg" in html

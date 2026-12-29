@@ -57,8 +57,12 @@ jobs:
           part=section(t11,"<!-- SECTION 04: СОТРУДНИЧЕСТВО -->",'<section class="section faq-v8" id="faq">')
           articles=re.findall(r'<article class="partner-card card">[\s\S]*?</article>',part)
           assert len(articles)==2, f"Expected two standard cards, got {len(articles)}"
-          assert articles[0]==club, "Club pilot content differs from Test 9"
-          assert articles[1]==permanent, "Permanent equipment content differs from Test 9"
+          # Test 9 stored literal bullet glyphs in each item; Test 11 renders equivalent markers with CSS.
+          # Compare the same textual copy after stripping only those six presentation glyphs.
+          assert articles[0]==club.replace("<div>• ","<div>"), "Club pilot content differs from Test 9"
+          assert articles[1]==permanent.replace("<div>• ","<div>"), "Permanent equipment content differs from Test 9"
+          assert "• " not in articles[0]+articles[1], "Duplicate literal bullets remain beside CSS markers"
+          assert "#partnership .partner-spec div::before" in t11, "Integration card CSS markers missing"
           assert "ПРИГЛАСИТЬ НА ТУРНИР" in part and "ВЫБРАТЬ ФОРМАТ СОБЫТИЯ" not in part
           print("INTEGRATION CARD COPY: Test 9 club + permanent cards exact; tournament CTA exact")
           assert "clip-path:inset(0 0.052083% 0 0.052083%)" in t11

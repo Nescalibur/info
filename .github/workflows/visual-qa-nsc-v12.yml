@@ -63,7 +63,9 @@ jobs:
               const im=document.getElementById('what-photo');
               return im && im.complete && im.naturalWidth===3840;
             }, null, {timeout:30000});
+            await page.locator('#what-photo').evaluate(el=>el.decode());
             await page.evaluate(()=>document.fonts.ready);
+            await page.waitForTimeout(300);
             await page.locator('#what-it-is').screenshot({path:'qa-floorprint-desktop.png'});
             await page.locator('button[data-concept="interleaf"]').click();
             await page.locator('#what-it-is').screenshot({path:'qa-interleaf-desktop.png'});

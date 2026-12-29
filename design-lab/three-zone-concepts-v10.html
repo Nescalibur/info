@@ -672,7 +672,7 @@ body{margin:0;background:radial-gradient(circle at top,#14141a,#060608 70%);colo
  width:min(72vw,calc(1900px / var(--device-dpr,1)));
  max-width:calc(1900px / var(--device-dpr,1));
  margin:0 auto;
- opacity:calc(var(--photo-opacity,.76) * .62);
+ opacity:var(--photo-opacity,.62);
 }
 #what-it-is[data-concept="afterimage"] .what-copy{
  width:min(84%,980px);max-width:980px;margin:-340px auto 0;padding:0 0 90px;
@@ -686,7 +686,7 @@ body{margin:0;background:radial-gradient(circle at top,#14141a,#060608 70%);colo
  width:min(70vw,calc(1900px / var(--device-dpr,1)));
  max-width:calc(1900px / var(--device-dpr,1));
  margin:0 auto;
- opacity:var(--photo-opacity,.76);
+ opacity:var(--photo-opacity,.62);
 }
 #what-it-is[data-concept="object"] .what-copy{
  width:min(100%,880px);max-width:880px;margin:26px auto 0;padding:0 0 42px;
@@ -694,8 +694,8 @@ body{margin:0;background:radial-gradient(circle at top,#14141a,#060608 70%);colo
 #what-it-is[data-concept="object"] .what-copy .section-text{max-width:880px}
 /* Selected principles photo: exact source A-004, exact test10 card markup. */
 .principles-stage{position:relative;isolation:isolate;overflow:hidden;min-height:760px;background:#050708}
-.principles-stage>img{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%;filter:brightness(.86) contrast(1.05) saturate(.9)}
-.principles-stage::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(3,5,7,.08),rgba(3,5,7,.22) 48%,rgba(3,5,7,.34))}
+.principles-stage>img{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%;filter:none}
+.principles-stage::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:transparent}
 .principles-stage #principles{position:relative;z-index:2;max-width:960px;margin:0 auto;background:transparent}
 .principles-stage #principles .card{min-height:225px;background:rgba(6,9,12,.90)!important;border-color:rgba(255,255,255,.14)!important;box-shadow:none!important}
 .principles-stage #principles .card .metric{color:var(--muted)!important}
@@ -709,7 +709,7 @@ body{margin:0;background:radial-gradient(circle at top,#14141a,#060608 70%);colo
  .what-copy{width:100%}
  .what-copy .section-text{font-size:15px;line-height:1.68}
  #what-it-is[data-concept="afterimage"] .station-art{
-  width:min(92vw,360px);max-width:calc(1900px / var(--device-dpr,1));opacity:calc(var(--photo-opacity,.76) * .48);
+  width:min(92vw,360px);max-width:calc(1900px / var(--device-dpr,1));opacity:var(--photo-opacity,.62);
  }
  #what-it-is[data-concept="afterimage"] .what-copy{
   width:92%;margin:-148px auto 0;padding:0 0 46px;
@@ -750,7 +750,7 @@ body{margin:0;background:radial-gradient(circle at top,#14141a,#060608 70%);colo
     <button class="control-btn" type="button" data-concept-choice="object" aria-pressed="false"><span class="num">02</span>OBJECT / ОБЪЕКТ</button>
    </div>
    <div class="control-caption" id="concept-caption">Станция проявляется как полупрозрачное присутствие в общей тёмной сцене; текст остаётся единым передним планом.</div>
-   <div class="asset-note"><strong>A-007</strong> · For_header/nescalibur.png · 1900 × 3376 px · временная яркостная маска + регулируемая opacity</div>
+   <div class="asset-note"><strong>A-007</strong> · For_header/nescalibur.png · 1900 × 3376 px · временное ослабление белого поля + регулируемая opacity</div>
   </div>
   <div class="control">
    <span class="control-label">ПРОСМОТР</span>
@@ -842,7 +842,7 @@ body{margin:0;background:radial-gradient(circle at top,#14141a,#060608 70%);colo
   pressed(buttons,"conceptChoice",value);
  }
  function setOpacity(value){
-  const n=Math.max(45,Math.min(92,Number(value)||76));
+  const n=Math.max(42,Math.min(84,Number(value)||62));
   what.style.setProperty("--photo-opacity",(n/100).toFixed(2));
   opacityValue.value=n+"%";opacityValue.textContent=n+"%";
  }

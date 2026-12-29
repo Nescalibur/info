@@ -40,7 +40,7 @@ jobs:
           assert "A-004" in html and "_C0064.MP4_snapshot_00.07.826.jpg" in html
           assert "_C0071.MP4_snapshot_00.08.823.jpg" in html
           what_rules=re.findall(r'([^{}]+)\{([^{}]*)\}',css)
-          text_rules=[body for selector,body in what_rules if "#what-it-is" in selector and re.search(r"\\.what-copy\\s*\\{",selector)]
+          text_rules=[body for selector,body in what_rules if "#what-it-is" in selector and ".what-copy{" in selector.replace(" ","")]
           assert not any("rotate(" in body or "perspective(" in body or "skew(" in body for body in text_rules), "Angled What It Is text detected"
           Path("/tmp/study14.js").write_text(js,encoding="utf-8")
           print("STATIC CHECKS: PASS")

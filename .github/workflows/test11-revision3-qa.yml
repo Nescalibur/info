@@ -137,6 +137,9 @@ jobs:
             await page.waitForTimeout(250);
             await page.locator('.nav-cooperation').click();
             await page.waitForTimeout(450);
+            const reopenedState = await page.evaluate(() => ({ kicker:document.querySelector('.nsc-lead-kicker').textContent, signal:document.querySelector('.nsc-lead-signal-label').textContent }));
+            assert(reopenedState.kicker === 'NESCALIBUR // CONTACT PROTOCOL' && reopenedState.signal === 'CHANNEL / READY', 'Signal Desk status not reset after success: ' + JSON.stringify(reopenedState));
+            report.checks.push('Signal Desk resets confirmation state when reopened after a successful request');
             await page.screenshot({ path: 'qa-output/rev3-desktop-lead.png', fullPage: false });
             report.viewports.desktopModal = await page.locator('.nsc-lead-shell').evaluate(el => {
               const r = el.getBoundingClientRect(); return { x:r.x, y:r.y, width:r.width, height:r.height };

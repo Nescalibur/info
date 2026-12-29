@@ -143,6 +143,7 @@ jobs:
               const hero=document.querySelector('.site-hero').getBoundingClientRect();
               return {navBottom:nav.bottom,copyTop:copy.top,copyRight:copy.right,heroRight:hero.right,copyFont:getComputedStyle(document.querySelector('.site-hero-copy h1')).fontSize};
             });
+            console.log("COMPACT HEADER DIAGNOSTIC:",JSON.stringify(compact));
             if(compact.copyTop<=compact.navBottom||compact.copyRight>compact.heroRight+1)throw new Error("Compact desktop header overlaps navigation or exits hero");
 
             // Existing test10 mode selector and FAQ/tab/modal interactions stay live.

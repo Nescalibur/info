@@ -142,7 +142,15 @@ jobs:
             const settledCards=await desktop.evaluate(()=>{
               const a=document.querySelector('#partnership .partner-card');
               const b=document.querySelector('#principles .card');
-              return {integrationBg:getComputedStyle(a).backgroundColor,principlesBg:getComputedStyle(b).backgroundColor,integrationBorder:getComputedStyle(a).borderTopColor,principlesBorder:getComputedStyle(b).borderTopColor};
+              const style=(el,selector)=>{const x=el.querySelector(selector);const s=getComputedStyle(x);return {family:s.fontFamily,size:s.fontSize,weight:s.fontWeight,line:s.lineHeight,color:s.color,margin:s.margin,padding:s.padding}};
+              return {
+                integrationBg:getComputedStyle(a).backgroundColor,principlesBg:getComputedStyle(b).backgroundColor,
+                integrationBorder:getComputedStyle(a).borderTopColor,principlesBorder:getComputedStyle(b).borderTopColor,
+                integrationPadding:getComputedStyle(a).padding,principlesPadding:getComputedStyle(b).padding,
+                integrationHeading:style(a,'h3'),principlesHeading:style(b,'h3'),
+                integrationBody:style(a,'p'),principlesBody:style(b,'p'),
+                integrationTag:style(a,'.partner-tag'),principlesMetric:style(b,'.metric')
+              };
             });
             console.log("CARD STYLE AFTER VISIBILITY:",JSON.stringify(settledCards));
             if(settledCards.integrationBg!==settledCards.principlesBg)throw new Error("Integration card fill differs from Principles after visibility");

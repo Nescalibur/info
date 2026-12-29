@@ -104,6 +104,7 @@ jobs:
               return a?.complete&&a.naturalWidth>0&&b?.complete&&b.naturalWidth===3840&&d?.complete&&d.naturalWidth>0&&c?.complete&&c.naturalWidth===3840;
             });
             await desktop.evaluate(()=>document.fonts.ready);
+            await desktop.waitForTimeout(380); // Let the existing .card border-color transition settle.
             const whatCopy=await desktop.locator('#what-it-is .section-text').innerText();
             if(whatCopy!==expected)throw new Error("What paragraph differs from approved copy");
             const desktopReport=await desktop.evaluate(()=>{
@@ -155,6 +156,7 @@ jobs:
 
             // Existing test10 mode selector and FAQ/tab/modal interactions stay live.
             await desktop.locator('#btn-SPEED').click();
+            await desktop.waitForTimeout(260); // manualSelectMode updates after its 220ms monolith animation.
             if(!(await desktop.locator('#btn-SPEED').evaluate(el=>el.classList.contains('active'))))throw new Error("Mode selector interaction failed");
             const faq=desktop.locator('.faq-item').first();
             await faq.locator('.faq-question').click();

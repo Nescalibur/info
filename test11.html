@@ -1713,6 +1713,13 @@ setTimeout(() => {
  border:1px solid rgba(255,255,255,.14)!important;
  border-radius:0!important;box-shadow:none;transform:none;order:initial;
 }
+/* Equalise the actual border longhands against the Principles .card material. */
+#partnership .partnership-grid > article.partner-card.card,
+#partnership .partnership-grid > article.partner-card.card.primary{
+ border-color:rgba(255,255,255,.14)!important;
+ border-style:solid!important;
+ border-width:1px!important;
+}
 #partnership .partner-tag{
  display:inline-flex;align-self:flex-start;width:fit-content;
  margin:0 0 16px;padding:0;

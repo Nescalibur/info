@@ -115,9 +115,12 @@ jobs:
             assert((await page.locator('#lNameError').textContent()).trim().length > 0, 'Name validation message missing');
             await page.locator('#lName').fill('Тест QA');
             await page.locator('#lPhone').fill('89991234567');
+            await page.waitForTimeout(100);
+            const phoneDebug = await page.evaluate(() => ({ value:document.getElementById('lPhone').value, digits:nscLeadDigits('89991234567'), formatted:nscLeadFormatPhone('89991234567'), type:document.getElementById('lPhone').type, maxLength:document.getElementById('lPhone').maxLength }));
+            console.log('PHONE DEBUG', JSON.stringify(phoneDebug));
             await page.locator('#lGoal').selectOption({ label: 'Турнир / спортивное событие' });
             const maskedPhone = await page.locator('#lPhone').inputValue();
-            assert(maskedPhone === '+7 (999) 123-45-67', 'Russian phone mask mismatch: ' + maskedPhone);
+            assert(maskedPhone === '+7 (999) 123-45-67', 'Russian phone mask mismatch: ' + JSON.stringify(phoneDebug));
             await page.locator('#lBtn').click();
             await page.waitForSelector('#nscLeadSuccess:not([hidden])', { timeout: 10000 });
             const calls = await page.evaluate(() => performance.getEntriesByType('resource').map(e => e.name).filter(n => n.includes('script.google.com/macros')));

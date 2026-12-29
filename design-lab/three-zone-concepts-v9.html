@@ -86,22 +86,22 @@ body{margin:0;background:var(--nsc-bg);color:var(--nsc-text);font-family:var(--n
 /* ───────── CONCEPT 01 — WHITE ROOM ─────────
    The actual white photograph field becomes the room. No card, frame or added shadow. */
 .preview[data-concept="white-room"] .what-zone{background:#fff;color:#161719}
-.preview[data-concept="white-room"] .what-heading{
- padding:76px 0 0 7.2%;color:#191b1d;
-}
+.preview[data-concept="white-room"] .what-zone{display:flex;flex-direction:column;background:#fff;color:#161719}
+.preview[data-concept="white-room"] .what-heading{order:0;padding:76px 7.2% 0;color:#191b1d}
 .preview[data-concept="white-room"] .what-heading .section-index{color:var(--nsc-red)}
 .preview[data-concept="white-room"] .what-heading h2{color:#17191b}
-.preview[data-concept="white-room"] .what-stage{position:relative;display:flow-root;min-height:0;overflow:visible;background:#fff}
-.preview[data-concept="white-room"] .station-product{
- position:relative;z-index:1;top:auto;right:auto;width:min(56%,calc(1900px / var(--device-dpr,1)));
- max-width:none;margin:-8px 1.4% 0 auto;
-}
 .preview[data-concept="white-room"] .what-copy{
- position:absolute;z-index:3;left:7.2%;top:31%;width:min(32%,440px);max-width:440px;color:#272a2d;
+ order:1;position:relative;left:auto;top:auto;width:min(86%,960px);max-width:960px;
+ margin:18px 7.2% 28px;padding:0;color:#272a2d;
 }
-.preview[data-concept="white-room"] .what-copy p{font-size:clamp(17px,1.45cqw,20px);line-height:1.72;color:#34383c}
+.preview[data-concept="white-room"] .what-copy p{font-size:clamp(17px,1.35cqw,19px);line-height:1.72;color:#34383c}
+.preview[data-concept="white-room"] .what-stage{order:2;position:relative;display:flow-root;min-height:0;overflow:visible;background:#fff;padding:0 0 48px}
+.preview[data-concept="white-room"] .station-product{
+ position:relative;z-index:1;top:auto;right:auto;width:min(58%,calc(1900px / var(--device-dpr,1)));
+ max-width:none;margin:0 auto;
+}
 .preview[data-concept="white-room"] .action-shot{display:none}
-.preview[data-concept="white-room"] .what-divider{background:rgba(0,0,0,.12)}
+.preview[data-concept="white-room"] .what-divider{order:3;background:rgba(0,0,0,.12)}
 /* ───────── CONCEPT 02 — DIAGONAL GROUND ─────────
    The light plane is an architectural continuation of the approved DIAGONAL header.
    It sits behind the full, uncropped product image; the image itself is never clipped. */
@@ -167,14 +167,12 @@ body{margin:0;background:var(--nsc-bg);color:var(--nsc-text);font-family:var(--n
  .what-heading h2{font-size:29px}
  .what-copy p{font-size:16px;line-height:1.68}
  .preview[data-concept="white-room"] .what-heading{padding:34px 20px 0}
- .preview[data-concept="white-room"] .what-stage{min-height:0;padding:0;background:#fff}
+ .preview[data-concept="white-room"] .what-copy{width:auto;max-width:none;margin:14px 20px 20px;padding:0}
+ .preview[data-concept="white-room"] .what-copy p{font-size:15px;line-height:1.68}
+ .preview[data-concept="white-room"] .what-stage{min-height:0;padding:0 0 28px;background:#fff}
  .preview[data-concept="white-room"] .station-product{
   position:relative;top:auto;left:auto;right:auto;width:100%;max-width:none;margin:0 auto;
  }
- .preview[data-concept="white-room"] .what-copy{
-  position:relative;left:auto;top:auto;width:auto;max-width:none;margin:0;padding:26px 21px 42px;
- }
- .preview[data-concept="white-room"] .what-copy p{font-size:15px;line-height:1.68}
  .preview[data-concept="diagonal-ground"] .what-heading{padding:34px 20px 20px}
  .preview[data-concept="diagonal-ground"] .what-stage{min-height:0;background:#07090b;padding:0}
  .preview[data-concept="diagonal-ground"] .what-stage::before{

@@ -1,0 +1,108 @@
+name: Temporary visual QA — Study 12
+on:
+  push:
+    branches: [main]
+    paths:
+      - "design-lab/three-zone-concepts-v12.html"
+      - ".github/workflows/visual-qa-nsc-v12.yml"
+permissions:
+  contents: read
+jobs:
+  visual-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Static HTML, JavaScript and CSS checks
+        run: |
+          python3 - <<'PY'
+          import re, collections
+          from pathlib import Path
+          html=Path("design-lab/three-zone-concepts-v12.html").read_text(encoding="utf-8")
+          css=re.findall(r"<style[^>]*>([\\s\\S]*?)</style>", html, re.I)
+          js=re.findall(r"<script[^>]*>([\\s\\S]*?)</script>", html, re.I)
+          assert len(css)==1 and len(js)==1
+          assert css[0].count("{")==css[0].count("}"), "CSS brace mismatch"
+          ids=re.findall(r'\\sid=["\\']([^"\\']+)["\\']', html)
+          dups=[k for k,v in collections.Counter(ids).items() if v>1]
+          assert not dups, f"duplicate IDs: {dups}"
+          what=re.search(r'<section class="what-zone" id="what-it-is"[\\s\\S]*?</section>', html).group(0)
+          assert what.count("<img")==1, "What It Is must use a single image node"
+          assert "nescalibur_hires_4K.jpg" in what
+          assert "A-002" not in what and "_C0071.MP4_snapshot_00.08.823.jpg" not in what
+          assert "профессиональному решению." in what
+          Path("/tmp/study12.js").write_text(js[0],encoding="utf-8")
+          print("STATIC CHECKS: PASS")
+          print("WHAT IMAGE NODES:", what.count("<img"))
+          print("CSS RULES:", css[0].count("{"))
+          print("SCRIPT BYTES:", len(js[0]))
+          PY
+          node --check /tmp/study12.js
+      - name: Install Playwright
+        run: |
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+      - name: Render desktop and mobile art directions
+        run: |
+          python3 -m http.server 8765 >/tmp/nsc-server.log 2>&1 &
+          for n in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8765/design-lab/three-zone-concepts-v12.html >/dev/null && break
+            sleep 1
+          done
+          node <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const page = await browser.newPage({viewport:{width:1440,height:1100},deviceScaleFactor:1});
+            const errors=[];
+            page.on('pageerror', e => errors.push(e.message));
+            await page.goto('http://127.0.0.1:8765/design-lab/three-zone-concepts-v12.html',{waitUntil:'domcontentloaded'});
+            await page.waitForFunction(() => {
+              const im=document.getElementById('what-photo');
+              return im && im.complete && im.naturalWidth===3840;
+            }, null, {timeout:30000});
+            await page.evaluate(()=>document.fonts.ready);
+            await page.locator('#what-it-is').screenshot({path:'qa-floorprint-desktop.png'});
+            await page.locator('button[data-concept="interleaf"]').click();
+            await page.locator('#what-it-is').screenshot({path:'qa-interleaf-desktop.png'});
+            await page.locator('button[data-device="mobile"]').click();
+            await page.waitForTimeout(350);
+            await page.locator('#what-it-is').screenshot({path:'qa-interleaf-mobile.png'});
+            await page.locator('button[data-concept="floorprint"]').click();
+            await page.waitForTimeout(250);
+            await page.locator('#what-it-is').screenshot({path:'qa-floorprint-mobile.png'});
+            const report=await page.evaluate(()=>{
+              const section=document.querySelector('#what-it-is');
+              const preview=document.querySelector('#preview');
+              const image=document.querySelector('#what-photo');
+              const paragraph=document.querySelector('#what-copy');
+              return {
+                device:preview.dataset.device,
+                concept:section.dataset.concept,
+                previewWidth:preview.getBoundingClientRect().width,
+                sectionWidth:section.getBoundingClientRect().width,
+                imageNatural:[image.naturalWidth,image.naturalHeight],
+                imageRendered:[Math.round(image.getBoundingClientRect().width),Math.round(image.getBoundingClientRect().height)],
+                textScrollWidth:paragraph.scrollWidth,
+                textClientWidth:paragraph.clientWidth,
+                bodyScrollWidth:document.body.scrollWidth,
+                documentWidth:document.documentElement.clientWidth
+              };
+            });
+            console.log("BROWSER REPORT:",JSON.stringify(report));
+            console.log("PAGE ERRORS:",JSON.stringify(errors));
+            if(errors.length) process.exitCode=1;
+            if(report.previewWidth>400) throw new Error("Mobile preview width did not switch to 390px");
+            if(report.imageNatural[0]!==3840) throw new Error("4K source failed to load");
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: study12-visual-qa
+          path: qa-*.png
+          if-no-files-found: error
+          retention-days: 1

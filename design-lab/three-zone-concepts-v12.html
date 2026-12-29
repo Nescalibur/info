@@ -334,10 +334,10 @@ button{font:inherit}
   display:flex;flex-direction:column;aspect-ratio:auto;overflow:visible;
  }
  #what-it-is[data-concept="floorprint"] .what-photo{
-  position:relative;inset:auto;width:100%;height:auto;aspect-ratio:auto;overflow:visible;
+  position:relative;inset:auto;width:100%;height:auto;aspect-ratio:4 / 5;overflow:hidden;
  }
  #what-it-is[data-concept="floorprint"] .what-photo img{
-  width:100%;height:auto;object-fit:initial;object-position:center;
+  width:100%;height:100%;object-fit:cover;object-position:83% 50%;
  }
  #what-it-is[data-concept="floorprint"] .what-copy-chunks{
   position:relative;left:auto;top:auto;width:auto;padding:25px 20px 38px;
@@ -357,10 +357,10 @@ button{font:inherit}
   font:400 17px/1.62 var(--body);letter-spacing:-.01em;
  }
  #what-it-is[data-concept="interleaf"] .what-photo{
-  width:100%;max-width:none;aspect-ratio:auto;margin:22px 0 24px;overflow:visible;
+  width:100%;max-width:none;aspect-ratio:4 / 5;margin:22px 0 24px;overflow:hidden;
  }
  #what-it-is[data-concept="interleaf"] .what-photo img{
-  width:100%;height:auto;object-fit:initial;object-position:center;
+  width:100%;height:100%;object-fit:cover;object-position:83% 50%;
  }
  #what-it-is[data-concept="interleaf"] .copy-end{
   width:auto;margin:0;padding:0 20px;
@@ -443,7 +443,7 @@ button{font:inherit}
  const concepts=[...document.querySelectorAll(".control-btn[data-concept]")];
  const caption=document.getElementById("concept-caption");
  const descriptions={
-  floorprint:"На ПК текст использует открытую плоскость пола; на смартфоне сохраняется весь широкий кадр, затем идёт полный текст.",
+  floorprint:"На ПК текст использует открытую плоскость пола; на смартфоне кадр вертикально фокусируется на полной станции, затем идёт исходный текст.",
   interleaf:"Исходный абзац разделён только по границе предложений: фотография прерывает чтение и возвращает его к продолжению."
  };
  function setConcept(value){

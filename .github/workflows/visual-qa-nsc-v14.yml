@@ -36,7 +36,7 @@ jobs:
               assert f'data-concept="{name}"' in html, f"Missing concept control: {name}"
           assert 'data-mobile-copy="card"' in html and 'data-mobile-copy="overlay"' in html
           assert "rotate(-90deg)" in css, "Hand/cube portrait rotation missing"
-          assert "rgba(6,9,12,.84)" in css, "Principles mobile cards must use translucent card fill"
+          assert "rgba(6,9,12,.78)" in css, "Principles mobile cards must use translucent card fill"
           assert "A-004" in html and "_C0064.MP4_snapshot_00.07.826.jpg" in html
           assert "_C0071.MP4_snapshot_00.08.823.jpg" in html
           what_rules=re.findall(r'([^{}]+)\{([^{}]*)\}',css)

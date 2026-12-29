@@ -82,7 +82,7 @@ jobs:
             await desktop.locator('#what-it-is').screenshot({path:'qa15-what-desktop.png'});
             await desktop.locator('.site-hero').screenshot({path:'qa15-header-desktop.png'});
             await desktop.locator('#principles-stage').screenshot({path:'qa15-principles-desktop.png'});
-            await desktop.locator('#desktop-opacity').fill('0.91');
+            await desktop.locator('#desktop-opacity').evaluate(el=>{el.value='0.91';el.dispatchEvent(new Event('input',{bubbles:true}));});
             const alphaDesktop=await desktop.locator('#what-copy').evaluate(el=>getComputedStyle(el).backgroundColor);
             if(!alphaDesktop.includes('0.91'))throw new Error("Desktop opacity slider not wired: "+alphaDesktop);
 
@@ -100,7 +100,7 @@ jobs:
             await phone.locator('#what-it-is').screenshot({path:'qa15-what-mobile.png'});
             await phone.locator('.site-hero').screenshot({path:'qa15-header-mobile.png'});
             await phone.locator('#principles-stage').screenshot({path:'qa15-principles-mobile.png'});
-            await phone.locator('#mobile-opacity').fill('0.63');
+            await phone.locator('#mobile-opacity').evaluate(el=>{el.value='0.63';el.dispatchEvent(new Event('input',{bubbles:true}));});
             const alphaMobile=await phone.locator('#what-copy').evaluate(el=>getComputedStyle(el).backgroundColor);
             if(!alphaMobile.includes('0.63'))throw new Error("Mobile opacity slider not wired: "+alphaMobile);
             const report=await phone.evaluate(()=>{
@@ -134,7 +134,7 @@ jobs:
             if(report.principles.cardImageOverlap<=0)throw new Error("Principles cards do not overlay image");
             if(report.principles.photoPastCards<20 || report.principles.photoPastCards>80)throw new Error("Principles image does not extend slightly beyond cards");
             if(report.what.natural[0]<1000)throw new Error("What PNG failed to load");
-            if(report.hero.copyTop<heroThreshold) throw new Error("Hero text is not shifted down far enough");
+            if(report.hero.topRatio<0.63) throw new Error("Hero text is not shifted down far enough: "+report.hero.topRatio);
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           JS

@@ -55,6 +55,8 @@ jobs:
             assert(Math.abs(desktopNav.heroTop - desktopNav.bottom) < 2, 'Desktop hero is overlapped by navbar');
             assert(desktopNav.height >= 65 && desktopNav.height <= 75, 'Desktop navbar height unexpected');
             assert(await page.locator('.nav-cooperation').isVisible(), 'Desktop cooperation CTA missing');
+            const desktopOrder = await page.evaluate(() => ({ faq:document.querySelector('.nav-faq').getBoundingClientRect().x, cooperation:document.querySelector('.nav-cooperation').getBoundingClientRect().x }));
+            assert(desktopOrder.faq < desktopOrder.cooperation, 'Desktop nav does not retain index order: ' + JSON.stringify(desktopOrder));
             report.checks.push('Desktop nav is sticky in flow above hero; no hero overlap; cooperation CTA visible');
             report.viewports.desktopNav = desktopNav;
 
@@ -131,6 +133,7 @@ jobs:
             await page.locator('.nsc-success-close').click();
             await page.waitForTimeout(250);
             await page.locator('.nav-cooperation').click();
+            await page.waitForTimeout(450);
             await page.screenshot({ path: 'qa-output/rev3-desktop-lead.png', fullPage: false });
             report.viewports.desktopModal = await page.locator('.nsc-lead-shell').evaluate(el => {
               const r = el.getBoundingClientRect(); return { x:r.x, y:r.y, width:r.width, height:r.height };
@@ -160,13 +163,22 @@ jobs:
               await mobile.locator('#btn-' + mode).click();
               await mobile.waitForTimeout(650);
             }
-            const mobileSectionHeights = await mobile.locator('#modes').evaluate(el => Math.round(el.getBoundingClientRect().height));
+            const mobileSectionHeights = [await mobile.locator('#modes').evaluate(el => Math.round(el.getBoundingClientRect().height))];
+            for (const mode of ['POWER','SPEED','VOID','ASYM']) {
+              await mobile.locator('#btn-' + mode).click();
+              await mobile.waitForTimeout(650);
+              mobileSectionHeights.push(await mobile.locator('#modes').evaluate(el => Math.round(el.getBoundingClientRect().height)));
+            }
             assert(mobileModeHeights.every(h => h === mobileModeHeights[0]), 'Mobile mode card heights differ');
-            report.checks.push('Mobile mode selector cards have equal fixed heights; switching all modes remains functional');
-            report.viewports.mobile390Modes = { modeHeights: mobileModeHeights, lastSectionHeight: mobileSectionHeights };
+            assert(Math.max(...mobileSectionHeights) - Math.min(...mobileSectionHeights) <= 2, 'Mobile modes section shifts on switching: ' + JSON.stringify(mobileSectionHeights));
+            report.checks.push('Mobile selector cards and complete modes section remain equal-height across all four modes');
+            report.viewports.mobile390Modes = { modeHeights: mobileModeHeights, sectionHeights: mobileSectionHeights };
             await mobile.screenshot({ path: 'qa-output/rev3-mobile-modes.png', fullPage: false });
 
+            await mobile.evaluate(() => window.scrollTo(0,0));
+            await mobile.waitForTimeout(550);
             await mobile.locator('.nav-cooperation').click();
+            await mobile.waitForTimeout(450);
             await mobile.screenshot({ path: 'qa-output/rev3-mobile-lead.png', fullPage: false });
             const mobileModal = await mobile.locator('.nsc-lead-shell').evaluate(el => {
               const r=el.getBoundingClientRect();return {x:r.x,right:r.right,width:r.width,height:r.height,viewport:innerWidth};

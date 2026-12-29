@@ -138,9 +138,6 @@ jobs:
                 principlesImageNatural:[pimg.naturalWidth,pimg.naturalHeight],
                 principlesMode:stage.dataset.mobilePhoto,
                 source:pimg.currentSrc,
-                handCardOverlap:hand.cardPhotoOverlap,
-                portraitRotation:hand.matrix,
-                photoPastCards:hand.photoPastCards
               };
             });
             console.log("PRINCIPLES PORTRAIT REPORT:",JSON.stringify(hand));

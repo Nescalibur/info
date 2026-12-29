@@ -93,11 +93,50 @@ jobs:
                 documentWidth:document.documentElement.clientWidth
               };
             });
-            console.log("BROWSER REPORT:",JSON.stringify(report));
-            console.log("PAGE ERRORS:",JSON.stringify(errors));
+            console.log("DESKTOP-VIEWPORT PREVIEW REPORT:",JSON.stringify(report));
+            console.log("DESKTOP-VIEWPORT PAGE ERRORS:",JSON.stringify(errors));
             if(errors.length) process.exitCode=1;
             if(report.previewWidth>400) throw new Error("Mobile preview width did not switch to 390px");
             if(report.imageNatural[0]!==3840) throw new Error("4K source failed to load");
+
+            const phone=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});
+            const phoneErrors=[];
+            phone.on('pageerror', e => phoneErrors.push(e.message));
+            await phone.goto('http://127.0.0.1:8765/design-lab/three-zone-concepts-v12.html',{waitUntil:'domcontentloaded'});
+            await phone.waitForFunction(() => {
+              const im=document.getElementById('what-photo');
+              const hero=document.getElementById('hero-art');
+              return im && im.complete && im.naturalWidth===3840 && hero && hero.complete && hero.naturalWidth>0;
+            }, null, {timeout:30000});
+            await phone.locator('#what-photo').evaluate(el=>el.decode());
+            await phone.locator('#hero-art').evaluate(el=>el.decode());
+            await phone.evaluate(()=>document.fonts.ready);
+            await phone.locator('#what-it-is').screenshot({path:'qa-floorprint-real-390.png'});
+            await phone.locator('button[data-concept="interleaf"]').click();
+            await phone.locator('#what-it-is').screenshot({path:'qa-interleaf-real-390.png'});
+            const phoneReport=await phone.evaluate(()=>{
+              const section=document.querySelector('#what-it-is');
+              const preview=document.querySelector('#preview');
+              const image=document.querySelector('#what-photo');
+              return {
+                viewportWidth:document.documentElement.clientWidth,
+                documentWidth:document.documentElement.scrollWidth,
+                bodyWidth:document.body.scrollWidth,
+                previewWidth:Math.round(preview.getBoundingClientRect().width),
+                sectionWidth:Math.round(section.getBoundingClientRect().width),
+                concept:section.dataset.concept,
+                imageNatural:[image.naturalWidth,image.naturalHeight],
+                imageRendered:[Math.round(image.getBoundingClientRect().width),Math.round(image.getBoundingClientRect().height)],
+                heroSrc:document.getElementById('hero-art').currentSrc
+              };
+            });
+            console.log("REAL 390PX REPORT:",JSON.stringify(phoneReport));
+            console.log("REAL 390PX PAGE ERRORS:",JSON.stringify(phoneErrors));
+            if(phoneErrors.length) process.exitCode=1;
+            if(phoneReport.viewportWidth!==390) throw new Error("Real mobile viewport is not 390px");
+            if(phoneReport.documentWidth>phoneReport.viewportWidth) throw new Error("Horizontal overflow on real 390px viewport");
+            if(phoneReport.imageNatural[0]!==3840) throw new Error("A-008 source failed in real mobile viewport");
+            await phone.close();
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           JS

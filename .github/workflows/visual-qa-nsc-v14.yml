@@ -1,0 +1,160 @@
+name: Temporary visual QA — Study 14
+on:
+  push:
+    branches: [main]
+    paths:
+      - "design-lab/three-zone-concepts-v14.html"
+      - ".github/workflows/visual-qa-nsc-v14.yml"
+permissions:
+  contents: read
+jobs:
+  visual-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Static HTML, JavaScript and CSS checks
+        run: |
+          python3 - <<'PY'
+          import re, collections
+          from pathlib import Path
+          html=Path("design-lab/three-zone-concepts-v14.html").read_text(encoding="utf-8")
+          css=html.split("<style>",1)[1].split("</style>",1)[0]
+          js=html.split("<script>",1)[1].split("</script>",1)[0]
+          assert css.count("{")==css.count("}"), "CSS brace mismatch"
+          ids=re.findall(r' id="([^"]+)"',html)
+          dups=[k for k,v in collections.Counter(ids).items() if v>1]
+          assert not dups, f"duplicate IDs: {dups}"
+          what=html.split('<section class="what-zone" id="what-it-is"',1)[1].split("</section>",1)[0]
+          expected="NESCALIBUR — станция измерения скоростно-силовых характеристик. Она переводит ощущения в данные и выводит результат на экран. Один тест занимает 10–60 секунд в зависимости от режима измерения. Ощущения остаются частью тренировки. Измерение помогает сопоставить их с зарегистрированным результатом и вернуться к тем же условиям при повторном тесте."
+          assert expected in what, "New approved copy missing or changed"
+          assert what.count("<img")==1, "What It Is must use exactly one image node"
+          assert "nescalibur_hires_4K.jpg" in what
+          for name in ["plate","fade","diptych","metric","exhibit"]:
+              assert f'data-concept="{name}"' in html, f"Missing concept control: {name}"
+          assert 'data-mobile-copy="card"' in html and 'data-mobile-copy="overlay"' in html
+          assert "rotate(-90deg)" in css, "Hand/cube portrait rotation missing"
+          assert "rgba(6,9,12,.91)" in css, "Principles mobile cards must use translucent card fill"
+          assert "A-004" in html and "_C0064.MP4_snapshot_00.07.826.jpg" in html
+          assert "_C0071.MP4_snapshot_00.08.823.jpg" in html
+          what_rules=re.findall(r'([^{}]+)\{([^{}]*)\}',css)
+          text_rules=[body for selector,body in what_rules if "#what-it-is" in selector and ".what-copy" in selector]
+          assert not any("rotate(" in body or "perspective(" in body or "skew(" in body for body in text_rules), "Angled What It Is text detected"
+          Path("/tmp/study14.js").write_text(js,encoding="utf-8")
+          print("STATIC CHECKS: PASS")
+          print("WHAT IMAGE NODES:",what.count("<img"))
+          print("CSS RULES:",css.count("{"))
+          print("SCRIPT BYTES:",len(js))
+          print("DUPLICATE IDS:",dups)
+          PY
+          node --check /tmp/study14.js
+      - name: Install Playwright
+        run: |
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+      - name: Render all desktop, mobile and Principles mobile directions
+        run: |
+          python3 -m http.server 8765 >/tmp/nsc-server.log 2>&1 &
+          for n in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8765/design-lab/three-zone-concepts-v14.html >/dev/null && break
+            sleep 1
+          done
+          node <<'JS'
+          const { chromium } = require('playwright');
+          const expected = "NESCALIBUR — станция измерения скоростно-силовых характеристик. Она переводит ощущения в данные и выводит результат на экран. Один тест занимает 10–60 секунд в зависимости от режима измерения. Ощущения остаются частью тренировки. Измерение помогает сопоставить их с зарегистрированным результатом и вернуться к тем же условиям при повторном тесте.";
+          const concepts=["plate","fade","diptych","metric","exhibit"];
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            const errors=[];
+            const desktop=await browser.newPage({viewport:{width:1440,height:1100},deviceScaleFactor:1});
+            desktop.on('pageerror',e=>errors.push("desktop: "+e.message));
+            await desktop.goto('http://127.0.0.1:8765/design-lab/three-zone-concepts-v14.html',{waitUntil:'domcontentloaded'});
+            await desktop.waitForFunction(()=>{const im=document.getElementById('what-photo');return im&&im.complete&&im.naturalWidth===3840});
+            await desktop.locator('#what-photo').evaluate(el=>el.decode());
+            await desktop.evaluate(()=>document.fonts.ready);
+            for(const name of concepts){
+              await desktop.locator('button[data-concept="'+name+'"]').click();
+              await desktop.waitForTimeout(100);
+              await desktop.locator('#what-it-is').screenshot({path:'qa-what-'+name+'-desktop.png'});
+              const text=await desktop.locator('#what-copy .section-text').innerText();
+              if(text!==expected)throw new Error("Approved copy mismatch in desktop concept "+name);
+            }
+            const desktopPrinciples=await desktop.locator('#principles-photo').getAttribute('src');
+            if(!desktopPrinciples.includes('_C0064.MP4_snapshot_00.07.826.jpg'))throw new Error("Desktop principles source is not A-004");
+
+            const phone=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});
+            phone.on('pageerror',e=>errors.push("phone: "+e.message));
+            await phone.goto('http://127.0.0.1:8765/design-lab/three-zone-concepts-v14.html',{waitUntil:'domcontentloaded'});
+            await phone.waitForFunction(()=>{
+              const a=document.getElementById('what-photo');const h=document.getElementById('hero-art');
+              return a&&a.complete&&a.naturalWidth===3840&&h&&h.complete&&h.naturalWidth>0;
+            });
+            await phone.locator('#what-photo').evaluate(el=>el.decode());
+            await phone.locator('#hero-art').evaluate(el=>el.decode());
+            await phone.evaluate(()=>document.fonts.ready);
+            for(const mode of ["card","overlay"]){
+              await phone.locator('button[data-mobile-copy="'+mode+'"]').click();
+              for(const name of concepts){
+                await phone.locator('button[data-concept="'+name+'"]').click();
+                await phone.waitForTimeout(90);
+                await phone.locator('#what-it-is').screenshot({path:'qa-what-'+name+'-mobile-'+mode+'.png'});
+                const text=await phone.locator('#what-copy .section-text').innerText();
+                if(text!==expected)throw new Error("Approved copy mismatch in mobile "+mode+" / "+name);
+              }
+            }
+            await phone.locator('button[data-mobile-copy="card"]').click();
+            await phone.locator('button[data-principles-mobile="hand"]').click();
+            await phone.locator('#principles-photo').evaluate(el=>el.decode());
+            await phone.waitForTimeout(100);
+            await phone.locator('#principles-stage').screenshot({path:'qa-principles-hand-vertical-mobile.png'});
+            const hand=await phone.locator('#principles-photo').evaluate(el=>{
+              const m=new DOMMatrix(getComputedStyle(el).transform);
+              const r=el.getBoundingClientRect();
+              const stage=document.getElementById('principles-stage').getBoundingClientRect();
+              const cards=[...document.querySelectorAll('#principles .card')].map(x=>x.getBoundingClientRect());
+              const last=cards[cards.length-1];
+              return {src:el.getAttribute('src'),matrix:{a:m.a,b:m.b,c:m.c,d:m.d},imageRect:{top:r.top,bottom:r.bottom,width:r.width,height:r.height},stage:{top:stage.top,bottom:stage.bottom},firstCardTop:cards[0].top,lastCardBottom:last.bottom,cardPhotoOverlap:Math.min(cards[0].bottom,r.bottom)-Math.max(cards[0].top,r.top),photoPastCards:r.bottom-last.bottom};
+            });
+            if(!hand.src.includes('_C0071.MP4_snapshot_00.08.823.jpg'))throw new Error("Mobile hand source is not A-002");
+            if(!(hand.matrix.b < -0.99 && Math.abs(hand.matrix.a)<0.01))throw new Error("A-002 is not rotated counter-clockwise into portrait orientation");
+            if(hand.cardPhotoOverlap<=0)throw new Error("Principles cards do not overlay the rotated photograph");
+            await phone.locator('button[data-principles-mobile="shoes"]').click();
+            await phone.locator('#principles-photo').evaluate(el=>el.decode());
+            await phone.waitForTimeout(80);
+            await phone.locator('#principles-stage').screenshot({path:'qa-principles-shoes-mobile.png'});
+            const report=await phone.evaluate(()=>{
+              const image=document.getElementById('what-photo');
+              const pimg=document.getElementById('principles-photo');
+              const stage=document.getElementById('principles-stage');
+              return {
+                viewportWidth:document.documentElement.clientWidth,
+                documentWidth:document.documentElement.scrollWidth,
+                bodyWidth:document.body.scrollWidth,
+                previewWidth:Math.round(document.getElementById('preview').getBoundingClientRect().width),
+                whatImageNatural:[image.naturalWidth,image.naturalHeight],
+                principlesImageNatural:[pimg.naturalWidth,pimg.naturalHeight],
+                principlesMode:stage.dataset.mobilePhoto,
+                source:pimg.currentSrc,
+                handCardOverlap:hand.cardPhotoOverlap,
+                portraitRotation:hand.matrix,
+                photoPastCards:hand.photoPastCards
+              };
+            });
+            console.log("PRINCIPLES PORTRAIT REPORT:",JSON.stringify(hand));
+            console.log("REAL MOBILE REPORT:",JSON.stringify(report));
+            console.log("PAGE ERRORS:",JSON.stringify(errors));
+            if(errors.length)throw new Error("Browser page errors: "+errors.join("; "));
+            if(report.viewportWidth!==390||report.documentWidth!==390)throw new Error("Horizontal overflow or wrong phone viewport");
+            if(report.whatImageNatural[0]!==3840)throw new Error("A-008 source did not load at original width");
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: study14-visual-qa
+          path: qa-*.png
+          if-no-files-found: error
+          retention-days: 1

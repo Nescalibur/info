@@ -148,7 +148,7 @@ jobs:
                 principlesFilter:getComputedStyle(principles).filter
               };
             });
-            if(top.navBg!=='rgba(11, 11, 13, 1)')throw new Error('Navbar not fully opaque: '+top.navBg);
+            if(top.navBg!=='rgb(11, 11, 13)' && top.navBg!=='rgba(11, 11, 13, 1)')throw new Error('Navbar not fully opaque: '+top.navBg);
             if(top.navBackdrop!=='none')throw new Error('Navbar still uses translucent blur');
             if(top.navLogo!=='logo-sword.png'||!top.logoNatural)throw new Error('Navbar logo did not load from sword source');
             if(top.whatBg!=='rgba(0, 0, 0, 0)'||top.stageBg!=='rgba(0, 0, 0, 0)'||top.textBg!=='rgba(0, 0, 0, 0)'||top.textBorder!=='0px')throw new Error('What section still has a black backing');
@@ -211,7 +211,7 @@ jobs:
               };
             });
             if(mob.width!==390||mob.scrollWidth!==390)throw new Error('Mobile horizontal overflow');
-            if(mob.navBg!=='rgba(11, 11, 13, 1)')throw new Error('Mobile navbar not opaque');
+            if(mob.navBg!=='rgb(11, 11, 13)' && mob.navBg!=='rgba(11, 11, 13, 1)')throw new Error('Mobile navbar not opaque: '+mob.navBg);
             if(mob.whatBg!=='rgba(0, 0, 0, 0)'||mob.stageBg!=='rgba(0, 0, 0, 0)'||mob.copyBg!=='rgba(0, 0, 0, 0)')throw new Error('Mobile What has extra backing');
             if(mob.copyPosition!=='relative'||mob.copyTop<mob.photoBottom-1)throw new Error('Mobile What copy is not below the photo');
             await mobile.locator('#principles-stage').scrollIntoViewIfNeeded();

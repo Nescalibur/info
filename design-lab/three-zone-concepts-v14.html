@@ -479,17 +479,17 @@ button{font:inherit}
 }
 
 /* 03 / OPEN FLOOR — no overlay at all; typography uses only the naturally quiet left field. */
-#what-it-is[data-concept="reserve"] .what-stage::before{display:none}
-#what-it-is[data-concept="reserve"] .what-copy{
+#what-it-is[data-concept="diptych"] .what-stage::before{display:none}
+#what-it-is[data-concept="diptych"] .what-copy{
  left:6.4%;top:18%;width:min(34%,520px);padding:0;
  background:transparent;border:0;box-shadow:none;
 }
-#what-it-is[data-concept="reserve"] .what-copy .section-text{
+#what-it-is[data-concept="diptych"] .what-copy .section-text{
  color:#f0f1f2;font-size:clamp(17px,1.48vw,19px);line-height:1.72;
 }
 
 /* 04 / FLOORLINE — darkening grows only upward from the floor/lower image edge. */
-#what-it-is[data-concept="floorline"] .what-stage::before{
+#what-it-is[data-concept="metric"] .what-stage::before{
  inset:33% 0 0;
  background:linear-gradient(180deg,
   rgba(6,9,12,0) 0%,
@@ -498,21 +498,21 @@ button{font:inherit}
  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 38%,transparent 88%);
  mask-image:linear-gradient(90deg,#000 0%,#000 38%,transparent 88%);
 }
-#what-it-is[data-concept="floorline"] .what-copy{
+#what-it-is[data-concept="metric"] .what-copy{
  left:6.4%;bottom:8%;width:min(42%,650px);padding:0;
  background:transparent;border:0;box-shadow:none;
 }
 
 /* 05 / STEP WINDOW — an orthogonal, floor-tile-derived step opens the image to the station.
    The text remains level; the cut acts on the photograph, not on typography. */
-#what-it-is[data-concept="stepcut"] .what-photo img{
+#what-it-is[data-concept="exhibit"] .what-photo img{
  clip-path:polygon(35% 0,100% 0,100% 100%,28% 100%,28% 78%,35% 78%);
 }
-#what-it-is[data-concept="stepcut"] .what-copy{
+#what-it-is[data-concept="exhibit"] .what-copy{
  left:4.2%;top:17%;width:min(25%,380px);padding:0;
  background:transparent;border:0;box-shadow:none;
 }
-#what-it-is[data-concept="stepcut"] .what-copy .section-text{
+#what-it-is[data-concept="exhibit"] .what-copy .section-text{
  color:#edf0f2;font-size:clamp(15px,1.24vw,17px);line-height:1.68;
 }
 
@@ -551,26 +551,26 @@ button{font:inherit}
   margin:-10px 0 0;padding:27px 20px 34px;
   background:linear-gradient(180deg,rgba(6,9,12,.92) 0%,#08090b 28%);
  }
- #what-it-is[data-concept="reserve"] .what-copy{
+ #what-it-is[data-concept="diptych"] .what-copy{
   position:relative;left:auto;top:auto;bottom:auto;width:auto;max-width:none;
   padding:26px 20px 38px;background:#08090b;
  }
- #what-it-is[data-concept="floorline"] .what-stage::before{
+ #what-it-is[data-concept="metric"] .what-stage::before{
   inset:auto 0 0;height:0;
  }
- #what-it-is[data-concept="floorline"] .what-copy{
+ #what-it-is[data-concept="metric"] .what-copy{
   position:relative;left:auto;top:auto;bottom:auto;width:auto;max-width:none;
   padding:24px 20px 34px;background:#08090b;
   border-top:1px solid rgba(255,255,255,.12);
  }
- #what-it-is[data-concept="stepcut"] .what-photo img{
+ #what-it-is[data-concept="exhibit"] .what-photo img{
   clip-path:polygon(0 0,100% 0,100% 100%,10% 100%,10% 86%,0 86%);
  }
- #what-it-is[data-concept="stepcut"] .what-copy{
+ #what-it-is[data-concept="exhibit"] .what-copy{
   position:relative;left:auto;top:auto;bottom:auto;width:auto;max-width:none;
   padding:26px 20px 38px;background:#08090b;
  }
- #what-it-is[data-concept="stepcut"] .what-copy .section-text{
+ #what-it-is[data-concept="exhibit"] .what-copy .section-text{
   font-size:16px;line-height:1.72;
  }
 }
@@ -818,6 +818,11 @@ button{font:inherit}
   filter:brightness(1.42) contrast(1.08) saturate(.9);
   transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center;
  }
+ /* Optional A-004 footwear photo remains upright in its own portrait crop. */
+ .principles-stage[data-mobile-photo="shoes"]>img{
+  top:0;left:0;width:100%;height:100%;max-width:none;
+  object-fit:cover;object-position:0% 50%;transform:none;
+ }
  .principles-stage #principles{
   position:relative;z-index:2;width:100%;max-width:none;
   margin:0;padding:0 12px;background:transparent;
@@ -868,9 +873,9 @@ button{font:inherit}
    <div class="control-row" role="group" aria-label="Выбрать концепцию блока Что это">
     <button class="control-btn" type="button" data-concept="plate" aria-pressed="true">01 · PLATE</button>
     <button class="control-btn" type="button" data-concept="fade" aria-pressed="false">02 · FIELD FADE</button>
-    <button class="control-btn" type="button" data-concept="reserve" aria-pressed="false">03 · DIPTYCH</button>
-    <button class="control-btn" type="button" data-concept="floorline" aria-pressed="false">04 · 10–60 / METRIC</button>
-    <button class="control-btn" type="button" data-concept="stepcut" aria-pressed="false">05 · EXHIBIT</button>
+    <button class="control-btn" type="button" data-concept="diptych" aria-pressed="false">03 · DIPTYCH</button>
+    <button class="control-btn" type="button" data-concept="metric" aria-pressed="false">04 · 10–60 / METRIC</button>
+    <button class="control-btn" type="button" data-concept="exhibit" aria-pressed="false">05 · EXHIBIT</button>
    </div>
    <div class="control-caption" id="concept-caption">PLATE и FIELD FADE сохранены; три новые композиции не используют прежние схемы наложения текста.</div>
   </div>

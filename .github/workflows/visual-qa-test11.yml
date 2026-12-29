@@ -180,7 +180,7 @@ jobs:
             await mobile.goto('http://127.0.0.1:8765/test11.html',{waitUntil:'domcontentloaded'});
             await mobile.waitForFunction(()=>{
               const a=document.querySelector('.site-hero-art'),b=document.getElementById('what-photo'),c=document.getElementById('principles-photo'),d=document.querySelector('.nav-brand-crop img');
-              return a?.complete&&a.naturalWidth>0&&b?.complete&&b.naturalWidth===3840&&c?.complete&&c.naturalWidth===3840&&d?.complete&&d.naturalWidth>0;
+              return a?.complete&&a.naturalWidth>0&&b?.complete&&b.naturalWidth===3840&&d?.complete&&d.naturalWidth>0;
             });
             await mobile.evaluate(()=>document.fonts.ready);
             await mobile.evaluate(()=>window.scrollTo(0,0));
@@ -205,6 +205,11 @@ jobs:
             await mobile.locator('.site-hero').screenshot({path:'qa11-header-mobile.png'});
             await mobile.locator('#what-it-is').screenshot({path:'qa11-what-mobile.png'});
             await mobile.locator('#principles-stage').scrollIntoViewIfNeeded();
+            await mobile.waitForFunction(()=>{
+              const p=document.getElementById('principles-photo');
+              return p?.complete&&p.naturalWidth===3840;
+            });
+            await mobile.locator('#principles-photo').evaluate(el=>el.decode());
             await mobile.waitForTimeout(150);
             const mobilePrinciplesReport=await mobile.evaluate(()=>{
               const pimg=document.querySelector('#principles-photo');

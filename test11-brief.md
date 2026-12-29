@@ -69,3 +69,27 @@ Playwright / Chromium checks passed:
 - No JavaScript page errors.
 
 Physical-device testing remains outstanding.
+
+
+## Revision 2 — точечные замечания от 29.12.2026
+
+В следующей ревизии обновлён только согласованный перечень областей:
+
+- Верхняя плашка возвращена к HTML-разметке Test 10 посимвольно; отличается только StoneLogo.jpg → logo-sword.png. Панель полностью непрозрачная, без прозрачного градиента и blur.
+- Дополнительная чёрная подложка снята с секции «Что это», сцены фотографии и текстового блока. Используется общий фон сайта; на мобильном копия остаётся обычным текстом сразу под изображением.
+- Между hero и «Что это» вместо прежнего разделителя установлена анимированная красная вертикаль на базе scroll-indicator из основного index.html. Остальные разделители сделаны в том же красном акценте. Рамки карточек и остальные нейтральные контуры не перекрашивались.
+- Изображение «Принципы» возвращено к исходной экспозиции: CSS-фильтры яркости/контраста удалены как на ПК, так и на телефоне.
+- FAQ HTML восстановлен побайтно из секции faq-v8 файла test9.html; перенесены также все её FAQ-scoped CSS-правила и сохранён прежний accordion/tab JS.
+- Карточки «Клубный пилот» и «Постоянное оснащение» используют текст Test 9. Убраны только буквальные символы маркера списка из содержимого: в Test 11 они дублировали визуальные CSS-маркеры. Тексты пунктов не менялись.
+- CTA события изменён на «ПРИГЛАСИТЬ НА ТУРНИР», его блик сделан медленным, мягким и редким, без мигания всей кнопки; скругление сохранено.
+- Основная фотография станции подрезана на 2 исходных пикселя по каждой боковой кромке CSS-клипом. Исходный файл не изменён.
+
+### Revision 2 verification
+
+- Navbar markup = Test 10, за исключением имени нового логотипа; computed background rgb(11, 11, 13), backdrop blur none.
+- FAQ section HTML = Test 9 byte-for-byte; tabs and accordion tested.
+- Club Pilot and Permanent Equipment copy = Test 9 text; six literal bullet glyphs removed only to prevent duplicate markers with the current CSS list marker.
+- All three original script blocks remain byte-identical to Test 10.
+- Strict scope comparison passed: all bytes outside the approved regions match Test 10.
+- Chromium: desktop and 390×844 mobile; no page errors or horizontal overflow. What image/copy backgrounds are transparent; mobile text is in normal flow directly below the photo; Principles image filters are none; tournament shimmer is present; CTA radius is 8px.
+- The final QA screenshots are attached to GitHub Actions run 52556955248. Automated browser emulation is not a substitute for testing on the physical phone and monitor.

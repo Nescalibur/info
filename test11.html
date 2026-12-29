@@ -1949,8 +1949,10 @@ nscLeadRefreshReadout();
 .nav-brand-crop img{position:absolute;left:0;top:50%;width:104px!important;height:auto!important;max-width:none!important;transform:translateY(-50%);object-fit:contain}
 .navbar .nav-links{display:flex;flex:1 1 auto;min-width:0;align-items:center;justify-content:flex-end;gap:0;overflow:hidden}
 .nav-scroll-links{display:flex;flex:0 1 auto;min-width:0;align-items:center;gap:24px}
-.nav-actions{display:flex;flex:0 0 auto;align-items:center;gap:24px;margin-left:24px}
+ .nav-actions{display:flex;flex:0 0 auto;align-items:center;gap:24px;margin-left:24px}
 .nav-cooperation,.nav-faq{white-space:nowrap}
+@media(min-width:769px){.nav-faq{order:1}.nav-cooperation{order:2}}
+@media(max-width:768px){.nav-cooperation{order:1}.nav-faq{order:2}}
 @media(min-width:769px){.navbar{position:sticky!important}}
 @media(max-width:768px){
  .navbar{position:fixed!important;top:0;left:0;right:0;padding:0 10px!important}
@@ -1981,16 +1983,16 @@ nscLeadRefreshReadout();
 #modes .m-btn-top{flex:0 0 auto;min-height:16px;margin-bottom:4px}
 #modes .m-btn-sub{display:block;line-height:1.35;min-height:2.7em;max-height:2.7em;overflow:hidden}
 #modes .telemetry-decoder{box-sizing:border-box;flex:1 0 auto}
-#modes .d-header{min-height:2.7em;align-items:center}
-#modes .d-tag{display:block;line-height:1.35;min-height:2.7em}
-#modes .d-body{min-height:8.4em;line-height:1.5}
-#modes .d-footer{min-height:2.6em;gap:8px;align-items:flex-start}
+#modes .d-header{height:2.7em;min-height:2.7em;max-height:2.7em;align-items:center;overflow:hidden}
+#modes .d-tag{display:block;line-height:1.35;height:2.7em;min-height:2.7em;max-height:2.7em;overflow:hidden}
+#modes .d-body{height:8.4em;min-height:8.4em;max-height:8.4em;line-height:1.5;overflow-y:auto;box-sizing:border-box}
+#modes .d-footer{height:2.6em;min-height:2.6em;max-height:2.6em;gap:8px;align-items:flex-start;overflow:hidden}
 #modes .d-param{max-width:78%;line-height:1.4}
 #modes .d-status{white-space:nowrap}
 #modes .stat-cell{box-sizing:border-box;min-height:68px}
 #modes #main-card .stats-grid{grid-template-rows:repeat(2,minmax(68px,auto))}
 #modes #main-card .stat-cell{min-width:0}
-@media(max-width:860px){#modes .m-stack-btn{height:88px;min-height:88px;padding:11px 14px}#modes .d-body{min-height:10em}}
+@media(max-width:860px){#modes .m-stack-btn{height:88px;min-height:88px;padding:11px 14px}#modes .d-body{height:10em;min-height:10em;max-height:10em}}
 @media(prefers-reduced-motion:reduce){#modes .m-stack-btn{transition:none}}
 
 /* Tournament CTA light-sweep: double the cycle duration. */

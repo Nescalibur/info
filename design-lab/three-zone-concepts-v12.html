@@ -285,13 +285,13 @@ button{font:inherit}
  width:100%;height:100%;object-fit:cover;object-position:center;
 }
 #what-it-is[data-concept="floorprint"] .what-copy-chunks{
- position:absolute;z-index:2;left:6.1%;top:57%;width:min(38.5%,720px);
+ position:absolute;z-index:2;left:6.1%;top:57%;width:min(39.5%,720px);
  transform-origin:left top;
  transform:perspective(1400px) rotateX(17deg) rotateZ(-4deg);
 }
 #what-it-is[data-concept="floorprint"] .what-copy-chunks p{margin:0}
 #what-it-is[data-concept="floorprint"] .what-copy-chunks span{
- display:inline;color:#f1efeb;font:400 clamp(14px,1cqw,17px)/1.62 var(--body);
+ display:inline;color:#f1efeb;font:400 clamp(16px,1.1cqw,18px)/1.6 var(--body);
  letter-spacing:-.008em;
 }
 
@@ -323,6 +323,8 @@ button{font:inherit}
 }
 
 /* The 390px preview is a separate art direction, not a squeezed desktop canvas. */
+.lab-bar{position:relative;top:auto}
+
 @container preview (max-width:700px){
  #what-it-is .what-heading{padding:34px 20px 16px;gap:14px}
  #what-it-is .what-heading .section-index{font-size:15px}
@@ -332,10 +334,10 @@ button{font:inherit}
   display:flex;flex-direction:column;aspect-ratio:auto;overflow:visible;
  }
  #what-it-is[data-concept="floorprint"] .what-photo{
-  position:relative;inset:auto;width:100%;height:auto;aspect-ratio:4 / 5;overflow:hidden;
+  position:relative;inset:auto;width:100%;height:auto;aspect-ratio:auto;overflow:visible;
  }
  #what-it-is[data-concept="floorprint"] .what-photo img{
-  width:100%;height:100%;object-fit:cover;object-position:83% 50%;
+  width:100%;height:auto;object-fit:initial;object-position:center;
  }
  #what-it-is[data-concept="floorprint"] .what-copy-chunks{
   position:relative;left:auto;top:auto;width:auto;padding:25px 20px 38px;
@@ -355,10 +357,10 @@ button{font:inherit}
   font:400 17px/1.62 var(--body);letter-spacing:-.01em;
  }
  #what-it-is[data-concept="interleaf"] .what-photo{
-  width:100%;max-width:none;aspect-ratio:4 / 5;margin:22px 0 24px;
+  width:100%;max-width:none;aspect-ratio:auto;margin:22px 0 24px;overflow:visible;
  }
  #what-it-is[data-concept="interleaf"] .what-photo img{
-  width:100%;height:100%;object-fit:cover;object-position:83% 50%;
+  width:100%;height:auto;object-fit:initial;object-position:center;
  }
  #what-it-is[data-concept="interleaf"] .copy-end{
   width:auto;margin:0;padding:0 20px;

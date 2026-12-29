@@ -183,9 +183,9 @@ jobs:
               return a?.complete&&a.naturalWidth>0&&b?.complete&&b.naturalWidth===3840&&c?.complete&&c.naturalWidth===3840&&d?.complete&&d.naturalWidth>0;
             });
             await mobile.evaluate(()=>document.fonts.ready);
-            await mobile.locator('#principles-stage').scrollIntoViewIfNeeded();
+            await mobile.evaluate(()=>window.scrollTo(0,0));
             await mobile.waitForTimeout(100);
-            const mobileReport=await mobile.evaluate(()=>{
+            const mobileTopReport=await mobile.evaluate(()=>{
               const nav=document.querySelector('.nsc-study15-nav').getBoundingClientRect();
               const hero=document.querySelector('.site-hero').getBoundingClientRect();
               const copy=document.querySelector('.site-hero-copy').getBoundingClientRect();
@@ -194,38 +194,54 @@ jobs:
               const photo=image.getBoundingClientRect();
               const caption=document.querySelector('#what-it-is .what-copy');
               const text=caption.getBoundingClientRect();
+              const headings=[...document.querySelectorAll('#what-it-is,#modes,#principles,#partnership,#faq')].map(s=>({id:s.id,index:s.querySelector('.section-header .section-index')&&getComputedStyle(s.querySelector('.section-header .section-index')).fontSize,title:s.querySelector('.section-header h2')&&getComputedStyle(s.querySelector('.section-header h2')).fontSize}));
+              return {
+                viewportWidth:document.documentElement.clientWidth,documentWidth:document.documentElement.scrollWidth,
+                nav:{bottom:nav.bottom},hero:{height:hero.height,copyTop:copy.top,copyBottom:copy.bottom,summarySecondLine:getComputedStyle(summary.querySelector('span')).display},
+                what:{imageBottom:photo.bottom,copyTop:text.top,copyPosition:getComputedStyle(caption).position,copyBg:getComputedStyle(caption).backgroundColor,copyMarginTop:getComputedStyle(caption).marginTop},
+                headings
+              };
+            });
+            await mobile.locator('.site-hero').screenshot({path:'qa11-header-mobile.png'});
+            await mobile.locator('#what-it-is').screenshot({path:'qa11-what-mobile.png'});
+            await mobile.locator('#principles-stage').scrollIntoViewIfNeeded();
+            await mobile.waitForTimeout(150);
+            const mobilePrinciplesReport=await mobile.evaluate(()=>{
               const pimg=document.querySelector('#principles-photo');
               const rect=pimg.getBoundingClientRect();
               const matrix=new DOMMatrix(getComputedStyle(pimg).transform);
               const stage=document.querySelector('#principles-stage').getBoundingClientRect();
               const cards=[...document.querySelectorAll('#principles .card')].map(x=>x.getBoundingClientRect());
               const last=cards[cards.length-1];
-              const headings=[...document.querySelectorAll('#what-it-is,#modes,#principles,#partnership,#faq')].map(s=>({id:s.id,index:s.querySelector('.section-header .section-index')&&getComputedStyle(s.querySelector('.section-header .section-index')).fontSize,title:s.querySelector('.section-header h2')&&getComputedStyle(s.querySelector('.section-header h2')).fontSize}));
               return {
-                viewportWidth:document.documentElement.clientWidth,documentWidth:document.documentElement.scrollWidth,
-                previewWidth:document.documentElement.clientWidth,
-                nav:{bottom:nav.bottom},hero:{height:hero.height,copyTop:copy.top,copyBottom:copy.bottom,summarySecondLine:getComputedStyle(summary.querySelector('span')).display},
-                what:{imageBottom:photo.bottom,copyTop:text.top,copyPosition:getComputedStyle(caption).position,copyBg:getComputedStyle(caption).backgroundColor,copyMarginTop:getComputedStyle(caption).marginTop},
-                principles:{currentSrc:pimg.currentSrc,matrix:{a:matrix.a,b:matrix.b,c:matrix.c,d:matrix.d},imageRect:{top:rect.top,bottom:rect.bottom,width:rect.width,height:rect.height},stage:{top:stage.top,bottom:stage.bottom},firstCardTop:cards[0].top,lastCardBottom:last.bottom,cardImageOverlap:Math.min(cards[0].bottom,rect.bottom)-Math.max(cards[0].top,rect.top)},
-                headings
+                currentSrc:pimg.currentSrc,
+                matrix:{a:matrix.a,b:matrix.b,c:matrix.c,d:matrix.d},
+                imageRect:{top:rect.top,bottom:rect.bottom,width:rect.width,height:rect.height},
+                stage:{top:stage.top,bottom:stage.bottom},
+                firstCardTop:cards[0].top,lastCardBottom:last.bottom,
+                cardImageOverlap:Math.min(cards[0].bottom,rect.bottom)-Math.max(cards[0].top,rect.top)
               };
             });
+            const mobileReport={...mobileTopReport,principles:mobilePrinciplesReport};
+            await mobile.locator('#principles-stage').screenshot({path:'qa11-principles-mobile.png'});
+            await mobile.locator('#partnership').screenshot({path:'qa11-integration-mobile.png'});
             console.log("DESKTOP REPORT:",JSON.stringify(desktopReport));
             console.log("COMPACT DESKTOP REPORT:",JSON.stringify(compact));
-            console.log("MOBILE REPORT:",JSON.stringify(mobileReport));
+            console.log("MOBILE TOP REPORT:",JSON.stringify(mobileTopReport));
+            console.log("MOBILE PRINCIPLES REPORT:",JSON.stringify(mobilePrinciplesReport));
             console.log("PAGE ERRORS:",JSON.stringify(errors));
             if(errors.length)throw new Error("Browser page errors: "+errors.join("; "));
             if(mobileReport.viewportWidth!==390||mobileReport.documentWidth!==390)throw new Error("Mobile horizontal overflow");
+            if(mobileReport.hero.height<480||mobileReport.hero.height>580)throw new Error("Mobile hero stage does not retain the portrait 3:4 art field: "+mobileReport.hero.height);
             if(mobileReport.hero.copyTop<=mobileReport.nav.bottom)throw new Error("Mobile hero copy overlaps navigation");
+            if(mobileReport.hero.copyBottom>mobileReport.hero.height)throw new Error("Mobile hero copy spills below the hero field");
+            if(mobileReport.hero.summarySecondLine!=="block")throw new Error("Hero summary second line is not isolated");
             if(mobileReport.what.copyTop<mobileReport.what.imageBottom-1)throw new Error("Mobile What text is overlapping the station photo");
             if(mobileReport.what.copyPosition!=="relative")throw new Error("Mobile What text is not in normal flow");
+            if(mobileReport.what.copyMarginTop!=="0px")throw new Error("Mobile What text has a negative overlap margin");
             if(!mobileReport.principles.currentSrc.includes("_C0071.MP4_snapshot_00.04.680.jpg"))throw new Error("Mobile Principles source mismatch");
             if(!(mobileReport.principles.matrix.b < -0.99 && Math.abs(mobileReport.principles.matrix.a)<0.01))throw new Error("Mobile Principles frame not rotated -90deg");
             if(mobileReport.principles.cardImageOverlap<=0)throw new Error("Mobile Principles cards are not over the photo");
-            await mobile.locator('.site-hero').screenshot({path:'qa11-header-mobile.png'});
-            await mobile.locator('#what-it-is').screenshot({path:'qa11-what-mobile.png'});
-            await mobile.locator('#principles-stage').screenshot({path:'qa11-principles-mobile.png'});
-            await mobile.locator('#partnership').screenshot({path:'qa11-integration-mobile.png'});
             await browser.close();
           })().catch(e=>{console.error(e);process.exit(1)});
           JS

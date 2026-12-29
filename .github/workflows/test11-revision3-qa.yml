@@ -1,0 +1,205 @@
+name: Test 11 Revision 3 visual and interaction QA
+
+on:
+  push:
+    branches:
+      - revision3-clean
+
+permissions:
+  contents: read
+
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install Chromium and Playwright
+        run: |
+          npm install --no-save playwright@1.51.0
+          npx playwright install --with-deps chromium
+      - name: Start preview server
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 >/tmp/nsc-server.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/test11.html >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/nsc-server.log
+          exit 1
+      - name: Run desktop, mobile, mode and lead-form checks
+        run: |
+          mkdir -p qa-output
+          node <<'NODE'
+          const { chromium } = require('playwright');
+          const fs = require('fs');
+          const assert = (ok, message) => { if (!ok) throw new Error(message); };
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            const report = { checks: [], errors: [], viewports: {} };
+            const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, deviceScaleFactor: 1 });
+            page.on('pageerror', e => report.errors.push(String(e)));
+            await page.route('https://script.google.com/macros/**', route =>
+              route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true }) })
+            );
+            await page.goto('http://127.0.0.1:8000/test11.html', { waitUntil: 'networkidle', timeout: 60000 });
+
+            const desktopNav = await page.locator('.navbar').evaluate(el => {
+              const r = el.getBoundingClientRect(), hero = document.querySelector('.site-hero').getBoundingClientRect();
+              const c = getComputedStyle(el);
+              return { position: c.position, top: r.top, bottom: r.bottom, heroTop: hero.top, height: r.height, background: c.backgroundColor, blur: c.backdropFilter };
+            });
+            assert(desktopNav.position === 'sticky', 'Desktop navbar is not in document flow (sticky)');
+            assert(Math.abs(desktopNav.heroTop - desktopNav.bottom) < 2, 'Desktop hero is overlapped by navbar');
+            assert(desktopNav.height >= 65 && desktopNav.height <= 75, 'Desktop navbar height unexpected');
+            assert(await page.locator('.nav-cooperation').isVisible(), 'Desktop cooperation CTA missing');
+            report.checks.push('Desktop nav is sticky in flow above hero; no hero overlap; cooperation CTA visible');
+            report.viewports.desktopNav = desktopNav;
+
+            assert((await page.locator('.nav-brand-crop img').evaluate(img => img.complete && img.naturalWidth > 0)), 'Sword logo did not load');
+            assert(await page.locator('h3').filter({ hasText: 'Проверить себя и отследить динамику' }).count() === 1, 'Athlete copy mismatch');
+            const divider = await page.locator('.divider.hero-divider').evaluate(el => {
+              const line = getComputedStyle(el, '::after');
+              return { width: line.width, height: line.height, background: line.backgroundImage, animation: line.animationName, origin: line.transformOrigin };
+            });
+            assert(divider.width === '1px' && divider.height === '80px', 'Hero divider dimensions mismatch');
+            assert(divider.animation === 'scroll' && divider.origin === '50% 50%', 'Hero divider animation/origin mismatch');
+            report.checks.push('Copy update and symmetric animated divider match shared divider geometry');
+            report.viewports.divider = divider;
+
+            const shimmer = await page.locator('#partnership .partner-card.primary .partner-btn.primary-btn').evaluate(el => getComputedStyle(el, '::after').animationDuration);
+            assert(shimmer === '12.8s', 'Tournament shimmer is not twice as slow: ' + shimmer);
+            report.checks.push('Tournament light-sweep duration is 12.8s');
+
+            await page.locator('#modes').scrollIntoViewIfNeeded();
+            await page.waitForTimeout(500);
+            const modeHeights = [];
+            const sectionHeights = [];
+            for (const mode of ['POWER','SPEED','VOID','ASYM']) {
+              await page.locator('#btn-' + mode).click();
+              await page.waitForTimeout(800);
+              modeHeights.push(await page.locator('#modes .m-stack-btn').evaluateAll(els => els.map(e => Math.round(e.getBoundingClientRect().height))));
+              sectionHeights.push(await page.locator('#modes').evaluate(el => Math.round(el.getBoundingClientRect().height)));
+            }
+            assert(modeHeights.every(row => row.every(h => h === row[0])), 'Mode selector buttons have unequal heights: ' + JSON.stringify(modeHeights));
+            assert(Math.max(...sectionHeights) - Math.min(...sectionHeights) <= 2, 'Modes section jumps between selection states: ' + JSON.stringify(sectionHeights));
+            report.checks.push('Four mode cards have equal heights and #modes height remains stable across every mode');
+            report.viewports.desktopModes = { modeHeights, sectionHeights };
+            await page.screenshot({ path: 'qa-output/rev3-desktop-modes.png', fullPage: false });
+
+            // Verify all contextual integrations preselect their correct backend category.
+            const expected = [
+              ['.partner-card:nth-child(1) .partner-btn', 'Клубный пилот (7 дней)'],
+              ['.partner-card:nth-child(2) .partner-btn', 'Выезд на турнир'],
+              ['.partner-card:nth-child(3) .partner-btn', 'Покупка станции']
+            ];
+            for (const [selector, value] of expected) {
+              await page.locator(selector).click();
+              const actual = await page.locator('#lGoal').inputValue();
+              assert(actual === value, 'Lead category prefill mismatch: expected ' + value + ', got ' + actual);
+              await page.locator('.nsc-lead-close').click();
+              await page.waitForTimeout(250);
+            }
+            report.checks.push('Pilot, tournament and permanent-equipment CTAs preselect the correct form goal');
+
+            // Form validation, masking, request contract and mocked success path.
+            await page.locator('.nav-cooperation').click();
+            assert(await page.locator('#leadModal').evaluate(el => getComputedStyle(el).display === 'flex'), 'Lead desk did not open');
+            await page.locator('#lBtn').click();
+            const invalidCount = await page.locator('.nsc-form-field.is-invalid').count();
+            assert(invalidCount === 3, 'Required-field validation failed: ' + invalidCount);
+            assert((await page.locator('#lNameError').textContent()).trim().length > 0, 'Name validation message missing');
+            await page.locator('#lName').fill('Тест QA');
+            await page.locator('#lPhone').fill('89991234567');
+            await page.locator('#lGoal').selectOption({ label: 'Турнир / спортивное событие' });
+            const maskedPhone = await page.locator('#lPhone').inputValue();
+            assert(maskedPhone === '+7 (999) 123-45-67', 'Russian phone mask mismatch: ' + maskedPhone);
+            await page.locator('#lBtn').click();
+            await page.waitForSelector('#nscLeadSuccess:not([hidden])', { timeout: 10000 });
+            const calls = await page.evaluate(() => performance.getEntriesByType('resource').map(e => e.name).filter(n => n.includes('script.google.com/macros')));
+            assert(calls.length >= 1, 'Lead form did not call Apps Script endpoint');
+            const params = new URL(calls[calls.length - 1]).searchParams;
+            assert(params.get('action') === 'site_lead', 'Wrong action parameter');
+            assert(params.get('name') === 'Тест QA', 'Name not passed correctly');
+            assert(params.get('phone') === '+79991234567', 'Phone not passed correctly: ' + params.get('phone'));
+            assert(params.get('goal') === 'Выезд на турнир', 'Goal not passed correctly');
+            report.checks.push('Signal Desk validates required fields, formats Russian phone, posts legacy Apps Script contract and displays mock success');
+            report.checks.push('No real lead was sent; Apps Script success was simulated in browser QA');
+
+            await page.locator('.nsc-success-close').click();
+            await page.waitForTimeout(250);
+            await page.locator('.nav-cooperation').click();
+            await page.screenshot({ path: 'qa-output/rev3-desktop-lead.png', fullPage: false });
+            report.viewports.desktopModal = await page.locator('.nsc-lead-shell').evaluate(el => {
+              const r = el.getBoundingClientRect(); return { x:r.x, y:r.y, width:r.width, height:r.height };
+            });
+            await page.close();
+
+            // Compact mobile navigation: CTA and FAQ remain visible side-by-side.
+            const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+            mobile.on('pageerror', e => report.errors.push(String(e)));
+            await mobile.goto('http://127.0.0.1:8000/test11.html', { waitUntil: 'networkidle', timeout: 60000 });
+            const mobileNav = await mobile.evaluate(() => {
+              const get = sel => { const e=document.querySelector(sel),r=e.getBoundingClientRect();return {x:r.x,right:r.right,width:r.width,visible:r.width>0&&r.right<=innerWidth}; };
+              const img=document.querySelector('.nav-brand-crop img');
+              return { viewport:innerWidth, cooperation:get('.nav-cooperation'), faq:get('.nav-faq'), logo:{complete:img.complete,naturalWidth:img.naturalWidth}, scrollWidth:document.documentElement.scrollWidth };
+            });
+            assert(mobileNav.cooperation.visible && mobileNav.faq.visible, 'Mobile CTA or FAQ is not in the default visible width: ' + JSON.stringify(mobileNav));
+            assert(mobileNav.cooperation.x < mobileNav.faq.x, 'Cooperation button is not left of FAQ');
+            assert(mobileNav.scrollWidth <= mobileNav.viewport, 'Mobile page has horizontal overflow');
+            report.checks.push('390px mobile navbar shows the sword logo, cooperation immediately left of FAQ, without page-level horizontal overflow');
+            report.viewports.mobile390Nav = mobileNav;
+            await mobile.screenshot({ path: 'qa-output/rev3-mobile-nav.png', fullPage: false });
+
+            await mobile.locator('#modes').scrollIntoViewIfNeeded();
+            await mobile.waitForTimeout(300);
+            const mobileModeHeights = await mobile.locator('#modes .m-stack-btn').evaluateAll(els => els.map(e => Math.round(e.getBoundingClientRect().height)));
+            for (const mode of ['POWER','SPEED','VOID','ASYM']) {
+              await mobile.locator('#btn-' + mode).click();
+              await mobile.waitForTimeout(650);
+            }
+            const mobileSectionHeights = await mobile.locator('#modes').evaluate(el => Math.round(el.getBoundingClientRect().height));
+            assert(mobileModeHeights.every(h => h === mobileModeHeights[0]), 'Mobile mode card heights differ');
+            report.checks.push('Mobile mode selector cards have equal fixed heights; switching all modes remains functional');
+            report.viewports.mobile390Modes = { modeHeights: mobileModeHeights, lastSectionHeight: mobileSectionHeights };
+            await mobile.screenshot({ path: 'qa-output/rev3-mobile-modes.png', fullPage: false });
+
+            await mobile.locator('.nav-cooperation').click();
+            await mobile.screenshot({ path: 'qa-output/rev3-mobile-lead.png', fullPage: false });
+            const mobileModal = await mobile.locator('.nsc-lead-shell').evaluate(el => {
+              const r=el.getBoundingClientRect();return {x:r.x,right:r.right,width:r.width,height:r.height,viewport:innerWidth};
+            });
+            assert(mobileModal.x >= 0 && mobileModal.right <= 390 && mobileModal.width <= 390, 'Mobile form exceeds viewport: ' + JSON.stringify(mobileModal));
+            report.checks.push('Signal Desk collapses to mobile layout and fits 390px viewport');
+            report.viewports.mobile390Modal = mobileModal;
+            await mobile.close();
+
+            // Small-screen check targets the fixed action pair, not the scrollable section links.
+            const narrow = await browser.newPage({ viewport: { width: 320, height: 740 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+            await narrow.goto('http://127.0.0.1:8000/test11.html', { waitUntil: 'domcontentloaded', timeout: 60000 });
+            const narrowNav = await narrow.evaluate(() => {
+              const a=document.querySelector('.nav-cooperation').getBoundingClientRect();
+              const b=document.querySelector('.nav-faq').getBoundingClientRect();
+              return {viewport:innerWidth,coop:{x:a.x,right:a.right,width:a.width},faq:{x:b.x,right:b.right,width:b.width},scrollWidth:document.documentElement.scrollWidth};
+            });
+            assert(narrowNav.coop.x < narrowNav.faq.x && narrowNav.faq.right <= 320, '320px navbar actions overlap or clip: ' + JSON.stringify(narrowNav));
+            assert(narrowNav.scrollWidth <= 320, '320px page overflow: ' + JSON.stringify(narrowNav));
+            report.checks.push('320px compact navbar keeps both actions visible without page horizontal overflow');
+            report.viewports.mobile320Nav = narrowNav;
+            await narrow.close();
+
+            if (report.errors.length) throw new Error('JavaScript page errors: ' + report.errors.join(' | '));
+            report.checks.push('No uncaught JavaScript page errors');
+            fs.writeFileSync('qa-output/report.json', JSON.stringify(report, null, 2));
+            await browser.close();
+            console.log(JSON.stringify(report, null, 2));
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test11-revision3-browser-qa
+          path: qa-output/
+          if-no-files-found: warn

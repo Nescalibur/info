@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NESCALIBUR — Visual Study 15 / Selected Direction</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Выбранная композиция PLATE, логотипы, мобильный кадр «Принципов» и регуляторы прозрачности.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+
+:root{
+ --ink:#f2f4f5;--muted:#a9b1b7;--cyan:#49d9ec;--display:"Space Grotesk",sans-serif;
+ --body:"Inter",sans-serif;--mono:"JetBrains Mono",monospace;
+ --lab-black:#050708;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--lab-black)}
+body{margin:0;background:var(--lab-black);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit}
+.lab-bar{
+ position:sticky;top:0;z-index:60;padding:12px clamp(12px,2.1vw,30px) 11px;
+ background:rgba(5,7,8,.97);border-bottom:1px solid rgba(255,255,255,.13);backdrop-filter:blur(16px)
+}
+.lab-bar-top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:10px}
+.lab-title{font:500 11px/1.35 var(--mono);letter-spacing:.14em;color:#eef2f4}
+.lab-title span{color:var(--cyan)}
+.lab-note{color:#87939a;font:9px/1.45 var(--mono);letter-spacing:.09em;text-align:right}
+.lab-controls{display:grid;grid-template-columns:minmax(260px,1.05fr) minmax(290px,1.15fr) minmax(245px,.9fr) auto;gap:11px;align-items:end}
+.control{min-width:0}
+.control-label{display:block;color:#8f9ba2;font:9px/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.control-row{display:flex;gap:5px;flex-wrap:wrap}
+.control-btn,.device-btn,.reset-btn{
+ min-height:32px;padding:7px 10px;border:1px solid rgba(255,255,255,.17);border-radius:2px;
+ background:#0b0f11;color:#b8c2c8;cursor:pointer;font:10px/1.25 var(--mono);
+ transition:border-color .18s ease,background .18s ease,color .18s ease
+}
+.control-btn:hover,.device-btn:hover,.reset-btn:hover{color:#fff;border-color:rgba(73,217,236,.58)}
+.control-btn[aria-pressed="true"],.device-btn[aria-pressed="true"]{color:#fff;border-color:var(--cyan);background:rgba(73,217,236,.09)}
+.control-caption{min-height:14px;margin-top:5px;color:#89959c;font:9px/1.4 var(--mono)}
+.resolution-note{display:inline-flex;align-items:center;gap:6px;margin-top:5px;color:#9da8ae;font:9px/1.4 var(--mono)}
+.resolution-note strong{color:#dbe4e8;font-weight:500}
+.device-wrap{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.reset-btn{background:transparent}
+.reveal-control{display:none;align-items:center;gap:8px;margin-top:7px;color:#aab5bb;font:9px/1.3 var(--mono)}
+.reveal-control input{width:128px;accent-color:var(--cyan)}
+#preview[data-what="aperture"]~*{}
+@media(max-width:1180px){
+ .lab-controls{grid-template-columns:1fr 1fr}
+ .device-wrap{align-items:flex-start}
+}
+@media(max-width:650px){
+ .lab-bar{position:relative;padding:10px 12px}
+ .lab-bar-top{align-items:flex-start}
+ .lab-title{font-size:9px}
+ .lab-note{font-size:8px;max-width:45%}
+ .lab-controls{grid-template-columns:1fr;gap:8px}
+ .control-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;scrollbar-width:thin}
+ .control-btn,.device-btn{flex:0 0 auto;white-space:nowrap}
+ .device-wrap{align-items:flex-start}
+ .reveal-control input{width:110px}
+}
+.preview{
+ position:relative;width:100%;max-width:1920px;margin:0 auto;
+ container-type:inline-size;container-name:preview;overflow:hidden;background:#050708
+}
+.preview[data-device="mobile"]{width:min(390px,calc(100vw - 24px));max-width:390px;margin:22px auto;border:1px solid rgba(255,255,255,.16);box-shadow:0 20px 70px rgba(0,0,0,.48)}
+/* ───────── 01 / HERO — DIAGONAL direction is locked ───────── */
+.site-hero{position:relative;isolation:isolate;width:100%;overflow:hidden;background:#020304}
+.hero-art{display:block;width:100%;height:auto}
+.site-nav{position:absolute;z-index:4;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:20px clamp(22px,5.5vw,84px)}
+.site-brand{display:inline-flex;align-items:center;line-height:0}
+.site-brand img{display:block;width:auto;height:35px;max-width:190px;object-fit:contain}
+.site-nav-links{display:flex;align-items:center;gap:clamp(16px,2.4vw,34px)}
+.site-nav-links a{color:rgba(245,248,250,.75);text-decoration:none;font:500 11px/1.2 var(--body);transition:color .18s ease}
+.site-nav-links a:hover{color:#fff}
+.hero-copy{position:absolute;z-index:3;left:7.1%;top:51%;transform:translateY(-42%);width:min(43%,600px)}
+.hero-eyebrow{display:block;margin-bottom:15px;color:rgba(225,237,241,.76);font:500 9px/1.5 var(--mono);letter-spacing:.18em}
+.hero-copy h1{margin:0;color:#f4f6f7;font:500 clamp(40px,4.35cqw,62px)/1.08 var(--display);letter-spacing:-.05em}
+.hero-copy h1 span{display:block;color:#cbd3d8}
+.hero-copy p{max-width:460px;margin:18px 0 0;color:rgba(244,247,249,.85);font:400 15px/1.62 var(--body)}
+.hero-cta{display:inline-flex;align-items:center;gap:11px;margin-top:22px;padding:0 0 7px;border-bottom:1px solid rgba(255,255,255,.5);color:#fff;text-decoration:none;font:500 11px/1.35 var(--body)}
+.hero-cta span{font-size:17px}
+@container preview (max-width:700px){
+ .site-nav{padding:14px 17px}
+ .site-brand img{height:27px;max-width:140px}
+ .site-nav-links{display:none}
+ .hero-copy{left:5.5%;right:5.5%;top:auto;bottom:7%;width:auto;transform:none}
+ .hero-eyebrow{font-size:8px;letter-spacing:.12em;margin-bottom:9px}
+ .hero-copy h1{font-size:clamp(27px,7.1cqw,32px);line-height:1.04}
+ .hero-copy p{max-width:340px;margin-top:10px;font-size:12px;line-height:1.5}
+ .hero-cta{margin-top:13px;font-size:10px}
+}
+/* ───────── 02 / WHAT IT IS — three art directions, not three text positions ───────── */
+.what-zone{position:relative;isolation:isolate;overflow:hidden;background:#151719;color:#f1f3f4}
+.what-heading{position:relative;z-index:5;display:flex;align-items:baseline;gap:20px;padding:clamp(45px,5.6cqw,82px) clamp(22px,6vw,92px) 22px}
+.what-heading .section-index{color:#49d9ec;font:500 19px/1.2 var(--mono)}
+.what-heading h2{margin:0;color:#fff;font:600 clamp(28px,2.5cqw,36px)/1.2 var(--display);letter-spacing:-.02em}
+.what-copy{max-width:1020px;margin:0 auto;color:#d9dfe2;font:400 clamp(16px,1.35cqw,19px)/1.75 var(--body)}
+.what-copy p{margin:0}
+.what-copy strong{color:#fff;font-weight:500}
+.what-copy-band{padding:clamp(38px,5.5cqw,78px) clamp(22px,7vw,110px) clamp(54px,7cqw,100px)}
+/* A — wall/floor planes continue the actual photograph. The image is the only focal plane. */
+.what-scene{display:block}
+.scene-architecture{
+ position:relative;isolation:isolate;overflow:hidden;
+ background:linear-gradient(to bottom,#34312e 0%,#34312e 43.1%,#211f1d 43.1%,#211f1d 100%);
+}
+.scene-architecture figure{margin:0 auto;width:min(100%,var(--station-max-width,1449px));line-height:0}
+.scene-architecture img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain;filter:none;border:0;border-radius:0;box-shadow:none}
+.scene-copy{position:relative;background:#211f1d;padding:0 clamp(22px,7vw,110px) clamp(54px,7cqw,100px)}
+.scene-copy .what-copy{padding-top:0}
+/* B — a real action still opens the sequence; the complete portrait resolves the whole instrument. */
+.what-sequence{display:none;background:#070a0c}
+.sequence-action{position:relative;margin:0;line-height:0;overflow:hidden;background:#020405}
+.sequence-action img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;object-position:center}
+.sequence-caption{padding:clamp(32px,4.5cqw,64px) clamp(22px,7vw,110px);background:#101416}
+.sequence-caption .what-copy{max-width:1000px}
+.sequence-portrait{display:flex;justify-content:center;align-items:flex-start;padding:clamp(30px,4vw,58px) 0 clamp(48px,6vw,86px);background:#211f1d}
+.sequence-portrait img{display:block;width:min(100%,var(--station-max-width,1449px));height:auto;max-width:100%;object-fit:contain}
+.preview[data-device="mobile"] .sequence-action img{width:100%;height:auto;max-height:none;object-fit:contain}
+.preview[data-device="mobile"] .sequence-portrait img{width:100%}
+/* C — the same full photograph is revealed through a diagonal aperture that continues DIAGONAL. */
+.what-aperture{display:none;background:#06090b;padding:0 0 clamp(50px,7cqw,100px)}
+.aperture-stage{position:relative;display:flex;justify-content:center;align-items:flex-start;padding:0 clamp(10px,2vw,28px);overflow:hidden;background:#06090b}
+.aperture-window{width:min(100%,var(--station-max-width,1449px));overflow:hidden;line-height:0;clip-path:polygon(0 0,var(--reveal,22%) 0,min(100%,calc(var(--reveal,22%) + 18%)) 100%,0 100%);transition:clip-path .22s cubic-bezier(.16,.7,.2,1)}
+.aperture-window img{display:block;width:100%;height:auto;object-fit:contain}
+.aperture-copy{padding:clamp(35px,5vw,72px) clamp(22px,7vw,110px) 0}
+.aperture-copy .what-copy{max-width:1020px}
+.preview[data-what="scene"] .what-scene{display:block}
+.preview[data-what="sequence"] .what-sequence{display:block}
+.preview[data-what="aperture"] .what-aperture{display:block}
+.preview[data-what="aperture"] .reveal-control{display:flex}
+/* ───────── 03 / PRINCIPLES — exact v10 card markup and placement over real still ───────── */
+.principles-photo-stage{position:relative;isolation:isolate;overflow:hidden;min-height:720px;background:#050708}
+.principles-photo-stage>img{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;filter:brightness(.76) contrast(1.06) saturate(.86)}
+.principles-photo-stage::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(3,5,7,.10),rgba(3,5,7,.28) 48%,rgba(3,5,7,.42))}
+.principles-photo-stage[data-frame="feet"]>img{object-position:50% 54%}
+.principles-photo-stage[data-frame="hand"]>img{object-position:49% 53%}
+.principles-photo-stage[data-frame="cube"]>img{object-position:42% 52%}
+.principles-photo-stage #principles{position:relative;z-index:2;max-width:960px;margin:0 auto;background:transparent}
+.principles-photo-stage #principles .section-header h2{font-family:var(--display);font-size:clamp(28px,2.5vw,36px);font-weight:600;line-height:1.2;letter-spacing:-.02em;color:#fff}
+.principles-photo-stage #principles .section-index{font-size:19px}
+.principles-photo-stage #principles .card{min-height:225px}
+.principles-photo-stage #principles .card .metric{color:var(--muted)!important}
+/* Keep the same three-column desktop grid and the same stacked mobile grid as styles.css/test10. */
+@media(max-width:768px){
+ .principles-photo-stage{min-height:0}
+ .principles-photo-stage>img{object-position:24% 54%}
+ .principles-photo-stage[data-frame="hand"]>img{object-position:38% 52%}
+ .principles-photo-stage[data-frame="cube"]>img{object-position:42% 52%}
+}
+@container preview (max-width:700px){
+ .what-heading{gap:14px;padding:34px 20px 16px}
+ .what-heading .section-index{font-size:15px}
+ .what-heading h2{font-size:29px}
+ .what-copy{font-size:13px;line-height:1.65}
+ .what-copy-band,.scene-copy{padding:24px 21px 38px}
+ .scene-architecture{background:linear-gradient(to bottom,#34312e 0%,#34312e 43.1%,#211f1d 43.1%,#211f1d 100%)}
+ .sequence-caption{padding:27px 21px}
+ .sequence-portrait{padding:0 0 30px}
+ .aperture-copy{padding:25px 21px 0}
+ .principles-photo-stage{min-height:0}
+ .principles-photo-stage .principles-v10 .section-header h2{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .aperture-window{transition:none}
+}
+
+
+/* ───────── 02 / WHAT IT IS — IN SITU: one photographic field, full station in front ───────── */
+#what-it-is.what-zone{
+ position:relative;isolation:isolate;overflow:hidden;
+ padding:0;background:#080b0e;color:#f1f3f4;
+}
+#what-it-is .what-heading{
+ width:min(1440px,100%);margin:0 auto;
+ padding:clamp(44px,5.2vw,74px) clamp(22px,5.6vw,84px) 22px;
+}
+#what-it-is .in-situ-field{position:relative;background:#080b0e}
+#what-it-is .in-situ-scene{
+ position:relative;isolation:isolate;overflow:hidden;
+ width:100%;height:clamp(700px,66vw,980px);
+ background:#101518;
+}
+#what-it-is .in-situ-background{
+ position:absolute;z-index:0;inset:0;
+ display:block;width:100%;height:100%;
+ object-fit:cover;object-position:50% 50%;
+ opacity:.92;filter:brightness(.92) contrast(1.035) saturate(.96);
+}
+#what-it-is .in-situ-product{
+ position:absolute;z-index:2;left:50%;top:50%;
+ width:min(500px,39vw);margin:0;
+ transform:translate(-50%,-50%);
+}
+#what-it-is .in-situ-product img{
+ display:block;width:100%;height:auto;max-width:100%;
+ object-fit:contain;opacity:.88;mix-blend-mode:multiply;
+ filter:none;border:0;border-radius:0;box-shadow:none;
+}
+#what-it-is .in-situ-copy{
+ position:relative;width:100%;margin:0;
+ padding:38px clamp(22px,6.6vw,100px) 56px;
+ background:#080b0e;border-top:1px solid rgba(255,255,255,.13);
+}
+#what-it-is .in-situ-copy p{
+ width:min(1120px,100%);margin:0 auto;
+ color:#dce1e4;font:400 clamp(16px,1.42vw,19px)/1.72 var(--body);
+ letter-spacing:-.006em;text-wrap:pretty;
+}
+#what-it-is .section-index{color:var(--cyan)}
+/* ───────── 03 / PRINCIPLES — A-004 only; source image remains unfiltered ───────── */
+.principles-stage{
+ position:relative;isolation:isolate;overflow:hidden;
+ min-height:760px;margin-top:38px;background:#050708;
+}
+.principles-stage>img{
+ position:absolute;z-index:0;inset:0;width:100%;height:100%;
+ display:block;object-fit:cover;object-position:50% 52%;
+ filter:none;
+}
+.principles-stage #principles{
+ position:relative;z-index:2;max-width:960px;margin:0 auto;background:transparent;
+}
+.principles-stage #principles .card{
+ min-height:225px;background:rgba(6,9,12,.90)!important;
+ border-color:rgba(255,255,255,.14)!important;box-shadow:none!important;
+}
+.principles-stage #principles .card .metric{color:var(--muted)!important}
+@container preview (max-width:700px){
+ #what-it-is .what-heading{padding:34px 20px 16px}
+ #what-it-is .in-situ-scene{height:620px}
+ #what-it-is .in-situ-background{object-position:50% 50%}
+ #what-it-is .in-situ-product{width:min(322px,82vw)}
+ #what-it-is .in-situ-copy{padding:24px 20px 34px}
+ #what-it-is .in-situ-copy p{font-size:15px;line-height:1.68}
+ .principles-stage{min-height:0;margin-top:28px}
+ .principles-stage #principles .card{background:rgba(6,9,12,.92)!important}
+}
+@media(min-width:1181px){
+ .lab-controls{grid-template-columns:minmax(360px,1fr) auto}
+}
+@media(max-width:650px){
+ .lab-controls{grid-template-columns:1fr}
+ .lab-controls .control:last-child{padding-top:2px}
+ .lab-bar{position:relative}
+}
+@media(prefers-reduced-motion:reduce){
+ #what-it-is .in-situ-product img{transition:none}
+}
+
+
+/* ───────── 02 / WHAT IT IS — V12 FINALISTS ───────── */
+#what-it-is.what-zone{
+ position:relative;isolation:isolate;overflow:hidden;
+ padding:0;background:#080b0e;color:#f1f3f4;
+}
+#what-it-is .what-heading{
+ width:min(1440px,100%);margin:0 auto;
+ padding:clamp(44px,5.2vw,74px) clamp(22px,5.6vw,84px) 22px;
+}
+#what-it-is .what-heading .section-index{color:var(--cyan)}
+#what-it-is .what-heading h2{
+ margin:0;color:#fff;font:600 clamp(28px,2.5cqw,36px)/1.2 var(--display);
+ letter-spacing:-.02em;
+}
+#what-it-is .what-stage{
+ position:relative;width:100%;margin:0;overflow:hidden;background:#080b0e;
+}
+#what-it-is .what-photo{display:block;margin:0;min-width:0;line-height:0}
+#what-it-is .what-photo img{display:block;width:100%;height:auto;max-width:none;object-fit:contain}
+#what-it-is .what-copy-chunks p{margin:0}
+#what-it-is .what-copy-chunks span{color:#e5e8e9;font:400 16px/1.68 var(--body);letter-spacing:-.006em}
+
+/* 01 / FLOORPRINT — the existing floor plane carries the paragraph.
+   No card, gradient, decorative marks, isolated product cut-out or apparatus overlap. */
+#what-it-is[data-concept="floorprint"] .what-stage{aspect-ratio:3840 / 2161}
+#what-it-is[data-concept="floorprint"] .what-photo{position:absolute;z-index:0;inset:0;width:100%;height:100%}
+#what-it-is[data-concept="floorprint"] .what-photo img{
+ width:100%;height:100%;object-fit:cover;object-position:center;
+}
+#what-it-is[data-concept="floorprint"] .what-copy-chunks{
+ position:absolute;z-index:2;left:6.1%;top:57%;width:min(39.5%,720px);
+ transform-origin:left top;
+ transform:perspective(1400px) rotateX(17deg) rotateZ(-4deg);
+}
+#what-it-is[data-concept="floorprint"] .what-copy-chunks p{margin:0}
+#what-it-is[data-concept="floorprint"] .what-copy-chunks span{
+ display:inline;color:#f1efeb;font:400 clamp(16px,1.1cqw,18px)/1.6 var(--body);
+ letter-spacing:-.008em;
+}
+
+/* 02 / INTERLEAF — the image interrupts one continuous, unchanged paragraph. */
+#what-it-is[data-concept="interleaf"] .what-stage{
+ display:grid;grid-template-columns:minmax(0,1fr);
+ grid-template-areas:"start" "photo" "end";
+ grid-template-rows:auto auto auto;overflow:visible;padding-bottom:72px;
+}
+#what-it-is[data-concept="interleaf"] .what-photo{
+ grid-area:photo;position:relative;width:100%;max-width:1920px;
+ aspect-ratio:3840 / 2161;margin:clamp(34px,4vw,64px) auto;
+ overflow:hidden;
+}
+#what-it-is[data-concept="interleaf"] .what-photo img{
+ width:100%;height:100%;object-fit:contain;object-position:center;
+}
+#what-it-is[data-concept="interleaf"] .what-copy-chunks{display:contents}
+#what-it-is[data-concept="interleaf"] .what-copy-chunks p{display:contents}
+#what-it-is[data-concept="interleaf"] .copy-start{
+ grid-area:start;display:block;width:min(820px,76%);margin:0 0 0 12%;
+ color:#f0f2f3;font:400 clamp(19px,1.35cqw,23px)/1.58 var(--body);
+ letter-spacing:-.012em;
+}
+#what-it-is[data-concept="interleaf"] .copy-end{
+ grid-area:end;display:block;width:min(940px,78%);margin:0 12% 0 auto;
+ color:#dce1e4;font:400 clamp(16px,1.1cqw,19px)/1.72 var(--body);
+ letter-spacing:-.006em;
+}
+
+/* The 390px preview is a separate art direction, not a squeezed desktop canvas. */
+.lab-bar{position:relative;top:auto}
+
+@container preview (max-width:700px){
+ #what-it-is .what-heading{padding:34px 20px 16px;gap:14px}
+ #what-it-is .what-heading .section-index{font-size:15px}
+ #what-it-is .what-heading h2{font-size:29px}
+
+ #what-it-is[data-concept="floorprint"] .what-stage{
+  display:flex;flex-direction:column;aspect-ratio:auto;overflow:visible;
+ }
+ #what-it-is[data-concept="floorprint"] .what-photo{
+  position:relative;inset:auto;width:100%;height:auto;aspect-ratio:4 / 5;overflow:hidden;
+ }
+ #what-it-is[data-concept="floorprint"] .what-photo img{
+  width:100%;height:100%;object-fit:cover;object-position:83% 50%;
+ }
+ #what-it-is[data-concept="floorprint"] .what-copy-chunks{
+  position:relative;left:auto;top:auto;width:auto;padding:25px 20px 38px;
+  transform:none;background:#080b0e;
+ }
+ #what-it-is[data-concept="floorprint"] .what-copy-chunks span{
+  display:inline;color:#dce1e4;font:400 15px/1.68 var(--body);
+  letter-spacing:-.006em;
+ }
+
+ #what-it-is[data-concept="interleaf"] .what-stage{
+  display:grid;grid-template-areas:"start" "photo" "end";
+  grid-template-rows:auto auto auto;padding:0 0 26px;
+ }
+ #what-it-is[data-concept="interleaf"] .copy-start{
+  width:auto;margin:0;padding:0 20px;
+  font:400 17px/1.62 var(--body);letter-spacing:-.01em;
+ }
+ #what-it-is[data-concept="interleaf"] .what-photo{
+  width:100%;max-width:none;aspect-ratio:4 / 5;margin:22px 0 24px;overflow:hidden;
+ }
+ #what-it-is[data-concept="interleaf"] .what-photo img{
+  width:100%;height:100%;object-fit:cover;object-position:83% 50%;
+ }
+ #what-it-is[data-concept="interleaf"] .copy-end{
+  width:auto;margin:0;padding:0 20px;
+  font:400 15px/1.68 var(--body);letter-spacing:-.006em;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ #what-it-is .what-photo img{transition:none}
+}
+
+
+/* ───────── VISUAL STUDY 14: TEST10 VISUAL LANGUAGE ───────── */
+:root{
+ --nsc-bg:#0b0b0d;
+ --nsc-bg-soft:#121217;
+ --nsc-ink:#e6e6eb;
+ --nsc-muted:#8a8a92;
+ --nsc-accent:#ff3b3b;
+ --nsc-violet:#a66bff;
+ --nsc-violet-soft:#c29aff;
+ --nsc-card-bg:rgba(6,9,12,.90);
+ --nsc-card-border:rgba(255,255,255,.14);
+}
+#preview{background:#08090b}
+.lab-controls{grid-template-columns:minmax(430px,1.65fr) minmax(170px,.55fr) minmax(260px,.9fr)}
+.lab-bar{position:relative;top:auto}
+.lab-bar-top{margin-bottom:12px}
+.control-row{gap:5px}
+.control-btn,.device-btn{
+ border-radius:2px;
+ border-color:rgba(255,255,255,.16);
+ background:#0b0d10;
+ color:#c8cbd0;
+}
+.control-btn[aria-pressed="true"],.device-btn[aria-pressed="true"]{
+ border-color:rgba(255,255,255,.54);
+ background:rgba(255,255,255,.08);
+ color:#fff;
+}
+.control-btn:hover,.device-btn:hover{border-color:rgba(255,255,255,.4);color:#fff}
+.control-caption{color:#8a8a92}
+@media(max-width:1180px){
+ .lab-controls{grid-template-columns:1fr 1fr}
+ .lab-controls .control:first-child{grid-column:1/-1}
+}
+@media(max-width:650px){
+ .lab-controls{grid-template-columns:1fr}
+ .lab-controls .control:first-child{grid-column:auto}
+ .lab-bar{position:relative;top:auto}
+}
+
+/* 02 / WHAT IT IS — the new A-008 scene is the single image source in all five directions. */
+#what-it-is.what-zone{
+ position:relative;isolation:isolate;overflow:hidden;padding:0;
+ background:#08090b;color:#f1f2f4;
+}
+#what-it-is .what-heading{
+ width:min(1440px,100%);margin:0 auto;
+ padding:clamp(44px,5.2vw,74px) clamp(22px,5.6vw,84px) 22px;
+}
+#what-it-is .what-heading .section-header{
+ display:flex;align-items:baseline;gap:20px;margin:0;
+}
+#what-it-is .what-heading .section-index{
+ color:var(--nsc-accent);font:500 19px/1.2 'JetBrains Mono',monospace;
+}
+#what-it-is .what-heading h2{
+ margin:0;color:#fff;font:600 clamp(28px,2.5cqw,34px)/1.2 'Space Grotesk',sans-serif;
+ letter-spacing:-.02em;
+}
+#what-it-is .what-stage{
+ position:relative;width:100%;aspect-ratio:3840 / 2161;overflow:hidden;
+ background:#08090b;
+}
+#what-it-is .what-photo{position:absolute;z-index:0;inset:0;width:100%;height:100%;margin:0;line-height:0}
+#what-it-is .what-photo img{
+ display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center;
+}
+#what-it-is .what-copy{
+ position:absolute;z-index:3;min-width:0;color:#d4d7dc;
+}
+#what-it-is .what-copy .section-text{
+ max-width:none;margin:0;color:#d4d7dc;
+ font:400 clamp(17px,1.55vw,20px)/1.72 'Inter',sans-serif;
+ letter-spacing:-.006em;text-wrap:pretty;
+}
+#what-it-is .what-stage::before,
+#what-it-is .what-stage::after{
+ content:"";position:absolute;z-index:1;pointer-events:none;
+}
+
+/* 01 / PLATE — the owner's proposal. The plate borrows the actual Principles card fill and border. */
+#what-it-is[data-concept="plate"] .what-copy{
+ left:6.4%;top:18%;width:min(39.5%,610px);
+ padding:clamp(25px,3vw,42px);
+ background:var(--nsc-card-bg);
+ border:1px solid var(--nsc-card-border);
+ border-radius:0;box-shadow:none;
+}
+#what-it-is[data-concept="plate"] .what-stage::before{display:none}
+
+/* 02 / FIELD FADE — a continuous left-side tonal fall, no card and no glass blur. */
+#what-it-is[data-concept="fade"] .what-stage::before{
+ inset:0;
+ background:linear-gradient(90deg,
+  rgba(6,9,12,.96) 0%,
+  rgba(6,9,12,.92) 25%,
+  rgba(6,9,12,.78) 42%,
+  rgba(6,9,12,.46) 57%,
+  rgba(6,9,12,.12) 72%,
+  rgba(6,9,12,0) 84%);
+}
+#what-it-is[data-concept="fade"] .what-copy{
+ left:6.4%;top:19%;width:min(39%,600px);padding:0;
+ background:transparent;border:0;box-shadow:none;
+}
+
+/* 03 / OPEN FLOOR — no overlay at all; typography uses only the naturally quiet left field. */
+#what-it-is[data-concept="diptych"] .what-stage::before{display:none}
+#what-it-is[data-concept="diptych"] .what-copy{
+ left:6.4%;top:18%;width:min(34%,520px);padding:0;
+ background:transparent;border:0;box-shadow:none;
+}
+#what-it-is[data-concept="diptych"] .what-copy .section-text{
+ color:#f0f1f2;font-size:clamp(17px,1.48vw,19px);line-height:1.72;
+}
+
+/* 04 / FLOORLINE — darkening grows only upward from the floor/lower image edge. */
+#what-it-is[data-concept="metric"] .what-stage::before{
+ inset:33% 0 0;
+ background:linear-gradient(180deg,
+  rgba(6,9,12,0) 0%,
+  rgba(6,9,12,.38) 37%,
+  rgba(6,9,12,.84) 100%);
+ -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 38%,transparent 88%);
+ mask-image:linear-gradient(90deg,#000 0%,#000 38%,transparent 88%);
+}
+#what-it-is[data-concept="metric"] .what-copy{
+ left:6.4%;bottom:8%;width:min(42%,650px);padding:0;
+ background:transparent;border:0;box-shadow:none;
+}
+
+/* 05 / STEP WINDOW — an orthogonal, floor-tile-derived step opens the image to the station.
+   The text remains level; the cut acts on the photograph, not on typography. */
+#what-it-is[data-concept="exhibit"] .what-photo img{
+ clip-path:polygon(35% 0,100% 0,100% 100%,28% 100%,28% 78%,35% 78%);
+}
+#what-it-is[data-concept="exhibit"] .what-copy{
+ left:4.2%;top:17%;width:min(25%,380px);padding:0;
+ background:transparent;border:0;box-shadow:none;
+}
+#what-it-is[data-concept="exhibit"] .what-copy .section-text{
+ color:#edf0f2;font-size:clamp(15px,1.24vw,17px);line-height:1.68;
+}
+
+/* Mobile art direction: one intact station crop, then copy in a dedicated reading zone.
+   The photo node is the same A-008; no equipment part is removed from the source file. */
+@container preview (max-width:700px){
+ #what-it-is .what-heading{padding:34px 20px 16px}
+ #what-it-is .what-heading .section-header{gap:14px}
+ #what-it-is .what-heading .section-index{font-size:15px}
+ #what-it-is .what-heading h2{font-size:29px}
+ #what-it-is .what-stage{
+  display:flex;flex-direction:column;aspect-ratio:auto;overflow:visible;
+ }
+ #what-it-is .what-photo{
+  position:relative;inset:auto;width:100%;height:auto;aspect-ratio:4 / 5;overflow:hidden;
+ }
+ #what-it-is .what-photo img{
+  width:100%;height:100%;object-fit:cover;object-position:83% 50%;clip-path:none;
+ }
+ #what-it-is .what-copy{
+  position:relative;inset:auto;left:auto;top:auto;right:auto;bottom:auto;
+  width:auto;max-width:none;margin:0;transform:none;
+  color:#d4d7dc;
+ }
+ #what-it-is .what-copy .section-text{font-size:16px;line-height:1.72}
+ #what-it-is[data-concept="plate"] .what-copy{
+  position:relative;left:auto;top:auto;bottom:auto;width:auto;max-width:none;
+  margin:-34px 16px 0;padding:22px 20px 24px;
+  background:var(--nsc-card-bg);border:1px solid var(--nsc-card-border);
+ }
+ #what-it-is[data-concept="fade"] .what-stage::before{
+  inset:auto 0 0;height:0;
+ }
+ #what-it-is[data-concept="fade"] .what-copy{
+  position:relative;left:auto;top:auto;bottom:auto;width:auto;max-width:none;
+  margin:-10px 0 0;padding:27px 20px 34px;
+  background:linear-gradient(180deg,rgba(6,9,12,.92) 0%,#08090b 28%);
+ }
+ #what-it-is[data-concept="diptych"] .what-copy{
+  position:relative;left:auto;top:auto;bottom:auto;width:auto;max-width:none;
+  padding:26px 20px 38px;background:#08090b;
+ }
+ #what-it-is[data-concept="metric"] .what-stage::before{
+  inset:auto 0 0;height:0;
+ }
+ #what-it-is[data-concept="metric"] .what-copy{
+  position:relative;left:auto;top:auto;bottom:auto;width:auto;max-width:none;
+  padding:24px 20px 34px;background:#08090b;
+  border-top:1px solid rgba(255,255,255,.12);
+ }
+ #what-it-is[data-concept="exhibit"] .what-photo img{
+  clip-path:polygon(0 0,100% 0,100% 100%,10% 100%,10% 86%,0 86%);
+ }
+ #what-it-is[data-concept="exhibit"] .what-copy{
+  position:relative;left:auto;top:auto;bottom:auto;width:auto;max-width:none;
+  padding:26px 20px 38px;background:#08090b;
+ }
+ #what-it-is[data-concept="exhibit"] .what-copy .section-text{
+  font-size:16px;line-height:1.72;
+ }
+}
+
+/* 03 / PRINCIPLES — A-004 remains desktop. The two requested portrait crops apply only on mobile. */
+.principles-stage{
+ position:relative;isolation:isolate;overflow:hidden;min-height:760px;margin-top:38px;
+ background:#050708;
+}
+.principles-stage>img{
+ position:absolute;z-index:0;inset:0;width:100%;height:100%;display:block;
+ object-fit:cover;object-position:50% 52%;filter:none;
+}
+.principles-stage #principles{
+ position:relative;z-index:2;max-width:960px;margin:0 auto;background:transparent;
+}
+.principles-stage #principles .card{
+ min-height:225px;background:var(--nsc-card-bg)!important;
+ border-color:var(--nsc-card-border)!important;box-shadow:none!important;
+}
+.principles-stage #principles .card .metric{color:var(--nsc-muted)!important}
+
+@container preview (max-width:700px){
+ .principles-stage{
+  display:flex;flex-direction:column;min-height:0;margin-top:28px;
+  background:#050708;
+ }
+ .principles-stage>img{
+  position:relative;inset:auto;z-index:0;display:block;width:100%;height:auto;
+  object-fit:cover;object-position:center;
+ }
+ /* A — hand + chain: portrait 4:5 window, preserving the action detail around the connector. */
+ .principles-stage[data-mobile-photo="hand"]>img{
+  aspect-ratio:4 / 5;object-fit:cover;object-position:90% 50%;
+  filter:brightness(1.95) contrast(1.08);
+ }
+ /* B — shoes: narrow 3:5 vertical slice from the left side of A-004, magnifying the selected floor/foot detail. */
+ .principles-stage[data-mobile-photo="shoes"]>img{
+  aspect-ratio:3 / 5;object-fit:cover;object-position:0% 50%;
+  filter:brightness(1.95) contrast(1.08);
+ }
+ .principles-stage #principles{
+  width:100%;max-width:960px;margin:0 auto;background:#050708;
+ }
+ .principles-stage #principles .card{
+  background:var(--nsc-card-bg)!important;
+ }
+}
+
+@media(prefers-reduced-motion:reduce){
+ #what-it-is .what-photo img{transition:none}
+}
+
+
+/* ───────── VISUAL STUDY 14 — new directions + mobile corrections ───────── */
+#what-it-is .what-motif{display:none}
+#what-it-is .what-copy .section-text{max-width:none;text-wrap:pretty}
+
+/* 03 / DIPTYCH — a strict editorial split. The photograph and copy occupy different fields. */
+#what-it-is[data-concept="diptych"] .what-stage{
+ display:grid;grid-template-columns:minmax(0,1.38fr) minmax(390px,.82fr);
+ grid-template-rows:minmax(650px, min(68vw,860px));
+ aspect-ratio:auto;overflow:hidden;background:#101417;
+}
+#what-it-is[data-concept="diptych"] .what-photo{
+ position:relative;inset:auto;grid-column:1;grid-row:1;width:100%;height:100%;
+ overflow:hidden;margin:0;
+}
+#what-it-is[data-concept="diptych"] .what-photo img{
+ width:100%;height:100%;object-fit:cover;object-position:center;
+}
+#what-it-is[data-concept="diptych"] .what-copy{
+ position:relative;inset:auto;grid-column:2;grid-row:1;align-self:stretch;
+ display:flex;align-items:center;width:auto;margin:0;padding:clamp(34px,4.2vw,72px);
+ background:#101417;border:0;border-left:1px solid rgba(255,255,255,.13);
+ box-shadow:none;
+}
+#what-it-is[data-concept="diptych"] .what-copy .section-text{
+ font-size:clamp(16px,1.3vw,19px);line-height:1.75;
+}
+
+/* 04 / 10—60 — typographic anchor. Image first; the time range becomes the visual axis. */
+#what-it-is[data-concept="metric"] .what-stage::before{display:none}
+#what-it-is[data-concept="metric"] .what-stage{
+ display:grid;grid-template-columns:minmax(250px,.62fr) minmax(0,1.38fr);
+ grid-template-rows:auto auto;grid-template-areas:"photo photo" "copy copy";
+ aspect-ratio:auto;overflow:hidden;background:#0b0e11;
+}
+#what-it-is[data-concept="metric"] .what-photo{
+ position:relative;inset:auto;grid-area:photo;width:100%;height:clamp(420px,50vw,760px);
+ margin:0;overflow:hidden;
+}
+#what-it-is[data-concept="metric"] .what-photo img{
+ width:100%;height:100%;object-fit:cover;object-position:center 52%;
+}
+#what-it-is[data-concept="metric"] .what-copy{
+ position:relative;inset:auto;grid-area:copy;display:grid;
+ grid-template-columns:minmax(250px,.62fr) minmax(0,1.38fr);
+ align-items:center;gap:clamp(24px,4vw,64px);
+ width:100%;margin:0;padding:clamp(44px,5vw,76px) clamp(35px,8vw,122px);
+ background:#0b0e11;border:0;border-top:1px solid rgba(255,255,255,.14);
+ box-shadow:none;
+}
+#what-it-is[data-concept="metric"] .what-motif{
+ display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+ min-width:0;color:#f0f2f3;
+}
+#what-it-is[data-concept="metric"] .what-motif span{
+ font:400 clamp(58px,8.5vw,132px)/.9 "Space Grotesk",sans-serif;
+ letter-spacing:-.085em;white-space:nowrap;
+}
+#what-it-is[data-concept="metric"] .what-motif small{
+ margin-top:14px;color:#8f999f;font:500 10px/1.3 "JetBrains Mono",monospace;
+ letter-spacing:.22em;
+}
+#what-it-is[data-concept="metric"] .what-copy .section-text{
+ max-width:760px;font-size:clamp(16px,1.25vw,19px);line-height:1.75;
+}
+
+/* 05 / EXHIBIT — image as an independent object in a dark gallery field. */
+#what-it-is[data-concept="exhibit"] .what-stage{
+ display:flex;flex-direction:column;align-items:stretch;gap:0;
+ aspect-ratio:auto;overflow:hidden;padding:clamp(48px,6.2vw,94px) 0 clamp(68px,8vw,118px);
+ background:#111518;
+}
+#what-it-is[data-concept="exhibit"] .what-photo{
+ position:relative;inset:auto;width:min(78%,1320px);aspect-ratio:3840 / 2161;
+ height:auto;margin:0 auto;overflow:hidden;
+ outline:1px solid rgba(255,255,255,.16);outline-offset:0;
+}
+#what-it-is[data-concept="exhibit"] .what-photo img{
+ width:100%;height:100%;object-fit:contain;object-position:center;background:#080b0e;clip-path:none!important;
+}
+#what-it-is[data-concept="exhibit"] .what-copy{
+ position:relative;inset:auto;width:min(780px,68%);margin:-1px 7.5% 0 auto;
+ padding:30px 0 0;background:transparent;border:0;border-top:1px solid rgba(255,255,255,.18);
+ box-shadow:none;
+}
+#what-it-is[data-concept="exhibit"] .what-copy .section-text{
+ font-size:clamp(16px,1.25vw,19px);line-height:1.75;
+}
+
+/* MOBILE — both caption treatments are directly switchable without changing desktop art direction. */
+@container preview (max-width:700px){
+ #what-it-is .what-stage{
+  display:flex;flex-direction:column;position:relative;aspect-ratio:auto;
+  min-height:0;overflow:hidden;background:#080b0e;
+ }
+ #what-it-is .what-photo{
+  position:relative;inset:auto;flex:0 0 auto;width:100%;height:auto;
+  aspect-ratio:4 / 5;margin:0;overflow:hidden;
+ }
+ #what-it-is .what-photo img{
+  display:block;width:100%;height:100%;max-width:none;
+  object-fit:cover;object-position:83% 50%;clip-path:none;
+ }
+ #what-it-is .what-copy{
+  position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto;
+  z-index:3;display:block;width:auto;max-width:none;margin:0;transform:none;
+  padding:0;color:#e3e7e9;background:#080b0e;border:0;box-shadow:none;
+ }
+ #what-it-is .what-copy .section-text{font-size:14px;line-height:1.62}
+ #what-it-is .what-motif{display:none}
+
+ /* Card: the text panel overlaps the photograph's lower edge, then continues on the dark field. */
+ #what-it-is[data-mobile-copy="card"] .what-copy{
+  margin:-34px 14px 0;padding:21px 19px 23px;
+  background:rgba(6,9,12,.94);border:1px solid rgba(255,255,255,.14);
+ }
+ #what-it-is[data-mobile-copy="card"] .what-copy .section-text{
+  font-size:14px;line-height:1.62;
+ }
+
+ /* Overlay: one translucent caption on the lower part of the photograph. */
+ #what-it-is[data-mobile-copy="overlay"] .what-stage{display:block;overflow:hidden}
+ #what-it-is[data-mobile-copy="overlay"] .what-photo{width:100%;height:auto;aspect-ratio:4 / 5}
+ #what-it-is[data-mobile-copy="overlay"] .what-copy{
+  position:absolute;left:0;right:0;bottom:0;width:100%;max-height:78%;
+  overflow:auto;overscroll-behavior:contain;
+  margin:0;padding:20px 19px 22px;
+  background:rgba(5,8,10,.90);border:0;border-top:1px solid rgba(255,255,255,.20);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+ }
+ #what-it-is[data-mobile-copy="overlay"] .what-copy .section-text{
+  font-size:13px;line-height:1.52;
+ }
+
+ /* DIPTYCH / METRIC / EXHIBIT all resolve to independent mobile compositions, not squeezed grids. */
+ #what-it-is[data-concept="diptych"] .what-stage,
+ #what-it-is[data-concept="metric"] .what-stage,
+ #what-it-is[data-concept="exhibit"] .what-stage{
+  display:flex;flex-direction:column;gap:0;padding:0;aspect-ratio:auto;
+  overflow:hidden;background:#080b0e;
+ }
+ #what-it-is[data-concept="diptych"] .what-photo,
+ #what-it-is[data-concept="metric"] .what-photo,
+ #what-it-is[data-concept="exhibit"] .what-photo{
+  position:relative;inset:auto;width:100%;height:auto;aspect-ratio:4 / 5;
+  margin:0;outline:0;
+ }
+ #what-it-is[data-concept="diptych"] .what-copy,
+ #what-it-is[data-concept="metric"] .what-copy,
+ #what-it-is[data-concept="exhibit"] .what-copy{
+  position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto;
+  width:auto;margin:0;padding:0;background:#080b0e;border:0;box-shadow:none;
+ }
+ #what-it-is[data-mobile-copy="card"][data-concept="diptych"] .what-copy,
+ #what-it-is[data-mobile-copy="card"][data-concept="metric"] .what-copy,
+ #what-it-is[data-mobile-copy="card"][data-concept="exhibit"] .what-copy{
+  margin:-34px 14px 0;padding:21px 19px 23px;
+  background:rgba(6,9,12,.94);border:1px solid rgba(255,255,255,.14);
+ }
+ #what-it-is[data-mobile-copy="overlay"][data-concept="diptych"] .what-stage,
+ #what-it-is[data-mobile-copy="overlay"][data-concept="metric"] .what-stage,
+ #what-it-is[data-mobile-copy="overlay"][data-concept="exhibit"] .what-stage{display:block}
+ #what-it-is[data-mobile-copy="overlay"][data-concept="diptych"] .what-copy,
+ #what-it-is[data-mobile-copy="overlay"][data-concept="metric"] .what-copy,
+ #what-it-is[data-mobile-copy="overlay"][data-concept="exhibit"] .what-copy{
+  position:absolute;left:0;right:0;bottom:0;width:100%;max-height:78%;
+  overflow:auto;margin:0;padding:20px 19px 22px;
+  background:rgba(5,8,10,.90);border:0;border-top:1px solid rgba(255,255,255,.20);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+ }
+
+ /* Retain the numeral as the central idea of direction 04 on mobile. */
+ #what-it-is[data-concept="metric"] .what-motif{
+  display:flex;flex-direction:row;align-items:baseline;gap:10px;margin:0 0 12px;
+ }
+ #what-it-is[data-concept="metric"] .what-motif span{
+  font-size:42px;line-height:.95;letter-spacing:-.075em;
+ }
+ #what-it-is[data-concept="metric"] .what-motif small{
+  margin:0;font-size:9px;letter-spacing:.16em;
+ }
+
+ /* PRINCIPLES — A-002 rotates counter-clockwise: hand at the top, cube below.
+    The cards sit over the photograph; the photo continues about 40px beyond their lower edge. */
+ .principles-stage{
+  position:relative;isolation:isolate;display:block;min-height:0;
+  margin-top:28px;padding:62px 0 42px;overflow:hidden;background:#050708;
+ }
+ .principles-stage>img{
+  position:absolute;z-index:0;top:50%;left:50%;inset:auto;
+  display:block;width:178cqw;height:auto;max-width:none;
+  object-fit:cover;object-position:center;
+  filter:brightness(1.95) contrast(1.08) saturate(.95);
+  top:calc(50% + 92.3cqw);
+  transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center;
+ }
+ /* Optional A-004 footwear photo remains upright in its own portrait crop. */
+ .principles-stage[data-mobile-photo="hand"]>img{
+  aspect-ratio:auto;object-position:center;
+ }
+ .principles-stage[data-mobile-photo="shoes"]>img{
+  top:0;left:0;width:100%;height:100%;max-width:none;
+  object-fit:cover;object-position:0% 50%;transform:none;
+ }
+ .principles-stage #principles{
+  position:relative;z-index:2;width:100%;max-width:none;
+  margin:0;padding:0 12px;background:transparent;
+ }
+ .principles-stage #principles .section-header{
+  gap:14px;margin:0 7px 15px;align-items:baseline;
+ }
+ .principles-stage #principles .section-header h2{
+  font-size:28px;line-height:1.2;color:#fff;
+ }
+ .principles-stage #principles .section-header .section-index{font-size:15px}
+ .principles-stage #principles .grid{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:0;
+ }
+ .principles-stage #principles .card{
+  min-height:0;padding:17px 18px 18px;
+  background:rgba(6,9,12,.78)!important;
+  border:1px solid rgba(255,255,255,.16)!important;box-shadow:none!important;
+ }
+ .principles-stage #principles .card .metric{
+  display:block;margin:0 0 8px;color:#aab2b8!important;
+  font:500 9px/1.35 "JetBrains Mono",monospace;letter-spacing:.12em;
+ }
+ .principles-stage #principles .card h3{
+  margin:0 0 7px;color:#f1f3f4;
+  font:500 16px/1.34 "Space Grotesk",sans-serif;letter-spacing:-.015em;
+ }
+ .principles-stage #principles .card p{
+  margin:0;color:#c0c6ca;font:400 12px/1.55 "Inter",sans-serif;
+ }
+}
+
+
+/* PRINCIPLES PHOTO WRAPPER — centers the rotated source by its visual box. */
+.principles-stage>.principles-media{
+ position:absolute;z-index:0;inset:0;overflow:hidden;
+}
+.principles-stage>.principles-media>img{
+ position:absolute;inset:0;width:100%;height:100%;max-width:none;
+ display:block;object-fit:cover;object-position:50% 52%;filter:none;
+}
+@container preview (max-width:700px){
+ .principles-stage>.principles-media{
+  position:absolute;inset:0;z-index:0;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+ }
+ .principles-stage>.principles-media>img{
+  position:relative;inset:auto;flex:0 0 auto;
+  width:auto;height:calc(100cqw + 22px);max-width:none;
+  object-fit:cover;object-position:center;
+  filter:brightness(1.95) contrast(1.08) saturate(.95);
+  transform:rotate(-90deg);transform-origin:center;
+ }
+ .principles-stage[data-mobile-photo="shoes"]>.principles-media>img{
+  position:absolute;inset:0;flex:0 0 auto;
+  width:100%;height:100%;max-width:none;
+  object-fit:cover;object-position:0% 50%;transform:none;
+  filter:brightness(1.95) contrast(1.08);
+ }
+}
+
+@media(prefers-reduced-motion:reduce){
+ #what-it-is .what-photo img{transition:none}
+}
+
+
+
+/* ───────── VISUAL STUDY 15 — selected PLATE + final brand assets ───────── */
+#what-it-is{--nsc-card-alpha:.82;--nsc-mobile-card-alpha:.72}
+#what-it-is[data-concept="plate"] .what-copy{
+ background:rgba(6,9,12,var(--nsc-card-alpha));
+}
+@container preview (max-width:700px){
+ #what-it-is[data-mobile-copy="card"] .what-copy{
+  background:rgba(6,9,12,var(--nsc-mobile-card-alpha));
+ }
+}
+
+/* Header sword lockup: the crop removes only a few lower pixels, never the wordmark. */
+.site-brand-crop{
+ display:block;height:31px;overflow:hidden;line-height:0;
+}
+.site-brand-crop img{
+ display:block;width:auto;height:35px;max-width:220px;
+ object-fit:contain;object-position:center top;
+ transform:translateY(-1px);
+}
+@container preview (max-width:700px){
+ .site-brand-crop{height:25px}
+ .site-brand-crop img{height:29px;max-width:184px;transform:translateY(-1px)}
+}
+
+/* The overline is removed; the second line is quieter and subordinate. */
+.hero-copy h1 span{
+ display:block;font-size:.90em;color:#cbd3d8;letter-spacing:-.045em;
+}
+@container preview (max-width:700px){
+ .hero-copy{
+  top:66%;bottom:auto;left:5.5%;right:5.5%;width:auto;
+  transform:none;
+ }
+ .hero-copy h1{font-size:clamp(27px,7.1cqw,32px);line-height:1.02}
+ .hero-copy h1 span{font-size:.84em;line-height:1.04;margin-top:3px}
+ .hero-copy p{max-width:340px;margin-top:8px;font-size:11px;line-height:1.42}
+ .hero-cta{margin-top:10px;font-size:10px}
+}
+
+/* Section indices and titles share a clear typographic scale and baseline. */
+#what-it-is .what-heading .section-header{
+ display:flex;align-items:baseline;gap:20px;margin:0;
+}
+#what-it-is .what-heading .section-index{
+ font:500 clamp(20px,1.55vw,23px)/1.2 "JetBrains Mono",monospace;
+ color:var(--nsc-accent);
+}
+#what-it-is .what-heading h2{
+ font:600 clamp(30px,2.5cqw,36px)/1.2 "Space Grotesk",sans-serif;
+}
+.principles-stage #principles .section-header{
+ display:flex;align-items:baseline;gap:20px;margin:0 0 22px;
+}
+.principles-stage #principles .section-header .section-index{
+ font:500 clamp(20px,1.55vw,23px)/1.2 "JetBrains Mono",monospace;
+ color:var(--nsc-accent);
+}
+.principles-stage #principles .section-header h2{
+ font:600 clamp(30px,2.5cqw,36px)/1.2 "Space Grotesk",sans-serif;
+ letter-spacing:-.02em;color:#fff;
+}
+
+/* Working opacity controls; the values are also readable as percentages. */
+.lab-controls{
+ grid-template-columns:minmax(170px,.72fr) minmax(230px,1fr) minmax(230px,1fr);
+ align-items:end;
+}
+.opacity-control .range-row{
+ display:flex;align-items:center;gap:12px;min-height:32px;
+}
+.opacity-control input[type="range"]{
+ display:block;width:100%;min-width:80px;accent-color:#e6e6eb;cursor:pointer;
+}
+.opacity-control output{
+ min-width:38px;color:#e6e6eb;font:500 11px/1.2 "JetBrains Mono",monospace;
+ text-align:right;font-variant-numeric:tabular-nums;
+}
+@media(max-width:1180px){
+ .lab-controls{grid-template-columns:1fr 1fr}
+ .lab-controls .device-control{grid-column:1/-1}
+}
+@media(max-width:650px){
+ .lab-controls{grid-template-columns:1fr;gap:10px}
+ .lab-controls .device-control{grid-column:auto}
+ .opacity-control .range-row{max-width:420px}
+}
+
+/* Matched heading scale on the phone without overpowering section titles. */
+@container preview (max-width:700px){
+ #what-it-is .what-heading{gap:14px;padding:34px 20px 16px}
+ #what-it-is .what-heading .section-index,
+ .principles-stage #principles .section-header .section-index{
+  font-size:19px;line-height:1.2;
+ }
+ #what-it-is .what-heading h2,
+ .principles-stage #principles .section-header h2{
+  font-size:28px;line-height:1.2;
+ }
+ .principles-stage #principles .section-header{
+  gap:14px;margin:0 7px 15px;
+ }
+}
+
+</style>
+</head>
+<body>
+<div class="lab-bar" aria-label="Управление визуальным исследованием">
+ <div class="lab-bar-top">
+  <div class="lab-title">NESCALIBUR <span>/ VISUAL STUDY 15</span></div>
+  <div class="lab-note">DIAGONAL · LOCKED<br>PLATE LOCKED · NEW BRAND ASSETS</div>
+ </div>
+ <div class="lab-controls">
+  <div class="control device-control">
+   <span class="control-label">ПРОСМОТР</span>
+   <div class="control-row" role="group" aria-label="Размер предпросмотра">
+    <button class="device-btn" type="button" data-device="desktop" aria-pressed="true">ПК</button>
+    <button class="device-btn" type="button" data-device="mobile" aria-pressed="false">ТЕЛЕФОН · 390</button>
+   </div>
+   <div class="control-caption">Один выбранный концепт для обоих размеров.</div>
+  </div>
+  <div class="control opacity-control">
+   <label class="control-label" for="desktop-opacity">ПРОЗРАЧНОСТЬ КАРТОЧКИ / ПК</label>
+   <div class="range-row">
+    <input id="desktop-opacity" type="range" min="0.55" max="0.96" step="0.01" value="0.82" aria-label="Непрозрачность карточки на ПК">
+    <output id="desktop-opacity-value" for="desktop-opacity">82%</output>
+   </div>
+   <div class="control-caption">Меняется только заливка desktop-карточки.</div>
+  </div>
+  <div class="control opacity-control">
+   <label class="control-label" for="mobile-opacity">ПРОЗРАЧНОСТЬ КАРТОЧКИ / ТЕЛЕФОН</label>
+   <div class="range-row">
+    <input id="mobile-opacity" type="range" min="0.45" max="0.92" step="0.01" value="0.72" aria-label="Непрозрачность карточки на телефоне">
+    <output id="mobile-opacity-value" for="mobile-opacity">72%</output>
+   </div>
+   <div class="control-caption">Можно сделать заметно прозрачнее desktop-варианта.</div>
+  </div>
+ </div></div>
+<main class="preview" id="preview" data-device="desktop">
+<section class="site-hero" aria-label="DIAGONAL — вступительная композиция NESCALIBUR">
+  <img class="hero-art" id="hero-art" src="../assets/design-lab/spektr-diagonal-desktop-1920.webp" srcset="../assets/design-lab/spektr-diagonal-desktop-1440.webp 1440w, ../assets/design-lab/spektr-diagonal-desktop-1920.webp 1920w, ../assets/design-lab/spektr-diagonal-desktop-2560.webp 2560w" sizes="100vw" width="1920" height="720" fetchpriority="high" decoding="async" alt="Диагональная световая композиция NESCALIBUR с рассечёнными световыми плоскостями">
+  <nav class="site-nav" aria-label="Навигация по трём блокам">
+   <a class="site-brand" href="#top" aria-label="NESCALIBUR — начало"><span class="site-brand-crop"><img src="../logo-sword.png" alt="NESCALIBUR"></span></a>
+   <div class="site-nav-links"><a href="#what-it-is">Что это</a><a href="#principles">Принципы</a></div>
+  </nav>
+  <div class="hero-copy" id="top">
+   <h1>Фиксирует состояние.<span>Отслеживает прогресс.</span></h1>
+   <p>Короткие скоростно-силовые тесты с регистрацией усилия и реакции на сигнал.</p>
+   <a class="hero-cta" href="#what-it-is">Посмотреть станцию <span aria-hidden="true">↘</span></a>
+  </div>
+ </section>
+<section class="what-zone" id="what-it-is" data-concept="plate" data-mobile-copy="card" aria-label="Что это">
+ <div class="what-heading">
+  <div class="section-header"><span class="section-index">01</span><h2>Что это</h2></div>
+ </div>
+ <div class="what-stage" id="what-stage">
+  <figure class="what-photo" data-asset-id="A-010" data-source-git-sha="21763e5a89e14f8c7a3b46f50d0d6abe7b50c978">
+   <img id="what-photo" src="../For_header/nescalibur_hires_4K_logo.png" alt="Фотография станции NESCALIBUR с фирменным логотипом" loading="eager" decoding="async">
+  </figure>
+  <div class="what-copy" id="what-copy">
+   <div class="what-motif" aria-hidden="true"><span>10–60</span><small>СЕКУНД</small></div>
+   <p class="section-text">NESCALIBUR — станция измерения скоростно-силовых характеристик. Она переводит ощущения в данные и выводит результат на экран. Один тест занимает 10–60 секунд в зависимости от режима измерения. Ощущения остаются частью тренировки. Измерение помогает сопоставить их с зарегистрированным результатом и вернуться к тем же условиям при повторном тесте.</p>
+  </div>
+ </div>
+</section>
+<div class="principles-stage" id="principles-stage" data-asset-id="A-009" data-source-sha="2d66942d8f2219e298b60a0f005a027eef8b4dc7">
+ <div class="principles-media" aria-hidden="true">
+ <img id="principles-photo" src="../For_header/_C0071.MP4_snapshot_00.04.680.jpg" width="3840" height="2160" alt="Рука на рукояти и световой измерительный куб" loading="lazy" decoding="async" data-asset-id="A-009" data-source-git-sha="2d66942d8f2219e298b60a0f005a027eef8b4dc7">
+ </div>
+ <section class="section principles-v9" id="principles">
+<div class="section-header"><span class="section-index">03</span><h2>Принципы</h2></div>
+<div class="grid principles-grid">
+<div class="card"><span class="metric">СОПОСТАВИМОСТЬ</span><h3>Один протокол — понятное сравнение</h3><p>Повторные попытки сравнивают при одинаковом положении, настройках станции и порядке действий. Так проще увидеть реальные изменения, а не разницу в условиях теста.</p></div>
+<div class="card"><span class="metric">МНОГОФУНКЦИОНАЛЬНОСТЬ</span><h3>Каждый режим — отдельный результат</h3><p>Сила, скорость, деактивация и асимметрия отвечают на разные вопросы. Атлет проходит именно те тесты, которые нужны для текущей задачи.</p></div>
+<div class="card"><span class="metric">БЕЗОПАСНОСТЬ</span><h3>Показатель — срез состояния</h3><p>Рост результата может говорить о развитии измеряемого качества; снижение — быть одним из маркеров накопившейся нагрузки или недостаточного восстановления. Причину изменений оценивают вместе с самочувствием, объёмом тренировок и условиями теста.</p></div>
+</div></section>
+</div>
+</main>
+<script>
+(function(){
+ const preview=document.getElementById("preview");
+ const what=document.getElementById("what-it-is");
+ const header=document.getElementById("hero-art");
+ const whatPhoto=document.getElementById("what-photo");
+ const principlesStage=document.getElementById("principles-stage");
+ const principlesPhoto=document.getElementById("principles-photo");
+ const deviceButtons=[...document.querySelectorAll(".device-btn[data-device]")];
+ const desktopOpacity=document.getElementById("desktop-opacity");
+ const mobileOpacity=document.getElementById("mobile-opacity");
+ const desktopOpacityValue=document.getElementById("desktop-opacity-value");
+ const mobileOpacityValue=document.getElementById("mobile-opacity-value");
+ const desktopSource="../For_header/_C0071.MP4_snapshot_00.04.680.jpg";
+ const asset009Sha="2d66942d8f2219e298b60a0f005a027eef8b4dc7";
+ function setOpacity(input,output,cssVariable){
+  const value=Number(input.value);
+  what.style.setProperty(cssVariable,String(value));
+  output.textContent=Math.round(value*100)+"%";
+  input.setAttribute("aria-valuetext",Math.round(value*100)+"% opacity");
+ }
+ function setDevice(name){
+
+  preview.dataset.device=name;
+  deviceButtons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.device===name)));
+  if(name==="mobile"){
+   header.src="../assets/design-lab/spektr-diagonal-mobile-900.webp";
+   header.srcset="../assets/design-lab/spektr-diagonal-mobile-720.webp 720w, ../assets/design-lab/spektr-diagonal-mobile-900.webp 900w, ../assets/design-lab/spektr-diagonal-mobile-1080.webp 1080w";
+   header.width=900;header.height=1200;
+   principlesPhoto.src=desktopSource;
+   principlesPhoto.alt="Рука на рукояти сверху, световой куб ниже после вертикального поворота кадра";
+   principlesPhoto.width=3840;principlesPhoto.height=2160;
+   principlesPhoto.dataset.assetId="A-009";
+   principlesPhoto.dataset.sourceGitSha=asset009Sha;
+  }else{
+   header.src="../assets/design-lab/spektr-diagonal-desktop-1920.webp";
+   header.srcset="../assets/design-lab/spektr-diagonal-desktop-1440.webp 1440w, ../assets/design-lab/spektr-diagonal-desktop-1920.webp 1920w, ../assets/design-lab/spektr-diagonal-desktop-2560.webp 2560w";
+   header.width=1920;header.height=720;
+   principlesPhoto.src="../For_header/_C0071.MP4_snapshot_00.04.680.jpg";
+   principlesPhoto.alt="Рука на рукояти и световой измерительный куб";
+   principlesPhoto.width=3840;principlesPhoto.height=2160;
+   principlesPhoto.dataset.assetId="A-009";
+   principlesPhoto.dataset.sourceGitSha="2d66942d8f2219e298b60a0f005a027eef8b4dc7";
+  }
+ }
+ deviceButtons.forEach(b=>b.addEventListener("click",()=>setDevice(b.dataset.device)));
+ desktopOpacity.addEventListener("input",()=>setOpacity(desktopOpacity,desktopOpacityValue,"--nsc-card-alpha"));
+ mobileOpacity.addEventListener("input",()=>setOpacity(mobileOpacity,mobileOpacityValue,"--nsc-mobile-card-alpha"));
+ setOpacity(desktopOpacity,desktopOpacityValue,"--nsc-card-alpha");
+ setOpacity(mobileOpacity,mobileOpacityValue,"--nsc-mobile-card-alpha");
+ setDevice(window.matchMedia("(max-width:650px)").matches?"mobile":"desktop");
+})();
+</script>
+</body>
+</html>

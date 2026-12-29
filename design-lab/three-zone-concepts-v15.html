@@ -878,7 +878,7 @@ button{font:inherit}
   position:relative;inset:auto;flex:0 0 auto;
   width:auto;height:calc(100cqw + 22px);max-width:none;
   object-fit:cover;object-position:center;
-  filter:brightness(1.95) contrast(1.08) saturate(.95);
+  filter:brightness(2.30) contrast(1.06) saturate(1.02);
   transform:rotate(-90deg);transform-origin:center;
  }
  .principles-stage[data-mobile-photo="shoes"]>.principles-media>img{
@@ -908,16 +908,16 @@ button{font:inherit}
 
 /* Header sword lockup: the crop removes only a few lower pixels, never the wordmark. */
 .site-brand-crop{
- display:block;height:31px;overflow:hidden;line-height:0;
+ display:block;height:40px;overflow:hidden;line-height:0;
 }
 .site-brand-crop img{
- display:block;width:auto;height:35px;max-width:220px;
+ display:block;width:auto;height:45px;max-width:270px;
  object-fit:contain;object-position:center top;
  transform:translateY(-1px);
 }
 @container preview (max-width:700px){
- .site-brand-crop{height:25px}
- .site-brand-crop img{height:29px;max-width:184px;transform:translateY(-1px)}
+  .site-brand-crop{height:31px}
+ .site-brand-crop img{height:35px;max-width:220px;transform:translateY(-1px)}
 }
 
 /* The overline is removed; the second line is quieter and subordinate. */
@@ -926,13 +926,13 @@ button{font:inherit}
 }
 @container preview (max-width:700px){
  .hero-copy{
-  top:66%;bottom:auto;left:5.5%;right:5.5%;width:auto;
+  top:72%;bottom:auto;left:5.5%;right:5.5%;width:auto;
   transform:none;
  }
  .hero-copy h1{font-size:clamp(27px,7.1cqw,32px);line-height:1.02}
- .hero-copy h1 span{font-size:.84em;line-height:1.04;margin-top:3px}
- .hero-copy p{max-width:340px;margin-top:8px;font-size:11px;line-height:1.42}
- .hero-cta{margin-top:10px;font-size:10px}
+ .hero-copy h1 span{font-size:.80em;line-height:1.02;margin-top:3px}
+ .hero-copy p{max-width:340px;margin-top:7px;font-size:10.5px;line-height:1.35}
+ .hero-cta{margin-top:8px;font-size:9px}
 }
 
 /* Section indices and titles share a clear typographic scale and baseline. */

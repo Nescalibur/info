@@ -1,0 +1,219 @@
+name: Temporary visual QA — test11 precision
+on:
+  push:
+    branches: [main]
+    paths:
+      - "test10.html"
+      - "test11.html"
+      - ".github/workflows/visual-qa-test11.yml"
+permissions:
+  contents: read
+jobs:
+  visual-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Strict scope and static checks
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          old=Path("test10.html").read_text(encoding="utf-8")
+          new=Path("test11.html").read_text(encoding="utf-8")
+          def region(s,start,end,token):
+              i=s.find(start)
+              if i<0: raise AssertionError("start marker not found: "+start)
+              j=s.find(end,i+len(start))
+              if j<0: raise AssertionError("end marker not found: "+end)
+              return s[:i]+token+s[j:]
+          # Remove only the final TEST 11 override block from comparison.
+          marker="/* ───────── TEST 11 — Study 15 visual transplant, scoped to approved areas ───────── */"
+          k=new.find(marker)
+          if k<0: raise AssertionError("TEST 11 CSS layer missing")
+          close=new.find("</style>",k)
+          if close<0: raise AssertionError("final style close not found")
+          new=new[:k]+new[close:]
+          # Normalize only the explicitly replaced regions.
+          old=region(old,"<!-- NAVBAR -->","<!-- WHAT IT IS -->","[APPROVED HEADER REGION]")
+          new=region(new,"<!-- NAVBAR / STUDY 15 VISUAL -->","<!-- WHAT IT IS / STUDY 15 PLATE -->","[APPROVED HEADER REGION]")
+          old=region(old,"<!-- WHAT IT IS -->","<!-- WHO -->","[APPROVED WHAT REGION]")
+          new=region(new,"<!-- WHAT IT IS / STUDY 15 PLATE -->","<!-- WHO -->","[APPROVED WHAT REGION]")
+          old=region(old,"<!-- SECTION 03: ПРИНЦИПЫ -->","<!-- SECTION 04: СОТРУДНИЧЕСТВО -->","[APPROVED PRINCIPLES REGION]")
+          new=region(new,"<!-- SECTION 03: PRINCIPLES / STUDY 15 VISUAL -->","<!-- SECTION 04: СОТРУДНИЧЕСТВО -->","[APPROVED PRINCIPLES REGION]")
+          new=new.replace('class="partner-card card primary"','class="partner-card primary"')
+          new=new.replace('class="partner-card card"','class="partner-card"')
+          if old!=new:
+              import difflib
+              diff="".join(list(difflib.unified_diff(old.splitlines(True),new.splitlines(True),fromfile="test10-normalized",tofile="test11-normalized"))[:80])
+              raise AssertionError("Unapproved changes exist outside the three requested sections, appended visual layer and integration .card classes:\n"+diff)
+          print("STRICT SCOPE DIFF: PASS — normalized remainder is byte-for-byte identical to test10")
+          # Existing executable scripts must be byte-identical.
+          a=re.findall(r'<script\b[^>]*>[\s\S]*?</script>',Path("test10.html").read_text(encoding="utf-8"))
+          b=re.findall(r'<script\b[^>]*>[\s\S]*?</script>',Path("test11.html").read_text(encoding="utf-8"))
+          assert a==b, "Script contents changed"
+          print("SCRIPT BLOCKS:",len(a),"byte-identical")
+          expected="NESCALIBUR — станция измерения скоростно-силовых характеристик. Она переводит ощущения в данные и выводит результат на экран. Один тест занимает 10–60 секунд в зависимости от режима измерения. Ощущения остаются частью тренировки. Измерение помогает сопоставить их с зарегистрированным результатом и вернуться к тем же условиям при повторном тесте."
+          assert expected in Path("test11.html").read_text(encoding="utf-8")
+          forbidden="Причину изменений оценивают вместе с самочувствием, объёмом тренировок и условиями теста."
+          assert forbidden not in Path("test11.html").read_text(encoding="utf-8")
+          assert 'src="For_header/_C0064.MP4_snapshot_00.07.826.jpg"' in Path("test11.html").read_text(encoding="utf-8")
+          assert 'srcset="For_header/_C0071.MP4_snapshot_00.04.680.jpg"' in Path("test11.html").read_text(encoding="utf-8")
+          assert Path("test11.html").read_text(encoding="utf-8").count('class="partner-card card')==3
+          assert Path("test11.html").read_text(encoding="utf-8").count('id="principles"')==1
+          print("COPY / ASSETS / IDS: PASS")
+          PY
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          h=Path("test11.html").read_text(encoding="utf-8")
+          scripts=re.findall(r'<script\b[^>]*>([\s\S]*?)</script>',h)
+          Path("/tmp/test11-scripts.js").write_text("\n;\n".join(scripts),encoding="utf-8")
+          css=h.split("/* ───────── TEST 11 — Study 15 visual transplant, scoped to approved areas ───────── */",1)[1].split("</style>",1)[0]
+          assert css.count("{")==css.count("}"), "New CSS brace mismatch"
+          print("NEW CSS RULES:",css.count("{"))
+          PY
+          node --check /tmp/test11-scripts.js
+      - name: Install Playwright
+        run: |
+          npm init -y >/dev/null
+          npm install --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
+      - name: Render responsive layouts and exercise existing interactions
+        run: |
+          python3 -m http.server 8765 >/tmp/nsc-server.log 2>&1 &
+          for n in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/test11.html >/dev/null && break; sleep 1; done
+          node <<'JS'
+          const { chromium }=require('playwright');
+          const expected="NESCALIBUR — станция измерения скоростно-силовых характеристик. Она переводит ощущения в данные и выводит результат на экран. Один тест занимает 10–60 секунд в зависимости от режима измерения. Ощущения остаются частью тренировки. Измерение помогает сопоставить их с зарегистрированным результатом и вернуться к тем же условиям при повторном тесте.";
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            const errors=[];
+            const desktop=await browser.newPage({viewport:{width:1440,height:1100},deviceScaleFactor:1});
+            desktop.on('pageerror',e=>errors.push("desktop: "+e.message));
+            await desktop.goto('http://127.0.0.1:8765/test11.html',{waitUntil:'domcontentloaded'});
+            await desktop.waitForFunction(()=>{
+              const a=document.querySelector('.site-hero-art');
+              const b=document.getElementById('what-photo');
+              const c=document.getElementById('principles-photo');
+              const d=document.querySelector('.nav-brand-crop img');
+              return a?.complete&&a.naturalWidth>0&&b?.complete&&b.naturalWidth===3840&&d?.complete&&d.naturalWidth>0&&c?.complete&&c.naturalWidth===3840;
+            });
+            await desktop.evaluate(()=>document.fonts.ready);
+            const whatCopy=await desktop.locator('#what-it-is .section-text').innerText();
+            if(whatCopy!==expected)throw new Error("What paragraph differs from approved copy");
+            const desktopReport=await desktop.evaluate(()=>{
+              const nav=document.querySelector('.nsc-study15-nav').getBoundingClientRect();
+              const hero=document.querySelector('.site-hero').getBoundingClientRect();
+              const copy=document.querySelector('.site-hero-copy').getBoundingClientRect();
+              const summary=document.querySelector('.site-hero-summary');
+              const photo=document.querySelector('#what-photo').getBoundingClientRect();
+              const card=document.querySelector('#what-it-is .what-copy').getBoundingClientRect();
+              const pimg=document.querySelector('#principles-photo');
+              const index=[...document.querySelectorAll('#what-it-is,#modes,#principles,#partnership,#faq')].map(s=>({id:s.id,index:s.querySelector('.section-header .section-index')&&getComputedStyle(s.querySelector('.section-header .section-index')).fontSize,title:s.querySelector('.section-header h2')&&getComputedStyle(s.querySelector('.section-header h2')).fontSize}));
+              const pcard=document.querySelector('#principles .card');
+              const icard=document.querySelector('#partnership .partner-card');
+              const evbtn=document.querySelector('#partnership .partner-card.primary .partner-btn');
+              return {
+                nav:{top:nav.top,bottom:nav.bottom,height:nav.height},
+                hero:{height:hero.height,copyTop:copy.top,copyBottom:copy.bottom,copyLeft:copy.left,copyRight:copy.right},
+                summarySecondLine:getComputedStyle(summary.querySelector('span')).display,
+                what:{src:document.querySelector('#what-photo').getAttribute('src'),natural:[document.querySelector('#what-photo').naturalWidth,document.querySelector('#what-photo').naturalHeight],imageBottom:photo.bottom,copyTop:card.top,copyPosition:getComputedStyle(document.querySelector('#what-it-is .what-copy')).position},
+                principles:{currentSrc:pimg.currentSrc,src:pimg.getAttribute('src'),natural:[pimg.naturalWidth,pimg.naturalHeight],alt:pimg.alt},
+                headings:index,
+                integration:{cardBg:getComputedStyle(icard).backgroundColor,principlesCardBg:getComputedStyle(pcard).backgroundColor,cardBorder:getComputedStyle(icard).borderColor,principlesBorder:getComputedStyle(pcard).borderColor,buttonRadius:getComputedStyle(evbtn).borderRadius,buttonBg:getComputedStyle(evbtn).backgroundColor,tagColor:getComputedStyle(document.querySelector('#partnership .primary-tag')).color}
+              };
+            });
+            if(desktopReport.hero.copyTop<=desktopReport.nav.bottom)throw new Error("Desktop hero copy overlaps navigation");
+            if(desktopReport.summarySecondLine!=="block")throw new Error("Hero summary second line is not isolated");
+            if(!desktopReport.principles.currentSrc.includes("_C0064.MP4_snapshot_00.07.826.jpg"))throw new Error("Desktop Principles does not use footwear source");
+            if(desktopReport.integration.cardBg!==desktopReport.integration.principlesCardBg)throw new Error("Integration card fill differs from Principles");
+            if(desktopReport.integration.cardBorder!==desktopReport.integration.principlesBorder)throw new Error("Integration card border differs from Principles");
+            await desktop.locator('.site-hero').screenshot({path:'qa11-header-desktop.png'});
+            await desktop.locator('#what-it-is').screenshot({path:'qa11-what-desktop.png'});
+            await desktop.locator('#principles-stage').screenshot({path:'qa11-principles-desktop.png'});
+            await desktop.locator('#partnership').screenshot({path:'qa11-integration-desktop.png'});
+            await desktop.setViewportSize({width:1024,height:900});
+            const compact=await desktop.evaluate(()=>{
+              const nav=document.querySelector('.nsc-study15-nav').getBoundingClientRect();
+              const copy=document.querySelector('.site-hero-copy').getBoundingClientRect();
+              const hero=document.querySelector('.site-hero').getBoundingClientRect();
+              return {navBottom:nav.bottom,copyTop:copy.top,copyRight:copy.right,heroRight:hero.right,copyFont:getComputedStyle(document.querySelector('.site-hero-copy h1')).fontSize};
+            });
+            if(compact.copyTop<=compact.navBottom||compact.copyRight>compact.heroRight+1)throw new Error("Compact desktop header overlaps navigation or exits hero");
+
+            // Existing test10 mode selector and FAQ/tab/modal interactions stay live.
+            await desktop.locator('#btn-SPEED').click();
+            if(!(await desktop.locator('#btn-SPEED').evaluate(el=>el.classList.contains('active'))))throw new Error("Mode selector interaction failed");
+            const faq=desktop.locator('.faq-item').first();
+            await faq.locator('.faq-question').click();
+            if(!(await faq.evaluate(el=>el.classList.contains('active'))))throw new Error("FAQ accordion interaction failed");
+            const tab=desktop.locator('.tab-btn[data-tab="tab-power"]').first();
+            await tab.click();
+            if(!(await desktop.locator('#tab-power').evaluate(el=>el.classList.contains('active'))))throw new Error("Goal tabs interaction failed");
+            await desktop.locator('#partnership .partner-btn').first().click();
+            if((await desktop.locator('#leadModal').evaluate(el=>getComputedStyle(el).display))!=="flex")throw new Error("Integration modal did not open");
+            await desktop.evaluate(()=>closeLeadModal());
+
+            const mobile=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1});
+            mobile.on('pageerror',e=>errors.push("mobile: "+e.message));
+            await mobile.goto('http://127.0.0.1:8765/test11.html',{waitUntil:'domcontentloaded'});
+            await mobile.waitForFunction(()=>{
+              const a=document.querySelector('.site-hero-art'),b=document.getElementById('what-photo'),c=document.getElementById('principles-photo'),d=document.querySelector('.nav-brand-crop img');
+              return a?.complete&&a.naturalWidth>0&&b?.complete&&b.naturalWidth===3840&&c?.complete&&c.naturalWidth===3840&&d?.complete&&d.naturalWidth>0;
+            });
+            await mobile.evaluate(()=>document.fonts.ready);
+            await mobile.locator('#principles-stage').scrollIntoViewIfNeeded();
+            await mobile.waitForTimeout(100);
+            const mobileReport=await mobile.evaluate(()=>{
+              const nav=document.querySelector('.nsc-study15-nav').getBoundingClientRect();
+              const hero=document.querySelector('.site-hero').getBoundingClientRect();
+              const copy=document.querySelector('.site-hero-copy').getBoundingClientRect();
+              const summary=document.querySelector('.site-hero-summary');
+              const image=document.querySelector('#what-photo');
+              const photo=image.getBoundingClientRect();
+              const caption=document.querySelector('#what-it-is .what-copy');
+              const text=caption.getBoundingClientRect();
+              const pimg=document.querySelector('#principles-photo');
+              const rect=pimg.getBoundingClientRect();
+              const matrix=new DOMMatrix(getComputedStyle(pimg).transform);
+              const stage=document.querySelector('#principles-stage').getBoundingClientRect();
+              const cards=[...document.querySelectorAll('#principles .card')].map(x=>x.getBoundingClientRect());
+              const last=cards[cards.length-1];
+              const headings=[...document.querySelectorAll('#what-it-is,#modes,#principles,#partnership,#faq')].map(s=>({id:s.id,index:s.querySelector('.section-header .section-index')&&getComputedStyle(s.querySelector('.section-header .section-index')).fontSize,title:s.querySelector('.section-header h2')&&getComputedStyle(s.querySelector('.section-header h2')).fontSize}));
+              return {
+                viewportWidth:document.documentElement.clientWidth,documentWidth:document.documentElement.scrollWidth,
+                previewWidth:document.documentElement.clientWidth,
+                nav:{bottom:nav.bottom},hero:{height:hero.height,copyTop:copy.top,copyBottom:copy.bottom,summarySecondLine:getComputedStyle(summary.querySelector('span')).display},
+                what:{imageBottom:photo.bottom,copyTop:text.top,copyPosition:getComputedStyle(caption).position,copyBg:getComputedStyle(caption).backgroundColor,copyMarginTop:getComputedStyle(caption).marginTop},
+                principles:{currentSrc:pimg.currentSrc,matrix:{a:matrix.a,b:matrix.b,c:matrix.c,d:matrix.d},imageRect:{top:rect.top,bottom:rect.bottom,width:rect.width,height:rect.height},stage:{top:stage.top,bottom:stage.bottom},firstCardTop:cards[0].top,lastCardBottom:last.bottom,cardImageOverlap:Math.min(cards[0].bottom,rect.bottom)-Math.max(cards[0].top,rect.top)},
+                headings
+              };
+            });
+            console.log("DESKTOP REPORT:",JSON.stringify(desktopReport));
+            console.log("COMPACT DESKTOP REPORT:",JSON.stringify(compact));
+            console.log("MOBILE REPORT:",JSON.stringify(mobileReport));
+            console.log("PAGE ERRORS:",JSON.stringify(errors));
+            if(errors.length)throw new Error("Browser page errors: "+errors.join("; "));
+            if(mobileReport.viewportWidth!==390||mobileReport.documentWidth!==390)throw new Error("Mobile horizontal overflow");
+            if(mobileReport.hero.copyTop<=mobileReport.nav.bottom)throw new Error("Mobile hero copy overlaps navigation");
+            if(mobileReport.what.copyTop<mobileReport.what.imageBottom-1)throw new Error("Mobile What text is overlapping the station photo");
+            if(mobileReport.what.copyPosition!=="relative")throw new Error("Mobile What text is not in normal flow");
+            if(!mobileReport.principles.currentSrc.includes("_C0071.MP4_snapshot_00.04.680.jpg"))throw new Error("Mobile Principles source mismatch");
+            if(!(mobileReport.principles.matrix.b < -0.99 && Math.abs(mobileReport.principles.matrix.a)<0.01))throw new Error("Mobile Principles frame not rotated -90deg");
+            if(mobileReport.principles.cardImageOverlap<=0)throw new Error("Mobile Principles cards are not over the photo");
+            await mobile.locator('.site-hero').screenshot({path:'qa11-header-mobile.png'});
+            await mobile.locator('#what-it-is').screenshot({path:'qa11-what-mobile.png'});
+            await mobile.locator('#principles-stage').screenshot({path:'qa11-principles-mobile.png'});
+            await mobile.locator('#partnership').screenshot({path:'qa11-integration-mobile.png'});
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test11-visual-qa
+          path: qa11-*.png
+          if-no-files-found: error
+          retention-days: 1

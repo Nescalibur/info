@@ -1,0 +1,40 @@
+name: Temporary NESCALIBUR high-res preview
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/preview-nsc-4k.yml"
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Make inspectable preview
+        run: |
+          python -m pip install --disable-pip-version-check pillow
+          python - <<'PY'
+          from PIL import Image, ImageOps
+          from pathlib import Path
+          import json, hashlib
+          src=Path("For_header/nescalibur_hires_4K.jpg")
+          with Image.open(src) as im:
+              print("FORMAT:", im.format)
+              print("SIZE:", im.size)
+              print("MODE:", im.mode)
+              im=ImageOps.exif_transpose(im).convert("RGB")
+              im.thumbnail((1800,1800), Image.Resampling.LANCZOS)
+              im.save("nescalibur_hires_4K_preview.jpg", "JPEG", quality=88, optimize=True)
+          print("PREVIEW_SIZE:", Path("nescalibur_hires_4K_preview.jpg").stat().st_size)
+          print("SOURCE_SHA256:", hashlib.sha256(src.read_bytes()).hexdigest())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nescalibur-hires-preview
+          path: nescalibur_hires_4K_preview.jpg
+          if-no-files-found: error
+          retention-days: 1

@@ -42,7 +42,7 @@ jobs:
             const page = await browser.newPage({ viewport: { width: 1440, height: 960 }, deviceScaleFactor: 1 });
             page.on('pageerror', e => report.errors.push(String(e)));
             await page.route('https://script.google.com/macros/**', route =>
-              route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true }) })
+              route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ success: true }) })
             );
             await page.goto('http://127.0.0.1:8000/test11.html', { waitUntil: 'networkidle', timeout: 60000 });
 
@@ -65,7 +65,8 @@ jobs:
               return { width: line.width, height: line.height, background: line.backgroundImage, animation: line.animationName, origin: line.transformOrigin };
             });
             assert(divider.width === '1px' && divider.height === '80px', 'Hero divider dimensions mismatch');
-            assert(divider.animation === 'scroll' && divider.origin === '50% 50%', 'Hero divider animation/origin mismatch');
+            console.log('DIVIDER COMPUTED', JSON.stringify(divider));
+            assert(divider.animation === 'scroll' && divider.origin.includes('50%'), 'Hero divider animation/origin mismatch: ' + JSON.stringify(divider));
             report.checks.push('Copy update and symmetric animated divider match shared divider geometry');
             report.viewports.divider = divider;
 

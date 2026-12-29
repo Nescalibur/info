@@ -1,0 +1,71 @@
+# NESCALIBUR — Test 11 implementation note
+
+**Base:** `test10.html`  
+**Preview:** `test11.html`  
+**Reference visual study:** `design-lab/three-zone-concepts-v15.html`
+
+Test 11 is a separate implementation of the requested Study 15 visual treatment. The original `test10.html` remains unchanged.
+
+## 1. Header
+
+- Study 15 DIAGONAL artwork: desktop and mobile picture sources are selected responsively.
+- Header brand uses `logo-sword.png`, cropped only through its display wrapper (the source image itself is unchanged).
+- The large headline is slightly smaller at compact desktop widths.
+- The hero summary explicitly breaks after “регистрацией”; “усилия и реакции на сигнал.” stays together on the second line.
+- The hero copy is constrained inside its image field and kept below the navigation.
+- Mobile hero uses a 3:4 stage so the vertically art-directed background cannot collapse when its image is absolutely positioned.
+- Original navbar scroll-hide script remains byte-identical and is connected by retaining the `.navbar` class.
+
+## 2. “Что это”
+
+- Uses `For_header/nescalibur_hires_4K_logo.png` (Git blob SHA: `21763e5a89e14f8c7a3b46f50d0d6abe7b50c978`).
+- Desktop uses Study 15 PLATE: rectangular translucent panel over the left negative space.
+- Mobile paragraph is a normal-flow block immediately after the station photograph. No overlap, negative margin, or translucent photo window.
+- The approved copy is preserved verbatim:
+
+> NESCALIBUR — станция измерения скоростно-силовых характеристик. Она переводит ощущения в данные и выводит результат на экран. Один тест занимает 10–60 секунд в зависимости от режима измерения. Ощущения остаются частью тренировки. Измерение помогает сопоставить их с зарегистрированным результатом и вернуться к тем же условиям при повторном тесте.
+
+## 3. “Принципы”
+
+- Desktop footwear photo: `For_header/_C0064.MP4_snapshot_00.07.826.jpg` (A-004; Git blob SHA: `a02e54fae1534d43f72cd867a907ca926f4492b3`).
+- Mobile Study 15 hand/cube frame: `For_header/_C0071.MP4_snapshot_00.04.680.jpg` (Git blob SHA: `2d66942d8f2219e298b60a0f005a027eef8b4dc7`), rotated 90° counter-clockwise.
+- Original three Principles card contents are retained.
+- Removed only the requested sentence: “Причину изменений оценивают вместе с самочувствием, объёмом тренировок и условиями теста.”
+
+## 4. Section headings
+
+The five numbered section headings (What, Modes, Principles, Integration, FAQ) use one shared hierarchy in desktop and mobile modes:
+- Desktop index: 22.32px computed size; title: 36px.
+- Mobile index: 19px; title: 28px.
+- Index remains JetBrains Mono and slightly smaller than the Space Grotesk title.
+
+## 5. Integration cards
+
+- All three integration cards inherit the `.card` class.
+- Fill: `rgba(6,9,12,.86)`; border: `1px solid rgba(255,255,255,.14)`; padding: 30px.
+- Heading, body and metric label computed typography was matched to the Principles cards (family, size, weight, line-height, colour and spacing).
+- Tournament / sports-event card has a restrained red metric-tag and red-tinted CTA to distinguish the event format without adding a new visual colour system.
+- CTA buttons keep an 8px radius.
+- Cards have no photographic background.
+
+## Preservation / scope proof
+
+Only the navbar + hero region, What region, Principles wrapper/card sentence, integration-card classes and one final Study 15 CSS layer are changed.
+
+The strict QA normalizes just those approved zones and the three `.card` / three `.metric` class additions; every other byte of the remaining document compares equal to `test10.html`.
+
+All three original executable script blocks are byte-identical. Forms are unchanged. `index.html`, `styles.css`, and `test10.html` are unchanged.
+
+## Browser QA
+
+Playwright / Chromium checks passed:
+- Strict normalized remainder comparison and byte-identical scripts.
+- Desktop 1440px and compact desktop 1024px header geometry.
+- Mobile 390×844: 520px-tall portrait hero, copy below nav and inside the image stage, no horizontal overflow.
+- Mobile What copy follows the photo in normal flow with zero overlap margin.
+- Desktop Principles source is A-004 footwear; mobile Principles uses A-009 and a -90° transform with cards overlaying the photograph.
+- Integration card fill, border and inner text metrics match Principles after its `content-visibility:auto` section is activated.
+- Original mode selector, FAQ accordion and integration lead modal interactions work.
+- No JavaScript page errors.
+
+Physical-device testing remains outstanding.

@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#07090d">
+  <title>NESCALIBUR — результат попытки</title>
+
+  <link rel="dns-prefetch" href="//script.google.com">
+  <link rel="dns-prefetch" href="//script.googleusercontent.com">
+  <link rel="dns-prefetch" href="//fonts.googleapis.com">
+  <link rel="dns-prefetch" href="//fonts.gstatic.com">
+  <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+  <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07090d;
+      --bg-glow: #121820;
+      --panel: #0e141b;
+      --panel-2: #121922;
+      --line: #232f3a;
+      --line-strong: #324250;
+      --text: #edf3f7;
+      --muted: #8b9aa8;
+      --dim: #667582;
+      --accent: #72c9d8;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      height: 100vh;
+      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -10%, var(--bg-glow) 0%, rgba(7, 9, 13, 0) 70%),
+        var(--bg);
+    }
+
+    /* HEADER */
+    .top {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(9, 13, 18, 0.94);
+      flex-shrink: 0;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      white-space: nowrap;
+    }
+
+    .brand-sep {
+      color: var(--line-strong);
+      font-weight: 400;
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .view-toggle {
+      display: none;
+      align-items: center;
+      padding: 2px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #0a0f15;
+    }
+
+    .view-toggle.show { display: inline-flex; }
+
+    .seg-btn {
+      appearance: none;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 6px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: #1a2430;
+      color: var(--text);
+    }
+
+    .seg-btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: var(--panel);
+      color: var(--text);
+      padding: 8px 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: #16202a;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .btn-ghost {
+      border-color: var(--line);
+      background: transparent;
+      color: var(--muted);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--line-strong);
+      background: #10161e;
+    }
+
+    /* WORKSPACE */
+    .stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* FULL ORIGINAL CARD (1:1 UNTOUCHED) */
+    iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: var(--bg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    iframe.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* EXPRESS SUMMARY LAYER (test11-revision4 visual language) */
+    .express-layer {
+      position: absolute;
+      inset: 0;
+      display: none;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 24px 16px 28px;
+      background:
+        radial-gradient(ellipse 90% 50% at 50% -12%, #151e29 0%, rgba(7, 9, 13, 0) 68%),
+        var(--bg);
+      z-index: 4;
+    }
+
+    .express-layer.show {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .express-wrap {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: auto 0;
+    }
+
+    .card {
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      background: linear-gradient(160deg, #121922 0%, #0b1016 62%, #080b10 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 50px rgba(0, 0, 0, 0.6);
+      padding: 22px 20px;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      color: var(--text);
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .mode-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .hero {
+      padding: 26px 0 22px;
+      text-align: center;
+    }
+
+    .hero-val {
+      font-size: clamp(48px, 12vw, 68px);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .hero-unit {
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .hero-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--dim);
+    }
+
+    .rank-line {
+      margin: 0 auto 20px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.02);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rank-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .rank-val {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .metric-cell {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+      padding: 12px 13px;
+      min-width: 0;
+    }
+
+    .metric-lbl {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    .metric-val {
+      margin-top: 6px;
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    .card-foot {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--dim);
+    }
+
+    /* STATUS BAR UNDER EXPRESS CARD */
+    .sync-bar {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #0b1016;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sync-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .spinner {
+      width: 12px;
+      height: 12px;
+      border: 1.5px solid var(--line-strong);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .spinner.done {
+      animation: none;
+      border-color: var(--accent);
+      background: var(--accent);
+      width: 7px;
+      height: 7px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .sync-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .express-note {
+      font-size: 11px;
+      line-height: 1.55;
+      color: var(--dim);
+      text-align: center;
+      padding: 0 6px;
+    }
+
+    /* INITIAL LOADING / ERROR STATE */
+    .message {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% -10%, var(--bg-glow) 0%, rgba(7, 9, 13, 0) 70%),
+        var(--bg);
+      z-index: 6;
+    }
+
+    .message.show { display: flex; }
+
+    .message-card {
+      width: 100%;
+      max-width: 440px;
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      background: linear-gradient(160deg, #121922 0%, #0b1016 70%);
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .message-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .message h1 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    .message p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .loader-row {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .loader-row.hidden { display: none; }
+
+    .message-actions {
+      margin-top: 18px;
+      display: none;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .message-actions.show { display: flex; }
+
+    /* FOOTER */
+    .foot {
+      padding: 8px 14px;
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
+      border-top: 1px solid #19222b;
+      background: #080b10;
+      font-size: 10px;
+      line-height: 1.45;
+      color: var(--dim);
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .top { padding: 8px 10px; gap: 6px; flex-wrap: wrap; }
+      .brand { font-size: 12px; letter-spacing: 0.12em; }
+      .brand-sub { display: none; }
+      .brand-sep { display: none; }
+      .btn { padding: 7px 9px; font-size: 9px; }
+      .seg-btn { padding: 5px 8px; font-size: 9px; }
+      .express-layer { padding: 14px 10px 20px; }
+      .card { padding: 18px 14px; }
+      .metrics-grid { gap: 7px; }
+      .metric-val { font-size: 15px; }
+      .sync-bar { flex-direction: column; align-items: stretch; }
+      .sync-actions { justify-content: flex-end; }
+      .foot { font-size: 9px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spinner { animation: none; }
+      iframe { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="brand-group">
+        <a class="brand" href="./" id="homeLink">
+          <span>NESCALIBUR</span>
+          <span class="brand-sep">/</span>
+          <span class="brand-sub">РЕЗУЛЬТАТ</span>
+        </a>
+      </div>
+
+      <div class="actions">
+        <div class="view-toggle" id="viewToggle" role="tablist" aria-label="Режим просмотра">
+          <button class="seg-btn" id="tabExpress" type="button" role="tab" aria-selected="false">СВОДКА</button>
+          <button class="seg-btn active" id="tabFull" type="button" role="tab" aria-selected="true">КАРТОЧКА</button>
+        </div>
+        <button class="btn" id="shareBtn" type="button">ПОДЕЛИТЬСЯ</button>
+        <a class="btn btn-ghost" id="directLink" href="#" target="_blank" rel="noopener">ОТКРЫТЬ</a>
+      </div>
+    </header>
+
+    <section class="stage">
+      <iframe
+        id="resultFrame"
+        title="Карточка результата NESCALIBUR"
+        referrerpolicy="unsafe-url"
+        allow="clipboard-read; clipboard-write"
+      ></iframe>
+
+      <div class="express-layer" id="expressLayer" aria-live="polite">
+        <div class="express-wrap">
+          <article class="card">
+            <div class="card-meta">
+              <span class="mode-pill">
+                <span class="mode-dot"></span>
+                <span id="exModeTag">РЕЗУЛЬТАТ</span>
+              </span>
+              <span id="exDate">—</span>
+            </div>
+
+            <div class="hero">
+              <div class="hero-val" id="exMainVal">—</div>
+              <div class="hero-unit" id="exMainUnit">—</div>
+              <div class="hero-sub" id="exMainSub"></div>
+            </div>
+
+            <div class="rank-line">
+              <span class="rank-label">СТАТУС ПОПЫТКИ</span>
+              <span class="rank-val" id="exRank">—</span>
+            </div>
+
+            <div class="metrics-grid" id="exGrid"></div>
+
+            <div class="card-foot">
+              <span id="exSid">ID: —</span>
+              <span id="exSource">Экспресс-сводка</span>
+            </div>
+          </article>
+
+          <div class="sync-bar" id="expressSyncBar">
+            <div class="sync-left">
+              <span class="spinner" id="expressSpinner" aria-hidden="true"></span>
+              <span id="expressStatusText">Загружаем полную карточку с графиком…</span>
+            </div>
+            <div class="sync-actions">
+              <button class="btn btn-ghost" id="expressRetryBtn" type="button" hidden>ПОВТОРИТЬ</button>
+              <button class="btn" id="expressOpenFullBtn" type="button" hidden>ПОЛНАЯ КАРТОЧКА</button>
+            </div>
+          </div>
+
+          <p class="express-note" id="expressNote">
+            Спортивно-тренировочная запись; не является медицинским диагнозом. График, дополнительные показатели и оформление откроются автоматически в полной карточке.
+          </p>
+        </div>
+      </div>
+
+      <div class="message show" id="message">
+        <div class="message-card">
+          <div class="message-kicker" id="messageKicker">NESCALIBUR · ЗАГРУЗКА</div>
+          <h1 id="messageTitle">Открываем результат</h1>
+          <p id="messageText">Проверяем идентификатор попытки и запрашиваем данные сохранённого теста.</p>
+          <div class="loader-row" id="loaderRow">
+            <span class="spinner" aria-hidden="true"></span>
+            <span id="elapsedText">0,0 с</span>
+          </div>
+          <div class="message-actions" id="messageActions">
+            <button class="btn" id="msgRetryBtn" type="button">ПОВТОРИТЬ</button>
+            <a class="btn btn-ghost" id="msgOpenBtn" href="#" target="_blank" rel="noopener">ОТКРЫТЬ ОТДЕЛЬНО</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      Ссылка содержит идентификатор попытки. Не публикуйте её, если не хотите делиться результатом.
+    </footer>
+  </main>
+
+<script>
+'use strict';
+
+const APPS_SCRIPT_EXEC = 'https://script.google.com/macros/s/AKfycbxfEk1OCVqGtNhKR2vrBoFfj3J709niGvWgLlvc-yYMDkUf9rWWWrvJ4NMDCIHPPeTx/exec';
+const CACHE_PREFIX = 'nsc_res_v1_';
+const CACHE_LIMIT = 30;
+const EXPRESS_TIMEOUT_MS = 12000;
+const FRAME_SLOW_MS = 18000;
+
+const $ = (id) => document.getElementById(id);
+
+function nowMs() {
+  return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
+}
+
+function fmtSec(ms) {
+  return (Math.max(0, ms) / 1000).toFixed(1).replace('.', ',') + ' с';
+}
+
+function safeNum(v) {
+  if (v === null || v === undefined || v === '') return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+
+function readAttemptId(search) {
+  const params = new URLSearchParams(search);
+  const values = params.getAll('id');
+  if (values.length !== 1) return { ok: false, reason: values.length ? 'duplicate' : 'missing' };
+  const raw = values[0].trim();
+  if (!/^S[0-9A-F]{7}$/i.test(raw)) return { ok: false, reason: 'invalid' };
+  return { ok: true, id: raw.toUpperCase() };
+}
+
+function readCache(id) {
+  try {
+    const raw = window.localStorage.getItem(CACHE_PREFIX + id);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || !parsed.item) return null;
+    if (String(parsed.item.sessionId || '').trim().toUpperCase() !== id) return null;
+    return parsed;
+  } catch (e) {
+    return null;
+  }
+}
+
+function writeCache(id, item) {
+  try {
+    window.localStorage.setItem(CACHE_PREFIX + id, JSON.stringify({
+      savedAt: Date.now(),
+      item: item
+    }));
+    // Prune oldest cache entries safely
+    const keys = [];
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const k = window.localStorage.key(i);
+      if (k && k.indexOf(CACHE_PREFIX) === 0) keys.push(k);
+    }
+    if (keys.length > CACHE_LIMIT) {
+      const entries = keys.map((k) => {
+        let ts = 0;
+        try { ts = JSON.parse(window.localStorage.getItem(k)).savedAt || 0; } catch (e) {}
+        return { k, ts };
+      }).sort((a, b) => a.ts - b.ts);
+      for (let j = 0; j < entries.length - CACHE_LIMIT; j++) {
+        window.localStorage.removeItem(entries[j].k);
+      }
+    }
+  } catch (e) {}
+}
+
+function modeTitle(mode) {
+  const m = String(mode || '').toUpperCase();
+  if (m === 'POWER') return 'СИЛА · POWER';
+  if (m === 'SPEED') return 'РЕАКЦИЯ · SPEED';
+  if (m === 'VOID') return 'ДЕАКТИВАЦИЯ · VOID';
+  if (m === 'ASYM') return 'АСИММЕТРИЯ · ASYM';
+  if (m === 'HOLD') return 'ВЫНОСЛИВОСТЬ · RIFT';
+  return m || 'РЕЗУЛЬТАТ';
+}
+
+function addMetricCell(container, label, value) {
+  const cell = document.createElement('div');
+  cell.className = 'metric-cell';
+  const lbl = document.createElement('div');
+  lbl.className = 'metric-lbl';
+  lbl.textContent = label;
+  const val = document.createElement('div');
+  val.className = 'metric-val';
+  val.textContent = value;
+  cell.appendChild(lbl);
+  cell.appendChild(val);
+  container.appendChild(cell);
+}
+
+function renderExpressSummary(item, fromCache, elapsedMs) {
+  const mode = String(item.mode || '').toUpperCase();
+  const peak = safeNum(item.peak);
+  const valSec = safeNum(item.valSec);
+  const impulse = safeNum(item.impulse);
+  const rfd = safeNum(item.rfd);
+  const rank = String(item.rank || '—').trim() || '—';
+
+  $('exModeTag').textContent = modeTitle(mode);
+  const dt = [item.date, item.time].filter(Boolean).join(' · ');
+  $('exDate').textContent = dt || '—';
+  $('exSid').textContent = 'ID: ' + String(item.sessionId || '—').toUpperCase();
+  $('exSource').textContent = fromCache
+    ? 'Из кэша · обновляем'
+    : ('Сводка · ' + fmtSec(elapsedMs));
+
+  const grid = $('exGrid');
+  grid.textContent = '';
+
+  let mainVal = '—';
+  let mainUnit = '';
+  let mainSub = '';
+  let rankDisplay = rank;
+
+  if (mode === 'POWER') {
+    mainVal = peak !== null ? peak.toFixed(1) : '—';
+    mainUnit = 'КИЛОГРАММ';
+    mainSub = 'Пиковое усилие за 5 секунд';
+    addMetricCell(grid, 'Импульс', impulse !== null ? impulse.toFixed(0) + ' кг·с' : '—');
+    addMetricCell(grid, 'RFD по записи', rfd !== null ? rfd.toFixed(1) + ' кг/с' : '—');
+  } else if (mode === 'SPEED') {
+    mainVal = valSec !== null ? String(Math.round(valSec)) : '—';
+    mainUnit = 'МИЛЛИСЕКУНД';
+    mainSub = 'Время реакции на сигнал';
+    addMetricCell(grid, 'Пиковая тяга', peak !== null ? peak.toFixed(1) + ' кг' : '—');
+    addMetricCell(grid, 'Взрывной градиент', rfd !== null ? Math.round(rfd) + ' кг/с' : '—');
+    addMetricCell(grid, 'Импульс J100', impulse !== null ? impulse.toFixed(2) + ' кг·с' : '—');
+    addMetricCell(grid, 'Режим', 'SPEED · 80 Гц');
+  } else if (mode === 'VOID') {
+    // 999 is the firmware sentinel meaning "no valid drop time recorded"
+    const validDrop = rfd !== null && rfd > 0 && rfd !== 999;
+    if (validDrop) {
+      mainVal = String(Math.round(rfd));
+      mainUnit = 'МИЛЛИСЕКУНД';
+      mainSub = 'Время снижения усилия (90% → 10%)';
+    } else {
+      mainVal = '—';
+      mainUnit = 'СБРОС НЕ ЗАРЕГИСТРИРОВАН';
+      mainSub = 'Повторите попытку по протоколу';
+      rankDisplay = 'НЕТ РЕЗУЛЬТАТА';
+    }
+    addMetricCell(grid, 'Отклик на сигнал', valSec !== null && valSec > 0 ? Math.round(valSec) + ' мс' : '—');
+    addMetricCell(grid, 'Коэффициент сброса', impulse !== null && impulse > 0 ? impulse.toFixed(2) + ' с⁻¹' : '—');
+  } else if (mode === 'ASYM') {
+    const absAsi = impulse !== null ? Math.abs(impulse) : null;
+    mainVal = absAsi !== null ? absAsi.toFixed(1) + '%' : '—';
+    mainUnit = 'ДИСБАЛАНС СИЛЫ (ASI)';
+    if (impulse !== null) {
+      mainSub = impulse > 0 ? 'Правая сторона выше' : (impulse < 0 ? 'Левая сторона выше' : 'Пики сторон равны');
+    }
+    addMetricCell(grid, 'Правая рука', peak !== null ? peak.toFixed(1) + ' кг' : '—');
+    addMetricCell(grid, 'Левая рука', rfd !== null ? rfd.toFixed(1) + ' кг' : '—');
+    addMetricCell(grid, 'Отдых между руками', valSec !== null ? Math.round(valSec) + ' с' : '—');
+    addMetricCell(grid, 'ASI со знаком', impulse !== null ? ((impulse > 0 ? '+' : '') + impulse.toFixed(1) + '%') : '—');
+  } else if (mode === 'HOLD') {
+    const holdSec = valSec !== null ? Math.min(180, Math.max(0, valSec / 1000)) : null;
+    mainVal = holdSec !== null ? holdSec.toFixed(1) : '—';
+    mainUnit = 'СЕКУНД';
+    mainSub = 'Зачтённое время удержания (до 180 с)';
+    rankDisplay = 'ПОЛНЫЙ ПРОФИЛЬ В КАРТОЧКЕ';
+    addMetricCell(grid, 'Пик входа', peak !== null ? peak.toFixed(1) + ' кг' : '—');
+    addMetricCell(grid, 'Интеграл сила–время', impulse !== null ? impulse.toFixed(0) + ' кг·с' : '—');
+    addMetricCell(grid, 'CV позднего окна', rfd !== null && rfd >= 0 ? rfd.toFixed(1) + '%' : '—');
+    addMetricCell(grid, 'Протокол', 'HOLD / RIFT');
+  } else {
+    mainVal = peak !== null ? peak.toFixed(1) : '—';
+    mainUnit = 'КГ';
+    addMetricCell(grid, 'Запись', String(item.metric || '—'));
+    addMetricCell(grid, 'Режим', mode || '—');
+  }
+
+  $('exRank').textContent = rankDisplay;
+}
+
+function showMessage(kicker, title, text, showSpinner, showActions) {
+  $('messageKicker').textContent = kicker;
+  $('messageTitle').textContent = title;
+  $('messageText').textContent = text;
+  $('loaderRow').classList.toggle('hidden', !showSpinner);
+  $('messageActions').classList.toggle('show', !!showActions);
+  $('message').classList.add('show');
+}
+
+const parsed = readAttemptId(window.location.search);
+
+if (!parsed.ok) {
+  const errText = parsed.reason === 'missing'
+    ? 'В адресе нет идентификатора попытки. Откройте QR-код NESCALIBUR целиком.'
+    : parsed.reason === 'duplicate'
+      ? 'В адресе указано несколько идентификаторов. Используйте одну ссылку из QR-кода.'
+      : 'Формат идентификатора не распознан. Ожидается код вида S и семь шестнадцатеричных символов.';
+  showMessage('NESCALIBUR · ОШИБКА ССЫЛКИ', 'Ссылка на результат неполная', errText, false, false);
+  $('shareBtn').disabled = true;
+  $('directLink').style.display = 'none';
+  $('viewToggle').classList.remove('show');
+} else {
+  const id = parsed.id;
+  const canonical = window.location.origin + window.location.pathname + '?id=' + encodeURIComponent(id);
+  const directSource = APPS_SCRIPT_EXEC + '?id=' + encodeURIComponent(id);
+  const expressApi = APPS_SCRIPT_EXEC + '?action=search_tests&today=false&query=' + encodeURIComponent(id);
+
+  $('directLink').href = directSource;
+  $('msgOpenBtn').href = directSource;
+
+  let startTime = nowMs();
+  let frameLoaded = false;
+  let frameSlow = false;
+  let expressReady = false;
+  let userPinnedExpress = false;
+  let currentView = 'loading'; // 'loading' | 'express' | 'full'
+  let expressController = null;
+  let frameTimer = null;
+  let tickTimer = null;
+  let expressHint = '';
+
+  function setView(view) {
+    currentView = view;
+    const isExpress = view === 'express';
+    const isFull = view === 'full';
+    $('expressLayer').classList.toggle('show', isExpress);
+    $('resultFrame').classList.toggle('visible', isFull);
+    $('message').classList.toggle('show', view === 'loading');
+
+    $('tabExpress').classList.toggle('active', isExpress);
+    $('tabExpress').setAttribute('aria-selected', String(isExpress));
+    $('tabFull').classList.toggle('active', isFull);
+    $('tabFull').setAttribute('aria-selected', String(isFull));
+    $('tabFull').disabled = !frameLoaded;
+
+    const showToggle = expressReady && frameLoaded;
+    $('viewToggle').classList.toggle('show', showToggle);
+  }
+
+  function updateSyncBar() {
+    const elapsed = fmtSec(nowMs() - startTime);
+    if (frameLoaded) {
+      $('expressSpinner').classList.add('done');
+      $('expressStatusText').textContent = 'Полная карточка с графиком готова.';
+      $('expressRetryBtn').hidden = true;
+      $('expressOpenFullBtn').hidden = false;
+    } else if (frameSlow) {
+      $('expressSpinner').classList.remove('done');
+      $('expressStatusText').textContent = 'Полная карточка ещё загружается (' + elapsed + '). Вы уже видите реальные цифры.';
+      $('expressRetryBtn').hidden = false;
+      $('expressOpenFullBtn').hidden = true;
+    } else {
+      $('expressSpinner').classList.remove('done');
+      $('expressStatusText').textContent = 'Загружаем полную карточку с графиком (' + elapsed + ')…';
+      $('expressRetryBtn').hidden = true;
+      $('expressOpenFullBtn').hidden = true;
+    }
+  }
+
+  function startTicker() {
+    if (tickTimer) window.clearInterval(tickTimer);
+    tickTimer = window.setInterval(() => {
+      const elapsed = fmtSec(nowMs() - startTime);
+      $('elapsedText').textContent = elapsed + (expressHint ? ' · ' + expressHint : '');
+      if (expressReady && !frameLoaded) updateSyncBar();
+      if (frameLoaded) {
+        window.clearInterval(tickTimer);
+        tickTimer = null;
+      }
+    }, 250);
+  }
+
+  function scheduleFrameTimeout() {
+    if (frameTimer) window.clearTimeout(frameTimer);
+    frameTimer = window.setTimeout(() => {
+      if (frameLoaded) return;
+      frameSlow = true;
+      if (expressReady) {
+        updateSyncBar();
+      } else {
+        showMessage(
+          'NESCALIBUR · ОЖИДАНИЕ',
+          'Сервер отвечает дольше обычного',
+          'Карточка ещё формируется на сервере Google. Можно подождать, повторить запрос или открыть страницу результата отдельно.',
+          true,
+          true
+        );
+      }
+    }, FRAME_SLOW_MS);
+  }
+
+  function fetchExpress(isRetry) {
+    if (expressController && typeof expressController.abort === 'function') {
+      expressController.abort();
+    }
+    expressController = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    let abortTimer = null;
+    if (expressController) {
+      abortTimer = window.setTimeout(() => expressController.abort(), EXPRESS_TIMEOUT_MS);
+    }
+
+    const reqStart = nowMs();
+    const url = isRetry ? (expressApi + '&_r=' + Date.now()) : expressApi;
+
+    fetch(url, {
+      method: 'GET',
+      cache: 'no-store',
+      signal: expressController ? expressController.signal : undefined
+    })
+      .then((res) => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then((json) => {
+        if (abortTimer) window.clearTimeout(abortTimer);
+        if (!json || json.success !== true || !Array.isArray(json.results)) {
+          expressHint = 'ждём полную карточку';
+          return;
+        }
+        const match = json.results.find((r) => String(r && r.sessionId || '').trim().toUpperCase() === id);
+        if (!match) {
+          // Older than last 150 rows — full iframe will still find it
+          expressHint = 'архивная запись, грузим полную карточку';
+          return;
+        }
+        writeCache(id, match);
+        renderExpressSummary(match, false, nowMs() - reqStart);
+        expressReady = true;
+        updateSyncBar();
+        if (!frameLoaded || userPinnedExpress) {
+          setView('express');
+        }
+      })
+      .catch(() => {
+        if (abortTimer) window.clearTimeout(abortTimer);
+        if (!expressReady) {
+          expressHint = 'ждём полную карточку';
+        }
+      });
+  }
+
+  function loadAttempt(isRetry) {
+    startTime = nowMs();
+    frameLoaded = false;
+    frameSlow = false;
+    expressHint = '';
+    if (isRetry) {
+      userPinnedExpress = false;
+      $('tabFull').disabled = true;
+      $('viewToggle').classList.remove('show');
+    }
+
+    if (!expressReady) {
+      showMessage(
+        'NESCALIBUR · ЗАГРУЗКА',
+        'Открываем результат',
+        'Запрашиваем данные попытки ' + id + '. Сначала покажем сводку, затем полную карточку с графиком.',
+        true,
+        false
+      );
+      setView('loading');
+    } else {
+      updateSyncBar();
+    }
+
+    const frameUrl = isRetry ? (directSource + '&_r=' + Date.now()) : directSource;
+    $('resultFrame').src = frameUrl;
+    scheduleFrameTimeout();
+    startTicker();
+    fetchExpress(isRetry);
+  }
+
+  // Single authoritative iframe load handler
+  $('resultFrame').addEventListener('load', () => {
+    // Ignore blank initial load before src is set
+    const curSrc = $('resultFrame').getAttribute('src');
+    if (!curSrc) return;
+    frameLoaded = true;
+    frameSlow = false;
+    if (frameTimer) { window.clearTimeout(frameTimer); frameTimer = null; }
+    if (tickTimer) { window.clearInterval(tickTimer); tickTimer = null; }
+    updateSyncBar();
+    if (!userPinnedExpress) {
+      setView('full');
+    } else {
+      setView('express');
+    }
+  });
+
+  $('resultFrame').addEventListener('error', () => {
+    if (frameTimer) { window.clearTimeout(frameTimer); frameTimer = null; }
+    if (expressReady) {
+      frameSlow = true;
+      updateSyncBar();
+      $('expressStatusText').textContent = 'Не удалось открыть полную карточку. Основные цифры сохранены выше.';
+    } else {
+      showMessage(
+        'NESCALIBUR · СБОЙ ЗАГРУЗКИ',
+        'Не удалось открыть карточку',
+        'Сервер результата не ответил. Попробуйте повторить попытку или открыть исходную страницу отдельно.',
+        false,
+        true
+      );
+    }
+  });
+
+  $('tabExpress').addEventListener('click', () => {
+    if (!expressReady) return;
+    userPinnedExpress = true;
+    setView('express');
+  });
+
+  $('tabFull').addEventListener('click', () => {
+    if (!frameLoaded) return;
+    userPinnedExpress = false;
+    setView('full');
+  });
+
+  $('expressOpenFullBtn').addEventListener('click', () => {
+    if (!frameLoaded) return;
+    userPinnedExpress = false;
+    setView('full');
+  });
+
+  $('expressRetryBtn').addEventListener('click', () => loadAttempt(true));
+  $('msgRetryBtn').addEventListener('click', () => loadAttempt(true));
+
+  $('shareBtn').addEventListener('click', async () => {
+    const title = 'NESCALIBUR · результат попытки';
+    const btn = $('shareBtn');
+    const prev = btn.textContent;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title, url: canonical });
+      } else if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(canonical);
+        btn.textContent = 'СКОПИРОВАНО';
+        window.setTimeout(() => { btn.textContent = prev; }, 2200);
+      } else {
+        const field = document.createElement('textarea');
+        field.value = canonical;
+        field.setAttribute('readonly', '');
+        field.style.position = 'fixed';
+        field.style.opacity = '0';
+        document.body.appendChild(field);
+        field.select();
+        const ok = document.execCommand('copy');
+        field.remove();
+        btn.textContent = ok ? 'СКОПИРОВАНО' : 'ОШИБКА';
+        window.setTimeout(() => { btn.textContent = prev; }, 2200);
+      }
+    } catch (e) {
+      if (e && e.name !== 'AbortError') {
+        btn.textContent = 'НЕ УДАЛОСЬ';
+        window.setTimeout(() => { btn.textContent = prev; }, 2200);
+      }
+    }
+  });
+
+  // Show cached summary immediately if this result was opened before
+  const cached = readCache(id);
+  if (cached) {
+    renderExpressSummary(cached.item, true, 0);
+    expressReady = true;
+    setView('express');
+  }
+
+  loadAttempt(false);
+}
+</script>
+</body>
+</html>

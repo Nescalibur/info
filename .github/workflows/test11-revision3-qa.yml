@@ -65,8 +65,7 @@ jobs:
               return { width: line.width, height: line.height, background: line.backgroundImage, animation: line.animationName, origin: line.transformOrigin };
             });
             assert(divider.width === '1px' && divider.height === '80px', 'Hero divider dimensions mismatch');
-            console.log('DIVIDER COMPUTED', JSON.stringify(divider));
-            assert(divider.animation === 'scroll' && divider.origin.includes('50%'), 'Hero divider animation/origin mismatch: ' + JSON.stringify(divider));
+            assert(divider.animation === 'scroll' && divider.origin === '0.5px 40px', 'Hero divider animation/origin mismatch: ' + JSON.stringify(divider));
             report.checks.push('Copy update and symmetric animated divider match shared divider geometry');
             report.viewports.divider = divider;
 

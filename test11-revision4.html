@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NESCALIBUR — измерительная станция для спортивного тестирования</title>
+  <meta name="description" content="Инструментальный чек-ап функционального ресурса. NESCALIBUR фиксирует скоростно-силовые показатели и ход попытки для атлетов, тренеров и спортивных клубов.">
+  <!-- FAVICONS -->
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png"> <!-- Для иконок на iPhone -->
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><link rel="stylesheet" href="styles.css">
+<style id="test5-visual-system">
+:root{--nsc-violet:#a66bff;--nsc-violet-soft:#c29aff}
+.hero-v5{min-height:min(100svh,960px);padding:70px 0 42px;background-image:radial-gradient(ellipse at 74% 58%,rgba(105,54,164,.13),transparent 34%),url('hero-cyber.jpg');background-position:center;background-size:cover}
+.hero-v5::before{background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.62) 43%,rgba(0,0,0,.40) 100%)}
+.hero-layout{position:relative;z-index:1;width:min(1240px,100%);margin:0 auto;padding:42px 28px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,460px);gap:clamp(28px,5vw,76px);align-items:center}
+.hero-copy{max-width:590px;min-width:0;text-align:left}
+.hero-eyebrow{display:block;max-width:520px;color:#c7a6f5;font:600 10px/1.65 'JetBrains Mono',monospace;letter-spacing:.19em;opacity:.9}
+.hero-v5 .main-logo{display:block;width:min(390px,100%);max-width:100%;margin:28px 0 26px;opacity:.94;filter:brightness(1.12) contrast(1.08)}
+.hero-v5 .hero-sub{max-width:440px;margin:0;color:#eee8f5;font:500 clamp(18px,2vw,24px)/1.45 'Space Grotesk',sans-serif;letter-spacing:.01em;opacity:.95}
+.hero-product-figure{margin:0;width:100%;display:flex;flex-direction:column;align-items:center;justify-self:center}
+.hero-product-stage{position:relative;isolation:isolate;overflow:visible;width:min(382px,41.6svh);aspect-ratio:1449/2576;margin:0 auto;border-radius:8px;filter:drop-shadow(0 26px 52px rgba(0,0,0,.55))}
+.hero-product-stage::before{content:"";position:absolute;z-index:-1;inset:30% -12% 4%;border-radius:50%;background:radial-gradient(ellipse,rgba(135,67,211,.13),rgba(83,41,134,.06) 43%,transparent 72%);filter:blur(22px)}
+.hero-product-stage>img{display:block;width:100%;height:100%;border-radius:8px;object-fit:cover;object-position:center;filter:brightness(.94) contrast(1.05) saturate(.94)}
+.reactor-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;mix-blend-mode:screen}
+.reactor-aura{opacity:.32;animation:reactorAuraPulse 7.4s cubic-bezier(.44,.02,.28,1) infinite}
+.reactor-faces{mix-blend-mode:screen}
+.reactor-front{opacity:.36;animation:reactorFrontPulse 6.8s cubic-bezier(.35,.03,.24,1) infinite}
+.reactor-side{opacity:.28;animation:reactorSidePulse 8.6s cubic-bezier(.4,.02,.2,1) infinite}
+.reactor-top{opacity:.22;animation:reactorTopPulse 5.9s cubic-bezier(.45,.02,.2,1) infinite}
+.reactor-lattice{opacity:.32;animation:reactorLatticePulse 7.8s cubic-bezier(.4,.02,.2,1) infinite}
+@keyframes reactorAuraPulse{0%,100%{opacity:.18;transform:scale(.97)}23%{opacity:.34;transform:scale(1.015)}51%{opacity:.22;transform:scale(.985)}73%{opacity:.46;transform:scale(1.035)}}
+@keyframes reactorFrontPulse{0%,100%{opacity:.26}31%{opacity:.52}56%{opacity:.30}78%{opacity:.61}}
+@keyframes reactorSidePulse{0%,100%{opacity:.19}38%{opacity:.42}67%{opacity:.25}84%{opacity:.48}}
+@keyframes reactorTopPulse{0%,100%{opacity:.14}44%{opacity:.38}69%{opacity:.20}}
+@keyframes reactorLatticePulse{0%,100%{opacity:.19}28%{opacity:.42}55%{opacity:.24}77%{opacity:.50}}
+.reactor-status{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:7px;padding:6px 9px;border:1px solid rgba(206,173,244,.24);border-radius:4px;color:#e4d7f4;background:rgba(7,7,12,.54);backdrop-filter:blur(6px);font:600 8px 'JetBrains Mono',monospace;letter-spacing:.13em;text-shadow:0 0 10px rgba(177,111,255,.18)}
+.reactor-status i{width:5px;height:5px;border-radius:50%;background:#bc8bff;box-shadow:0 0 9px rgba(177,111,255,.8)}
+.hero-photo-caption{width:min(382px,41.6svh);display:flex;justify-content:space-between;gap:8px;margin-top:9px;color:rgba(224,211,240,.55);font:7px 'JetBrains Mono',monospace;letter-spacing:.12em}
+#what-it-is .section-header h2{font-size:36px}
+#what-it-is .section-text{max-width:880px;font-size:clamp(17px,1.8vw,20px);line-height:1.75;color:#d5d4dc}
+.audience-grid .card{min-height:220px}
+.audience-grid .card .metric{color:#b79ae0}
+#modes .section-header{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.sample-mark{margin-left:auto;padding:5px 8px;border:1px solid rgba(185,147,232,.28);border-radius:4px;color:#bca2dc;font:8px 'JetBrains Mono',monospace;letter-spacing:.14em}
+.m-btn-sub{line-height:1.45}
+#principles .card{min-height:225px}
+#principles .card:nth-child(3) .metric{color:#c4a0f4}
+#partnership .partnership-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+#partnership .partner-card{min-height:100%}
+#partnership .partner-card.primary{transform:translateY(-8px);border-color:rgba(170,116,237,.56);background:radial-gradient(130% 130% at 50% 0%,#1d1730 0%,#080a0f 76%);box-shadow:0 0 32px rgba(139,76,205,.12)}
+#partnership .primary-tag{color:#c49bff}
+#partnership .primary-btn{background:linear-gradient(105deg,#b48af0,#8d5bcf)!important;color:#09060e!important;box-shadow:0 0 18px rgba(165,105,234,.16)}
+#faq .faq-question{scroll-margin-top:92px;gap:20px;font-size:clamp(16px,1.7vw,19px);line-height:1.4;overflow-anchor:none}
+#faq .faq-answer{max-height:0;overflow:hidden;overflow-anchor:none;transition:max-height .35s ease,opacity .28s ease;opacity:0}
+#faq .faq-item.active .faq-answer{opacity:1}
+#faq .faq-icon{flex:0 0 28px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(175,133,229,.36);border-radius:50%;color:#c09af2;font:500 19px/1 Arial,sans-serif;transition:background .2s ease,border-color .2s ease,color .2s ease;transform:none!important}
+#faq .faq-item.active .faq-icon{background:rgba(160,105,220,.13);border-color:rgba(185,145,235,.68);color:#e5d5fa}
+#faq .faq-answer p{padding-bottom:16px}
+#faq .tabs-nav{justify-content:flex-start;margin:4px 0 18px}
+#faq .tab-btn{padding:11px 15px;font-size:10px;border-color:rgba(255,255,255,.13)}
+#faq .tab-content-box{border-left-color:#9c6edb;padding:18px 20px}
+#faq .tab-content-box p{font-size:15px;line-height:1.7}
+#faq .research-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 6px}
+#faq .research-links a{display:block;min-width:0;padding:10px 12px;border:1px solid rgba(177,138,223,.22);border-radius:6px;color:#d8c4f1;background:rgba(129,82,181,.055);font:10px/1.45 'Inter',sans-serif;text-decoration:none}
+#faq .research-links a:hover{border-color:rgba(191,152,239,.58);background:rgba(129,82,181,.11)}
+#faq .research-note{color:#a59aaf;font-size:12px;line-height:1.6;margin:8px 0 0}
+@media(max-width:860px){
+ .hero-v5{min-height:auto;padding-bottom:38px}
+ .hero-v5::before{background:linear-gradient(180deg,rgba(0,0,0,.68),rgba(0,0,0,.38) 57%,rgba(0,0,0,.7))}
+ .hero-layout{grid-template-columns:1fr;gap:22px;padding:100px 18px 44px;text-align:center}
+ .hero-copy{margin:0 auto;text-align:center}
+ .hero-eyebrow{margin:0 auto;font-size:9px;letter-spacing:.14em}
+ .hero-v5 .main-logo{width:min(300px,78vw);margin:18px auto 16px}
+ .hero-v5 .hero-sub{margin:0 auto;font-size:18px}
+ .hero-product-stage{width:min(287px,31.4svh)}
+ .hero-photo-caption{width:min(287px,31.4svh)}
+ .scroll-indicator{display:none}
+ #partnership .partnership-grid{grid-template-columns:1fr}
+ #partnership .partner-card.primary{transform:none;order:0}
+}
+@media(max-width:560px){
+ #faq .research-links{grid-template-columns:1fr}
+ #faq .tabs-nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:7px;scrollbar-width:thin}
+ #faq .tab-btn{flex:0 0 auto}
+ #faq .tab-content-box{padding:15px}
+}
+@media(prefers-reduced-motion:reduce){.reactor-aura,.reactor-front,.reactor-side,.reactor-top,.reactor-lattice{animation:none!important}}
+</style>
+<meta name="robots" content="noindex,nofollow"></head>
+
+<body>
+
+<div class="noise"></div>
+<!-- NAVBAR -->
+<nav class="navbar" aria-label="Основная навигация">
+<a href="#" class="nav-brand" aria-label="NESCALIBUR — начало страницы"><span class="nav-brand-crop"><img src="StoneLogo.jpg" alt="NESCALIBUR"></span></a>
+<div class="nav-links">
+ <div class="nav-scroll-links" aria-label="Разделы сайта">
+  <a href="#what-it-is" class="nav-link">Что это</a><a href="#modes" class="nav-link">Режимы</a><a href="#principles" class="nav-link">Принципы</a><a href="#partnership" class="nav-link">Интеграция</a>
+ </div>
+ <div class="nav-actions">
+  <button type="button" onclick="openLeadModal()" class="nav-link nav-cooperation" style="background:rgba(255,59,59,.1);color:#fff;border:1px solid var(--accent);padding:8px 14px;border-radius:6px;cursor:pointer;">СОТРУДНИЧЕСТВО</button>
+  <a href="#faq" class="nav-link nav-faq">База знаний</a>
+ </div>
+</div></nav>
+  
+<!-- HERO / STUDY 15 DIAGONAL ART DIRECTION -->
+<section class="site-hero" aria-label="NESCALIBUR — вступительная композиция">
+ <picture class="site-hero-media">
+  <source media="(max-width:700px)" type="image/webp" srcset="assets/design-lab/spektr-diagonal-mobile-720.webp 720w, assets/design-lab/spektr-diagonal-mobile-900.webp 900w, assets/design-lab/spektr-diagonal-mobile-1080.webp 1080w" sizes="100vw">
+  <source type="image/webp" srcset="assets/design-lab/spektr-diagonal-desktop-1440.webp 1440w, assets/design-lab/spektr-diagonal-desktop-1920.webp 1920w, assets/design-lab/spektr-diagonal-desktop-2560.webp 2560w" sizes="100vw">
+  <img class="site-hero-art" src="assets/design-lab/spektr-diagonal-desktop-1920.webp" width="1920" height="720" alt="Диагональная световая композиция NESCALIBUR с рассечёнными световыми плоскостями" fetchpriority="high" decoding="async">
+ </picture>
+ <div class="site-hero-copy">
+  <h1>Фиксирует состояние.<span>Отслеживает прогресс.</span></h1>
+  <p class="site-hero-summary">Короткие скоростно-силовые тесты с регистрацией<span>усилия и реакции на сигнал.</span></p>
+  <a class="site-hero-cta" href="#partnership">Форматы для клуба и спортивных событий <span aria-hidden="true">↘</span></a>
+ </div>
+</section>
+<div class="divider hero-divider" aria-hidden="true"></div>
+
+<!-- WHAT IT IS / STUDY 15 PLATE -->
+<section class="section what-zone" id="what-it-is">
+ <div class="what-heading">
+  <div class="section-header"><span class="section-index">01</span><h2>Что это</h2></div>
+ </div>
+ <div class="what-stage" id="what-stage">
+  <figure class="what-photo" data-asset-id="A-010" data-source-git-sha="21763e5a89e14f8c7a3b46f50d0d6abe7b50c978">
+   <img id="what-photo" src="For_header/nescalibur_hires_4K_logo.png" width="3840" height="2161" alt="Полный вид станции NESCALIBUR с фирменным логотипом" loading="eager" decoding="async">
+  </figure>
+  <div class="what-copy">
+   <p class="section-text">NESCALIBUR — станция измерения скоростно-силовых характеристик. Она переводит ощущения в данные и выводит результат на экран. Один тест занимает 10–60 секунд в зависимости от режима измерения. Ощущения остаются частью тренировки. Измерение помогает сопоставить их с зарегистрированным результатом и вернуться к тем же условиям при повторном тесте.</p>
+  </div>
+ </div>
+</section>
+<div class="divider accent"></div>
+
+<!-- WHO -->
+<section class="section grid audience-grid">
+<div class="card"><span class="metric">ДЛЯ АТЛЕТА</span><h3>Проверить себя и отследить динамику</h3><p>Увидеть, на что вышел в конкретной попытке, сравнить результат с предыдущими тестами и проверить, удалось ли улучшить личный показатель. Ранги добавляют понятную соревновательную цель.</p></div>
+<div class="card"><span class="metric">ДЛЯ ТРЕНЕРА</span><h3>Видеть больше, чем цифру</h3><p>Оценить не только итоговое усилие, но и ход попытки: как нарастало усилие, когда был достигнут пик, насколько различаются результаты сторон. Повторные тесты по одному протоколу помогают отслеживать изменения и предметно обсуждать их с клиентом.</p></div>
+<div class="card"><span class="metric">ДЛЯ КЛУБА</span><h3>Новая зона активности</h3><p>Создать в клубе отдельную точку контакта с клиентами: вводное тестирование и регулярные челленджи. Участник получает личный результат и повод пройти тест повторно. Для клуба это дополнительные поводы для общения с клиентом, возможность поддерживать интерес к клубу и работать над удержанием.</p></div></section>
+
+<div class="divider"></div>
+
+<!-- SECTION 02: ТАКТИЧЕСКИЙ НЕЙРОМЫШЕЧНЫЙ ТЕРМИНАЛ -->
+<section class="section" id="modes" style="max-width: 980px; margin: 0 auto; padding: 40px 20px;">
+  <div class="section-header" style="margin-bottom: 22px;">
+    <span class="section-index" style="color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 13px;">02</span>
+    <h2 style="font-family: 'Space Grotesk', sans-serif; font-size: 32px; margin: 0; color: #fff;">Режимы измерения</h2>
+  </div>
+
+  <p style="font-size:14px; line-height:1.6; color:var(--muted); max-width:760px; margin:-6px 0 18px;">
+    Каждый режим решает свою задачу и проводится отдельно. Для тренировки можно выбрать один тест; для клубного события или соревнования — собрать программу из нескольких режимов.
+  </p>
+  <div class="terminal-cockpit" id="cockpitContainer">
+    
+    <!-- ЛЕВАЯ КОЛОНКА: ОБСИДИАНОВАЯ ПЛИТА (КАРТОЧКА) -->
+    <div class="terminal-card-wrap">
+      <div class="monolith-perspective">
+        <div class="card-face card-front" id="main-card">
+          <div class="specular-glare" id="cardGlare"></div>
+
+          <div id="content-container">
+            <!-- 1. РАНГ С ШИРОКИМ ТРЕКИНГОМ -->
+            <div class="rank-box">
+              <div class="rank-text" id="pRank">РАНГ // ТИТАН</div>
+            </div>
+            
+            <!-- 2. ГЛАВНАЯ ЦИФРА И ЕДИНИЦА С ПРЕМИАЛЬНЫМИ ОТСТУПАМИ -->
+            <div class="card-hero-block" id="heroBox">
+              <div class="card-hero-val" id="pHeroVal">126.4</div>
+              <div class="card-hero-unit" id="pHeroUnit">КИЛОГРАММ // ПИКОВОЕ УСИЛИЕ</div>
+            </div>
+
+            <!-- 3. ЕДИНЫЙ ЦЕНТРАЛЬНЫЙ ВИЗУАЛЬНЫЙ СЛОЙ (190px) -->
+            <div class="chart-container" id="visualContainer">
+              <canvas id="pChart"></canvas>
+              <canvas id="voidCanvas" style="display:none;"></canvas>
+            </div>
+
+            <!-- 4. СПОРТИВНЫЙ ГРИД МЕТРИК СТРОГО ВНИЗУ -->
+            <div class="stats-grid" id="pStatsGrid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ПРАВАЯ КОЛОНКА: СЕЛЕКТОР И НАУЧНЫЙ ДЕШИФРАТОР -->
+    <div class="terminal-hud-panel">
+      <div class="mode-stack">
+        <button class="m-stack-btn active" id="btn-POWER" onclick="manualSelectMode('POWER')">
+          <div class="m-btn-top">
+            <span class="m-btn-title">СИЛА</span>
+            <span class="m-btn-code">ПИК // КГ</span>
+          </div>
+          <span class="m-btn-sub">Унилатеральная изометрическая тяга в заданной позиции</span>
+        </button>
+
+        <button class="m-stack-btn" id="btn-SPEED" onclick="manualSelectMode('SPEED')">
+          <div class="m-btn-top">
+            <span class="m-btn-title">СКОРОСТЬ</span>
+            <span class="m-btn-code">ОТКЛИК // МС</span>
+          </div>
+          <span class="m-btn-sub">Нейромоторный отклик на сигнал</span>
+        </button>
+
+        <button class="m-stack-btn" id="btn-VOID" onclick="manualSelectMode('VOID')">
+          <div class="m-btn-top">
+            <span class="m-btn-title">ДЕАКТИВАЦИЯ</span>
+            <span class="m-btn-code">СПАД // МС</span>
+          </div>
+          <span class="m-btn-sub">Скорость снижения усилия после сигнала</span>
+        </button>
+
+        <button class="m-stack-btn" id="btn-ASYM" onclick="manualSelectMode('ASYM')">
+          <div class="m-btn-top">
+            <span class="m-btn-title">АСИММЕТРИЯ</span>
+            <span class="m-btn-code">СТОРОНЫ // %</span>
+          </div>
+          <span class="m-btn-sub">Сопоставление результатов левой и правой стороны</span>
+        </button>
+      </div>
+
+      <!-- НАУЧНЫЙ БИОМЕХАНИЧЕСКИЙ ДЕШИФРАТОР -->
+      <div class="telemetry-decoder" id="hudBox">
+        <div class="d-header">
+          <span class="d-indicator"></span>
+          <span class="d-tag" id="hudTag">ПИКОВОЕ ИЗОМЕТРИЧЕСКОЕ УСИЛИЕ</span>
+        </div>
+        <p class="d-body" id="hudDesc">
+          Участник тянет неподвижную рукоять в заданной позиции. Станция фиксирует максимальное усилие за попытку и показывает его изменение во времени.
+        </p>
+        <div class="d-footer">
+          <span class="d-param" id="hudTarget">РЕЗУЛЬТАТ: ПИКОВОЕ УСИЛИЕ</span>
+          <span class="d-status">ПРИМЕР</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .terminal-cockpit {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 30px;
+    align-items: center;
+  }
+
+  @media(max-width: 860px) {
+    .terminal-cockpit { grid-template-columns: 1fr; gap: 20px; }
+    .terminal-hud-panel { order: -1; }
+    .terminal-card-wrap { order: 1; }
+  }
+
+  .monolith-perspective {
+    perspective: 1400px;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  /* ОБСИДИАНОВАЯ ПЛИТА БЕЗ ПУСТОТЫ ВНИЗУ */
+  #modes #main-card {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    height: auto !important;
+    min-height: auto !important;
+    border-radius: 20px !important;
+    padding: 24px 22px 20px 22px !important;
+    background: radial-gradient(130% 130% at 50% 0%, #151821 0%, #0b0d12 60%, #050608 100%) !important;
+    background-image: none !important;
+    box-shadow: inset 0 1px 1px rgba(255,255,255,0.18), inset 0 -1px 2px rgba(0,0,0,0.9), 0 25px 60px rgba(0,0,0,0.95) !important;
+    border: 1px solid rgba(255,255,255,0.12);
+    position: relative !important;
+    overflow: hidden !important;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.19, 1, 0.22, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  /* ТЯЖЕЛЫЙ 3D-ОТРЫВ МОНОЛИТА */
+  #main-card.monolith-flip {
+    transform: translateZ(55px) rotateY(-14deg) rotateX(6deg) scale(0.96) !important;
+    box-shadow: 0 35px 80px rgba(0,0,0,0.95), 0 0 50px var(--tab-accent, #bf5af2) !important;
+  }
+
+  .specular-glare {
+    position: absolute;
+    inset: -100%;
+    background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.06) 50%, transparent 60%);
+    pointer-events: none;
+    transform: translateX(-100%);
+    transition: transform 0.75s ease;
+  }
+  #main-card.monolith-flip .specular-glare {
+    transform: translateX(100%);
+  }
+
+  /* ПРЕМИАЛЬНЫЕ ПРОСТРАНСТВЕННЫЕ ОТСТУПЫ */
+  .rank-box {
+    text-align: center;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 5;
+  }
+  .rank-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    text-shadow: 0 0 20px currentColor;
+    letter-spacing: 3.5px;
+    line-height: 1.2;
+  }
+
+  .card-hero-block {
+    text-align: center;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    z-index: 5;
+    background: none !important;
+  }
+  .card-hero-val {
+    font-family: 'Orbitron', monospace;
+    font-size: 60px;
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    transition: color 0.3s ease;
+  }
+  .card-hero-unit {
+    font-size: 10px;
+    color: #7b8599;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 16px;
+  }
+
+  /* ЕДИНЫЙ КОНТЕЙНЕР ГРАФИКА / МОЛНИИ (190px) */
+  .chart-container {
+    height: 190px;
+    width: 100%;
+    position: relative;
+  }
+  #pChart, #voidCanvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #222;
+    position: relative;
+    z-index: 20;
+  }
+  .stat-cell {
+    background: #0d1017;
+    padding: 11px 8px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #1c2333;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .s-lbl {
+    font-size: 8px;
+    color: #778;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+  }
+  .s-val {
+    font-size: 14px;
+    font-weight: bold;
+    font-family: 'Orbitron', monospace;
+    color: #fff;
+  }
+
+  /* ПРАВАЯ ПАНЕЛЬ */
+  .terminal-hud-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .mode-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .m-stack-btn {
+    background: #080b10;
+    border: 1px solid #182030;
+    border-radius: 10px;
+    padding: 13px 16px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .m-stack-btn:hover {
+    border-color: #2a3854;
+    background: #0d121a;
+  }
+  .m-stack-btn.active {
+    background: #111722;
+    border-color: var(--tab-accent, #bf5af2);
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+  }
+  .m-btn-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+  }
+  .m-btn-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 1.5px;
+  }
+  .m-stack-btn.active .m-btn-title {
+    color: var(--tab-accent, #bf5af2);
+  }
+  .m-btn-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    color: #556277;
+    letter-spacing: 1px;
+  }
+  .m-btn-sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: #7e8b9f;
+  }
+
+  .telemetry-decoder {
+    background: radial-gradient(120% 120% at 0% 0%, #121620 0%, #07090d 100%);
+    border: 1px solid #1b2436;
+    border-left: 3px solid var(--tab-accent, #bf5af2);
+    border-radius: 12px;
+    padding: 16px 18px;
+    transition: border-color 0.4s ease;
+  }
+  .d-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .d-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--tab-accent, #bf5af2);
+    box-shadow: 0 0 8px currentColor;
+  }
+  .d-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--tab-accent, #bf5af2);
+    letter-spacing: 1.5px;
+  }
+  .d-body {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: #cbd5e1;
+    line-height: 1.5;
+    margin: 0 0 10px 0;
+  }
+  .d-footer {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    color: #5d6b82;
+    border-top: 1px dashed rgba(255,255,255,0.06);
+    padding-top: 8px;
+  }
+</style>
+
+<script>
+  let activeCardChart = null;
+  let activeAnimReq = null;
+  let carouselTimer = null;
+  let tickerAnimTimer = null;
+  let userInteracted = false;
+
+  const MODES_LIST = ['POWER', 'SPEED', 'VOID', 'ASYM'];
+  let currentModeIdx = 0;
+
+  const V_PURPLE = '#bf5af2';
+  const V_RED    = '#ff3b30';
+  const V_GOLD   = '#ffd700';
+  const COL_LEFT_HAND  = '#00f3ff';
+  const COL_RIGHT_HAND = '#ff9f0a';
+
+  function manualSelectMode(m) {
+    if (!userInteracted) {
+      userInteracted = true;
+      stopAutoCarousel();
+    }
+    currentModeIdx = MODES_LIST.indexOf(m);
+    triggerMonolithFlip(() => applyModeData(m));
+  }
+
+  function startAutoCarousel() {
+    if (userInteracted) return;
+    carouselTimer = setInterval(() => {
+      currentModeIdx = (currentModeIdx + 1) % MODES_LIST.length;
+      triggerMonolithFlip(() => applyModeData(MODES_LIST[currentModeIdx]));
+    }, 7000);
+  }
+
+  function stopAutoCarousel() {
+    if (carouselTimer) { clearInterval(carouselTimer); carouselTimer = null; }
+  }
+
+  // ТЯЖЕЛАЯ 3D-КИНЕМАТИКА ОТРЫВА МОНОЛИТА (650мс)
+  function triggerMonolithFlip(callback) {
+    const card = document.getElementById('main-card');
+    card.classList.add('monolith-flip');
+    setTimeout(() => {
+      callback();
+      setTimeout(() => card.classList.remove('monolith-flip'), 240);
+    }, 220);
+  }
+
+  function animateValue(id, targetNum, isFloat, suffix = '') {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (tickerAnimTimer) clearInterval(tickerAnimTimer);
+
+    let start = 0;
+    const duration = 400;
+    const startTime = performance.now();
+
+    tickerAnimTimer = setInterval(() => {
+      const now = performance.now();
+      const progress = Math.min(1.0, (now - startTime) / duration);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      const current = start + (targetNum - start) * ease;
+
+      el.innerText = (isFloat ? current.toFixed(1) : Math.round(current)) + suffix;
+
+      if (progress >= 1.0) clearInterval(tickerAnimTimer);
+    }, 25);
+  }
+
+  function applyModeData(m) {
+    if (activeAnimReq) { cancelAnimationFrame(activeAnimReq); activeAnimReq = null; }
+    if (activeCardChart) { activeCardChart.destroy(); activeCardChart = null; }
+
+    document.querySelectorAll('.m-stack-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('btn-' + m).classList.add('active');
+
+    const card = document.getElementById('main-card');
+    const rEl = document.getElementById('pRank');
+    const valEl = document.getElementById('pHeroVal');
+    const unitEl = document.getElementById('pHeroUnit');
+    const gridEl = document.getElementById('pStatsGrid');
+    const hudTag = document.getElementById('hudTag');
+    const hudDesc = document.getElementById('hudDesc');
+    const hudTarget = document.getElementById('hudTarget');
+    const chartCanvas = document.getElementById('pChart');
+    const voidCanvas = document.getElementById('voidCanvas');
+
+    let themeColor = V_PURPLE;
+
+    // ==========================================
+    // 1. СИЛА: РАНГ // ТИТАН (126.4 кг / ПУРПУР)
+    // ==========================================
+    if (m === 'POWER') {
+      themeColor = V_PURPLE;
+      voidCanvas.style.display = 'none';
+      chartCanvas.style.display = 'block';
+
+      rEl.innerText = 'РАНГ // ТИТАН';
+      animateValue('pHeroVal', 126.4, true);
+      unitEl.innerHTML = 'КИЛОГРАММ // ПИКОВОЕ УСИЛИЕ';
+
+      hudTag.innerText = 'ПИКОВОЕ ИЗОМЕТРИЧЕСКОЕ УСИЛИЕ';
+      hudDesc.innerText = 'Атлет выполняет тягу неподвижной рукояти одной стороной, сохраняя заданное положение. Станция фиксирует пиковое усилие и его динамику в течение попытки.';
+      hudTarget.innerText = 'ПОКАЗАТЕЛЬ: ПИКОВОЕ УСИЛИЕ';
+
+      gridEl.innerHTML = `
+        <div class="stat-cell"><div class="s-lbl">ИНТЕГРАЛ СИЛА–ВРЕМЯ</div><div class="s-val">438 кг·с</div></div>
+        <div class="stat-cell"><div class="s-lbl">СКОРОСТЬ НАРАСТАНИЯ RFD</div><div class="s-val">184 кг/с</div></div>
+        <div class="stat-cell"><div class="s-lbl">ВРЕМЯ ДО ПИКА</div><div class="s-val">2.85 с</div></div>
+        <div class="stat-cell"><div class="s-lbl">ОТНОСИТЕЛЬНАЯ СИЛА (RFI)</div><div class="s-val">1.58x ВТ</div></div>
+      `;
+
+      applyCardTheme(card, rEl, valEl, themeColor);
+      renderPowerChart(themeColor);
+    }
+    // ==========================================
+    // 2. СКОРОСТЬ: РАНГ // КОБРА (172 мс / АЛЫЙ)
+    // ==========================================
+    else if (m === 'SPEED') {
+      themeColor = V_RED;
+      voidCanvas.style.display = 'none';
+      chartCanvas.style.display = 'block';
+
+      rEl.innerText = 'РАНГ // КОБРА';
+      animateValue('pHeroVal', 172, false);
+      unitEl.innerHTML = 'МИЛЛИСЕКУНД // ВРЕМЯ РЕАКЦИИ';
+
+      hudTag.innerText = 'ВРЕМЯ РЕАКЦИИ // НАЧАЛО СИЛОВОГО ОТВЕТА';
+      hudDesc.innerText = 'Станция фиксирует время от зрительного сигнала до начала силового ответа, а затем рассчитывает скорость нарастания усилия за первые 100 мс после его начала — ранний показатель взрывного проявления силы (iRFD), применяемый в исследованиях быстрого изометрического усилия.';
+      hudTarget.innerText = 'ПОКАЗАТЕЛИ: РЕАКЦИЯ И РАННЯЯ СКОРОСТЬ СИЛЫ';
+
+      gridEl.innerHTML = `
+        <div class="stat-cell" style="border-color:#2a1c22;"><div class="s-lbl">ПИКОВОЕ УСИЛИЕ</div><div class="s-val">126.4 кг</div></div>
+        <div class="stat-cell" style="border-color:#2a1c22;"><div class="s-lbl">СКОРОСТЬ НАРАСТАНИЯ УСИЛИЯ</div><div class="s-val">184 кг/с</div></div>
+        <div class="stat-cell" style="border-color:#2a1c22;grid-column:1 / -1;"><div class="s-lbl">ИМПУЛЬС В НАЧАЛЕ ПОПЫТКИ</div><div class="s-val">0.64 кг·с</div></div>
+      `;
+
+      applyCardTheme(card, rEl, valEl, themeColor);
+      initSpeedKineticCollimator(172, 184, 0.64, themeColor);
+    }
+    // ==========================================
+    // 3. ДЕАКТИВАЦИЯ: РАНГ // ЭЛИТА (108 мс / ЗОЛОТО)
+    // ==========================================
+    else if (m === 'VOID') {
+      themeColor = V_GOLD;
+      chartCanvas.style.display = 'none';
+      voidCanvas.style.display = 'block';
+      
+      rEl.innerText = 'РАНГ // ЭЛИТА';
+      animateValue('pHeroVal', 108, false);
+      unitEl.innerHTML = 'МИЛЛИСЕКУНД // ВРЕМЯ ДЕАКТИВАЦИИ';
+
+      hudTag.innerText = 'СКОРОСТЬ ДЕАКТИВАЦИИ';
+      hudDesc.innerText = 'После команды атлет прекращает тягу. Станция фиксирует, как быстро снижается усилие на рукояти в изометрической попытке. Отдельно учитываются задержка от зрительного сигнала до начала снижения силы и длительность самого механического спада — два разных этапа, а не единое «время расслабления».';
+      hudTarget.innerText = 'ПОКАЗАТЕЛИ: ОТКЛИК НА СИГНАЛ И СПАД УСИЛИЯ';
+
+      gridEl.innerHTML = `
+        <div class="stat-cell" style="border-color:#332914;"><div class="s-lbl">СКОРОСТЬ ДЕАКТИВАЦИИ</div><div class="s-val">7.4 s⁻¹</div></div>
+        <div class="stat-cell" style="border-color:#332914;"><div class="s-lbl">ВРЕМЯ СНИЖЕНИЯ УСИЛИЯ</div><div class="s-val">224 мс</div></div>
+      `;
+
+      applyCardTheme(card, rEl, valEl, themeColor);
+      initVoidFractalEngine(108, themeColor);
+    }
+    // ==========================================
+    // 4. АСИММЕТРИЯ: СТАТУС // БАЛАНС (ЗОЛОТО)
+    // ==========================================
+    else if (m === 'ASYM') {
+      themeColor = V_GOLD;
+      voidCanvas.style.display = 'none';
+      chartCanvas.style.display = 'block';
+
+      rEl.innerHTML = 'СТАТУС // БАЛАНС';
+      animateValue('pHeroVal', 6.8, true, '%');
+      unitEl.innerHTML = 'РАЗНИЦА МЕЖДУ СТОРОНАМИ // ASI';
+
+      hudTag.innerText = 'СРАВНЕНИЕ ЛЕВОЙ И ПРАВОЙ СТОРОНЫ';
+      hudDesc.innerText = 'Атлет выполняет отдельные попытки каждой стороной в одинаковом положении. Станция показывает пиковое усилие и разницу между результатами в рамках выбранного протокола.';
+      hudTarget.innerText = 'ПОКАЗАТЕЛЬ: РАЗНИЦА МЕЖДУ СТОРОНАМИ';
+
+      gridEl.innerHTML = `
+        <div class="stat-cell" style="border-color:${COL_LEFT_HAND}; background:rgba(0,243,255,0.04);"><div class="s-lbl" style="color:${COL_LEFT_HAND};">ЛЕВАЯ СТОРОНА</div><div class="s-val" style="color:${COL_LEFT_HAND};">117.8 кг</div></div>
+        <div class="stat-cell" style="border-color:${COL_RIGHT_HAND}; background:rgba(255,159,10,0.04);"><div class="s-lbl" style="color:${COL_RIGHT_HAND};">ПРАВАЯ СТОРОНА</div><div class="s-val" style="color:${COL_RIGHT_HAND};">126.4 кг</div></div>
+        <div class="stat-cell" style="border-color:#2a2516;"><div class="s-lbl">РАЗНИЦА В СКОРОСТИ НАРАСТАНИЯ</div><div class="s-val">8.4%</div></div>
+        <div class="stat-cell" style="border-color:#2a2516;"><div class="s-lbl">РАЗНИЦА ВО ВРЕМЕНИ ДО ПИКА</div><div class="s-val">140 мс</div></div>
+      `;
+
+      applyCardTheme(card, rEl, valEl, themeColor);
+      renderAsymChart();
+    }
+  }
+
+  function applyCardTheme(card, rEl, valEl, color) {
+    document.documentElement.style.setProperty('--tab-accent', color);
+    card.style.boxShadow = `0 10px 40px ${color}35, inset 0 1px 1px rgba(255,255,255,0.18)`;
+    card.style.borderColor = color;
+    rEl.style.color = color;
+    valEl.style.color = color;
+    valEl.style.textShadow = `0 0 30px ${color}50`;
+  }
+
+  function drawNativeLineChart(canvasId, series, maxValue) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const container = canvas.parentElement;
+  const width = Math.max(260, Math.floor((container && container.clientWidth) || 370));
+  const height = 190;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+  canvas.style.width = width + 'px';
+  canvas.style.height = height + 'px';
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, width, height);
+  const pad = { left: 36, right: 12, top: 16, bottom: 28 };
+  const plotW = width - pad.left - pad.right;
+  const plotH = height - pad.top - pad.bottom;
+  const values = series.reduce((all, item) => all.concat(item.data || []), []);
+  const yMax = maxValue || Math.max(10, ...values) * 1.08;
+  ctx.font = '10px "Roboto Mono", monospace';
+  ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+  for (let tick = 0; tick <= 4; tick++) {
+    const value = yMax * tick / 4;
+    const y = pad.top + plotH - plotH * tick / 4;
+    ctx.strokeStyle = 'rgba(255,255,255,0.085)'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(width - pad.right, y); ctx.stroke();
+    ctx.fillStyle = '#68717e'; ctx.fillText(String(Math.round(value)), pad.left - 7, y);
+  }
+  series.forEach((item, index) => {
+    const data = item.data || []; if (data.length < 2) return;
+    const points = data.map((value, i) => ({
+      x: pad.left + plotW * i / (data.length - 1),
+      y: pad.top + plotH - plotH * Math.max(0, value) / yMax
+    }));
+    if (index === 0 && item.fill) {
+      const fill = ctx.createLinearGradient(0, pad.top, 0, pad.top + plotH);
+      fill.addColorStop(0, item.fill); fill.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.beginPath(); points.forEach((point,i)=>i===0?ctx.moveTo(point.x,point.y):ctx.lineTo(point.x,point.y));
+      ctx.lineTo(points[points.length-1].x,pad.top+plotH); ctx.lineTo(points[0].x,pad.top+plotH);
+      ctx.closePath(); ctx.fillStyle = fill; ctx.fill();
+    }
+    ctx.beginPath(); points.forEach((point,i)=>i===0?ctx.moveTo(point.x,point.y):ctx.lineTo(point.x,point.y));
+    ctx.strokeStyle = item.color; ctx.lineWidth = 2.6; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.shadowColor = item.color; ctx.shadowBlur = 7; ctx.stroke(); ctx.shadowBlur = 0;
+  });
+  ctx.fillStyle = '#68717e'; ctx.font = '10px "Roboto Mono", monospace';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  ctx.fillText('НАЧАЛО', pad.left, pad.top + plotH + 8);
+  ctx.fillText('ПОПЫТКА', pad.left + plotW/2, pad.top + plotH + 8);
+  ctx.fillText('ФИНИШ', pad.left + plotW, pad.top + plotH + 8);
+}
+
+function renderPowerChart(color) {
+  const pts = [2, 4, 18, 52, 92, 118, 126.4, 126.0, 125.4, 124.8, 124.2];
+  drawNativeLineChart('pChart', [{data:pts,color:color,fill:'rgba(115,155,205,0.18)'}], 140);
+}
+
+function initSpeedKineticCollimator(rtMs, rfdVal, j100Val, color) {
+    const canvas = document.getElementById('pChart');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const container = canvas.parentElement;
+
+    const cW = container.clientWidth || 370;
+    const cH = 190;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = cW * dpr;
+    canvas.height = cH * dpr;
+    canvas.style.width = cW + 'px';
+    canvas.style.height = cH + 'px';
+    ctx.scale(dpr, dpr);
+
+    let frame = 0;
+    const totalFrames = 45;
+
+    function render() {
+      ctx.clearRect(0, 0, cW, cH);
+      const progress = Math.min(1.0, frame / totalFrames);
+      const ease = 1 - Math.pow(1 - progress, 3);
+
+      const cx = cW * 0.5, cy = cH * 0.52;
+      const maxR = Math.min(cW, cH) * 0.40;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, maxR, Math.PI * 0.75, Math.PI * 2.25);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.lineWidth = 9;
+      ctx.stroke();
+
+      const clampedRt = Math.min(Math.max(rtMs, 140), 400);
+      const fillPct = (400 - clampedRt) / 260.0;
+      const sweepAngle = Math.PI * 1.5 * fillPct;
+      const curAngle = Math.PI * 0.75 + sweepAngle * ease;
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, maxR, Math.PI * 0.75, curAngle);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 9;
+      ctx.shadowBlur = 14;
+      ctx.shadowColor = color;
+      ctx.stroke();
+      ctx.restore();
+
+      const rfdScale = Math.log10(1 + Math.min(Math.max(rfdVal, 30), 400) / 40.0) / Math.log10(11);
+      let activeR = Math.max(12 + rfdScale * (maxR * 0.42) * ease, 8);
+      activeR += Math.sin(frame * 0.08) * 1.2;
+
+      const grad = ctx.createRadialGradient(cx, cy, 1, cx, cy, activeR);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.3, '#ff9f0a');
+      grad.addColorStop(0.7, color);
+      grad.addColorStop(1, 'transparent');
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, activeR, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      for (let p = 0; p < 28; p++) {
+        const pSpeed = 0.02 + (p % 6) * 0.005;
+        const pAngle = (p / 28) * Math.PI * 2 + (frame * pSpeed);
+        const pDist = (activeR * 1.08) * (0.5 + 0.5 * Math.sin(frame * 0.07 + p * 1.7));
+        const px = cx + Math.cos(pAngle) * pDist;
+        const py = cy + Math.sin(pAngle) * pDist;
+
+        ctx.beginPath();
+        ctx.arc(px, py, 1.2, 0, Math.PI * 2);
+        ctx.fillStyle = (p % 2 === 0) ? '#ff9f0a' : color;
+        ctx.fill();
+      }
+      ctx.restore();
+
+      frame++;
+      activeAnimReq = requestAnimationFrame(render);
+    }
+    render();
+  }
+
+  // СТОХАСТИЧЕСКАЯ ФРАКТАЛЬНАЯ МОЛНИЯ (ФИЗИЧЕСКАЯ МОДЕЛЬ 8–10 ВЕТВЕЙ)
+  function initVoidFractalEngine(dropTime, color) {
+    const cvs = document.getElementById('voidCanvas');
+    if (!cvs) return;
+    const ctx = cvs.getContext('2d');
+    const container = cvs.parentElement;
+    const cW = container.clientWidth || 370;
+    const cH = 190;
+    const dpr = window.devicePixelRatio || 1;
+    cvs.width = cW * dpr;
+    cvs.height = cH * dpr;
+    cvs.style.width = cW + 'px';
+    cvs.style.height = cH + 'px';
+    ctx.scale(dpr, dpr);
+
+    const margin = 20;
+    const w = cW - (margin * 2);
+    const scaleY = 135; // ВЫРОВНЕНО В ЦЕНТРЕ ХОЛСТА 190PX
+    const barH = 16;
+
+    let targetX = margin + ((250 - dropTime) / 200) * w;
+    if (targetX < margin) targetX = margin;
+    if (targetX > margin + w) targetX = margin + w;
+
+    const segs = [
+      { w: 50/200, c: '#4a5568', t: 200 },
+      { w: 50/200, c: '#28c76f', t: 150 },
+      { w: 40/200, c: '#00f3ff', t: 110 },
+      { w: 30/200, c: '#ffd700', t: 80 },
+      { w: 30/200, c: '#ff3b30', t: 50 }
+    ];
+
+    let lightningTree = [];
+    let dischargeAlpha = 0;
+    let nextStrikeTime = performance.now() + 600;
+
+    // Рекурсивный физический генератор ветвления лидера
+    function generateSteppedLeader(x1, y1, x2, y2, depth) {
+      if (depth <= 0) return;
+      const midX = (x1 + x2) / 2 + (Math.random() - 0.5) * (depth * 10);
+      const midY = (y1 + y2) / 2 + (Math.random() - 0.5) * (depth * 6);
+
+      lightningTree.push({ x1, y1, x2: midX, y2: midY, w: depth });
+      generateSteppedLeader(midX, midY, x2, y2, depth - 1);
+
+      // Генерация 8–10 боковых разрядов-ветвей
+      if (Math.random() > 0.35 && depth > 1) {
+        const branchAngle = (Math.random() - 0.5) * 0.8;
+        const branchLen = 20 + Math.random() * 25;
+        const bx = midX + Math.sin(branchAngle) * branchLen;
+        const by = midY + Math.cos(branchAngle) * branchLen;
+        lightningTree.push({ x1: midX, y1: midY, x2: bx, y2: by, w: depth * 0.55 });
+        if (depth > 2) {
+          generateSteppedLeader(midX, midY, bx, by, depth - 2);
+        }
+      }
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, cW, cH);
+
+      // Отрисовка прецизионного рельса шкалы
+      let cx = margin;
+      ctx.font = '8px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+
+      // Теневой ложемент шкалы
+      ctx.fillStyle = '#06080e';
+      ctx.fillRect(margin - 2, scaleY - 2, w + 4, barH + 4);
+
+      segs.forEach(s => {
+        const sw = w * s.w;
+        ctx.globalAlpha = 0.8;
+        ctx.fillStyle = s.c;
+        ctx.fillRect(cx, scaleY, sw - 1, barH);
+
+        // Градуировочные насечки шкалы
+        if (s.t !== 50) {
+          ctx.fillStyle = '#556';
+          ctx.globalAlpha = 1;
+          ctx.fillRect(cx + sw - 1, scaleY + barH + 2, 1, 4);
+          ctx.fillText(s.t, cx + sw - 1, scaleY + barH + 13);
+        }
+        cx += sw;
+      });
+
+      const now = performance.now();
+
+      // СТОХАСТИЧЕСКИЙ РАЗРЯД (ПАУЗЫ 2.2–4.5 СЕКУНДЫ)
+      if (now >= nextStrikeTime) {
+        lightningTree = [];
+        // Старт сверху холста точно в прицел 108 мс
+        generateSteppedLeader(targetX + (Math.random() - 0.5) * 12, 4, targetX, scaleY, 5);
+        dischargeAlpha = 1.0;
+        nextStrikeTime = now + 2200 + Math.random() * 2300;
+      }
+
+      // Отрисовка ветвей молнии с горячим ядром
+      if (dischargeAlpha > 0.04) {
+        ctx.save();
+        ctx.globalAlpha = dischargeAlpha;
+        
+        // Внешняя ионизированная плазма
+        ctx.strokeStyle = '#ffd700';
+        ctx.shadowBlur = 18;
+        ctx.shadowColor = '#ffd700';
+        lightningTree.forEach(b => {
+          ctx.lineWidth = Math.max(1.2, b.w * 0.9);
+          ctx.beginPath();
+          ctx.moveTo(b.x1, b.y1);
+          ctx.lineTo(b.x2, b.y2);
+          ctx.stroke();
+        });
+
+        // Внутренний ослепительно белый ствол
+        ctx.strokeStyle = '#ffffff';
+        ctx.shadowBlur = 4;
+        ctx.shadowColor = '#ffffff';
+        lightningTree.forEach(b => {
+          ctx.lineWidth = Math.max(0.6, b.w * 0.35);
+          ctx.beginPath();
+          ctx.moveTo(b.x1, b.y1);
+          ctx.lineTo(b.x2, b.y2);
+          ctx.stroke();
+        });
+
+        ctx.restore();
+        dischargeAlpha *= 0.87; // Затухание за ~100 мс
+      }
+
+      // ПРИБОРНЫЙ ВИЗИР ЗАХВАТА ЦЕЛИ (108 MS)
+      ctx.save();
+      ctx.strokeStyle = '#ffd700';
+      ctx.lineWidth = 1.5;
+      ctx.shadowBlur = 10;
+      ctx.shadowColor = '#ffd700';
+      // Верхняя и нижняя засечки прицела
+      ctx.strokeRect(targetX - 3, scaleY - 4, 6, barH + 8);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(targetX - 1, scaleY - 6, 2, barH + 12);
+      ctx.restore();
+
+      activeAnimReq = requestAnimationFrame(loop);
+    }
+    loop();
+  }
+
+  function renderAsymChart() {
+  const ptsR = [2, 12, 38, 76, 108, 122, 126.4, 126.0, 124.5, 123.0];
+  const ptsL = [2, 10, 30, 64, 96, 112, 117.8, 117.0, 115.2, 114.0];
+  drawNativeLineChart('pChart', [
+    {data:ptsL,color:COL_LEFT_HAND,fill:'rgba(0,243,255,0.08)'},
+    {data:ptsR,color:COL_RIGHT_HAND}
+  ], 140);
+}
+
+setTimeout(() => {
+    applyModeData('POWER');
+    startAutoCarousel();
+  }, 100);
+</script>
+  
+<div class="divider"></div>
+
+<!-- SECTION 03: PRINCIPLES / STUDY 15 VISUAL -->
+<section class="principles-stage" id="principles-stage">
+ <div class="principles-media" aria-hidden="true">
+  <picture>
+   <source media="(max-width:700px)" srcset="For_header/_C0071.MP4_snapshot_00.04.680.jpg">
+   <img id="principles-photo" src="For_header/_C0064.MP4_snapshot_00.07.826.jpg" width="3840" height="2160" alt="Обувь атлета у металлической платформы станции NESCALIBUR" loading="lazy" decoding="async">
+  </picture>
+ </div>
+ <section class="section principles-v9" id="principles">
+<div class="section-header"><span class="section-index">03</span><h2>Принципы</h2></div>
+<div class="grid principles-grid">
+<div class="card"><span class="metric">СОПОСТАВИМОСТЬ</span><h3>Один протокол — понятное сравнение</h3><p>Повторные попытки сравнивают при одинаковом положении, настройках станции и порядке действий. Так проще увидеть реальные изменения, а не разницу в условиях теста.</p></div>
+<div class="card"><span class="metric">МНОГОФУНКЦИОНАЛЬНОСТЬ</span><h3>Каждый режим — отдельный результат</h3><p>Сила, скорость, деактивация и асимметрия отвечают на разные вопросы. Атлет проходит именно те тесты, которые нужны для текущей задачи.</p></div>
+<div class="card"><span class="metric">БЕЗОПАСНОСТЬ</span><h3>Показатель — срез состояния</h3><p>Рост результата может говорить о развитии измеряемого качества; снижение — быть одним из маркеров накопившейся нагрузки или недостаточного восстановления.</p></div>
+</div></section>
+</section>
+<div class="divider accent"></div>
+<!-- SECTION 04: СОТРУДНИЧЕСТВО -->
+<section class="section partnership-v10" id="partnership"><div class="section-header"><span class="section-index">04</span><h2>Форматы интеграции</h2></div><p class="partnership-intro">Три сценария использования станции — от знакомства команды с измерением до отдельной зоны на соревновании или постоянного оснащения.</p><div class="partnership-grid">
+<article class="partner-card card"><span class="partner-tag metric">КЛУБНЫЙ ПИЛОТ · 7 ДНЕЙ</span><h3>Демонстрация в клубе</h3><p>Бесплатная недельная интеграция станции в ваш зал с обучением тренеров продаже персональных тренировок через объективные дефициты.</p><div class="partner-spec"><div>Установка комплекса и воркшоп для тренерского состава</div><div>Выявление асимметрии (ASI) на вводных инструктажах</div><div>Оценка роста конверсии в продажи блоков ПТ</div></div><button type="button" onclick="openLeadModalWithGoal('Демонстрация в клубе')" class="partner-btn">ЗАПРОСИТЬ ПИЛОТ</button></article>
+<article class="partner-card card primary"><span class="partner-tag metric primary-tag">СПОРТИВНОЕ СОБЫТИЕ</span><h3>Зона NESCALIBUR на соревновании</h3><p>Мобильная точка тестирования в рамках турнира или клубного события. Участники проходят выбранную пробу, видят свой результат и могут включиться в личный или командный челлендж.</p><div class="partner-spec"><div>Подбор режимов под формат события</div><div>Демонстрация станции и работа оператора</div><div>Рейтинговая или призовая механика — по согласованию</div></div><button type="button" onclick="openLeadModalWithGoal('Спортивное событие')" class="partner-btn primary-btn"><span class="tournament-cta-label">ПРИГЛАСИТЬ НА ТУРНИР</span></button></article>
+<article class="partner-card card"><span class="partner-tag metric">ПОСТОЯННОЕ ОСНАЩЕНИЕ</span><h3>Зона NESCALIBUR в клубе</h3><p>Поставка стационарных комплексов для клубов, бойцовских академий и спортивных баз с пожизненным доступом к аналитическому ядру.</p><div class="partner-spec"><div>Силовой контур 500 кг, платформа «Квинтет»</div><div>Pro-дашборд тренера и облачная база клиентов</div><div>Калибровочное и техническое сопровождение</div></div><button type="button" onclick="openLeadModalWithGoal('Зона NESCALIBUR в клубе')" class="partner-btn">УСЛОВИЯ ПОСТАВКИ</button></article>
+</div></section>
+
+<style>
+  .partnership-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  @media(max-width: 820px) { .partnership-grid { grid-template-columns: 1fr; } }
+
+  .partner-card {
+    background: #080a0f;
+    border: 1px solid #1a2233;
+    border-radius: 12px;
+    padding: 22px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .partner-card.primary {
+    border-color: rgba(255, 215, 0, 0.45);
+    background: radial-gradient(130% 130% at 50% 0%, #141a26 0%, #080a0f 100%);
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.05);
+  }
+  .partner-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    color: #6c7993;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .primary-tag { color: #ffd700; }
+  .partner-card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    color: #fff;
+    margin: 0 0 10px 0;
+  }
+  .partner-card p {
+    font-size: 11px;
+    color: #8896ab;
+    line-height: 1.5;
+    margin: 0 0 16px 0;
+  }
+  .partner-spec {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    font-size: 10px;
+    color: #cbd5e1;
+    font-family: 'Inter', sans-serif;
+    margin-bottom: 22px;
+    line-height: 1.4;
+  }
+  .partner-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid #243047;
+    color: #fff;
+    padding: 12px;
+    border-radius: 6px;
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.2s ease;
+  }
+  .partner-btn:hover { border-color: #fff; background: rgba(255,255,255,0.04); }
+  .primary-btn {
+    background: #ffd700 !important;
+    color: #000 !important;
+    border: none !important;
+  }
+  .primary-btn:hover { box-shadow: 0 0 15px rgba(255, 215, 0, 0.35); }
+</style>
+  
+<!-- FAQ SECTION -->
+<!-- FAQ SECTION -->
+<!-- FAQ SECTION / VERSION 8 -->
+<section class="section faq-v8" id="faq">
+<div class="section-header"><span class="section-index">05</span><h2>База знаний</h2></div>
+<div class="faq-container">
+<div class="faq-item">
+<button class="faq-question" type="button" aria-expanded="false">Что измеряет станция и как это применить на практике?<span class="faq-icon" aria-hidden="true">+</span></button>
+<div class="faq-answer">
+<p>Станция регистрирует не абстрактную «форму», а результат конкретной попытки. В зависимости от выбранного режима это пиковое изометрическое усилие, время от зрительного сигнала до начала силового ответа, скорость нарастания усилия, скорость его снижения после команды или различие результатов левой и правой стороны.</p>
+<p>Практическая ценность появляется при повторении одного протокола. Вы видите не только итоговую цифру, но и ход попытки, можете сопоставить результат с предыдущими тестами и предметно обсудить изменение с тренером. Это не заменяет самочувствие и наблюдение за тренировкой, а добавляет к ним измеряемую точку отсчёта. Одна попытка не объясняет причину изменения — её оценивают вместе с техникой, нагрузкой и контекстом подготовки.</p>
+</div></div>
+<div class="faq-item">
+<button class="faq-question" type="button" aria-expanded="false">Чем изометрический тест отличается от работы со штангой?<span class="faq-icon" aria-hidden="true">+</span></button>
+<div class="faq-answer">
+<p>Это другой формат силовой нагрузки. Рукоять закреплена и не перемещается: атлет создаёт усилие в заданном положении, а станция регистрирует его изменение во времени. Нет движения свободного снаряда, его разгона и необходимости контролировать опускание штанги. Поэтому можно отдельно проверить усилие в выбранной позиции, не подменяя таким тестом полноценное упражнение.</p>
+<p>Изометрия не означает отсутствия нагрузки или гарантированной безопасности. Сильное усилие по-прежнему нагружает мышцы, сухожилия и суставы. Нужны разминка, правильная настройка станции, проверка исходного положения и контроль оператора. При боли, острой травме, плохом самочувствии или медицинских ограничениях тест откладывают и отдельно уточняют допустимость нагрузки у профильного специалиста.</p>
+</div></div>
+<div class="faq-item">
+<button class="faq-question" type="button" aria-expanded="false">Почему высота цепи фиксирована и не подстраивается под рост?<span class="faq-icon" aria-hidden="true">+</span></button>
+<div class="faq-answer">
+<p>В протоколе «Подколенная тяга» рабочая точка фиксирована на высоте 42 см. Это не попытка подобрать универсально идеальную высоту для любого тела, а условие повторяемости конкретного теста: одинаковая точка крепления помогает возвращаться к тому же варианту исходного положения.</p>
+<p>При этом фиксированная высота не создаёт одинаковые углы в суставах для людей разного телосложения. Оператор должен проверить положение атлета и корректность выполнения. Если изменить высоту или существенно поменять исходную позу, результат уже относится к другому варианту протокола и не должен напрямую сравниваться с предыдущими попытками.</p>
+</div></div>
+<div class="faq-item">
+<button class="faq-question" type="button" aria-expanded="false">В чём ценность тестирования для девушек?<span class="faq-icon" aria-hidden="true">+</span></button>
+<div class="faq-answer">
+<p>Возможность получить собственную точку отсчёта и наблюдать изменения при повторении одного протокола. Результаты можно сопоставлять с рабочими весами, объёмом тренировок и самочувствием — без сведения прогресса только к цифре на весах.</p>
+<p>Станция не измеряет гормональные изменения, состояние связок или фазу цикла. Если сама атлет считает цикл значимым для своей тренировочной динамики, его можно учитывать в дневнике как контекст. Но результат теста остаётся результатом выбранной силовой пробы, а не заключением о физиологическом состоянии организма.</p>
+</div></div>
+<div class="faq-item">
+<button class="faq-question" type="button" aria-expanded="false">Как NESCALIBUR поможет достичь моей тренировочной цели?<span class="faq-icon" aria-hidden="true">+</span></button>
+<div class="faq-answer goals-answer">
+<div class="tabs-nav" role="tablist" aria-label="Тренировочные цели">
+<button class="tab-btn active" type="button" role="tab" aria-selected="true" aria-controls="tab-hypertrophy" data-tab="tab-hypertrophy">Набор массы</button>
+<button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-power" data-tab="tab-power">Рост силы</button>
+<button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-sports" data-tab="tab-sports">Спорт и единоборства</button>
+<button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-health" data-tab="tab-health">Рельеф</button>
+<button class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-safety" data-tab="tab-safety">Снижение травматизма</button>
+</div>
+<div class="tab-content active" id="tab-hypertrophy" role="tabpanel"><div class="tab-content-box">
+<p><strong>Набор мышечной массы.</strong> На этапе набора важно понимать, растут ли силовые показатели и как меняется результат при одинаковых условиях. Повторная проба в режиме «Сила» даёт отдельную точку контроля пикового усилия; режим «Скорость» добавляет сведения о начале и нарастании силового ответа. Это не измерение роста мышц напрямую: его оценивают по динамике массы тела, объёмов, тренировочного объёма, питания и восстановлению.</p>
+</div></div>
+<div class="tab-content" id="tab-power" role="tabpanel"><div class="tab-content-box">
+<p><strong>Рост силы.</strong> Изометрическая тяга в фиксированном положении позволяет отслеживать пиковое усилие и форму силовой кривой. Это самостоятельный показатель силовой подготовки, который может дополнить рабочие веса и результаты основных упражнений. Но он не является эквивалентом приседания, становой тяги или максимума на одно повторение: динамические движения зависят от техники, амплитуды, координации и специфики упражнения.</p>
+</div></div>
+<div class="tab-content" id="tab-sports" role="tabpanel"><div class="tab-content-box">
+<p><strong>Спорт и единоборства.</strong> Режим «Скорость» позволяет отдельно наблюдать время от зрительного сигнала до силового ответа и скорость нарастания усилия в начале попытки. «Деактивация» показывает, как меняется силовой сигнал после команды прекратить тягу. Это полезные контролируемые пробы для отслеживания отдельных качеств, но они не воспроизводят выбор действия, чтение соперника или реакцию в игровой ситуации. Для этого нужны тесты, специфичные для конкретного вида спорта.</p>
+</div></div>
+<div class="tab-content" id="tab-health" role="tabpanel"><div class="tab-content-box">
+<p><strong>Рельеф и снижение массы тела.</strong> При изменении питания и массы тела можно наблюдать, как ведут себя силовые показатели при одинаковых условиях тестирования. Это помогает не терять из виду силовую составляющую подготовки на фоне снижения веса. Станция не измеряет запасы гликогена, степень восстановления или допустимую интенсивность занятия. Результат сопоставляют с динамикой массы тела, рабочими весами, объёмом нагрузки и самочувствием.</p>
+</div></div>
+<div class="tab-content" id="tab-safety" role="tabpanel"><div class="tab-content-box">
+<p><strong>Снижение риска травм.</strong> Режим «Асимметрия» помогает заметить разницу в пиковых результатах левой и правой стороны в выбранной позиции. Это повод повторить тест, проверить исходное положение, технику и историю нагрузки, а при устойчивом или неожиданном изменении — обсудить его со специалистом. Само значение асимметрии не предсказывает травму: научные обзоры отмечают ограничения расчётов и отсутствие универсального порога, который одинаково работал бы для всех спортсменов, тестов и видов спорта.</p>
+</div></div>
+</div></div>
+<div class="faq-item">
+<button class="faq-question" type="button" aria-expanded="false">На каком научном основании построены измерения?<span class="faq-icon" aria-hidden="true">+</span></button>
+<div class="faq-answer">
+<p>В основе NESCALIBUR — не один универсальный «индекс готовности», а несколько отдельных измерительных задач. Пиковое изометрическое усилие, скорость нарастания силы, время реакции на сигнал, скорость снижения усилия и межсторонняя разница изучаются в спортивной науке как разные показатели. Для стандартизированных вариантов изометрической тяги опубликованы данные о хорошей повторяемости измерения пиковой силы. Это обоснование самого подхода, а не автоматическое подтверждение точности любой станции.</p>
+<p>Важно различать научную основу метода и валидацию конкретного устройства. Публикации по изометрической тяге не доказывают точность датчика NESCALIBUR, его механики, высоты крепления, программного фильтра или расчётных показателей. Для этого нужны отдельные испытания самой станции: сравнение с эталонной нагрузкой, повторяемость между попытками и днями, оценка погрешности и минимального обнаруживаемого изменения.</p>
+<p>Особенно аккуратно следует читать раннюю скорость нарастания усилия: она чувствительна к частоте регистрации, определению начала ответа, предварительному натяжению и обработке сигнала. Поэтому показатель NESCALIBUR полезно сравнивать прежде всего в рамках одного и того же протокола и на одной системе. Без отдельной проверки его нельзя объявлять эквивалентом лабораторных значений RFD.</p>
+<p>Практический вывод не в том, что станция уже прошла лабораторную сертификацию. Её сильная сторона — короткая стандартизированная проба, запись хода попытки и возможность возвращаться к собственным результатам. Это инструмент спортивного тестирования и наблюдения за динамикой, а не медицинская диагностика и не автоматическое решение за тренера.</p>
+<div class="research-links" aria-label="Научные публикации">
+<a href="https://pubmed.ncbi.nlm.nih.gov/35309521/" target="_blank" rel="noopener">Повторяемость пиковой силы в изометрической тяге · систематический обзор, 2022</a>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4875063/" target="_blank" rel="noopener">Скорость нарастания силы: физиология и методика измерения · 2016</a>
+<a href="https://pubmed.ncbi.nlm.nih.gov/30367259/" target="_blank" rel="noopener">Надёжность измерения скорости снижения силы · 2019</a>
+<a href="https://pubmed.ncbi.nlm.nih.gov/35263711/" target="_blank" rel="noopener">Тесты времени реакции у атлетов: систематический обзор · 2022</a>
+<a href="https://pubmed.ncbi.nlm.nih.gov/35321131/" target="_blank" rel="noopener">Расчёт и пороги межсторонней асимметрии · систематический обзор, 2021</a>
+<a href="https://pubmed.ncbi.nlm.nih.gov/37741636/" target="_blank" rel="noopener">Связь изометрической и динамической силы · метаанализ, 2024</a>
+</div>
+<p class="research-note">Научные публикации подтверждают, что такие показатели можно исследовать и применять в спортивной практике при стандартизированных процедурах. Они не заменяют собственную проверку повторяемости и точности NESCALIBUR.</p>
+</div></div>
+</div></section>
+
+  
+<footer>
+  <span class="metric">NESCALIBUR · 2026</span>
+  <p class="legal-disclaimer">NESCALIBUR предназначен для спортивно-тренировочного тестирования и регистрации результатов выбранных протоколов. Система не предназначена для медицинской диагностики, профилактики или лечения заболеваний. Результаты не являются медицинским заключением и не заменяют консультацию специалиста. Тестирование предполагает физическое усилие; перед выполнением учитывайте самочувствие, ограничения и рекомендации профильного специалиста.</p>
+</footer>
+<script>
+  // === 1. CINEMATIC SCROLL OBSERVER ===
+  // Заставляет элементы появляться красиво при скролле
+  const observerOptions = {
+    threshold: 0.1, // Срабатывает, когда показалось 10% элемента
+    rootMargin: "0px 0px -50px 0px"
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // observer.unobserve(entry.target); // Раскомментируй, если хочешь анимацию только 1 раз
+      }
+    });
+  }, observerOptions);
+
+  // Следим за всеми важными блоками
+  document.querySelectorAll('.section, .card, .product-showcase, .gallery-item, .hero-product-stage').forEach(el => {
+    observer.observe(el);
+  });
+
+  // === 2. MOUSE SPOTLIGHT (ФОНАРИК) ===
+  // Работает только на десктопе
+  if (window.matchMedia("(pointer: fine)").matches) {
+    const light = document.createElement('div');
+    light.classList.add('cursor-light');
+    document.body.appendChild(light);
+
+    document.addEventListener('mousemove', (e) => {
+      light.style.left = e.clientX + 'px';
+      light.style.top = e.clientY + 'px';
+    });
+  }
+// === 3. FAQ ACCORDION LOGIC ===
+  const faqItems = Array.from(document.querySelectorAll('.faq-item'));
+
+  function updateFaqHeight(item) {
+    if (!item || !item.classList.contains('active')) return;
+    const answer = item.querySelector('.faq-answer');
+    if (answer) answer.style.maxHeight = answer.scrollHeight + 'px';
+  }
+
+  faqItems.forEach(item => {
+    const btn = item.querySelector('.faq-question');
+    const icon = item.querySelector('.faq-icon');
+    const answer = item.querySelector('.faq-answer');
+    if (!btn || !answer) return;
+    btn.setAttribute('aria-expanded', 'false');
+    answer.style.maxHeight = '0px';
+    btn.addEventListener('click', () => {
+      const wasOpen = item.classList.contains('active');
+      faqItems.forEach(other => {
+        if (other !== item) {
+          other.classList.remove('active');
+          const otherBtn = other.querySelector('.faq-question');
+          const otherIcon = other.querySelector('.faq-icon');
+          const otherAnswer = other.querySelector('.faq-answer');
+          if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
+          if (otherIcon) otherIcon.textContent = '+';
+          if (otherAnswer) otherAnswer.style.maxHeight = '0px';
+        }
+      });
+      item.classList.toggle('active', !wasOpen);
+      btn.setAttribute('aria-expanded', String(!wasOpen));
+      if (icon) icon.textContent = wasOpen ? '+' : '×';
+      if (!wasOpen) requestAnimationFrame(() => requestAnimationFrame(() => updateFaqHeight(item)));
+      else answer.style.maxHeight = '0px';
+    });
+  });
+
+  // === 4. TABS LOGIC (ВИЛКА ЦЕЛЕЙ) ===
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      tabContents.forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      const target = document.getElementById(btn.getAttribute('data-tab'));
+      if (target) target.classList.add('active');
+      const parentFaq = btn.closest('.faq-item');
+      requestAnimationFrame(() => requestAnimationFrame(() => updateFaqHeight(parentFaq)));
+    });
+  });
+  window.addEventListener('resize', () => faqItems.forEach(item => updateFaqHeight(item)));
+
+  // === 5. Прячем Navbar при скролле вниз (опционально, для большего экрана) ===
+  let lastScrollY = window.scrollY;
+  const navbar = document.querySelector('.navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > lastScrollY && window.scrollY > 100) {
+      navbar.style.transform = 'translateY(-100%)'; // Прячем
+    } else {
+      navbar.style.transform = 'translateY(0)'; // Показываем
+    }
+    lastScrollY = window.scrollY;
+  });
+  
+</script>
+
+  <!-- МОДАЛЬНОЕ ОКНО ЗАЯВКИ С ПРЯМОЙ ОТПРАВКОЙ НА ПОЧТУ И В ТАБЛИЦУ -->
+<!-- REVISION 3: NESCALIBUR SIGNAL DESK — connected lead intake -->
+<div id="leadModal" class="nsc-lead-layer" aria-hidden="true">
+ <section class="nsc-lead-shell" role="dialog" aria-modal="true" aria-labelledby="nscLeadTitle" tabindex="-1">
+  <aside class="nsc-lead-side">
+   <div class="nsc-lead-brand"><span class="nsc-lead-brand-mark"><img src="StoneLogo.jpg" alt="NESCALIBUR"></span></div>
+   <div class="nsc-lead-side-main"><h2>Разговор<br><em>по делу.</em></h2><p>Выберите направление запроса и оставьте контакт. Остальные детали можно спокойно обсудить в диалоге.</p></div>
+   <div class="nsc-lead-signal" aria-hidden="true"><span class="nsc-lead-signal-ring"></span><span class="nsc-lead-signal-core"></span></div>
+   
+  </aside>
+  <div class="nsc-lead-main">
+   <div class="nsc-lead-top"><div><h2 id="nscLeadTitle">Открыть канал связи</h2><p>Укажите тему обращения и удобный номер. Поля проверяются до отправки.</p></div><button type="button" class="nsc-lead-close" onclick="closeLeadModal()" aria-label="Закрыть форму">×</button></div>
+   <form id="nscLeadForm" novalidate>
+    <div class="nsc-form-grid">
+     <div class="nsc-form-field" id="nscNameField"><label class="nsc-form-label" for="lName">Имя <small>обязательно</small></label><div class="nsc-input-wrap"><input id="lName" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться" maxlength="80" required aria-describedby="lNameError"></div><small class="nsc-form-error" id="lNameError" aria-live="polite"></small></div>
+     <div class="nsc-form-field" id="nscPhoneField"><label class="nsc-form-label" for="lPhone">Телефон <small>обязательно</small></label><div class="nsc-input-wrap"><input id="lPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" maxlength="18" required aria-describedby="lPhoneError"></div><small class="nsc-form-error" id="lPhoneError" aria-live="polite"></small></div>
+     <div class="nsc-form-field full" id="nscClubField"><label class="nsc-form-label" for="lClub">Клуб / город <small>необязательно</small></label><div class="nsc-input-wrap"><input id="lClub" name="club" type="text" autocomplete="organization" placeholder="Например, клуб или город" maxlength="100"></div><small class="nsc-form-error" id="lClubError" aria-live="polite"></small></div>
+     <div class="nsc-form-field full" id="nscGoalField"><label class="nsc-form-label" for="lGoal">Направление запроса <small>обязательно</small></label><div class="nsc-input-wrap"><select id="lGoal" name="goal" required aria-describedby="lGoalError"><option value="" selected disabled>Выберите формат обращения</option><option value="Клубный пилот (7 дней)">Клубный пилот · 7 дней</option><option value="Выезд на турнир">Турнир / спортивное событие</option><option value="Покупка станции">Постоянное оснащение клуба</option><option value="Вопрос создателю">Вопрос по технологии / метрологии</option></select><span class="nsc-select-arrow" aria-hidden="true"></span></div><small class="nsc-form-error" id="lGoalError" aria-live="polite"></small></div>
+    </div>
+    <div class="nsc-live-readout" aria-live="polite"><div class="nsc-readout-head"><span>Проверка запроса</span><b><span id="nscLeadProgress">0/3</span> обязательных поля</b></div><div class="nsc-progress-track"><i id="nscLeadProgressBar"></i></div><div class="nsc-readout-row"><span>НАПРАВЛЕНИЕ</span><strong id="nscLeadPreviewGoal">Не выбрано</strong></div><div class="nsc-readout-row"><span>КОНТАКТ</span><strong id="nscLeadPreviewContact">Номер ещё не указан</strong></div></div>
+    <div class="nsc-lead-footer"><div><span class="nsc-lead-footnote">ПЕРЕДАЧА ДАННЫХ</span><span class="nsc-lead-footnote-sub">Имя, номер и тема нужны для ответа. Клуб или город можно не указывать.</span></div><button type="submit" class="nsc-lead-submit" id="lBtn"><span>ПЕРЕДАТЬ ЗАПРОС</span><span aria-hidden="true">↗</span></button></div>
+    <p class="nsc-lead-status" id="lStatus" role="status" aria-live="polite"></p>
+   </form>
+   <div class="nsc-lead-success" id="nscLeadSuccess" hidden><div class="nsc-success-mark" aria-hidden="true">✓</div><h3>Запрос передан.</h3><p>Сервер подтвердил приём обращения. Спасибо — окно можно закрыть.</p><button type="button" class="nsc-success-close" onclick="closeLeadModal()">ЗАКРЫТЬ</button></div>
+  </div>
+ </section>
+</div>
+<script>
+const NSC_LEAD_SCRIPT_URL="https://script.google.com/macros/s/AKfycbxfEk1OCVqGtNhKR2vrBoFfj3J709niGvWgLlvc-yYMDkUf9rWWWrvJ4NMDCIHPPeTx/exec";
+let lastLeadTrigger=null,nscLeadSending=false,nscLeadSuccessState=false;
+const nscLeadModal=document.getElementById('leadModal'),nscLeadForm=document.getElementById('nscLeadForm'),nscLeadName=document.getElementById('lName'),nscLeadPhone=document.getElementById('lPhone'),nscLeadClub=document.getElementById('lClub'),nscLeadGoal=document.getElementById('lGoal');
+function nscLeadDigits(value){let d=String(value||'').replace(/\D/g,'');if(d.charAt(0)==='8')d='7'+d.slice(1);if(d.length&&d.charAt(0)!=='7')d='7'+d;return d.slice(0,11)}
+function nscLeadFormatPhone(value){const d=nscLeadDigits(value);if(!d)return '';const l=d.slice(1);let o='+7';if(l.length)o+=' ('+l.slice(0,3);if(l.length>=3)o+=')';if(l.length>3)o+=' '+l.slice(3,6);if(l.length>6)o+='-'+l.slice(6,8);if(l.length>8)o+='-'+l.slice(8,10);return o}
+function nscLeadSetField(id,msg,valid){const f=document.getElementById(id),el=f.querySelector('input,select'),err=f.querySelector('.nsc-form-error');f.classList.toggle('is-invalid',!!msg);f.classList.toggle('is-valid',!!valid&&!msg);if(el)el.setAttribute('aria-invalid',msg?'true':'false');if(err)err.textContent=msg||''}
+function nscLeadValidateName(){const v=nscLeadName.value.trim().replace(/\s+/g,' '),ok=v.length>=2&&v.length<=80;nscLeadSetField('nscNameField',ok?'':'Введите имя — не менее двух символов.',ok);return ok}
+function nscLeadValidatePhoneSilently(){const d=nscLeadDigits(nscLeadPhone.value);return d.length===11&&d.charAt(0)==='7'}
+function nscLeadValidatePhone(){const ok=nscLeadValidatePhoneSilently();nscLeadSetField('nscPhoneField',ok?'':'Укажите российский номер из 10 цифр.',ok);return ok}
+function nscLeadValidateGoal(){const ok=!!nscLeadGoal.value;nscLeadSetField('nscGoalField',ok?'':'Выберите направление обращения.',ok);return ok}
+function nscLeadRefreshReadout(){const n=[nscLeadName.value.trim().length>=2,nscLeadValidatePhoneSilently(),!!nscLeadGoal.value].filter(Boolean).length;document.getElementById('nscLeadProgress').textContent=n+'/3';document.getElementById('nscLeadProgressBar').style.width=(n/3*100)+'%';const o=nscLeadGoal.options[nscLeadGoal.selectedIndex];document.getElementById('nscLeadPreviewGoal').textContent=nscLeadGoal.value?o.textContent:'Не выбрано';document.getElementById('nscLeadPreviewContact').textContent=nscLeadPhone.value.trim()||'Номер ещё не указан'}
+function nscLeadSetGoal(goal){const x=String(goal||'').trim().toLowerCase();let v='';if(x.includes('демонстрация')||x.includes('клубный пилот'))v='Клубный пилот (7 дней)';else if(x.includes('спортивное событие')||x.includes('турнир'))v='Выезд на турнир';else if(x.includes('зона nescalibur')||x.includes('покупка станции')||x.includes('оснащение'))v='Покупка станции';else if(x)v='Вопрос создателю';nscLeadGoal.value=v;nscLeadSetField('nscGoalField','',!!v);nscLeadRefreshReadout()}
+function showLeadModal(goal){lastLeadTrigger=document.activeElement;if(nscLeadSuccessState)nscLeadResetForm();if(goal)nscLeadSetGoal(goal);else{nscLeadGoal.value='';nscLeadSetField('nscGoalField','',false);nscLeadRefreshReadout()}nscLeadModal.style.display='flex';nscLeadModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';requestAnimationFrame(()=>nscLeadModal.classList.add('is-open'));setTimeout(()=>nscLeadName.focus(),80)}
+function openLeadModal(){showLeadModal('')}
+function openLeadModalWithGoal(goal){showLeadModal(goal)}
+function closeLeadModal(){nscLeadModal.classList.remove('is-open');nscLeadModal.setAttribute('aria-hidden','true');document.body.style.overflow='';setTimeout(()=>{nscLeadModal.style.display='none';if(lastLeadTrigger&&lastLeadTrigger.focus)lastLeadTrigger.focus()},220)}
+function nscLeadResetForm(){nscLeadForm.reset();nscLeadForm.style.display='';document.getElementById('nscLeadSuccess').hidden=true;document.getElementById('lStatus').textContent='';document.querySelectorAll('.nsc-form-field').forEach(f=>{f.classList.remove('is-invalid','is-valid');const el=f.querySelector('input,select');if(el)el.setAttribute('aria-invalid','false');f.querySelector('.nsc-form-error').textContent=''});document.getElementById('lBtn').disabled=false;document.getElementById('lBtn').innerHTML='<span>ПЕРЕДАТЬ ЗАПРОС</span><span aria-hidden="true">↗</span>';nscLeadSuccessState=false;nscLeadRefreshReadout()}
+nscLeadName.addEventListener('input',()=>{if(nscLeadName.value.trim().length>=2||document.getElementById('nscNameField').classList.contains('is-invalid'))nscLeadValidateName();nscLeadRefreshReadout()});
+nscLeadPhone.addEventListener('input',()=>{const end=nscLeadPhone.selectionStart===nscLeadPhone.value.length;nscLeadPhone.value=nscLeadFormatPhone(nscLeadPhone.value);if(end)nscLeadPhone.setSelectionRange(nscLeadPhone.value.length,nscLeadPhone.value.length);if(nscLeadPhone.value.length>=7||document.getElementById('nscPhoneField').classList.contains('is-invalid'))nscLeadValidatePhone();nscLeadRefreshReadout()});
+nscLeadClub.addEventListener('input',()=>{const ok=nscLeadClub.value.length<=100;nscLeadSetField('nscClubField',ok?'':'Сократите название до 100 символов.',ok&&!!nscLeadClub.value)});
+nscLeadGoal.addEventListener('change',()=>{nscLeadValidateGoal();nscLeadRefreshReadout()});
+nscLeadName.addEventListener('blur',nscLeadValidateName);nscLeadPhone.addEventListener('blur',nscLeadValidatePhone);
+nscLeadModal.addEventListener('click',e=>{if(e.target===nscLeadModal)closeLeadModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nscLeadModal.getAttribute('aria-hidden')==='false')closeLeadModal();if(e.key==='Tab'&&nscLeadModal.getAttribute('aria-hidden')==='false'){const a=Array.from(nscLeadModal.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),a[href]'));if(!a.length)return;if(e.shiftKey&&document.activeElement===a[0]){e.preventDefault();a[a.length-1].focus()}else if(!e.shiftKey&&document.activeElement===a[a.length-1]){e.preventDefault();a[0].focus()}}});
+nscLeadForm.addEventListener('submit',async e=>{e.preventDefault();if(nscLeadSending)return;const okName=nscLeadValidateName(),okPhone=nscLeadValidatePhone(),okGoal=nscLeadValidateGoal();if(!okName||!okPhone||!okGoal){const first=nscLeadModal.querySelector('.nsc-form-field.is-invalid input,.nsc-form-field.is-invalid select');if(first)first.focus();nscLeadRefreshReadout();return}
+nscLeadSending=true;const btn=document.getElementById('lBtn'),status=document.getElementById('lStatus');btn.disabled=true;btn.innerHTML='<span>ПЕРЕДАЧА...</span><span aria-hidden="true">◌</span>';status.textContent='Устанавливаем соединение…';
+const p=new URLSearchParams({action:'site_lead',name:nscLeadName.value.trim().replace(/\s+/g,' '),phone:'+'+nscLeadDigits(nscLeadPhone.value),club:nscLeadClub.value.trim(),goal:nscLeadGoal.value});
+try{const r=await fetch(NSC_LEAD_SCRIPT_URL+'?'+p.toString(),{method:'GET',mode:'cors',cache:'no-store',redirect:'follow'});if(!r.ok)throw new Error('HTTP '+r.status);const data=await r.json();if(data&&(data.ok===false||data.success===false||data.status==='error'||data.error))throw new Error('Rejected');nscLeadSending=false;nscLeadSuccessState=true;nscLeadForm.style.display='none';document.getElementById('nscLeadSuccess').hidden=false;status.textContent='';}
+catch(err){nscLeadSending=false;btn.disabled=false;btn.innerHTML='<span>ПОВТОРИТЬ ОТПРАВКУ</span><span aria-hidden="true">↗</span>';status.textContent='Не удалось подтвердить отправку. Проверьте соединение и повторите попытку — введённые данные сохранены в форме.'}});
+nscLeadRefreshReadout();
+</script>
+
+<style id="test6-targeted-overrides">
+.hero-v6{min-height:min(100svh,1040px);padding:66px 0 38px;background-color:#090a0d;background-image:radial-gradient(ellipse at 76% 53%,rgba(72,118,180,.11),transparent 38%),linear-gradient(90deg,#090a0d 0%,#101216 100%);background-position:center;background-size:cover}
+.hero-v6::before{background:linear-gradient(90deg,rgba(0,0,0,.84) 0%,rgba(0,0,0,.70) 39%,rgba(0,0,0,.22) 100%)}
+.hero-v6 .hero-layout{width:min(1340px,100%);grid-template-columns:minmax(0,1fr) minmax(470px,560px);gap:clamp(28px,4vw,70px);padding:30px 28px 20px;align-items:center}
+.hero-v6 .hero-copy{max-width:580px}.hero-v6 .hero-eyebrow{color:#f0f0f2;opacity:.94;letter-spacing:.14em;font-size:clamp(11px,.95vw,13px);line-height:1.55}
+.hero-v6 .hero-sub{max-width:550px;margin:30px 0 0;color:#fff;font:500 clamp(26px,3.2vw,44px)/1.2 'Space Grotesk',sans-serif;letter-spacing:-.025em}
+.hero-v6 .hero-product-figure{width:100%;margin:0;display:flex;align-items:center;justify-content:center}
+.hero-v6 .hero-product-stage{position:relative;isolation:isolate;width:min(42vw,540px);height:auto;max-width:100%;aspect-ratio:1449/2576;margin:0 auto;border:0;border-radius:0;overflow:visible;filter:drop-shadow(0 26px 48px rgba(0,0,0,.42));-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 2.5%,#000 97.5%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 2.5%,#000 97.5%,transparent 100%)}
+.hero-v6 .hero-product-stage>img:first-child{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:none;border:0;border-radius:0}
+.hero-photo-logo{position:absolute;z-index:2;left:4.5%;top:13%;width:48%;max-width:255px;height:auto;object-fit:contain;opacity:.96;filter:drop-shadow(0 2px 12px rgba(0,0,0,.45));pointer-events:none}
+.reactor-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;mix-blend-mode:screen}
+.cube-light-spill{opacity:.94;animation:cubeBlueBreath 8.2s ease-in-out infinite;transform-origin:785px 1840px}
+@keyframes cubeBlueBreath{0%,100%{opacity:.82}50%{opacity:1}}.cube-light-faces{opacity:.92}.cube-light-edges{opacity:.68}
+.audience-grid .card .metric,#principles .card .metric{color:var(--muted)!important}#principles .card{min-height:225px}
+#partnership .partnership-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+#partnership .partner-card{min-height:100%;background:#080a0f;border:1px solid #1a2233;border-radius:12px;padding:22px 18px;display:flex;flex-direction:column;justify-content:space-between;transform:none;box-shadow:none}
+#partnership .partner-card.primary{transform:translateY(-8px);border-color:rgba(255,215,0,.45);background:radial-gradient(130% 130% at 50% 0%,#141a26 0%,#080a0f 100%);box-shadow:0 0 25px rgba(255,215,0,.05)}
+#partnership .partner-tag{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;color:#6c7993;letter-spacing:1px;margin-bottom:12px;display:block}
+#partnership .primary-tag{color:#ffd700!important}#partnership .partner-card h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin:0 0 10px}
+#partnership .partner-card p{font-size:11px;color:#8896ab;line-height:1.5;margin:0 0 16px}
+#partnership .partner-spec{display:flex;flex-direction:column;gap:7px;font-size:10px;color:#cbd5e1;font-family:'Inter',sans-serif;margin-bottom:22px;line-height:1.4}
+#partnership .partner-btn{width:100%;background:transparent;border:1px solid #243047;color:#fff;padding:12px;border-radius:6px;font-family:'Orbitron',monospace;font-size:10px;font-weight:800;letter-spacing:1px;cursor:pointer;transition:.2s ease}
+#partnership .partner-btn:hover{border-color:#fff;background:rgba(255,255,255,.04)}
+#partnership .primary-btn{background:#ffd700!important;color:#000!important;border:0!important}#partnership .primary-btn:hover{box-shadow:0 0 15px rgba(255,215,0,.35)}
+#faq .faq-question:hover,#faq .faq-question:focus-visible,#faq .faq-item.active .faq-question{color:var(--text)!important}
+#faq .faq-icon{flex:0 0 22px;width:22px;height:22px;border:0!important;border-radius:0!important;background:transparent!important;color:var(--muted)!important;font:400 22px/1 'Inter',sans-serif;transition:color .18s ease;transform:none!important;box-shadow:none!important}
+#faq .faq-item.active .faq-icon{color:var(--text)!important;border:0!important;background:transparent!important;transform:none!important}#faq .faq-question:hover .faq-icon{color:var(--muted)!important}
+.legal-disclaimer{max-width:1000px;margin:22px auto 0;padding:0 20px;color:#65656d;font:10px/1.55 'Inter',sans-serif;text-align:left}
+@media(max-width:860px){.hero-v6{min-height:auto;padding:62px 0 30px}.hero-v6::before{background:linear-gradient(180deg,rgba(0,0,0,.76) 0%,rgba(0,0,0,.42) 48%,rgba(0,0,0,.54) 100%)}
+.hero-v6 .hero-layout{grid-template-columns:1fr;gap:8px;padding:62px 18px 22px;text-align:center}.hero-v6 .hero-copy{max-width:650px;margin:0 auto;text-align:center}
+.hero-v6 .hero-eyebrow{margin:0 auto;font-size:10px;letter-spacing:.11em}.hero-v6 .hero-sub{margin:18px auto 0;font-size:clamp(25px,6.8vw,34px);line-height:1.18}
+.hero-v6 .hero-product-stage{width:min(92vw,420px);height:auto;max-width:92vw}.hero-photo-logo{left:4.5%;top:13%;width:49%;max-width:205px}
+#partnership .partnership-grid{grid-template-columns:1fr}#partnership .partner-card.primary{transform:none;order:0}}
+@media(max-width:560px){.legal-disclaimer{font-size:9px;line-height:1.5;padding:0 16px}}
+@media(prefers-reduced-motion:reduce){.cube-light-spill{animation:none!important}}
+</style>
+<style id="test7-visual-system">
+.hero-v7{position:relative;isolation:isolate;overflow:hidden;min-height:min(100svh,1040px);padding:66px 0 38px;background:#090a0d}
+.hero-v7::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(7,8,10,.26) 0%,rgba(7,8,10,.20) 36%,rgba(7,8,10,.05) 76%,rgba(7,8,10,.10) 100%)}
+.hero-v7::after{content:"";position:absolute;inset:0 auto 0 0;width:64%;z-index:0;background-image:linear-gradient(90deg,rgba(6,7,9,.22) 0%,rgba(6,7,9,.16) 72%,rgba(6,7,9,.04) 100%),url('nescalibur_27.12.26.jpg');background-size:100% 100%,270% auto;background-position:center,left top;background-repeat:no-repeat;filter:brightness(.68) saturate(.62) blur(1.5px);opacity:.84;mask-image:linear-gradient(90deg,#000 0%,#000 56%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,#000 0%,#000 56%,transparent 100%)}
+.hero-v7 .hero-layout{position:relative;z-index:2;width:min(1440px,100%);grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(14px,2.2vw,34px);padding:30px 28px 20px;align-items:center}
+.hero-v7 .hero-copy{max-width:590px}
+.hero-v7 .hero-eyebrow{display:block;color:#f0f0f2!important;opacity:.98;letter-spacing:.14em;font-size:clamp(11px,.95vw,13px);line-height:1.55}
+.hero-v7 .hero-sub{max-width:550px;margin:30px 0 0;color:#fff;font:500 clamp(26px,3.2vw,44px)/1.2 'Space Grotesk',sans-serif;letter-spacing:-.025em}
+.hero-v7 .hero-product-figure{width:100%;margin:0;display:flex;align-items:center;justify-content:flex-end}
+.hero-v7 .hero-product-stage{position:relative;isolation:isolate;width:min(47vw,560px);height:auto;max-width:100%;aspect-ratio:1449/2576;margin:0;border:0;border-radius:0;overflow:visible;filter:drop-shadow(0 26px 48px rgba(0,0,0,.40));mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.10) 5%,rgba(0,0,0,.72) 18%,#000 28%,#000 96%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.10) 5%,rgba(0,0,0,.72) 18%,#000 28%,#000 96%,transparent 100%)}
+.hero-v7 .hero-product-stage>img:first-child{display:block;width:100%;height:auto;aspect-ratio:1449/2576;object-fit:contain;object-position:center;filter:none;border:0;border-radius:0}
+.hero-v7 .reactor-overlay{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;mix-blend-mode:screen}
+.hero-v7 .cube-light-spill{opacity:.94;animation:cubeBlueBreath 8.2s ease-in-out infinite;transform-origin:785px 1840px}
+@keyframes cubeBlueBreath{0%,100%{opacity:.82}50%{opacity:1}}
+.hero-v7 .cube-light-faces{opacity:.92}.hero-v7 .cube-light-edges{opacity:.68}
+.hero-v7 .scroll-indicator{z-index:3}
+#what-it-is .section-index,#modes .section-index,#principles .section-index,#partnership .section-index,#faq .section-index{font-size:19px!important}
+#what-it-is .section-header h2,#modes .section-header h2,#principles .section-header h2,#partnership .section-header h2,#faq .section-header h2{font-family:'Space Grotesk',sans-serif!important;font-size:clamp(28px,2.5vw,34px)!important;font-weight:600!important;line-height:1.2!important;letter-spacing:-.02em!important;color:#fff!important}
+#what-it-is .what-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,4vw,54px);align-items:center;margin-top:24px}
+#what-it-is .what-visual{position:relative;margin:0;overflow:hidden;aspect-ratio:1.48/1;border:1px solid rgba(255,255,255,.10);border-radius:10px;background:#0d0e11;box-shadow:0 18px 42px rgba(0,0,0,.25)}
+#what-it-is .what-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,5,7,.16),transparent 42%,rgba(4,5,7,.10));pointer-events:none}
+#what-it-is .what-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 70%;filter:brightness(.92) contrast(1.04) saturate(.90)}
+#what-it-is .what-copy{min-width:0}#what-it-is .section-text{max-width:none;margin:0;font-size:clamp(17px,1.65vw,20px);line-height:1.72;color:#d5d4dc}
+#partnership .partnership-grid{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:14px}
+#partnership .partner-card,#partnership .partner-card.primary{box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;min-height:430px;height:100%;padding:22px 18px;background:#080a0f;border:1px solid #252a32;border-radius:12px;box-shadow:none;transform:none}
+#partnership .partner-card h3{font-family:'Space Grotesk',sans-serif;font-size:17px;color:#fff;margin:0 0 10px}
+#partnership .partner-card p{font-size:11px;color:#a6a8b0;line-height:1.55;margin:0 0 16px}
+#partnership .partner-tag{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;color:#8a8d95;letter-spacing:.08em;margin-bottom:12px;display:block}
+#partnership .partner-spec{display:flex;flex-direction:column;gap:7px;font-size:10px;color:#d2d3d8;font-family:'Inter',sans-serif;margin-bottom:22px;line-height:1.45}
+#partnership .partner-btn{width:100%;background:transparent;border:1px solid #343943;color:#fff;padding:12px;border-radius:6px;font-family:'Orbitron',monospace;font-size:10px;font-weight:800;letter-spacing:.07em;cursor:pointer;transition:border-color .2s ease,background .2s ease;position:relative;overflow:hidden;isolation:isolate}
+#partnership .partner-btn:hover{border-color:var(--accent);background:rgba(255,59,59,.07)}
+#partnership .partner-card.primary .partner-btn{background:rgba(255,59,59,.10);border-color:rgba(255,59,59,.72);color:#fff}
+#partnership .partner-card.primary .partner-btn::before{content:"";position:absolute;z-index:-1;top:-35%;bottom:-35%;left:0;width:34%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,0) 23%,rgba(255,255,255,.56) 50%,rgba(255,105,105,.26) 68%,transparent 100%);filter:blur(1px);transform:translateX(-170%) skewX(-18deg);opacity:0;animation:eventButtonSheen 7.4s cubic-bezier(.16,.76,.24,1) infinite;pointer-events:none}
+@keyframes eventButtonSheen{0%,57%{transform:translateX(-170%) skewX(-18deg);opacity:0}61%{opacity:.82}69%{transform:translateX(360%) skewX(-18deg);opacity:.58}76%,100%{transform:translateX(360%) skewX(-18deg);opacity:0}}
+@media(hover:hover){#partnership .partner-card.primary .partner-btn:hover{background:rgba(255,59,59,.15);border-color:#ff7777}}
+#faq .faq-question{color:var(--text);transition:color .2s ease}
+#faq .faq-question:hover{color:var(--accent)!important}
+#faq .faq-question:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+#faq .faq-item.active .faq-question{color:var(--text)!important}
+#faq .faq-icon,#faq .faq-item.active .faq-icon{flex:0 0 26px;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border:0!important;border-radius:0!important;background:transparent!important;color:var(--accent)!important;font:400 24px/1 Arial,sans-serif;transition:none!important;transform:none!important;box-shadow:none!important}
+#faq .faq-question:hover .faq-icon{color:var(--accent)!important}
+#faq .tab-btn:hover{background:rgba(255,255,255,.08);color:var(--text)}
+#faq .tab-btn.active{background:rgba(255,59,59,.10)!important;border-color:var(--accent)!important;color:var(--accent)!important;box-shadow:0 0 20px rgba(255,59,59,.20)!important}
+#faq .tab-content-box{border-left-color:var(--accent)!important}
+#faq .research-links a{border-color:rgba(255,59,59,.24)!important;color:#ffb4b4!important;background:rgba(255,59,59,.045)!important}
+#faq .research-links a:hover{border-color:rgba(255,59,59,.62)!important;color:#fff!important;background:rgba(255,59,59,.09)!important}
+@media(max-width:860px){
+.hero-v7{min-height:auto;padding:62px 0 30px}
+.hero-v7::after{width:100%;background-size:100% 100%,340% auto;opacity:.66;mask-image:linear-gradient(180deg,#000 0%,#000 43%,transparent 76%);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 43%,transparent 76%)}
+.hero-v7::before{background:linear-gradient(180deg,rgba(7,8,10,.28) 0%,rgba(7,8,10,.16) 38%,rgba(7,8,10,.42) 100%)}
+.hero-v7 .hero-layout{grid-template-columns:1fr;gap:4px;padding:62px 18px 22px;text-align:center}
+.hero-v7 .hero-copy{max-width:650px;margin:0 auto;text-align:center}.hero-v7 .hero-eyebrow{margin:0 auto;font-size:10px;letter-spacing:.11em}
+.hero-v7 .hero-sub{margin:18px auto 0;font-size:clamp(25px,6.8vw,34px);line-height:1.18}
+.hero-v7 .hero-product-figure{justify-content:center;margin-top:8px}.hero-v7 .hero-product-stage{width:min(82vw,370px);height:auto;max-width:82vw;mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 7%,#000 18%,#000 94%,transparent 100%);-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 7%,#000 18%,#000 94%,transparent 100%)}
+#what-it-is .what-layout{grid-template-columns:1fr;gap:18px}
+#partnership .partnership-grid{grid-template-columns:1fr}
+#partnership .partner-card,#partnership .partner-card.primary{min-height:370px;height:auto}
+#partnership .partner-card.primary{order:0}
+}
+@media(max-width:560px){
+#faq .research-links{grid-template-columns:1fr}
+#faq .tabs-nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:7px;scrollbar-width:thin}
+#faq .tab-btn{flex:0 0 auto}#faq .tab-content-box{padding:15px}
+}
+@media(prefers-reduced-motion:reduce){#partnership .partner-card.primary .partner-btn::before{animation:none!important}}
+</style>
+
+
+<style id="test10-performance-and-art-direction">
+.hero-v10{position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:min(940px,100svh);display:flex;align-items:stretch;padding:70px 0 34px;background:#050607}
+.hero-v10-media,.hero-v10-media picture{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:-1}
+.hero-v10-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center center;filter:none;border:0;border-radius:0}
+.hero-v10-layout{width:min(1320px,100%);min-height:inherit;margin:0 auto;padding:0 clamp(20px,4vw,48px);display:flex;align-items:center}
+.hero-v10-copy{position:relative;z-index:1;max-width:570px;text-align:left;padding:16px 0 24px}
+.hero-v10-eyebrow{display:block;max-width:510px;color:#f0f1f3;font:500 10px/1.7 'JetBrains Mono',monospace;letter-spacing:.15em;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.hero-v10-copy h1{max-width:560px;margin:27px 0 0;color:#f5f6f7;font:500 clamp(32px,4.2vw,58px)/1.13 'Space Grotesk',sans-serif;letter-spacing:-.045em;text-shadow:0 2px 22px rgba(0,0,0,.48)}
+.hero-v10-copy h1 span{display:block;color:#c3ccd4}.hero-v10-summary{max-width:470px;margin:21px 0 0;color:rgba(245,247,249,.86);font:400 clamp(15px,1.25vw,18px)/1.62 'Inter',sans-serif;text-shadow:0 1px 12px rgba(0,0,0,.58)}
+.hero-v10-link{display:inline-flex;align-items:center;gap:12px;margin-top:24px;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.48);padding:0 0 7px;font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.035em}.hero-v10-link span{font-size:16px;line-height:1}
+#what-it-is .what-layout{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(28px,5vw,64px);align-items:center;margin-top:24px}
+#what-it-is .what-visual{width:min(100%,420px);max-width:420px;aspect-ratio:auto;height:auto;margin:0 auto;overflow:visible;border:0;border-radius:0;background:transparent;box-shadow:none}
+#what-it-is .what-visual::after{display:none}#what-it-is .what-picture{display:block;width:100%;height:auto}
+#what-it-is .what-visual img{display:block;width:100%;height:auto;max-height:660px;object-fit:contain;object-position:center;filter:none;border:0;border-radius:2px;box-shadow:0 20px 46px rgba(0,0,0,.28)}
+#what-it-is .what-copy{min-width:0}#what-it-is .section-text{max-width:680px;margin:0;font:400 clamp(17px,1.6vw,20px)/1.75 'Inter',sans-serif;color:#d4d7dc}
+#partnership{max-width:1160px!important;padding-top:100px!important}#partnership .section-header{margin-bottom:20px!important}
+#partnership .section-header h2,#faq .section-header h2{font:600 clamp(28px,2.5vw,36px)/1.2 'Space Grotesk',sans-serif!important;letter-spacing:-.025em!important;color:#fff!important}
+#partnership .partnership-intro{max-width:740px;margin:0 0 30px;color:#aeb3bb;font:400 15px/1.65 'Inter',sans-serif}
+#partnership .partnership-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:16px}
+#partnership .partner-card,#partnership .partner-card.primary{display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:420px;height:100%;padding:24px 22px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.11);border-radius:10px;box-shadow:none;transform:none;order:initial}
+#partnership .partner-card.primary{border-color:rgba(255,59,59,.34);background:rgba(255,255,255,.025)}
+#partnership .partner-tag{display:inline-flex;align-self:flex-start;width:fit-content;margin:0 0 22px;padding:0;color:#9da4ad;font:500 10px/1.5 'JetBrains Mono',monospace;letter-spacing:.10em}
+#partnership .partner-tag.primary-tag{color:#fff;background:rgba(255,59,59,.13);border:1px solid rgba(255,59,59,.38);border-radius:3px;padding:6px 9px;margin:-6px 0 16px}
+#partnership .partner-card h3{margin:0 0 14px;color:#f2f3f5;font:600 21px/1.23 'Space Grotesk',sans-serif;letter-spacing:-.02em}
+#partnership .partner-card p{margin:0 0 20px;color:#b9bec6;font:400 14px/1.68 'Inter',sans-serif}
+#partnership .partner-spec{display:grid;gap:11px;margin:0 0 26px;color:#d1d4d9;font:400 12px/1.55 'Inter',sans-serif}
+#partnership .partner-spec div{position:relative;padding-left:17px}#partnership .partner-spec div::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:#68717c}#partnership .partner-card.primary .partner-spec div::before{background:#ff6b6b}
+#partnership .partner-btn{width:100%;min-height:44px;padding:11px 12px;background:transparent;border:1px solid rgba(255,255,255,.20);border-radius:5px;color:#f2f3f5;font:500 11px/1.35 'Space Grotesk',sans-serif;letter-spacing:.04em;cursor:pointer}
+#partnership .partner-card.primary .partner-btn.primary-btn{border-color:rgba(255,59,59,.7);background:rgba(255,59,59,.13)!important;color:#fff!important;box-shadow:none}
+#faq{max-width:1040px;padding-top:96px}#faq .section-header{margin-bottom:16px}
+#faq .faq-intro{max-width:720px;margin:0 0 28px;color:#afb4bc;font:400 15px/1.65 'Inter',sans-serif}
+#faq .faq-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0 0 34px;padding:0;border-top:1px solid rgba(255,255,255,.10);border-bottom:1px solid rgba(255,255,255,.10)}
+#faq .faq-index a{display:grid;grid-template-columns:32px minmax(0,1fr);align-items:start;gap:10px;padding:15px 0;color:#e3e5e8;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.065);font:400 13px/1.48 'Inter',sans-serif}
+#faq .faq-index a:nth-last-child(-n+2){border-bottom:0}#faq .faq-index a span{color:#ff6666;font:500 10px/1.6 'JetBrains Mono',monospace}#faq .faq-index a strong{font:500 13px/1.48 'Inter',sans-serif}
+#faq .faq-container{max-width:860px;margin:0 auto}#faq .faq-item{margin:0;border-bottom:1px solid rgba(255,255,255,.11);scroll-margin-top:94px}
+#faq .faq-question{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;background:transparent;border:0;color:#f0f2f4;text-align:left;font:500 clamp(17px,1.8vw,20px)/1.4 'Space Grotesk',sans-serif;cursor:pointer}
+#faq .faq-icon{flex:0 0 28px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.19);border-radius:50%;color:#e4e6e9;font:400 17px/1 'Inter',sans-serif}
+#faq .faq-item.active .faq-icon{border-color:rgba(255,59,59,.48);background:rgba(255,59,59,.11);color:#fff}
+#faq .faq-answer{max-height:0;overflow:hidden;overflow-anchor:none;transition:max-height .35s ease,opacity .28s ease;opacity:0}#faq .faq-item.active .faq-answer{opacity:1}
+#faq .faq-answer p{margin:0 0 14px;color:#b8bdc5;font:400 14px/1.72 'Inter',sans-serif}#faq .faq-answer p:last-child{margin-bottom:17px}
+#faq .faq-answer a{color:#e7edf3;text-decoration:underline;text-underline-offset:3px}
+#faq .research-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:18px 0 20px}
+#faq .research-links a{display:block;min-width:0;padding:11px 12px;border:1px solid rgba(255,255,255,.10);border-radius:5px;background:rgba(255,255,255,.02);color:#cbd1d9;font:400 11px/1.5 'Inter',sans-serif;text-decoration:none}
+#faq .faq-next-step{max-width:860px;margin:34px auto 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.10)}
+#faq .faq-next-step p{max-width:620px;margin:0 0 12px;color:#b1b7bf;font:400 14px/1.6 'Inter',sans-serif}
+#faq .faq-next-step>a{color:#fff;text-decoration:none;font:500 11px/1.5 'JetBrains Mono',monospace;letter-spacing:.04em;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:5px}
+@supports(content-visibility:auto){body>section.section{content-visibility:auto;contain-intrinsic-size:auto 760px}}
+@media(max-width:900px){.hero-v10{min-height:min(920px,100svh);padding-top:68px}.hero-v10-layout{padding:0 22px}.hero-v10-copy{max-width:560px}.hero-v10-copy h1{font-size:clamp(34px,6.6vw,48px);margin-top:20px}#partnership{padding-top:72px!important}#partnership .partnership-grid{grid-template-columns:1fr;gap:12px}#partnership .partner-card,#partnership .partner-card.primary{min-height:0;padding:22px}}
+@media(max-width:700px){.hero-v10{min-height:100svh;padding-top:70px}.hero-v10-layout{align-items:flex-start;padding:0 20px}.hero-v10-copy{max-width:100%;padding-top:clamp(42px,10svh,86px)}.hero-v10-eyebrow{max-width:310px;font-size:9px;letter-spacing:.12em;line-height:1.55}.hero-v10-copy h1{max-width:440px;margin-top:18px;font-size:clamp(31px,8.2vw,39px);line-height:1.12}.hero-v10-summary{max-width:340px;margin-top:16px;font-size:15px;line-height:1.55}.hero-v10-link{margin-top:18px;font-size:10px}#what-it-is .what-layout{grid-template-columns:1fr;gap:24px}#what-it-is .what-visual{width:min(88vw,340px);max-width:340px}#what-it-is .what-visual img{max-height:none}#what-it-is .section-text{font-size:16px;line-height:1.72}#faq .faq-index{grid-template-columns:1fr;gap:0;margin-bottom:26px}#faq .faq-index a:nth-last-child(-n+2){border-bottom:1px solid rgba(255,255,255,.065)}#faq .faq-index a:last-child{border-bottom:0}#faq .research-links{grid-template-columns:1fr}#faq .faq-question{font-size:17px;gap:14px;padding:18px 0}#faq .faq-answer p{font-size:14px}}
+@media(max-width:560px){.navbar{padding:0 12px}.nav-links{gap:12px;max-width:calc(100vw - 100px)}.nav-link{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.hero-v10-link,#partnership .partner-btn,#faq .faq-icon{transition:none!important}html{scroll-behavior:auto!important}}
+</style>
+<style id="test11-study15-visual">
+/* ───────── TEST 11 — Study 15 visual transplant, scoped to approved areas ───────── */
+
+/* The hero art scales as a field; the copy is constrained so it never drifts into the nav. */
+.site-hero{
+ position:relative;isolation:isolate;width:100%;min-height:clamp(460px,37.5vw,680px);
+ overflow:hidden;background:#050708;
+}
+.site-hero-media{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:0}
+.site-hero-art{
+ display:block;width:100%;height:100%;object-fit:cover;object-position:center;
+}
+.site-hero-copy{
+ position:absolute;z-index:2;left:clamp(24px,7.1vw,110px);
+ top:53%;transform:translateY(-28%);
+ width:min(48%,640px);max-width:640px;
+}
+.site-hero-copy h1{
+ max-width:100%;margin:0;color:#f4f6f7;
+ font:500 clamp(32px,4vw,58px)/1.04 'Space Grotesk',sans-serif;
+ letter-spacing:-.05em;text-shadow:0 2px 22px rgba(0,0,0,.42);
+}
+.site-hero-copy h1 span{
+ display:block;margin-top:3px;color:#cbd3d8;
+ font-size:.86em;line-height:1.06;letter-spacing:-.04em;
+}
+.site-hero-summary{
+ max-width:540px;margin:17px 0 0;color:rgba(244,247,249,.88);
+ font:400 clamp(13px,1.08vw,16px)/1.52 'Inter',sans-serif;
+ text-shadow:0 1px 12px rgba(0,0,0,.52);
+}
+.site-hero-summary span{display:block;white-space:nowrap}
+.site-hero-cta{
+ display:inline-flex;align-items:center;gap:10px;margin-top:20px;padding:0 0 7px;
+ border-bottom:1px solid rgba(255,255,255,.50);color:#fff;text-decoration:none;
+ font:500 11px/1.35 'Inter',sans-serif;
+}
+.site-hero-cta span{font-size:16px;line-height:1}
+@media(max-width:900px) and (min-width:701px){
+ .site-hero{min-height:460px}
+ .site-hero-copy{top:52%;width:min(54%,520px)}
+ .site-hero-copy h1{font-size:clamp(32px,4.1vw,40px)}
+ .site-hero-summary{font-size:13px;max-width:440px}
+
+
+
+}
+@media(max-width:700px){
+
+
+
+
+
+
+ .site-hero{min-height:0;height:auto;aspect-ratio:3/4}
+ .site-hero-media{position:absolute;inset:0;width:100%;height:100%}
+ .site-hero-art{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+ .site-hero-copy{
+  left:5.5%;right:5.5%;top:72%;bottom:auto;width:auto;max-width:none;
+  transform:none;
+ }
+ .site-hero-copy h1{font-size:clamp(27px,7.1vw,32px);line-height:1.02}
+ .site-hero-copy h1 span{font-size:.80em;line-height:1.02;margin-top:3px}
+ .site-hero-summary{max-width:340px;margin-top:7px;font-size:10.5px;line-height:1.35}
+ .site-hero-summary span{white-space:nowrap}
+ .site-hero-cta{margin-top:8px;font-size:9px}
+}
+
+/* WHAT IT IS / PLATE desktop exactly follows Study 15; mobile copy becomes a normal text block below the station. */
+#what-it-is.what-zone{
+ position:relative;isolation:isolate;overflow:hidden;
+ width:100%;max-width:none;margin:0;padding:0!important;
+ background:transparent!important;color:#f1f2f4;
+}
+#what-it-is .what-heading{
+ width:min(1440px,100%);margin:0 auto;
+ padding:clamp(44px,5.2vw,74px) clamp(22px,5.6vw,84px) 22px;
+}
+#what-it-is .what-heading .section-header{
+ display:flex;align-items:baseline;gap:20px;margin:0;
+}
+#what-it-is .what-stage{
+ position:relative;width:100%;margin:0;aspect-ratio:3840/2161;
+ overflow:hidden;background:transparent!important;
+}
+#what-it-is .what-photo{
+ position:absolute;z-index:0;inset:0;display:block;width:100%;height:100%;
+ margin:0;line-height:0;overflow:hidden;
+}
+#what-it-is .what-photo img{
+ display:block;width:100%;height:100%;max-width:none;
+ object-fit:cover;object-position:center;
+}
+#what-it-is .what-copy{
+ position:absolute;z-index:3;left:6.4%;top:18%;
+ width:min(39.5%,610px);min-width:0;margin:0;padding:clamp(25px,3vw,42px);
+ background:transparent!important;
+ border:0!important;
+ border-radius:0;box-shadow:none;
+ color:#d4d7dc;
+}
+#what-it-is .what-copy .section-text{
+ max-width:none;margin:0;color:#d4d7dc;
+ font:400 clamp(15px,1.28vw,18px)/1.68 'Inter',sans-serif;
+ letter-spacing:-.006em;text-wrap:pretty;
+}
+@media(max-width:700px){
+ #what-it-is .what-heading{padding:34px 20px 16px}
+ #what-it-is .what-stage{
+  display:flex;flex-direction:column;aspect-ratio:auto;overflow:visible;
+ }
+ #what-it-is .what-photo{
+  position:relative;inset:auto;width:100%;height:auto;aspect-ratio:4/5;
+  overflow:hidden;
+ }
+ #what-it-is .what-photo img{
+  width:100%;height:100%;object-fit:cover;object-position:83% 50%;
+ }
+ #what-it-is .what-copy{
+  position:relative;left:auto;top:auto;right:auto;bottom:auto;
+  width:auto;max-width:none;margin:0;padding:25px 20px 38px;
+  background:transparent;border:0;border-radius:0;box-shadow:none;
+ }
+ #what-it-is .what-copy .section-text{
+  font:400 16px/1.68 'Inter',sans-serif;color:#dce1e4;
+ }
+}
+
+/* SECTION NUMBERS + TITLES: one scale throughout the numbered sections, including inline-styled MODES. */
+#what-it-is .section-header,
+#modes .section-header,
+#principles .section-header,
+#partnership .section-header,
+#faq .section-header{
+ display:flex;align-items:baseline;gap:20px;
+}
+#what-it-is .section-header>.section-index,
+#modes .section-header>.section-index,
+#principles .section-header>.section-index,
+#partnership .section-header>.section-index,
+#faq .section-header>.section-index{
+ font:500 clamp(20px,1.55vw,23px)/1.2 'JetBrains Mono',monospace!important;
+ color:var(--accent)!important;
+ flex:0 0 auto;
+}
+#what-it-is .section-header>h2,
+#modes .section-header>h2,
+#principles .section-header>h2,
+#partnership .section-header>h2,
+#faq .section-header>h2{
+ margin:0;color:#fff!important;
+ font:600 clamp(30px,2.5vw,36px)/1.2 'Space Grotesk',sans-serif!important;
+ letter-spacing:-.02em!important;
+}
+@media(max-width:700px){
+ #what-it-is .section-header,
+ #modes .section-header,
+ #principles .section-header,
+ #partnership .section-header,
+ #faq .section-header{gap:14px}
+ #what-it-is .section-header>.section-index,
+ #modes .section-header>.section-index,
+ #principles .section-header>.section-index,
+ #partnership .section-header>.section-index,
+ #faq .section-header>.section-index{font-size:19px!important;line-height:1.2!important}
+ #what-it-is .section-header>h2,
+ #modes .section-header>h2,
+ #principles .section-header>h2,
+ #partnership .section-header>h2,
+ #faq .section-header>h2{font-size:28px!important;line-height:1.2!important}
+}
+
+/* PRINCIPLES: footwear on desktop (A-004); Study 15 vertical hand/cube source only on mobile. */
+.principles-stage{
+ position:relative;isolation:isolate;overflow:hidden;
+ width:100%;min-height:clamp(600px,54vw,780px);
+ margin:0;background:#050708;
+}
+.principles-stage>.principles-media{
+ position:absolute;z-index:0;inset:0;overflow:hidden;
+}
+.principles-stage>.principles-media picture,
+.principles-stage>.principles-media img{
+ display:block;width:100%;height:100%;
+}
+.principles-stage>.principles-media img{
+ position:absolute;inset:0;object-fit:cover;object-position:0% 56%;
+ filter:none!important;
+}
+.principles-stage #principles{
+ position:relative;z-index:2;width:100%;max-width:1240px;
+ margin:0 auto;padding:clamp(64px,7vw,100px) 20px;
+ background:transparent;
+}
+.principles-stage #principles .section-header{margin:0 0 24px}
+.principles-stage #principles .grid{gap:20px}
+.principles-stage #principles .card{
+ min-height:225px;padding:30px;
+ background:rgba(6,9,12,.86)!important;
+ border:1px solid rgba(255,255,255,.14)!important;
+ border-radius:0!important;box-shadow:none;
+}
+.principles-stage #principles .card .metric{color:var(--muted)!important}
+@media(max-width:700px){
+ .principles-stage{
+  min-height:0;padding:62px 0 42px;
+ }
+ .principles-stage>.principles-media{
+  position:absolute;inset:0;z-index:0;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+ }
+ .principles-stage>.principles-media picture{
+  position:absolute;inset:0;width:100%;height:100%;
+ }
+ .principles-stage>.principles-media img{
+  position:absolute;inset:auto;left:50%;top:50%;
+  width:auto;height:calc(100vw + 22px);max-width:none;
+  object-fit:cover;object-position:center;
+  filter:none!important;
+  transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center;
+ }
+ .principles-stage #principles{
+  width:100%;max-width:none;margin:0;padding:0 12px;
+ }
+ .principles-stage #principles .section-header{margin:0 7px 15px}
+ .principles-stage #principles .grid{
+  grid-template-columns:minmax(0,1fr);gap:12px;margin:0;
+ }
+ .principles-stage #principles .card{
+  min-height:0;padding:17px 18px 18px;
+  background:rgba(6,9,12,.78)!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  border-radius:0!important;box-shadow:none;
+ }
+}
+
+/* INTEGRATION: inherit the Principles .card design language, but do not place a photo behind these cards. */
+#partnership .partnership-grid{gap:16px}
+#partnership .partner-card,
+#partnership .partner-card.primary{
+ box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;
+ min-width:0;min-height:420px;height:100%;padding:30px;
+ background:rgba(6,9,12,.86)!important;
+ border:1px solid rgba(255,255,255,.14)!important;
+ border-radius:0!important;box-shadow:none;transform:none;order:initial;
+}
+/* Equalise the actual border longhands against the Principles .card material. */
+#partnership .partnership-grid > article.partner-card.card,
+#partnership .partnership-grid > article.partner-card.card.primary{
+ border-color:rgba(255,255,255,.14)!important;
+ border-style:solid!important;
+ border-width:1px!important;
+}
+#partnership .partner-tag{
+ display:inline-flex;align-self:flex-start;width:fit-content;
+ margin:0;padding:0;
+ color:var(--muted);font:400 12px/normal 'JetBrains Mono',monospace;
+ letter-spacing:0;
+}
+#partnership .partner-card h3{
+ margin:18.72px 0;color:#e6e6eb;
+ font:700 18.72px/normal 'Inter',sans-serif;letter-spacing:normal;
+}
+#partnership .partner-card p{
+ margin:16px 0;color:#e6e6eb;
+ font:400 16px/normal 'Inter',sans-serif;
+}
+#partnership .partner-spec{
+ display:grid;gap:10px;margin:0 0 24px;color:#d1d4d9;
+ font:400 12px/1.55 'Inter',sans-serif;
+}
+#partnership .partner-spec div{position:relative;padding-left:17px}
+#partnership .partner-spec div::before{
+ content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;
+ border-radius:50%;background:#68717c;
+}
+#partnership .partner-card.primary .partner-tag.primary-tag{
+ color:#ffaaaa!important;background:rgba(255,59,59,.09);
+ border:1px solid rgba(255,59,59,.34);border-radius:4px;
+ padding:6px 9px;margin:-6px 0 16px;
+}
+#partnership .partner-btn{
+ width:100%;min-height:44px;padding:11px 14px;
+ background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.20);
+ border-radius:8px;color:#f2f3f5;
+ font:500 11px/1.35 'Space Grotesk',sans-serif;letter-spacing:.04em;
+ cursor:pointer;transition:border-color .2s ease,background .2s ease,color .2s ease;
+}
+#partnership .partner-btn:hover{
+ border-color:rgba(255,255,255,.48);background:rgba(255,255,255,.06);
+}
+#partnership .partner-card.primary .partner-btn.primary-btn{
+ color:#fff!important;border-color:rgba(255,59,59,.60)!important;
+ background:rgba(255,59,59,.12)!important;box-shadow:none!important;
+ border-radius:8px;
+}
+#partnership .partner-card.primary .partner-btn.primary-btn:hover{
+ border-color:rgba(255,100,100,.88)!important;background:rgba(255,59,59,.18)!important;
+}
+@media(max-width:900px){
+ #partnership .partnership-grid{grid-template-columns:1fr;gap:12px}
+ #partnership .partner-card,#partnership .partner-card.primary{
+  min-height:0;height:auto;padding:26px;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .site-hero-cta,#partnership .partner-btn{transition:none!important}
+}
+
+/* FIXED NAVIGATION: Test 10 layout, with an opaque surface and the replacement logo. */
+.navbar{
+ background:rgba(11,11,13,1)!important;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+}
+
+/* SECTION DIVIDERS: consistent NESCALIBUR red accent. */
+.divider::after,
+.divider.accent::after{
+ background:linear-gradient(to bottom,transparent,var(--accent),transparent)!important;
+}
+.divider.hero-divider::after{
+ width:2px;height:60px;top:20px;
+ background:linear-gradient(to bottom,var(--accent),transparent)!important;
+ animation:scroll 2s infinite;
+ transform-origin:top center;
+}
+
+/* Fine crop: 2 source pixels from each horizontal edge of the 3840px source. */
+#what-it-is .what-photo img{
+ clip-path:inset(0 0.052083% 0 0.052083%);
+}
+#what-it-is .what-copy{
+ text-shadow:0 2px 14px rgba(0,0,0,.42);
+}
+
+/* Tournament CTA: a restrained premium light sweep. */
+#partnership .partner-card.primary .partner-btn.primary-btn{
+ position:relative;overflow:hidden;isolation:isolate;
+}
+#partnership .partner-card.primary .partner-btn.primary-btn::after{
+ content:"";position:absolute;z-index:1;top:-20%;bottom:-20%;left:-46%;width:34%;
+ pointer-events:none;transform:skewX(-18deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.06) 24%,rgba(255,255,255,.24) 50%,rgba(255,255,255,.06) 76%,transparent);
+ opacity:0;
+ animation:nsc-tournament-glint 6.4s cubic-bezier(.22,.61,.36,1) infinite;
+}
+#partnership .partner-card.primary .partner-btn.primary-btn .tournament-cta-label{
+ position:relative;z-index:2;
+}
+@keyframes nsc-tournament-glint{
+ 0%,58%{left:-46%;opacity:0}
+ 64%{opacity:.42}
+ 82%{left:122%;opacity:0}
+ 100%{left:122%;opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .divider.hero-divider::after{animation:none}
+ #partnership .partner-card.primary .partner-btn.primary-btn::after{animation:none;display:none}
+}
+
+
+</style>
+<style id="test11-faq-test9-restore">
+/* FAQ visual rules restored from test9.html; selectors scoped to #faq. */
+#faq .faq-question{scroll-margin-top:92px;gap:20px;font-size:clamp(16px,1.7vw,19px);line-height:1.4;overflow-anchor:none}
+#faq .faq-answer{max-height:0;overflow:hidden;overflow-anchor:none;transition:max-height .35s ease,opacity .28s ease;opacity:0}
+#faq .faq-item.active .faq-answer{opacity:1}
+#faq .faq-icon{flex:0 0 28px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(175,133,229,.36);border-radius:50%;color:#c09af2;font:500 19px/1 Arial,sans-serif;transition:background .2s ease,border-color .2s ease,color .2s ease;transform:none!important}
+#faq .faq-item.active .faq-icon{background:rgba(160,105,220,.13);border-color:rgba(185,145,235,.68);color:#e5d5fa}
+#faq .faq-answer p{padding-bottom:16px}
+#faq .tabs-nav{justify-content:flex-start;margin:4px 0 18px}
+#faq .tab-btn{padding:11px 15px;font-size:10px;border-color:rgba(255,255,255,.13)}
+#faq .tab-content-box{border-left-color:#9c6edb;padding:18px 20px}
+#faq .tab-content-box p{font-size:15px;line-height:1.7}
+#faq .research-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 6px}
+#faq .research-links a{display:block;min-width:0;padding:10px 12px;border:1px solid rgba(177,138,223,.22);border-radius:6px;color:#d8c4f1;background:rgba(129,82,181,.055);font:10px/1.45 'Inter',sans-serif;text-decoration:none}
+#faq .research-links a:hover{border-color:rgba(191,152,239,.58);background:rgba(129,82,181,.11)}
+#faq .research-note{color:#a59aaf;font-size:12px;line-height:1.6;margin:8px 0 0}
+@media(max-width:560px){
+#faq .research-links{grid-template-columns:1fr}
+#faq .tabs-nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:7px;scrollbar-width:thin}
+#faq .tab-btn{flex:0 0 auto}
+#faq .tab-content-box{padding:15px}
+}
+
+
+
+#faq .faq-question:hover,
+#faq .faq-question:focus-visible,
+#faq .faq-item.active .faq-question{color:var(--text)!important}
+#faq .faq-icon{flex:0 0 22px;width:22px;height:22px;border:0!important;border-radius:0!important;background:transparent!important;color:var(--muted)!important;font:400 22px/1 'Inter',sans-serif;transition:color .18s ease;transform:none!important;box-shadow:none!important}
+#faq .faq-item.active .faq-icon{color:var(--text)!important;border:0!important;background:transparent!important;transform:none!important}
+#faq .faq-question:hover .faq-icon{color:var(--muted)!important}
+
+#faq .section-index{font-size:19px!important}
+#faq .section-header h2{font-family:'Space Grotesk',sans-serif!important;font-size:clamp(28px,2.5vw,34px)!important;font-weight:600!important;line-height:1.2!important;letter-spacing:-.02em!important;color:#fff!important}
+#faq .faq-question{color:var(--text);transition:color .2s ease}
+#faq .faq-question:hover{color:var(--accent)!important}
+#faq .faq-question:focus-visible{outline:1px solid var(--accent);outline-offset:4px}
+#faq .faq-item.active .faq-question{color:var(--text)!important}
+#faq .faq-icon,
+#faq .faq-item.active .faq-icon{flex:0 0 26px;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border:0!important;border-radius:0!important;background:transparent!important;color:var(--accent)!important;font:400 24px/1 Arial,sans-serif;transition:none!important;transform:none!important;box-shadow:none!important}
+#faq .faq-question:hover .faq-icon{color:var(--accent)!important}
+#faq .tab-btn:hover{background:rgba(255,255,255,.08);color:var(--text)}
+#faq .tab-btn.active{background:rgba(255,59,59,.10)!important;border-color:var(--accent)!important;color:var(--accent)!important;box-shadow:0 0 20px rgba(255,59,59,.20)!important}
+#faq .tab-content-box{border-left-color:var(--accent)!important}
+#faq .research-links a{border-color:rgba(255,59,59,.24)!important;color:#ffb4b4!important;background:rgba(255,59,59,.045)!important}
+#faq .research-links a:hover{border-color:rgba(255,59,59,.62)!important;color:#fff!important;background:rgba(255,59,59,.09)!important}
+@media(max-width:560px){
+#faq .research-links{grid-template-columns:1fr}
+#faq .tabs-nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:7px;scrollbar-width:thin}
+#faq .tab-btn{flex:0 0 auto}
+#faq .tab-content-box{padding:15px}
+}
+
+#faq .faq-question{font-family:'Space Grotesk',sans-serif!important;font-size:clamp(18px,1.8vw,20px)!important;line-height:1.38!important;font-weight:500;letter-spacing:-.012em;padding:19px 0}
+#faq .faq-answer p,
+#faq .tab-content-box p{font-family:'Inter',sans-serif!important;font-size:16px!important;line-height:1.72!important;color:#b6b8bf!important}
+#faq .faq-answer p{margin:0 0 12px;padding-bottom:12px}
+#faq .faq-answer p:last-child{margin-bottom:0}
+#faq .tab-content-box{padding:20px 22px}
+#faq .tab-content-box p{margin:0}
+#faq .tabs-nav{gap:8px;margin:4px 0 18px;justify-content:flex-start}
+#faq .tab-btn{font-family:'JetBrains Mono',monospace!important;font-size:11px!important;line-height:1.35;padding:12px 14px;text-transform:none;letter-spacing:0}
+#faq .research-links a{font-family:'Inter',sans-serif!important;font-size:12px!important;line-height:1.45}
+#faq .research-note{font-family:'Inter',sans-serif!important;font-size:13px!important;line-height:1.6;color:#9da1aa!important}
+@media(max-width:560px){
+#faq .faq-question{font-size:18px!important;gap:14px}
+#faq .faq-answer p,
+#faq .tab-content-box p{font-size:15px!important;line-height:1.68!important}
+#faq .tab-content-box{padding:16px 15px}
+#faq .research-links{grid-template-columns:1fr}
+#faq .tabs-nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:7px;scrollbar-width:thin}
+#faq .tab-btn{flex:0 0 auto}
+}
+
+</style>
+<style id="test11-revision3">
+/* INDEX-LIKE NAVIGATION: desktop occupies real space above the hero; mobile keeps its compact fixed rail. */
+.navbar{position:sticky!important;top:0;background:rgba(11,11,13,.8)!important;backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important}
+.navbar .nav-brand{display:flex;align-items:center;flex:0 0 auto}
+.nav-brand-crop{position:relative;display:block;width:104px;height:40px;overflow:hidden}
+.nav-brand-crop img{position:absolute;left:0;top:50%;width:104px!important;height:auto!important;max-width:none!important;transform:translateY(-50%);object-fit:contain}
+.navbar .nav-links{display:flex;flex:1 1 auto;min-width:0;align-items:center;justify-content:flex-end;gap:0;overflow:hidden}
+.nav-scroll-links{display:flex;flex:0 1 auto;min-width:0;align-items:center;gap:24px}
+ .nav-actions{display:flex;flex:0 0 auto;align-items:center;gap:24px;margin-left:24px}
+.nav-cooperation,.nav-faq{white-space:nowrap}
+@media(min-width:769px){.nav-faq{order:1}.nav-cooperation{order:2}}
+@media(max-width:768px){.nav-cooperation{order:1}.nav-faq{order:2}}
+@media(min-width:769px){.navbar{position:sticky!important}}
+@media(max-width:768px){
+ .navbar{position:fixed!important;top:0;left:0;right:0;padding:0 10px!important}
+ .navbar .nav-brand{flex:0 0 76px;width:76px}
+ .nav-brand-crop{width:76px;height:23px}
+ .nav-brand-crop img{width:76px!important}
+ .navbar .nav-links{flex:1 1 auto;min-width:0;justify-content:flex-start;overflow:hidden}
+ .nav-scroll-links{flex:1 1 auto;min-width:0;gap:14px;padding:0 7px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .nav-scroll-links::-webkit-scrollbar{display:none}
+ .nav-actions{gap:7px;margin-left:3px}
+ .nav-cooperation{font-size:8px!important;line-height:1.1!important;letter-spacing:0!important;padding:6px 6px!important;border-radius:5px!important}
+ .nav-faq{font-size:8px!important;letter-spacing:0!important;padding:4px 0!important}
+}
+@media(max-width:360px){
+ .navbar{padding:0 8px!important}.navbar .nav-brand{flex-basis:68px;width:68px}
+ .nav-brand-crop{width:68px}.nav-brand-crop img{width:68px!important}
+ .nav-scroll-links{gap:11px;padding:0 5px}.nav-actions{gap:5px}
+ .nav-cooperation{font-size:7.5px!important;padding:5px 5px!important}.nav-faq{font-size:7.5px!important}
+}
+/* Hero divider: same width, length and symmetric gradient as every other divider. */
+.divider.hero-divider::after{width:1px;height:80px;top:20px;background:linear-gradient(to bottom,transparent,var(--accent),transparent)!important;animation:scroll 2s infinite;transform-origin:center center}
+
+/* Fixed heights and reserved telemetry text prevent reflow while switching modes. */
+#modes .terminal-cockpit{align-items:stretch}
+#modes .terminal-hud-panel{height:100%;min-width:0}
+#modes .mode-stack{gap:8px}
+#modes .m-stack-btn{box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;height:82px;min-height:82px;padding:10px 16px}
+#modes .m-btn-top{flex:0 0 auto;min-height:16px;margin-bottom:4px}
+#modes .m-btn-sub{display:block;line-height:1.35;min-height:2.7em;max-height:2.7em;overflow:hidden}
+#modes .telemetry-decoder{box-sizing:border-box;flex:1 0 auto}
+#modes .d-header{height:2.7em;min-height:2.7em;max-height:2.7em;align-items:center;overflow:hidden}
+#modes .d-tag{display:block;line-height:1.35;height:2.7em;min-height:2.7em;max-height:2.7em;overflow:hidden}
+#modes .d-body{height:8.4em;min-height:8.4em;max-height:8.4em;line-height:1.5;overflow-y:auto;box-sizing:border-box}
+#modes .d-footer{height:2.6em;min-height:2.6em;max-height:2.6em;gap:8px;align-items:flex-start;overflow:hidden}
+#modes .d-param{max-width:78%;line-height:1.4}
+#modes .d-status{white-space:nowrap}
+#modes .stat-cell{box-sizing:border-box;min-height:68px}
+#modes #main-card .stats-grid{grid-template-rows:repeat(2,minmax(68px,auto))}
+#modes #main-card .stat-cell{min-width:0}
+@media(max-width:860px){#modes .m-stack-btn{height:88px;min-height:88px;padding:11px 14px}#modes .d-body{height:10em;min-height:10em;max-height:10em}}
+@media(prefers-reduced-motion:reduce){#modes .m-stack-btn{transition:none}}
+
+/* Tournament CTA light-sweep: double the cycle duration. */
+#partnership .partner-card.primary .partner-btn.primary-btn::after{animation-duration:12.8s!important}
+
+/* SIGNAL DESK — a custom request environment, not a generic dialog. */
+#leadModal.nsc-lead-layer{display:none;position:fixed;inset:0;z-index:100000;align-items:center;justify-content:center;padding:clamp(10px,2.4vw,30px);background:rgba(2,4,7,.82);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;overflow-y:auto}
+#leadModal.nsc-lead-layer.is-open{display:flex;opacity:1;animation:nscLeadFade .24s ease both}
+.nsc-lead-shell{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);width:min(1040px,100%);max-height:calc(100dvh - 24px);overflow:hidden;border:1px solid rgba(207,218,230,.18);border-radius:18px;background:#090c11;color:#f1f3f5;box-shadow:0 34px 100px rgba(0,0,0,.72),0 0 70px rgba(255,59,59,.07);animation:nscLeadRise .42s cubic-bezier(.2,.8,.2,1) both}
+.nsc-lead-side{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:610px;padding:34px;background:radial-gradient(ellipse at 30% 65%,rgba(255,59,59,.13),transparent 40%),linear-gradient(145deg,#151820 0%,#0b0e14 58%,#07090e 100%);border-right:1px solid rgba(255,255,255,.08)}
+.nsc-lead-side::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(180deg,#000,transparent 86%)}
+.nsc-lead-brand{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.nsc-lead-brand-mark{position:relative;display:block;width:122px;height:38px;overflow:hidden}
+.nsc-lead-brand-mark img{position:absolute;left:0;top:50%;width:122px;height:auto;transform:translateY(-50%)}
+.nsc-lead-serial,.nsc-lead-kicker,.nsc-lead-side-foot,.nsc-form-kicker,.nsc-readout-head,.nsc-readout-row>span,.nsc-lead-footnote{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em}
+.nsc-lead-serial{color:#87909d;font-size:8px;white-space:nowrap}
+.nsc-lead-side-main{position:relative;z-index:1;margin:40px 0 0}
+.nsc-lead-kicker{display:block;color:#ff7770;font-size:9px;line-height:1.6}
+.nsc-lead-side-main h2{margin:18px 0 14px;color:#f5f6f7;font:500 clamp(38px,4.2vw,56px)/.98 'Space Grotesk',sans-serif;letter-spacing:-.055em}
+.nsc-lead-side-main h2 em{font-style:normal;color:#ff655f}
+.nsc-lead-side-main p{max-width:310px;margin:0;color:#aeb5bf;font:400 13px/1.7 'Inter',sans-serif}
+.nsc-lead-signal{position:relative;align-self:center;width:196px;height:196px;margin:28px auto 24px;border:1px solid rgba(255,94,86,.18);border-radius:50%;background:radial-gradient(circle,rgba(255,63,58,.12),rgba(255,63,58,.025) 35%,transparent 68%)}
+.nsc-lead-signal::before,.nsc-lead-signal::after{content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.11);border-radius:50%}
+.nsc-lead-signal::after{inset:42px;border-color:rgba(255,84,78,.28)}
+.nsc-lead-signal-ring{position:absolute;inset:7px;border:1px dashed rgba(255,255,255,.16);border-radius:50%;animation:nscSignalRotate 28s linear infinite}
+.nsc-lead-signal-core{position:absolute;left:50%;top:50%;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);background:#ff514b;box-shadow:0 0 14px rgba(255,66,59,.9),0 0 42px rgba(255,66,59,.5)}
+.nsc-lead-signal-core::after{content:"";position:absolute;inset:-12px;border:1px solid rgba(255,82,75,.38);border-radius:50%;animation:nscSignalPulse 2.4s ease-out infinite}
+.nsc-lead-signal-label{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);color:#747e8d;font:8px 'JetBrains Mono',monospace;letter-spacing:.16em;white-space:nowrap}
+.nsc-lead-side-foot{display:flex;justify-content:space-between;gap:12px;color:#727d8d;font-size:8px;line-height:1.6;border-top:1px solid rgba(255,255,255,.10);padding-top:16px}
+.nsc-lead-main{min-width:0;overflow:auto;overscroll-behavior:contain;padding:clamp(26px,3.8vw,46px);scrollbar-color:#343b46 transparent;scrollbar-width:thin}
+.nsc-lead-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:25px}
+.nsc-form-kicker{display:block;color:#ff7770;font-size:9px;line-height:1.6;margin-bottom:8px}
+.nsc-lead-top h2{margin:0;color:#f4f5f7;font:600 clamp(26px,3vw,36px)/1.08 'Space Grotesk',sans-serif;letter-spacing:-.04em}
+.nsc-lead-top p{max-width:490px;margin:9px 0 0;color:#9da6b2;font:400 12px/1.55 'Inter',sans-serif}
+.nsc-lead-close{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.14);border-radius:50%;background:rgba(255,255,255,.025);color:#c6cbd2;font:22px/1 Arial,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.nsc-lead-close:hover{background:rgba(255,59,59,.12);border-color:rgba(255,95,88,.6);color:#fff}
+.nsc-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
+.nsc-form-field{min-width:0}.nsc-form-field.full{grid-column:1/-1}
+.nsc-form-label{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:0 0 7px;color:#b9c0ca;font:600 9px/1.4 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.nsc-form-label small{color:#717c8a;font:400 8px/1.4 'JetBrains Mono',monospace;letter-spacing:.04em}
+.nsc-input-wrap{position:relative}
+.nsc-input-wrap input,.nsc-input-wrap select{display:block;box-sizing:border-box;width:100%;height:48px;padding:0 14px;border:1px solid #29313d;border-radius:7px;outline:none;background:linear-gradient(180deg,#0d1118,#090c11);color:#f3f5f7;font:400 13px/1.3 'Inter',sans-serif;transition:border-color .2s,box-shadow .2s,background .2s}
+.nsc-input-wrap input::placeholder{color:#586270}
+.nsc-input-wrap input:focus,.nsc-input-wrap select:focus{border-color:rgba(255,94,87,.82);box-shadow:0 0 0 3px rgba(255,70,64,.10);background:#0d1118}
+.nsc-input-wrap select{appearance:none;-webkit-appearance:none;padding-right:42px;cursor:pointer}
+.nsc-input-wrap select option{background:#0b0e14;color:#f3f5f7}
+.nsc-select-arrow{position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:1.5px solid #aeb6c1;border-bottom:1.5px solid #aeb6c1;transform:translateY(-68%) rotate(45deg);pointer-events:none}
+.nsc-form-error{display:block;min-height:14px;margin:5px 0 0;color:#ff7770;font:400 10px/1.35 'Inter',sans-serif}
+.nsc-form-field.is-invalid .nsc-input-wrap input,.nsc-form-field.is-invalid .nsc-input-wrap select{border-color:#ef5c57;box-shadow:0 0 0 2px rgba(239,92,87,.08)}
+.nsc-form-field.is-valid .nsc-input-wrap input{border-color:rgba(92,181,137,.52)}
+.nsc-live-readout{margin-top:11px;padding:14px 15px;border:1px solid rgba(255,255,255,.10);border-radius:8px;background:linear-gradient(110deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}
+.nsc-readout-head{display:flex;justify-content:space-between;gap:10px;color:#778391;font-size:8px;line-height:1.5}
+.nsc-readout-head b{color:#bac2cc;font-weight:500;letter-spacing:.04em}.nsc-readout-head b span{color:#ff7770}
+.nsc-progress-track{height:2px;margin:10px 0 12px;background:#252d38;overflow:hidden}
+.nsc-progress-track i{display:block;width:0;height:100%;background:#ff5b55;box-shadow:0 0 10px rgba(255,72,65,.7);transition:width .25s ease}
+.nsc-readout-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-top:8px}
+.nsc-readout-row>span{flex:0 0 86px;color:#687483;font-size:8px;line-height:1.5}
+.nsc-readout-row strong{min-width:0;color:#d9dee4;text-align:right;font:500 10px/1.5 'Inter',sans-serif;overflow-wrap:anywhere}
+.nsc-lead-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:20px}
+.nsc-lead-footnote{display:block;color:#8893a1;font-size:8px;line-height:1.7;letter-spacing:.08em}
+.nsc-lead-footnote-sub{display:block;max-width:240px;margin-top:4px;color:#677280;font:400 10px/1.45 'Inter',sans-serif;letter-spacing:0;text-transform:none}
+.nsc-lead-submit{flex:0 0 auto;min-width:190px;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 17px;border:1px solid rgba(255,99,91,.76);border-radius:7px;background:linear-gradient(105deg,#f04d47,#c93633);color:#fff;font:600 10px/1 'JetBrains Mono',monospace;letter-spacing:.08em;cursor:pointer;box-shadow:0 7px 24px rgba(199,47,43,.16);transition:transform .2s,box-shadow .2s,filter .2s}
+.nsc-lead-submit:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 30px rgba(199,47,43,.26);filter:brightness(1.07)}
+.nsc-lead-submit:disabled{opacity:.55;cursor:wait;transform:none}.nsc-lead-submit span:last-child{font-size:16px}
+.nsc-lead-status{min-height:18px;margin:10px 0 0;color:#ff9b94;font:400 11px/1.5 'Inter',sans-serif}.nsc-lead-status:empty{display:none}
+.nsc-lead-success{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:430px}.nsc-lead-success[hidden]{display:none}
+.nsc-success-mark{width:58px;height:58px;display:grid;place-items:center;margin-bottom:22px;border:1px solid rgba(96,205,151,.42);border-radius:50%;color:#78d5a5;background:rgba(73,181,129,.08);font:28px/1 Arial,sans-serif;box-shadow:0 0 40px rgba(73,181,129,.12)}
+.nsc-lead-success .nsc-form-kicker{color:#78d5a5}
+.nsc-lead-success h3{margin:10px 0;color:#f3f5f7;font:600 34px/1.1 'Space Grotesk',sans-serif}
+.nsc-lead-success p{max-width:380px;color:#aab3be;font:400 13px/1.7 'Inter',sans-serif}
+.nsc-success-close{margin-top:18px;min-height:44px;padding:0 18px;border:1px solid rgba(255,255,255,.2);border-radius:6px;background:transparent;color:#fff;font:500 10px 'JetBrains Mono',monospace;cursor:pointer}
+@keyframes nscLeadFade{from{opacity:0}to{opacity:1}}
+@keyframes nscLeadRise{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes nscSignalRotate{to{transform:rotate(360deg)}}
+@keyframes nscSignalPulse{0%{transform:scale(.55);opacity:.8}100%{transform:scale(1.8);opacity:0}}
+@media(max-width:820px){
+ #leadModal.nsc-lead-layer{padding:8px}
+ .nsc-lead-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);max-height:calc(100dvh - 16px);border-radius:13px}
+ .nsc-lead-side{min-height:0;padding:12px 18px;border-right:0;border-bottom:1px solid rgba(255,255,255,.08);background:linear-gradient(110deg,#161b23,#0c1016)}
+ .nsc-lead-brand-mark{width:94px;height:28px}.nsc-lead-brand-mark img{width:94px}
+ .nsc-lead-side-main,.nsc-lead-signal,.nsc-lead-side-foot{display:none}
+ .nsc-lead-serial{font-size:8px}.nsc-lead-main{padding:22px 20px;min-height:0}
+ .nsc-lead-top{margin-bottom:18px}.nsc-lead-top h2{font-size:27px}
+ .nsc-form-grid{grid-template-columns:1fr;gap:10px}.nsc-form-field.full{grid-column:auto}
+ .nsc-form-error{min-height:12px}.nsc-live-readout{margin-top:5px;padding:11px 12px}
+ .nsc-lead-footer{align-items:stretch;flex-direction:column;gap:10px;margin-top:14px}
+ .nsc-lead-footnote-sub{max-width:none}.nsc-lead-submit{width:100%;min-height:48px}
+ .nsc-lead-success{min-height:340px}
+}
+@media(max-width:400px){.nsc-lead-main{padding:18px 16px}.nsc-lead-top h2{font-size:24px}.nsc-readout-row>span{flex-basis:72px}.nsc-readout-head{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.nsc-lead-shell,.nsc-lead-layer,.nsc-lead-signal-ring,.nsc-lead-signal-core::after{animation:none!important}.nsc-lead-submit,.nsc-lead-close{transition:none!important}}
+</style>
+
+<style id="test11-revision4">
+/* REVISION 4 — strictly scoped corrections requested on 29.12.2026. */
+
+/* 1. StoneLogo: crop ~17.5% from each horizontal edge and blend black into the surface. */
+.navbar .nav-brand{display:flex;align-items:center;flex:0 0 auto}
+.nav-brand-crop{
+  position:relative;display:block;width:68px;height:48px;overflow:hidden;
+  background:transparent;
+}
+.nav-brand-crop img{
+  position:absolute;left:50%;top:50%;width:104px!important;height:auto!important;
+  max-width:none!important;transform:translate(-50%,-50%);object-fit:contain;
+  background:transparent;mix-blend-mode:screen;
+}
+.nsc-lead-brand{justify-content:flex-start}
+.nsc-lead-brand-mark{
+  position:relative;display:block;width:58px;height:42px;overflow:hidden;
+  background:transparent;
+}
+.nsc-lead-brand-mark img{
+  position:absolute;left:50%;top:50%;width:89px;height:auto;max-width:none;
+  transform:translate(-50%,-50%);object-fit:contain;
+  background:transparent;mix-blend-mode:screen;
+}
+
+/* 2. On mobile the navigation is part of document flow, never a fixed overlay. */
+@media(max-width:768px){
+  .navbar{
+    position:relative!important;top:auto!important;left:auto!important;right:auto!important;
+    transform:none!important;
+  }
+  .navbar .nav-brand{flex:0 0 60px;width:60px}
+  .nav-brand-crop{width:60px;height:44px}
+  .nav-brand-crop img{width:92px!important}
+}
+@media(max-width:360px){
+  .navbar{padding:0 8px!important}
+  .navbar .nav-brand{flex-basis:56px;width:56px}
+  .nav-brand-crop{width:56px}
+  .nav-brand-crop img{width:86px!important}
+}
+
+/* 3. Restore the translucent text plaque over the product photo on desktop. */
+@media(min-width:701px){
+  #what-it-is .what-copy{
+    box-sizing:border-box;
+    background:rgba(6,9,12,.86)!important;
+    border:1px solid rgba(255,255,255,.14)!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+  }
+}
+
+/* 5. Align matching copy blocks across the three integration cards. */
+@media(min-width:821px){
+  #partnership .partnership-grid{align-items:stretch}
+  #partnership .partner-card,
+  #partnership .partner-card.primary{
+    display:flex!important;flex-direction:column!important;
+    justify-content:flex-start!important;align-items:stretch!important;
+  }
+  #partnership .partner-card .partner-tag{
+    box-sizing:border-box;min-height:1.55em;margin-bottom:12px;
+  }
+  #partnership .partner-card h3{
+    box-sizing:border-box;min-height:2.46em;margin:0 0 14px!important;
+  }
+  #partnership .partner-card p{
+    box-sizing:border-box;min-height:6.72em;margin:0 0 20px!important;
+  }
+  #partnership .partner-card .partner-spec{
+    box-sizing:border-box;min-height:8.4em;margin:0 0 26px!important;
+  }
+  #partnership .partner-card .partner-btn{margin-top:auto}
+}
+@media(max-width:820px){
+  #partnership .partner-card .partner-tag,
+  #partnership .partner-card h3,
+  #partnership .partner-card p,
+  #partnership .partner-card .partner-spec{min-height:0}
+}
+
+/* 6. Scientific publications: bibliography list, not coloured promotional tiles. */
+#faq .research-links{
+  display:grid;grid-template-columns:1fr;gap:0;margin:12px 0 6px;
+}
+#faq .research-links a{
+  display:block;min-width:0;padding:7px 0;
+  border:0;border-bottom:1px solid rgba(255,255,255,.09);
+  border-radius:0;color:#c5cbd2;background:transparent!important;
+  font:400 12px/1.55 'Inter',sans-serif;
+  text-decoration:underline;text-decoration-color:rgba(174,184,194,.48);
+  text-decoration-thickness:1px;text-underline-offset:3px;
+}
+#faq .research-links a:last-child{border-bottom:0}
+#faq .research-links a:hover{
+  color:#fff;background:transparent!important;border-color:rgba(255,255,255,.16);
+  text-decoration-color:rgba(220,226,232,.86);
+}
+
+/* 7. The form keeps its Russian copy and removes decorative English serial labels. */
+.nsc-lead-serial,.nsc-lead-kicker,.nsc-lead-side-foot,
+.nsc-form-kicker,.nsc-lead-signal-label{display:none!important}
+</style>
+
+</body>
+</html>

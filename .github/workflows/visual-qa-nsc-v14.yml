@@ -121,6 +121,7 @@ jobs:
             if(!hand.src.includes('_C0071.MP4_snapshot_00.08.823.jpg'))throw new Error("Mobile hand source is not A-002");
             if(!(hand.matrix.b < -0.99 && Math.abs(hand.matrix.a)<0.01))throw new Error("A-002 is not rotated counter-clockwise into portrait orientation");
             if(hand.cardPhotoOverlap<=0)throw new Error("Principles cards do not overlay the rotated photograph");
+            if(hand.photoPastCards<20 || hand.photoPastCards>70)throw new Error("Principles photo should extend about 20–70px below the final card; got "+hand.photoPastCards+"px");
             await phone.locator('button[data-principles-mobile="shoes"]').click();
             await phone.locator('#principles-photo').evaluate(el=>el.decode());
             await phone.waitForTimeout(80);

@@ -116,6 +116,9 @@ jobs:
               const pcard=document.querySelector('#principles .card');
               const icard=document.querySelector('#partnership .partner-card');
               const evbtn=document.querySelector('#partnership .partner-card.primary .partner-btn');
+              const matchedBorderRules=[];
+              const collect=rules=>{for(const rule of rules){if(rule.selectorText){try{if(icard.matches(rule.selectorText)&&/border/.test(rule.style.cssText))matchedBorderRules.push({selector:rule.selectorText,css:rule.style.cssText});}catch(e){}}else if(rule.cssRules){try{collect(rule.cssRules)}catch(e){}}}};
+              for(const sheet of document.styleSheets){try{collect(sheet.cssRules)}catch(e){}}
               return {
                 nav:{top:nav.top,bottom:nav.bottom,height:nav.height},
                 hero:{height:hero.height,copyTop:copy.top,copyBottom:copy.bottom,copyLeft:copy.left,copyRight:copy.right},
@@ -123,7 +126,7 @@ jobs:
                 what:{src:document.querySelector('#what-photo').getAttribute('src'),natural:[document.querySelector('#what-photo').naturalWidth,document.querySelector('#what-photo').naturalHeight],imageBottom:photo.bottom,copyTop:card.top,copyPosition:getComputedStyle(document.querySelector('#what-it-is .what-copy')).position},
                 principles:{currentSrc:pimg.currentSrc,src:pimg.getAttribute('src'),natural:[pimg.naturalWidth,pimg.naturalHeight],alt:pimg.alt},
                 headings:index,
-                integration:{cardBg:getComputedStyle(icard).backgroundColor,principlesCardBg:getComputedStyle(pcard).backgroundColor,cardBorder:getComputedStyle(icard).borderColor,principlesBorder:getComputedStyle(pcard).borderColor,buttonRadius:getComputedStyle(evbtn).borderRadius,buttonBg:getComputedStyle(evbtn).backgroundColor,tagColor:getComputedStyle(document.querySelector('#partnership .primary-tag')).color}
+                integration:{cardBg:getComputedStyle(icard).backgroundColor,principlesCardBg:getComputedStyle(pcard).backgroundColor,cardBorder:getComputedStyle(icard).borderColor,principlesBorder:getComputedStyle(pcard).borderColor,partnerClass:icard.className,partnerStyle:icard.getAttribute('style'),matchedBorderRules,buttonRadius:getComputedStyle(evbtn).borderRadius,buttonBg:getComputedStyle(evbtn).backgroundColor,tagColor:getComputedStyle(document.querySelector('#partnership .primary-tag')).color}
               };
             });
             if(desktopReport.hero.copyTop<=desktopReport.nav.bottom)throw new Error("Desktop hero copy overlaps navigation");
@@ -136,6 +139,8 @@ jobs:
             await desktop.locator('#what-it-is').screenshot({path:'qa11-what-desktop.png'});
             await desktop.locator('#principles-stage').screenshot({path:'qa11-principles-desktop.png'});
             await desktop.locator('#partnership').screenshot({path:'qa11-integration-desktop.png'});
+            await desktop.evaluate(()=>window.scrollTo(0,0));
+            await desktop.waitForTimeout(80);
             await desktop.setViewportSize({width:1024,height:900});
             const compact=await desktop.evaluate(()=>{
               const nav=document.querySelector('.nsc-study15-nav').getBoundingClientRect();

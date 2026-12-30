@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#07090d">
-  <title>NESCALIBUR — результат попытки v4</title>
+  <title>NESCALIBUR — результат попытки v5</title>
 
   <link rel="dns-prefetch" href="//script.google.com">
   <link rel="dns-prefetch" href="//script.googleusercontent.com">
@@ -27,6 +27,7 @@
       --muted: #8b9aa8;
       --dim: #62717e;
       --accent: #72c9d8;
+      --slab-d: 10px;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
     }
@@ -38,7 +39,7 @@
       width: 100%;
       height: 100%;
       min-height: 100%;
-      background: var(--bg);
+      background: var(--bg-card);
       color: var(--text);
       font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
@@ -51,21 +52,21 @@
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      background: var(--bg);
+      background: var(--bg-card);
     }
 
     /* TOP BAR */
     .top {
-      min-height: 52px;
+      min-height: 50px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 8px 16px;
+      padding: 7px 16px;
       border-bottom: 1px solid var(--line);
       background: #090d12;
       flex-shrink: 0;
-      z-index: 20;
+      z-index: 30;
     }
 
     .brand {
@@ -86,11 +87,11 @@
     .actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       flex-shrink: 0;
     }
 
-    /* INDEPENDENT LOAD TIMER */
+    /* INDEPENDENT LOAD STOPWATCH */
     .load-timer {
       display: inline-flex;
       align-items: center;
@@ -108,33 +109,22 @@
       user-select: none;
     }
 
-    .load-timer.done {
-      border-color: var(--line-strong);
-      color: var(--text);
-    }
-
-    .load-timer.slow {
-      border-color: #4f5e6c;
-      color: #d7e2ea;
-    }
+    .load-timer.done { border-color: var(--line-strong); color: var(--text); }
+    .load-timer.slow { border-color: #536372; color: #dbe6ee; }
 
     .timer-dot {
       width: 6px;
       height: 6px;
       border-radius: 50%;
       background: var(--accent);
-      opacity: 0.85;
       flex-shrink: 0;
       animation: timerPulse 1s ease-in-out infinite;
     }
 
-    .load-timer.done .timer-dot {
-      animation: none;
-      opacity: 1;
-    }
+    .load-timer.done .timer-dot { animation: none; opacity: 1; }
 
     @keyframes timerPulse {
-      0%, 100% { opacity: 0.28; }
+      0%, 100% { opacity: 0.25; }
       50%      { opacity: 1; }
     }
 
@@ -192,16 +182,22 @@
       border: 0;
       background: var(--bg-card);
       opacity: 0;
-      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.22s ease-out;
       z-index: 2;
     }
 
-    iframe.visible {
-      opacity: 1;
-    }
+    iframe.visible { opacity: 1; }
 
-    /* EXACT-GEOMETRY SKELETON MATCHING Template.html */
-    .skeleton-layer {
+    /* ============================================================
+       EXACT-GEOMETRY OVERLAY MATCHING Template.html PIXEL-FOR-PIXEL
+       body { padding: 20px; display: flex; flex-direction: column; align-items: center; }
+       .capture-wrapper { width: 100%; max-width: 420px; padding: 10px; }
+       .header { margin-bottom: 20px; border-bottom: 2px solid #222; padding-bottom: 15px; }
+       .card-face { min-height: 560px; border-radius: 20px; padding: 24px; }
+       .pro-btn { margin-top: 15px; padding: 16px; border-radius: 12px; }
+       .footer-controls { max-width: 420px; width: 100%; margin-top: 10px; gap: 10px; }
+       ============================================================ */
+    .overlay-layer {
       position: absolute;
       inset: 0;
       overflow-y: auto;
@@ -211,189 +207,342 @@
       flex-direction: column;
       align-items: center;
       padding: 20px;
-      z-index: 5;
-      opacity: 1;
-      transform: scale(1);
-      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 10;
+      transition: opacity 0.24s ease-out;
     }
 
-    .skeleton-layer.hidden {
+    .overlay-layer.fade-out {
       opacity: 0;
-      transform: scale(1.008);
+      pointer-events: none;
+    }
+
+    .overlay-layer.gone {
+      opacity: 0;
       pointer-events: none;
       visibility: hidden;
     }
 
-    /* Matches Template.html .capture-wrapper */
-    .sk-capture {
+    .tpl-capture {
       width: 100%;
       max-width: 420px;
       padding: 10px;
-      background: var(--bg-card);
+      flex-shrink: 0;
     }
 
-    /* Matches Template.html .header */
-    .sk-header {
+    .tpl-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 20px;
-      border-bottom: 2px solid #1d222a;
+      border-bottom: 2px solid #222;
       padding-bottom: 15px;
     }
 
-    .sk-brand {
+    .tpl-brand {
       font-weight: 900;
-      font-size: 16px;
-      letter-spacing: 0.16em;
-      color: #46505c;
-      line-height: 1;
+      font-size: 22px;
+      letter-spacing: 2px;
+      line-height: 1.2;
+      color: #4b5561;
     }
 
-    .sk-bar {
+    .tpl-date-slot {
+      width: 78px;
+      height: 12px;
+      border-radius: 4px;
+      background: #171c24;
+    }
+
+    /* 3D HEARTHSTONE SCENE */
+    .hs-scene {
       position: relative;
-      overflow: hidden;
-      border-radius: 6px;
-      background: #141922;
+      width: 100%;
+      height: 560px;
+      perspective: 1450px;
+      perspective-origin: 50% 45%;
+      margin-bottom: 20px;
+      touch-action: pan-y;
     }
 
-    .sk-bar::after {
-      content: "";
+    /* Detaching floor shadow beneath the physical slab */
+    .hs-shadow {
+      position: absolute;
+      inset: 14px 10px 6px 10px;
+      border-radius: 24px;
+      background: rgba(0, 0, 0, 0.85);
+      filter: blur(22px);
+      transform: translate3d(0, 18px, 0) scale(0.98);
+      opacity: 0.65;
+      pointer-events: none;
+      will-change: transform, opacity, filter;
+    }
+
+    /* True 6-sided 3D slab */
+    .hs-slab {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transform: translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) rotateZ(0deg);
+      will-change: transform;
+    }
+
+    .hs-face {
       position: absolute;
       inset: 0;
-      transform: translateX(-100%);
-      background: linear-gradient(90deg, transparent 0%, rgba(220, 232, 242, 0.055) 50%, transparent 100%);
-      animation: skSweep 2.4s ease-in-out infinite;
-    }
-
-    @keyframes skSweep {
-      0%   { transform: translateX(-100%); }
-      60%, 100% { transform: translateX(100%); }
-    }
-
-    .sk-date { width: 78px; height: 11px; }
-
-    /* Matches Template.html .card-face */
-    .sk-card {
-      width: 100%;
-      min-height: 560px;
       border-radius: 20px;
-      padding: 24px;
-      background: radial-gradient(130% 130% at 50% 0%, #141922 0%, #0b0e13 60%, #06080b 100%);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+    }
+
+    /* FRONT: FULL-BLEED BASALT MONOLITH CARD BACK */
+    .hs-front {
+      transform: translateZ(calc(var(--slab-d) / 2));
+      background: radial-gradient(125% 110% at 50% 0%, #171e28 0%, #0a0d12 58%, #05070a 100%);
+      border: 1px solid rgba(190, 210, 226, 0.22);
       box-shadow:
-        inset 0 1px 1px rgba(255, 255, 255, 0.1),
-        inset 0 -1px 2px rgba(0, 0, 0, 0.85),
-        0 25px 60px rgba(0, 0, 0, 0.85);
+        inset 0 1px 1px rgba(255, 255, 255, 0.16),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.92),
+        inset 0 0 0 1px rgba(114, 201, 216, 0.08);
+    }
+
+    /* Inner engraved metallic frame on card back */
+    .hs-inlay {
+      position: absolute;
+      inset: 10px;
+      border-radius: 13px;
+      border: 1px solid rgba(130, 152, 172, 0.24);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.7);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .hs-inlay::before, .hs-inlay::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      width: 58px;
+      height: 1px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, transparent, rgba(164, 196, 216, 0.65), transparent);
+    }
+    .hs-inlay::before { top: -1px; }
+    .hs-inlay::after { bottom: -1px; }
+
+    #monolithCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 2;
+    }
+
+    /* Future drop-in slot for real rendered/Blender/WebM hand animation */
+    .hand-slot {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      mix-blend-mode: lighten;
+    }
+
+    .hs-front-caption {
+      position: absolute;
+      top: 24px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: rgba(165, 184, 200, 0.56);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .hs-front-id {
+      position: absolute;
+      bottom: 22px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      color: rgba(154, 174, 192, 0.42);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    /* BACK: EXACT Template.html .card-face silhouette (receives real glare before iframe cross-fade) */
+    .hs-back {
+      transform: rotateY(180deg) translateZ(calc(var(--slab-d) / 2));
+      background: radial-gradient(130% 130% at 50% 0%, #151821 0%, #0b0d12 60%, #050608 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.18),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.9);
+      padding: 24px;
       display: flex;
       flex-direction: column;
     }
 
-    .sk-rank {
-      width: 146px;
-      height: 20px;
-      margin: 2px auto 18px;
-      border-radius: 6px;
-    }
-
-    .sk-hero-val {
-      width: 164px;
-      height: 52px;
-      margin: 6px auto 0;
-      border-radius: 10px;
-    }
-
-    .sk-hero-unit {
-      width: 96px;
-      height: 10px;
-      margin: 10px auto 0;
-      border-radius: 4px;
-    }
-
-    /* Exact match to Template.html .chart-container (height: 200px; margin-top: 15px) */
-    .sk-artifact {
-      position: relative;
-      width: 100%;
-      height: 200px;
-      margin-top: 15px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    #swordCanvas {
-      width: 100%;
-      height: 200px;
-      display: block;
-    }
-
-    /* Matches Template.html .stats-grid */
-    .sk-stats {
+    .bk-rank { width: 152px; height: 22px; margin: 2px auto 15px; border-radius: 6px; background: #19202a; }
+    .bk-hero { width: 170px; height: 57px; margin: 10px auto 0; border-radius: 10px; background: #1c2430; }
+    .bk-unit { width: 92px; height: 11px; margin: 6px auto 2px; border-radius: 4px; background: #171e28; }
+    .bk-chart { width: 100%; height: 200px; margin-top: 15px; border-radius: 10px; background: rgba(255, 255, 255, 0.015); border: 1px solid #1b222c; }
+    .bk-stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-top: auto;
+      margin-top: 20px;
       padding-top: 15px;
-      border-top: 1px solid #232830;
+      border-top: 1px solid #333;
     }
-
-    .sk-cell {
-      height: 62px;
+    .bk-cell {
+      height: 59px;
       border-radius: 8px;
-      background: #12161d;
-      border: 1px solid #1d232c;
+      background: #1a1a1a;
+      border: 1px solid #222;
       padding: 12px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
     }
 
-    .sk-cell-lbl { width: 58%; height: 7px; border-radius: 3px; }
-    .sk-cell-val { width: 42%; height: 14px; border-radius: 4px; }
+    /* 4 REAL 3D TITANIUM EDGE FACES (visible thickness during 90° pass!) */
+    .hs-edge {
+      position: absolute;
+      pointer-events: none;
+      backface-visibility: visible;
+    }
 
-    /* Matches Template.html .footer-controls */
-    .sk-controls {
+    .hs-edge-right {
+      top: 14px;
+      bottom: 14px;
+      right: calc(var(--slab-d) / -2);
+      width: var(--slab-d);
+      transform: rotateY(90deg);
+      background: linear-gradient(180deg, #4b5d6d 0%, #b5c6d4 22%, #3a4957 52%, #7d92a4 78%, #202933 100%);
+      box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.6);
+    }
+
+    .hs-edge-left {
+      top: 14px;
+      bottom: 14px;
+      left: calc(var(--slab-d) / -2);
+      width: var(--slab-d);
+      transform: rotateY(-90deg);
+      background: linear-gradient(180deg, #32404c 0%, #8ea2b3 24%, #25303b 55%, #5b6d7d 82%, #182028 100%);
+      box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.6);
+    }
+
+    .hs-edge-top {
+      left: 14px;
+      right: 14px;
+      top: calc(var(--slab-d) / -2);
+      height: var(--slab-d);
+      transform: rotateX(90deg);
+      background: linear-gradient(90deg, #344250 0%, #d2dfe9 50%, #344250 100%);
+    }
+
+    .hs-edge-bottom {
+      left: 14px;
+      right: 14px;
+      bottom: calc(var(--slab-d) / -2);
+      height: var(--slab-d);
+      transform: rotateX(-90deg);
+      background: linear-gradient(90deg, #161d25 0%, #445565 50%, #161d25 100%);
+    }
+
+    /* Dynamic lighting glare + directional shade sheets */
+    .hs-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      mix-blend-mode: screen;
+      background: linear-gradient(118deg, rgba(255,255,255,0) 20%, rgba(226,240,250,0.48) 48%, rgba(114,201,216,0.22) 53%, rgba(255,255,255,0) 78%);
+      background-size: 260% 100%;
+      background-position: 100% 0;
+      z-index: 8;
+    }
+
+    .hs-shade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: #000;
+      opacity: 0;
+      z-index: 7;
+    }
+
+    /* EXACT Template.html .pro-btn slot (inside .capture-wrapper) */
+    .tpl-pro-slot {
+      display: block;
+      width: 100%;
+      height: 50px;
+      margin: 15px 0 0 0;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid #2b3440;
+      background: rgba(255, 255, 255, 0.025);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #4b5663;
+      text-align: center;
+      line-height: 1;
+    }
+
+    /* EXACT Template.html .footer-controls (width: 100%; max-width: 420px; OUTSIDE .capture-wrapper!) */
+    .tpl-footer-controls {
       display: flex;
       gap: 10px;
       width: 100%;
       max-width: 420px;
       margin-top: 10px;
-      padding: 0 10px;
+      flex-shrink: 0;
     }
 
-    .sk-btn-slot {
+    .tpl-btn-slot {
       flex: 1;
       height: 48px;
       border-radius: 12px;
-      background: #12161c;
-      border: 1px solid #222a34;
+      background: #181a1f;
+      border: 1px solid #353840;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #4f5864;
     }
 
-    /* Subtle non-shifting status bar below buttons */
-    .sk-status {
+    /* Subtle non-shifting status row below exact template silhouette */
+    .tpl-status {
       width: 100%;
       max-width: 420px;
-      margin-top: 14px;
-      padding: 0 10px;
+      margin-top: 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 10px;
       text-align: center;
-      min-height: 20px;
+      flex-shrink: 0;
     }
 
-    .sk-status-text {
+    .tpl-status-text {
       font-family: var(--font-mono);
       font-size: 10px;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       color: var(--dim);
       line-height: 1.5;
     }
 
-    .sk-status-actions {
+    .tpl-status-actions {
       display: none;
       align-items: center;
       justify-content: center;
@@ -401,9 +550,9 @@
       flex-wrap: wrap;
     }
 
-    .sk-status-actions.show { display: flex; }
+    .tpl-status-actions.show { display: flex; }
 
-    /* ERROR LAYER (for invalid/missing ID only) */
+    /* ERROR LAYER */
     .error-layer {
       position: absolute;
       inset: 0;
@@ -411,8 +560,8 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background: var(--bg);
-      z-index: 10;
+      background: var(--bg-card);
+      z-index: 25;
     }
 
     .error-layer.show { display: flex; }
@@ -435,24 +584,13 @@
       margin-bottom: 10px;
     }
 
-    .error-card h1 {
-      margin: 0 0 10px;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .error-card p {
-      margin: 0;
-      font-size: 13px;
-      line-height: 1.6;
-      color: var(--muted);
-    }
+    .error-card h1 { margin: 0 0 10px; font-size: 18px; font-weight: 700; color: var(--text); }
+    .error-card p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
 
     /* FOOTER */
     .foot {
-      padding: 8px 14px;
-      padding-bottom: max(8px, env(safe-area-inset-bottom));
+      padding: 7px 14px;
+      padding-bottom: max(7px, env(safe-area-inset-bottom));
       border-top: 1px solid #182029;
       background: #080b10;
       font-size: 10px;
@@ -460,23 +598,20 @@
       color: var(--dim);
       text-align: center;
       flex-shrink: 0;
-      z-index: 20;
+      z-index: 30;
     }
 
     @media (max-width: 600px) {
-      .top { padding: 8px 10px; gap: 6px; }
+      .top { padding: 7px 10px; gap: 6px; }
       .brand { font-size: 11px; letter-spacing: 0.12em; }
       .brand-sub, .brand-sep { display: none; }
       .load-timer { padding: 5px 8px; font-size: 10px; gap: 5px; }
       .btn { padding: 6px 8px; font-size: 9px; }
-      .sk-controls { padding: 0; }
-      .sk-capture { padding: 10px 0; }
       .foot { font-size: 9px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .timer-dot, .sk-bar::after { animation: none; }
-      iframe, .skeleton-layer { transition: none; }
+      .timer-dot { animation: none; }
     }
   </style>
 </head>
@@ -494,7 +629,7 @@
           <span class="timer-dot" aria-hidden="true"></span>
           <span id="timerText">0,00 с</span>
         </div>
-        <button class="btn btn-ghost" id="retryBtn" type="button" title="Перезагрузить карточку">ПОВТОРИТЬ</button>
+        <button class="btn btn-ghost" id="retryBtn" type="button">ПОВТОРИТЬ</button>
         <button class="btn" id="shareBtn" type="button">ПОДЕЛИТЬСЯ</button>
         <a class="btn btn-ghost" id="directLink" href="#" target="_blank" rel="noopener">ОТКРЫТЬ</a>
       </div>
@@ -508,51 +643,70 @@
         allow="clipboard-read; clipboard-write"
       ></iframe>
 
-      <!-- EXACT-GEOMETRY SKELETON (Template.html form factor) -->
-      <div class="skeleton-layer" id="skeletonLayer" aria-live="polite">
-        <div class="sk-capture">
-          <div class="sk-header">
-            <div class="sk-brand">NESCALIBUR</div>
-            <div class="sk-bar sk-date"></div>
+      <!-- EXACT-GEOMETRY Template.html + 6-SIDED 3D HEARTHSTONE SLAB -->
+      <div class="overlay-layer" id="overlayLayer" aria-live="polite">
+        <div class="tpl-capture">
+          <div class="tpl-header">
+            <div class="tpl-brand">NESCALIBUR</div>
+            <div class="tpl-date-slot"></div>
           </div>
 
-          <div class="sk-card">
-            <div class="sk-bar sk-rank"></div>
-            <div class="sk-bar sk-hero-val"></div>
-            <div class="sk-bar sk-hero-unit"></div>
+          <div class="hs-scene" id="hsScene">
+            <div class="hs-shadow" id="hsShadow"></div>
 
-            <div class="sk-artifact">
-              <canvas id="swordCanvas" aria-hidden="true"></canvas>
-            </div>
+            <div class="hs-slab" id="hsSlab">
+              <!-- FRONT: PROCEDURAL BASALT MONOLITH + GIANT SWORD + FRACTURE CRACKS -->
+              <div class="hs-face hs-front" id="hsFront">
+                <canvas id="monolithCanvas" aria-hidden="true"></canvas>
+                <!-- Drop-in layer for future real 3D/WebM gloved hand asset -->
+                <div class="hand-slot" id="handSlot"></div>
+                <div class="hs-front-caption">NESCALIBUR · АРТЕФАКТ</div>
+                <div class="hs-front-id" id="frontAttemptId">ID: —</div>
+                <div class="hs-inlay"></div>
+                <div class="hs-shade" id="frontShade"></div>
+                <div class="hs-glare" id="frontGlare"></div>
+              </div>
 
-            <div class="sk-stats">
-              <div class="sk-cell">
-                <div class="sk-bar sk-cell-lbl"></div>
-                <div class="sk-bar sk-cell-val"></div>
+              <!-- BACK: EXACT Template.html .card-face silhouette -->
+              <div class="hs-face hs-back" id="hsBack">
+                <div class="bk-rank"></div>
+                <div class="bk-hero"></div>
+                <div class="bk-unit"></div>
+                <div class="bk-chart"></div>
+                <div class="bk-stats">
+                  <div class="bk-cell"></div>
+                  <div class="bk-cell"></div>
+                </div>
+                <div class="hs-shade" id="backShade"></div>
+                <div class="hs-glare" id="backGlare"></div>
               </div>
-              <div class="sk-cell">
-                <div class="sk-bar sk-cell-lbl"></div>
-                <div class="sk-bar sk-cell-val"></div>
-              </div>
+
+              <!-- 4 REAL 3D TITANIUM EDGES -->
+              <div class="hs-edge hs-edge-right"></div>
+              <div class="hs-edge hs-edge-left"></div>
+              <div class="hs-edge hs-edge-top"></div>
+              <div class="hs-edge hs-edge-bottom"></div>
             </div>
           </div>
+
+          <div class="tpl-pro-slot">АНАЛИТИКА ДАННЫХ</div>
         </div>
 
-        <div class="sk-controls">
-          <div class="sk-bar sk-btn-slot"></div>
-          <div class="sk-bar sk-btn-slot"></div>
+        <div class="tpl-footer-controls">
+          <div class="tpl-btn-slot">ПОДЕЛИТЬСЯ</div>
+          <div class="tpl-btn-slot">СОХРАНИТЬ</div>
         </div>
 
-        <div class="sk-status">
-          <div class="sk-status-text" id="skStatusText">ИЗВЛЕКАЕМ ЗАПИСЬ ПОПЫТКИ…</div>
-          <div class="sk-status-actions" id="skStatusActions">
-            <button class="btn" id="skRetryBtn" type="button">ПОВТОРИТЬ ЗАПРОС</button>
+        <div class="tpl-status">
+          <div class="tpl-status-text" id="statusText">ИЗВЛЕКАЕМ ЗАПИСЬ ПОПЫТКИ…</div>
+          <div class="tpl-status-actions" id="statusActions">
+            <button class="btn" id="skRetryBtn" type="button">ПОВТОРИТЬ</button>
             <a class="btn btn-ghost" id="skOpenBtn" href="#" target="_blank" rel="noopener">ОТКРЫТЬ ОТДЕЛЬНО</a>
           </div>
         </div>
       </div>
 
-      <!-- ERROR LAYER (missing/invalid ID) -->
+      <!-- ERROR LAYER -->
       <div class="error-layer" id="errorLayer">
         <div class="error-card">
           <div class="error-kicker">NESCALIBUR · ОШИБКА ССЫЛКИ</div>
@@ -572,7 +726,7 @@
 
 const APPS_SCRIPT_EXEC = 'https://script.google.com/macros/s/AKfycbxfEk1OCVqGtNhKR2vrBoFfj3J709niGvWgLlvc-yYMDkUf9rWWWrvJ4NMDCIHPPeTx/exec';
 const FRAME_SLOW_MS = 12000;
-const FRAME_PAINT_BUFFER_MS = 220;
+const FLIP_DURATION_MS = 960;
 
 const $ = (id) => document.getElementById(id);
 
@@ -593,59 +747,304 @@ function readAttemptId(search) {
   return { ok: true, id: raw.toUpperCase() };
 }
 
-/* =========================================================
-   PROCEDURAL SWORD-IN-BASALT RENDERER (Art-directed 2D)
-   High-DPI offscreen rock grain + 4-plane forged steel blade
-   ========================================================= */
-function createSwordScene(canvas) {
-  if (!canvas || !canvas.getContext) return { start() {}, stop() {} };
+function seedFromId(str) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h || 94731;
+}
+
+function mulberry32(a) {
+  return function() {
+    let t = (a += 0x6D2B79F5);
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* =====================================================================
+   PROCEDURAL RIDGE-FBM BASALT MONOLITH + NORMAL-MAP LIGHTING +
+   FORGED 4-PLANE SWORD + PROPAGATING CRACKS + GRAVITY ROCK CHIPS
+   ===================================================================== */
+function createMonolithScene(canvas, seed) {
+  if (!canvas || !canvas.getContext) {
+    return { start() {}, stop() {}, triggerSurge() {} };
+  }
   const ctx = canvas.getContext('2d');
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rng = mulberry32(seed);
 
-  let W = 352;
-  let H = 200;
-  let dpr = 1;
-  let rockBuffer = null;
+  let W = 400, H = 560, dpr = 1;
+  let rockLayer = null;
+  let rockFrontClip = null;
   let rafId = 0;
   let running = false;
   let t0 = 0;
+  let surgeAt = -1;
 
-  // Deterministic PRNG for basalt grain & dust
-  function mulberry32(a) {
-    return function() {
-      let t = (a += 0x6D2B79F5);
-      t = Math.imul(t ^ (t >>> 15), t | 1);
-      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
+  // Value-noise table for fast ridge-fBM heightmap
+  const perm = new Uint8Array(512);
+  const vals = new Float32Array(256);
+  for (let i = 0; i < 256; i++) {
+    perm[i] = i;
+    vals[i] = rng();
+  }
+  for (let i = 255; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    const tmp = perm[i]; perm[i] = perm[j]; perm[j] = tmp;
+  }
+  for (let i = 0; i < 256; i++) perm[i + 256] = perm[i];
+
+  function vnoise(x, y) {
+    const xi = Math.floor(x) & 255;
+    const yi = Math.floor(y) & 255;
+    const xf = x - Math.floor(x);
+    const yf = y - Math.floor(y);
+    const u = xf * xf * (3 - 2 * xf);
+    const v = yf * yf * (3 - 2 * yf);
+    const a = vals[perm[perm[xi] + yi]];
+    const b = vals[perm[perm[xi + 1] + yi]];
+    const c = vals[perm[perm[xi] + yi + 1]];
+    const d = vals[perm[perm[xi + 1] + yi + 1]];
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
   }
 
-  const dust = [];
-  const dRng = mulberry32(1337);
-  for (let i = 0; i < 16; i++) {
-    dust.push({
-      x: (dRng() - 0.5) * 38,
-      y: dRng() * 44,
-      r: 0.55 + dRng() * 1.15,
-      speed: 7 + dRng() * 11,
-      drift: (dRng() - 0.5) * 8,
-      phase: dRng() * Math.PI * 2
+  function ridgeFbm(x, y) {
+    // Domain warp for authentic stratified basalt fractures
+    const wx = x + (vnoise(x * 0.8 + 11, y * 0.8 - 5) - 0.5) * 1.15;
+    const wy = y + (vnoise(x * 0.8 - 7, y * 0.8 + 13) - 0.5) * 0.9;
+    let sum = 0, amp = 0.56, freq = 1.0, norm = 0;
+    for (let o = 0; o < 4; o++) {
+      const n = vnoise(wx * freq + o * 17.3, wy * freq - o * 9.7);
+      const ridge = 1.0 - Math.abs(n * 2.0 - 1.0);
+      sum += (ridge * ridge) * amp;
+      norm += amp;
+      freq *= 2.08;
+      amp *= 0.48;
+    }
+    return sum / norm;
+  }
+
+  // Deterministic rock crest profile (varies subtly by attempt seed)
+  const crestSkew = (rng() - 0.5) * 18;
+  function crestHeightAt(nx) {
+    // nx in [-1..1] across card width
+    const crown = Math.exp(-Math.pow((nx - crestSkew * 0.008) * 1.35, 2));
+    const ridgeL = Math.exp(-Math.pow((nx + 0.55) * 2.2, 2)) * (0.42 + rng() * 0.08);
+    const ridgeR = Math.exp(-Math.pow((nx - 0.58) * 2.1, 2)) * (0.38 + rng() * 0.08);
+    const jagged = (vnoise(nx * 4.5 + 3.1, seed % 19) - 0.5) * 0.14
+                 + (vnoise(nx * 11.2 - 1.7, seed % 37) - 0.5) * 0.06;
+    return Math.max(0.08, Math.min(0.95, 0.28 + crown * 0.56 + ridgeL * 0.35 + ridgeR * 0.3 + jagged));
+  }
+
+  const crestSamples = [];
+  for (let i = 0; i <= 40; i++) crestSamples.push(crestHeightAt(-1 + (i / 40) * 2));
+  function sampleCrest(nx) {
+    const f = Math.max(0, Math.min(1, (nx + 1) * 0.5)) * 40;
+    const i0 = Math.floor(f);
+    const i1 = Math.min(40, i0 + 1);
+    return crestSamples[i0] + (crestSamples[i1] - crestSamples[i0]) * (f - i0);
+  }
+
+  // Branching fault cracks radiating from sword fissure
+  const faultCracks = [];
+  const cRng = mulberry32(seed ^ 0x5f3759df);
+  const baseAngles = [
+    Math.PI * 0.5 + 0.22,
+    Math.PI * 0.5 - 0.34,
+    Math.PI * 0.5 + 0.78,
+    Math.PI * 0.5 - 0.92,
+    Math.PI * 0.5 + 1.18,
+    Math.PI * 0.5 - 1.24
+  ];
+  baseAngles.forEach((ang, idx) => {
+    const pts = [[0, 0]];
+    let a = ang + (cRng() - 0.5) * 0.18;
+    let cx = 0, cy = 0;
+    const segs = idx < 2 ? 7 : 5;
+    for (let s = 0; s < segs; s++) {
+      const len = 10 + cRng() * 14;
+      a += (cRng() - 0.5) * 0.58;
+      cx += Math.cos(a) * len;
+      cy += Math.sin(a) * len;
+      pts.push([cx, cy]);
+    }
+    faultCracks.push({ pts, width: idx < 2 ? 1.55 : 1.0, glow: idx < 4 });
+  });
+
+  // Rock chips & dust motes with gravity
+  const chips = [];
+  const pRng = mulberry32(seed ^ 0x9e3779b9);
+  for (let i = 0; i < 18; i++) {
+    chips.push({
+      x: (pRng() - 0.5) * 44,
+      vx: (pRng() - 0.5) * 34,
+      vy: -(24 + pRng() * 52),
+      size: 1.0 + pRng() * 2.2,
+      phase: pRng() * 3.8,
+      life: 1.1 + pRng() * 0.9,
+      rot: pRng() * Math.PI * 2,
+      vr: (pRng() - 0.5) * 5
     });
+  }
+  const dust = [];
+  for (let i = 0; i < 24; i++) {
+    dust.push({
+      x: (pRng() - 0.5) * 180,
+      y: pRng() * 240,
+      r: 0.55 + pRng() * 1.1,
+      speed: 8 + pRng() * 12,
+      drift: (pRng() - 0.5) * 14,
+      phase: pRng() * Math.PI * 2
+    });
+  }
+
+  function buildBasaltLayer() {
+    // Compute heightmap at half-res (fast ~15 ms) with normal-mapped studio lighting
+    const rw = Math.max(160, Math.round(W * 0.5));
+    const rh = Math.max(220, Math.round(H * 0.5));
+    const hmap = new Float32Array(rw * rh);
+    const mask = new Float32Array(rw * rh);
+
+    const fissureY = rh * 0.57;
+    const rockTopLimit = rh * 0.43;
+
+    for (let y = 0; y < rh; y++) {
+      const ny = y / rh;
+      for (let x = 0; x < rw; x++) {
+        const nx = (x / rw) * 2 - 1;
+        const crest = sampleCrest(nx);
+        const topY = rh - crest * (rh - rockTopLimit);
+        if (y < topY - 4) {
+          mask[y * rw + x] = 0;
+          continue;
+        }
+        const edgeFade = Math.max(0, Math.min(1, (y - (topY - 2)) / 5));
+        const depth = Math.max(0, (y - topY) / (rh - topY));
+        const rf = ridgeFbm(nx * 2.5 + 1.2, ny * 3.8 + (seed % 11) * 0.37);
+        const micro = vnoise(nx * 22, ny * 34) * 0.14 + vnoise(nx * 46, ny * 60) * 0.06;
+
+        // Craggy rock ridge height + central carved socket dip
+        const distCenter = Math.hypot(nx * 1.3, (y - fissureY) / (rh * 0.085));
+        const socket = Math.max(0, 1 - distCenter) * 0.24;
+        const h = (0.35 + rf * 0.72 + micro - depth * 0.14 - socket) * edgeFade;
+        hmap[y * rw + x] = h;
+        mask[y * rw + x] = edgeFade;
+      }
+    }
+
+    const off = document.createElement('canvas');
+    off.width = rw;
+    off.height = rh;
+    const oc = off.getContext('2d');
+    const img = oc.createImageData(rw, rh);
+    const data = img.data;
+
+    // Light 1: crisp cool upper-left studio key
+    const lx1 = -0.58, ly1 = -0.66, lz1 = 0.48;
+    // Light 2: subtle slate-cyan rim from upper-right
+    const lx2 = 0.74, ly2 = -0.32, lz2 = 0.59;
+    const bump = 11.5;
+
+    for (let y = 1; y < rh - 1; y++) {
+      for (let x = 1; x < rw - 1; x++) {
+        const idx = y * rw + x;
+        const m = mask[idx];
+        if (m <= 0.01) continue;
+
+        const h = hmap[idx];
+        const dx = (hmap[idx - 1] - hmap[idx + 1]) * bump;
+        const dy = (hmap[idx - rw] - hmap[idx + rw]) * bump;
+        const invLen = 1 / Math.sqrt(dx * dx + dy * dy + 1);
+        const nx = dx * invLen, ny = dy * invLen, nz = invLen;
+
+        const diff1 = Math.max(0, nx * lx1 + ny * ly1 + nz * lz1);
+        const diff2 = Math.max(0, nx * lx2 + ny * ly2 + nz * lz2);
+
+        // Specular wet-obsidian glint (half-vector of key light + viewer)
+        const hx1 = lx1, hy1 = ly1, hz1 = lz1 + 1;
+        const hl1 = Math.sqrt(hx1 * hx1 + hy1 * hy1 + hz1 * hz1);
+        const spec = Math.pow(Math.max(0, (nx * hx1 + ny * hy1 + nz * hz1) / hl1), 22) * 0.42;
+
+        // Valley ambient occlusion + bottom fade into dark base
+        const ao = Math.max(0.28, Math.min(1.0, 0.35 + h * 0.85));
+        const bottomShade = 1.0 - Math.pow(Math.max(0, (y / rh - 0.65) / 0.35), 1.6) * 0.68;
+
+        const r = (10 + diff1 * 48 + diff2 * 10 + spec * 175) * ao * bottomShade;
+        const g = (14 + diff1 * 58 + diff2 * 24 + spec * 198) * ao * bottomShade;
+        const b = (20 + diff1 * 72 + diff2 * 36 + spec * 218) * ao * bottomShade;
+
+        const p = idx * 4;
+        data[p] = Math.min(255, Math.max(0, r));
+        data[p + 1] = Math.min(255, Math.max(0, g));
+        data[p + 2] = Math.min(255, Math.max(0, b));
+        data[p + 3] = Math.round(m * 255);
+      }
+    }
+    oc.putImageData(img, 0, 0);
+
+    // Upscale softly into crisp DPR rock buffer with atmospheric backdrop
+    rockLayer = document.createElement('canvas');
+    rockLayer.width = W * dpr;
+    rockLayer.height = H * dpr;
+    const c = rockLayer.getContext('2d');
+    c.scale(dpr, dpr);
+
+    // Atmospheric backdrop halo behind monolith & blade
+    const bgHalo = c.createRadialGradient(W * 0.5, H * 0.48, 12, W * 0.5, H * 0.48, W * 0.68);
+    bgHalo.addColorStop(0, 'rgba(42, 60, 78, 0.42)');
+    bgHalo.addColorStop(0.45, 'rgba(20, 29, 40, 0.2)');
+    bgHalo.addColorStop(1, 'rgba(5, 7, 10, 0)');
+    c.fillStyle = bgHalo;
+    c.fillRect(0, 0, W, H);
+
+    // Subtle concentric engraved stone ring behind pommel/blade
+    c.strokeStyle = 'rgba(138, 166, 188, 0.09)';
+    c.lineWidth = 1;
+    c.beginPath();
+    c.arc(W * 0.5, H * 0.34, 122, 0, Math.PI * 2);
+    c.stroke();
+    c.setLineDash([2, 6]);
+    c.strokeStyle = 'rgba(138, 166, 188, 0.08)';
+    c.beginPath();
+    c.arc(W * 0.5, H * 0.34, 136, 0, Math.PI * 2);
+    c.stroke();
+    c.setLineDash([]);
+
+    c.imageSmoothingEnabled = true;
+    c.drawImage(off, 0, 0, W, H);
+
+    // Save tight foreground lip strip so rock cleanly wraps the entering steel
+    rockFrontClip = document.createElement('canvas');
+    rockFrontClip.width = W * dpr;
+    rockFrontClip.height = H * dpr;
+    const fc = rockFrontClip.getContext('2d');
+    fc.scale(dpr, dpr);
+    fc.beginPath();
+    const lipY = H * 0.578;
+    fc.moveTo(W * 0.5 - 32, lipY);
+    fc.quadraticCurveTo(W * 0.5, lipY + 6, W * 0.5 + 32, lipY - 1);
+    fc.lineTo(W * 0.5 + 42, H);
+    fc.lineTo(W * 0.5 - 42, H);
+    fc.closePath();
+    fc.clip();
+    fc.drawImage(off, 0, 0, W, H);
   }
 
   function resize() {
     const rect = canvas.parentElement.getBoundingClientRect();
-    W = Math.max(240, Math.round(rect.width || 352));
-    H = 200;
+    W = Math.max(280, Math.round(rect.width || 400));
+    H = Math.max(460, Math.round(rect.height || 560));
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = W * dpr;
     canvas.height = H * dpr;
-    canvas.style.width = W + 'px';
-    canvas.style.height = H + 'px';
-    buildRockBuffer();
+    buildBasaltLayer();
   }
 
-  function drawPoly(c, pts, fill, stroke, lw) {
+  function poly(c, pts, fill, stroke, lw) {
     c.beginPath();
     c.moveTo(pts[0][0], pts[0][1]);
     for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
@@ -654,301 +1053,143 @@ function createSwordScene(canvas) {
     if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 1; c.stroke(); }
   }
 
-  function rockGeometry(cx, baseY) {
-    return {
-      cx,
-      baseY,
-      outline: [
-        [cx - 86, baseY],
-        [cx - 72, baseY - 22],
-        [cx - 53, baseY - 38],
-        [cx - 29, baseY - 49],
-        [cx - 12, baseY - 45],
-        [cx + 11, baseY - 48],
-        [cx + 35, baseY - 41],
-        [cx + 58, baseY - 26],
-        [cx + 76, baseY - 9],
-        [cx + 84, baseY]
-      ],
-      frontLip: [
-        [cx - 24, baseY - 46],
-        [cx - 12, baseY - 43],
-        [cx + 11, baseY - 44],
-        [cx + 25, baseY - 41],
-        [cx + 30, baseY - 26],
-        [cx + 16, baseY - 14],
-        [cx - 17, baseY - 12],
-        [cx - 31, baseY - 29]
-      ]
-    };
-  }
-
-  function buildRockBuffer() {
-    rockBuffer = document.createElement('canvas');
-    rockBuffer.width = W * dpr;
-    rockBuffer.height = H * dpr;
-    const c = rockBuffer.getContext('2d');
-    c.scale(dpr, dpr);
-
-    const cx = W * 0.5;
-    const baseY = 178;
-    const rng = mulberry32(4207);
-    const geo = rockGeometry(cx, baseY);
-
-    // Subtle studio rim wash behind monolith
-    const halo = c.createRadialGradient(cx, baseY - 62, 6, cx, baseY - 58, 128);
-    halo.addColorStop(0, 'rgba(34, 48, 63, 0.36)');
-    halo.addColorStop(0.55, 'rgba(18, 25, 34, 0.12)');
-    halo.addColorStop(1, 'rgba(11, 12, 16, 0)');
-    c.fillStyle = halo;
-    c.fillRect(0, 0, W, H);
-
-    // Horizon line & grounded contact shadow
-    const lineGrad = c.createLinearGradient(cx - 135, 0, cx + 135, 0);
-    lineGrad.addColorStop(0, 'rgba(50, 66, 82, 0)');
-    lineGrad.addColorStop(0.5, 'rgba(92, 114, 134, 0.32)');
-    lineGrad.addColorStop(1, 'rgba(50, 66, 82, 0)');
-    c.strokeStyle = lineGrad;
-    c.lineWidth = 1;
-    c.beginPath();
-    c.moveTo(cx - 135, baseY + 0.5);
-    c.lineTo(cx + 135, baseY + 0.5);
-    c.stroke();
-
-    const ao = c.createRadialGradient(cx, baseY + 1, 4, cx, baseY + 2, 92);
-    ao.addColorStop(0, 'rgba(0, 0, 0, 0.72)');
-    ao.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  function drawHeroSword(c, cx, topY, lift, gleamT, tension) {
     c.save();
-    c.scale(1, 0.16);
-    c.fillStyle = ao;
+    const shakeX = tension > 0 ? Math.sin(gleamT * 78) * 0.75 * tension : 0;
+    const tiltRad = tension > 0 ? Math.sin(gleamT * 31) * 0.008 * tension : 0;
+    c.translate(cx + shakeX, topY - lift);
+    c.rotate(tiltRad);
+
+    // 1. GRAND 4-PLANE FORGED BLADE
+    const bTop = 104, bBot = 296, hw = 15.5;
+
+    // Left sunlit steel bevel
+    const blL = c.createLinearGradient(-hw, bTop, 0, bBot);
+    blL.addColorStop(0, '#dae5ee');
+    blL.addColorStop(0.35, '#a1b2c2');
+    blL.addColorStop(0.75, '#687a8c');
+    blL.addColorStop(1, '#394654');
+    poly(c, [[-hw, bTop], [0, bTop], [0, bBot], [-hw + 3.2, bBot]], blL);
+
+    // Right deep shadow bevel
+    const blR = c.createLinearGradient(0, bTop, hw, bBot);
+    blR.addColorStop(0, '#6e8091');
+    blR.addColorStop(0.4, '#414f5e');
+    blR.addColorStop(0.85, '#222b36');
+    blR.addColorStop(1, '#121820');
+    poly(c, [[0, bTop], [hw, bTop], [hw - 3.2, bBot], [0, bBot]], blR);
+
+    // Recessed fuller groove + brushed metallic micro-lines
+    const fg = c.createLinearGradient(-4.6, 0, 4.6, 0);
+    fg.addColorStop(0, '#1f2833');
+    fg.addColorStop(0.5, '#5b6d7f');
+    fg.addColorStop(1, '#121820');
+    c.fillStyle = fg;
     c.beginPath();
-    c.arc(cx, (baseY + 2) / 0.16, 92, 0, Math.PI * 2);
-    c.fill();
-    c.restore();
-
-    // Clipped basalt monolith facets
-    c.save();
-    drawPoly(c, geo.outline, '#0d1218');
-    c.clip();
-
-    // Facet 1: left sunlit shoulder
-    const gL = c.createLinearGradient(cx - 86, baseY - 48, cx - 22, baseY);
-    gL.addColorStop(0, '#273341');
-    gL.addColorStop(1, '#121820');
-    drawPoly(c, [[cx - 88, baseY], [cx - 72, baseY - 22], [cx - 53, baseY - 38], [cx - 29, baseY - 49], [cx - 17, baseY - 26], [cx - 46, baseY]], gL);
-
-    // Facet 2: left-top bevel crest
-    const gLT = c.createLinearGradient(cx - 53, baseY - 50, cx - 12, baseY - 28);
-    gLT.addColorStop(0, '#364556');
-    gLT.addColorStop(1, '#1c2531');
-    drawPoly(c, [[cx - 53, baseY - 38], [cx - 29, baseY - 49], [cx - 12, baseY - 45], [cx - 17, baseY - 26]], gLT);
-
-    // Facet 3: deep central fracture face
-    const gC = c.createLinearGradient(cx - 22, baseY - 48, cx + 24, baseY);
-    gC.addColorStop(0, '#18212c');
-    gC.addColorStop(1, '#090c11');
-    drawPoly(c, [[cx - 46, baseY], [cx - 17, baseY - 26], [cx - 12, baseY - 45], [cx + 11, baseY - 48], [cx + 22, baseY - 20], [cx + 10, baseY]], gC);
-
-    // Facet 4: right angular plane (shadow side)
-    const gR = c.createLinearGradient(cx + 10, baseY - 48, cx + 80, baseY);
-    gR.addColorStop(0, '#1e2834');
-    gR.addColorStop(0.5, '#11171f');
-    gR.addColorStop(1, '#080a0e');
-    drawPoly(c, [[cx + 11, baseY - 48], [cx + 35, baseY - 41], [cx + 58, baseY - 26], [cx + 42, baseY], [cx + 10, baseY], [cx + 22, baseY - 20]], gR);
-
-    // Facet 5: far right sliver
-    drawPoly(c, [[cx + 58, baseY - 26], [cx + 76, baseY - 9], [cx + 85, baseY], [cx + 42, baseY]], '#0b0f14');
-
-    // Procedural carved basalt micro-grain (subtle speckles, no flat CGI look)
-    for (let i = 0; i < 620; i++) {
-      const gx = cx - 88 + rng() * 176;
-      const gy = baseY - 52 + rng() * 52;
-      const a = 0.018 + rng() * 0.045;
-      const light = rng() > 0.48;
-      c.fillStyle = light ? `rgba(210, 226, 238, ${a})` : `rgba(0, 0, 0, ${a * 1.8})`;
-      c.fillRect(gx, gy, rng() < 0.7 ? 1 : 2, 1);
-    }
-
-    // Crisp cleavage hairlines
-    c.strokeStyle = 'rgba(205, 220, 232, 0.09)';
-    c.lineWidth = 0.8;
-    const cracks = [
-      [[cx - 53, baseY - 38], [cx - 38, baseY - 26], [cx - 46, baseY]],
-      [[cx - 29, baseY - 49], [cx - 17, baseY - 26], [cx - 12, baseY - 45]],
-      [[cx + 35, baseY - 41], [cx + 22, baseY - 20], [cx + 42, baseY]],
-      [[cx + 58, baseY - 26], [cx + 46, baseY - 14]]
-    ];
-    cracks.forEach((p) => {
-      c.beginPath();
-      c.moveTo(p[0][0], p[0][1]);
-      for (let k = 1; k < p.length; k++) c.lineTo(p[k][0], p[k][1]);
-      c.stroke();
-    });
-
-    c.restore();
-
-    // Outer top edge rim light (left sunlit edge)
-    c.strokeStyle = 'rgba(200, 218, 232, 0.24)';
-    c.lineWidth = 1;
-    c.beginPath();
-    c.moveTo(cx - 72, baseY - 22);
-    c.lineTo(cx - 53, baseY - 38);
-    c.lineTo(cx - 29, baseY - 49);
-    c.lineTo(cx - 12, baseY - 45);
-    c.stroke();
-
-    // Faint cool edge on right shoulder
-    c.strokeStyle = 'rgba(114, 201, 216, 0.14)';
-    c.lineWidth = 0.85;
-    c.beginPath();
-    c.moveTo(cx + 11, baseY - 48);
-    c.lineTo(cx + 35, baseY - 41);
-    c.lineTo(cx + 58, baseY - 26);
-    c.stroke();
-
-    // Hairline contour
-    drawPoly(c, geo.outline, null, 'rgba(65, 82, 98, 0.55)', 0.9);
-  }
-
-  function drawSword(c, cx, anchorY, lift, gleamT, tension) {
-    c.save();
-    const jitter = tension > 0 ? Math.sin(gleamT * 42) * 0.22 * tension : 0;
-    c.translate(cx + jitter, anchorY - lift);
-
-    // 1. BLADE (4-plane forged diamond section + fuller + edge gleam)
-    const bladeTop = 0;
-    const bladeBot = 86;
-    const halfW = 7.4;
-
-    // Left sunlit bevel
-    const blL = c.createLinearGradient(-halfW, bladeTop, 0, bladeBot);
-    blL.addColorStop(0, '#cad7e2');
-    blL.addColorStop(0.45, '#93a5b6');
-    blL.addColorStop(1, '#586978');
-    drawPoly(c, [[-halfW, bladeTop], [0, bladeTop], [0, bladeBot], [-halfW + 1.5, bladeBot]], blL);
-
-    // Right cool-shadow bevel
-    const blR = c.createLinearGradient(0, bladeTop, halfW, bladeBot);
-    blR.addColorStop(0, '#627383');
-    blR.addColorStop(0.5, '#3c4957');
-    blR.addColorStop(1, '#202832');
-    drawPoly(c, [[0, bladeTop], [halfW, bladeTop], [halfW - 1.5, bladeBot], [0, bladeBot]], blR);
-
-    // Recessed fuller groove
-    const fl = c.createLinearGradient(-2.1, 0, 2.1, 0);
-    fl.addColorStop(0, '#2a3541');
-    fl.addColorStop(0.5, '#556677');
-    fl.addColorStop(1, '#182029');
-    c.fillStyle = fl;
-    c.beginPath();
-    c.moveTo(-2.1, 4);
-    c.lineTo(2.1, 4);
-    c.lineTo(1.3, 62);
-    c.lineTo(0, 68);
-    c.lineTo(-1.3, 62);
+    c.moveTo(-4.6, bTop + 8);
+    c.lineTo(4.6, bTop + 8);
+    c.lineTo(2.8, bTop + 148);
+    c.lineTo(0, bTop + 162);
+    c.lineTo(-2.8, bTop + 148);
     c.closePath();
     c.fill();
 
-    // Central spine highlight
-    c.strokeStyle = 'rgba(236, 244, 250, 0.42)';
-    c.lineWidth = 0.65;
+    // Central spine glint
+    c.strokeStyle = 'rgba(240, 247, 252, 0.45)';
+    c.lineWidth = 0.9;
     c.beginPath();
-    c.moveTo(0, 3);
-    c.lineTo(0, 68);
+    c.moveTo(0, bTop + 4);
+    c.lineTo(0, bTop + 162);
     c.stroke();
 
-    // Moving brushed-steel specular sheen clipped to blade
+    // Traveling specular sweep across forged planes
     c.save();
-    drawPoly(c, [[-halfW, bladeTop], [halfW, bladeTop], [halfW - 1.5, bladeBot], [-halfW + 1.5, bladeBot]], null);
+    poly(c, [[-hw, bTop], [hw, bTop], [hw - 3.2, bBot], [-hw + 3.2, bBot]], null);
     c.clip();
-    const sy = -18 + ((gleamT % 1) * 124);
-    const sg = c.createLinearGradient(-12, sy - 16, 12, sy + 16);
+    const sy = bTop - 40 + ((gleamT % 1) * (bBot - bTop + 100));
+    const sg = c.createLinearGradient(-22, sy - 30, 22, sy + 30);
     sg.addColorStop(0, 'rgba(255,255,255,0)');
-    sg.addColorStop(0.45, 'rgba(235, 246, 252, 0.42)');
-    sg.addColorStop(0.55, 'rgba(114, 201, 216, 0.22)');
+    sg.addColorStop(0.42, 'rgba(232,244,252,0.52)');
+    sg.addColorStop(0.54, 'rgba(114,201,216,0.28)');
     sg.addColorStop(1, 'rgba(255,255,255,0)');
     c.fillStyle = sg;
-    c.fillRect(-12, sy - 18, 24, 36);
+    c.fillRect(-26, sy - 36, 52, 72);
     c.restore();
 
-    // Razor edge rims
-    c.strokeStyle = 'rgba(236, 244, 250, 0.62)';
-    c.lineWidth = 0.75;
-    c.beginPath();
-    c.moveTo(-halfW + 0.3, bladeTop);
-    c.lineTo(-halfW + 1.6, bladeBot);
-    c.stroke();
+    // Crisp forged razor rims
+    c.strokeStyle = 'rgba(242, 248, 252, 0.68)';
+    c.lineWidth = 1.05;
+    c.beginPath(); c.moveTo(-hw + 0.5, bTop); c.lineTo(-hw + 3.5, bBot); c.stroke();
 
-    c.strokeStyle = 'rgba(114, 201, 216, 0.28)';
-    c.lineWidth = 0.65;
-    c.beginPath();
-    c.moveTo(halfW - 0.3, bladeTop);
-    c.lineTo(halfW - 1.6, bladeBot);
-    c.stroke();
+    c.strokeStyle = `rgba(114, 201, 216, ${0.26 + tension * 0.42})`;
+    c.lineWidth = 0.95;
+    c.beginPath(); c.moveTo(hw - 0.5, bTop); c.lineTo(hw - 3.5, bBot); c.stroke();
 
-    // 2. CROSSGUARD (architectural chamfered forged iron)
-    const gTop = c.createLinearGradient(-25, -8, 25, 2);
-    gTop.addColorStop(0, '#445362');
-    gTop.addColorStop(0.28, '#95a7b7');
-    gTop.addColorStop(0.5, '#c7d4df');
-    gTop.addColorStop(0.75, '#596979');
-    gTop.addColorStop(1, '#26303b');
-    drawPoly(c, [
-      [-26, -3.5], [-21, -6.2], [-6, -5.2], [0, -7.8], [6, -5.2], [21, -6.2], [26, -3.5],
-      [23, -1.2], [7, -1], [0, 3.2], [-7, -1], [-23, -1.2]
-    ], gTop, 'rgba(205, 220, 232, 0.25)', 0.6);
+    // 2. ARCHITECTURAL CROSSGUARD (chamfered iron wings + central shield boss)
+    const gTop = c.createLinearGradient(-56, 86, 56, 112);
+    gTop.addColorStop(0, '#3a4856');
+    gTop.addColorStop(0.24, '#92a5b6');
+    gTop.addColorStop(0.5, '#d3e0ea');
+    gTop.addColorStop(0.76, '#58697a');
+    gTop.addColorStop(1, '#202933');
+    poly(c, [
+      [-56, 97], [-46, 91.5], [-16, 93], [0, 86], [16, 93], [46, 91.5], [56, 97],
+      [50, 102.5], [16, 103.5], [0, 114], [-16, 103.5], [-50, 102.5]
+    ], gTop, 'rgba(218, 232, 242, 0.34)', 0.9);
 
-    // Dark lower chamfer on guard
-    drawPoly(c, [
-      [-23, -1.2], [-7, -1], [0, 3.2], [7, -1], [23, -1.2],
-      [20, 1], [6, 1.3], [0, 5.2], [-6, 1.3], [-20, 1]
-    ], '#1a222b');
+    poly(c, [
+      [-50, 102.5], [-16, 103.5], [0, 114], [16, 103.5], [50, 102.5],
+      [44, 107.2], [15, 108], [0, 118.5], [-15, 108], [-44, 107.2]
+    ], '#171f28');
 
-    // Escutcheon center diamond
-    drawPoly(c, [[0, -6.5], [3.6, -2], [0, 2.2], [-3.6, -2]], '#2c3846', 'rgba(218, 232, 242, 0.45)', 0.7);
-    drawPoly(c, [[0, -4.6], [1.6, -2], [0, 0.4], [-1.6, -2]], '#8094a7');
+    // Escutcheon diamond boss
+    poly(c, [[0, 89], [8.5, 99], [0, 109], [-8.5, 99]], '#263240', 'rgba(220, 234, 244, 0.5)', 0.95);
+    poly(c, [[0, 93.5], [4.2, 99], [0, 104.5], [-4.2, 99]], '#8fa4b7');
+    poly(c, [[0, 95.5], [1.8, 99], [0, 102.5], [-1.8, 99]], '#edf4f9');
 
-    // 3. WAISTED WIRE-WRAPPED GRIP
-    const gripG = c.createLinearGradient(-4, -36, 4, -6);
-    gripG.addColorStop(0, '#3a4654');
-    gripG.addColorStop(0.45, '#19202a');
-    gripG.addColorStop(1, '#2e3a47');
-    drawPoly(c, [[-3.8, -6.2], [-3.2, -20], [-3.9, -35], [3.9, -35], [3.2, -20], [3.8, -6.2]], gripG, 'rgba(130, 149, 166, 0.22)', 0.6);
+    // Quillon tip rivets
+    [-46, 46].forEach((qx) => {
+      c.fillStyle = '#bcccd9';
+      c.beginPath(); c.arc(qx, 97, 1.5, 0, Math.PI * 2); c.fill();
+    });
 
-    // Sculpted helical wrap ribs
-    for (let y = -10; y >= -32; y -= 4.2) {
-      c.strokeStyle = 'rgba(176, 194, 209, 0.34)';
-      c.lineWidth = 0.8;
-      c.beginPath();
-      c.moveTo(-3.4, y + 1.2);
-      c.lineTo(3.4, y - 0.8);
-      c.stroke();
+    // 3. SCULPTED WAISTED WIRE-WRAPPED GRIP
+    const gripG = c.createLinearGradient(-9, 26, 9, 91);
+    gripG.addColorStop(0, '#3e4d5d');
+    gripG.addColorStop(0.42, '#161c24');
+    gripG.addColorStop(0.75, '#25303d');
+    gripG.addColorStop(1, '#3b4958');
+    poly(c, [[-8.6, 91], [-6.8, 59], [-8.6, 26], [8.6, 26], [6.8, 59], [8.6, 91]], gripG, 'rgba(154, 174, 192, 0.28)', 0.8);
 
-      c.strokeStyle = 'rgba(0, 0, 0, 0.55)';
-      c.lineWidth = 0.9;
-      c.beginPath();
-      c.moveTo(-3.4, y + 2.3);
-      c.lineTo(3.4, y + 0.3);
-      c.stroke();
+    // Center collar band
+    poly(c, [[-7.6, 56], [7.6, 56], [7.6, 62], [-7.6, 62]], '#586a7b', 'rgba(218, 232, 244, 0.35)', 0.6);
+
+    // Helical wire ribs
+    for (let y = 32; y <= 86; y += 8) {
+      if (Math.abs(y - 59) < 5) continue;
+      c.strokeStyle = 'rgba(182, 200, 214, 0.36)';
+      c.lineWidth = 1.25;
+      c.beginPath(); c.moveTo(-7.6, y + 2.4); c.lineTo(7.6, y - 1.8); c.stroke();
+      c.strokeStyle = 'rgba(0, 0, 0, 0.62)';
+      c.lineWidth = 1.3;
+      c.beginPath(); c.moveTo(-7.6, y + 4.4); c.lineTo(7.6, y + 0.2); c.stroke();
     }
 
     // 4. FACETED OCTAGONAL POMMEL
-    const pY = -41.5;
-    drawPoly(c, [[-4.8, -34.8], [-2.5, -33.6], [2.5, -33.6], [4.8, -34.8], [3.8, -36.6], [-3.8, -36.6]], '#6b7e90');
-    const pmG = c.createLinearGradient(-6.8, pY - 6, 6.8, pY + 6);
-    pmG.addColorStop(0, '#c8d6e1');
-    pmG.addColorStop(0.35, '#7e91a3');
-    pmG.addColorStop(0.7, '#34414f');
-    pmG.addColorStop(1, '#182029');
-    drawPoly(c, [
-      [-3.5, pY - 6.6], [3.5, pY - 6.6], [6.8, pY - 2.6], [6.8, pY + 2.6],
-      [3.5, pY + 6.4], [-3.5, pY + 6.4], [-6.8, pY + 2.6], [-6.8, pY - 2.6]
-    ], pmG, 'rgba(220, 232, 242, 0.32)', 0.7);
-    drawPoly(c, [[-2.1, pY - 3.6], [2.1, pY - 3.6], [3.4, pY], [2.1, pY + 3.4], [-2.1, pY + 3.4], [-3.4, pY]], '#1c242f', 'rgba(180, 200, 215, 0.38)', 0.6);
-    c.fillStyle = '#dce6ef';
-    c.beginPath();
-    c.arc(0, pY - 7.5, 1.35, 0, Math.PI * 2);
-    c.fill();
+    const py = 12;
+    poly(c, [[-10.5, 26], [-5.2, 29], [5.2, 29], [10.5, 26], [8.2, 21.5], [-8.2, 21.5]], '#6e8194');
+    const pmG = c.createLinearGradient(-15, py - 14, 15, py + 14);
+    pmG.addColorStop(0, '#d5e2ec');
+    pmG.addColorStop(0.35, '#8599ac');
+    pmG.addColorStop(0.7, '#344150');
+    pmG.addColorStop(1, '#141c24');
+    poly(c, [
+      [-7.5, py - 13.5], [7.5, py - 13.5], [14.5, py - 5.5], [14.5, py + 5.5],
+      [7.5, py + 13.5], [-7.5, py + 13.5], [-14.5, py + 5.5], [-14.5, py - 5.5]
+    ], pmG, 'rgba(225, 236, 245, 0.38)', 0.9);
+    poly(c, [[-4.5, py - 7.5], [4.5, py - 7.5], [7.2, py], [4.5, py + 7.5], [-4.5, py + 7.5], [-7.2, py]], '#182029', 'rgba(182, 200, 214, 0.45)', 0.8);
+    c.fillStyle = '#e5eef5';
+    c.beginPath(); c.arc(0, py - 16, 2.5, 0, Math.PI * 2); c.fill();
 
     c.restore();
   }
@@ -957,90 +1198,146 @@ function createSwordScene(canvas) {
     return -(Math.cos(Math.PI * x) - 1) / 2;
   }
 
-  function renderFrame(ts) {
+  function render(ts) {
     if (!t0) t0 = ts;
     const elapsed = (ts - t0) / 1000;
-    const cycle = reducedMotion ? 0.65 : ((elapsed / 4.2) % 1);
 
-    // Physical lift profile: seated → deliberate pull → poised hover → settle
-    let lift = 0;
-    let tension = 0;
+    // Dramatic struggle cycle: tension -> sharp pull -> crack stress -> settle
+    let lift = 0, tension = 0, crackProg = 0.28;
     if (reducedMotion) {
-      lift = 8;
-    } else if (cycle < 0.16) {
-      lift = 0;
-      tension = cycle / 0.16 * 0.4;
-    } else if (cycle < 0.56) {
-      const p = (cycle - 0.16) / 0.40;
-      lift = easeInOutSine(p) * 14;
-      tension = Math.sin(p * Math.PI);
-    } else if (cycle < 0.72) {
-      lift = 14 - Math.sin(((cycle - 0.56) / 0.16) * Math.PI) * 0.7;
-      tension = 0.12;
+      lift = 10; tension = 0; crackProg = 0.65;
+    } else if (surgeAt >= 0) {
+      // Final breakthrough upward lift right as the 3D card flip begins!
+      const sp = Math.min(1, (ts - surgeAt) / 260);
+      lift = 16 + sp * 28;
+      tension = (1 - sp) * 0.9;
+      crackProg = 1.0;
     } else {
-      const p = (cycle - 0.72) / 0.28;
-      lift = (1 - easeInOutSine(p)) * 14;
-      tension = 0;
+      const cyc = (elapsed / 4.4) % 1;
+      if (cyc < 0.22) {
+        tension = (cyc / 0.22) * 0.5;
+        lift = Math.sin(cyc * 28) * 0.5;
+        crackProg = 0.22 + (cyc / 0.22) * 0.25;
+      } else if (cyc < 0.58) {
+        const p = (cyc - 0.22) / 0.36;
+        lift = easeInOutSine(p) * 19;
+        tension = Math.sin(p * Math.PI);
+        crackProg = 0.47 + easeInOutSine(p) * 0.53;
+      } else if (cyc < 0.72) {
+        const p = (cyc - 0.58) / 0.14;
+        lift = 19 - Math.sin(p * Math.PI) * 1.1;
+        tension = 0.25;
+        crackProg = 1.0 - p * 0.22;
+      } else {
+        const p = (cyc - 0.72) / 0.28;
+        lift = (1 - easeInOutSine(p)) * 19;
+        tension = 0;
+        crackProg = 0.78 - easeInOutSine(p) * 0.56;
+      }
     }
 
     ctx.save();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
 
-    // Static cached basalt monolith
-    if (rockBuffer) ctx.drawImage(rockBuffer, 0, 0, W, H);
-
     const cx = W * 0.5;
-    const baseY = 178;
-    const fissureY = baseY - 45;
+    const fissureY = H * 0.578;
 
-    // Subtle internal cyan-steel rim glow inside stone crack tied to draw phase
-    const glowAlpha = 0.10 + (lift / 14) * 0.34;
-    const seamGlow = ctx.createRadialGradient(cx, fissureY + 2, 1, cx, fissureY + 2, 24);
-    seamGlow.addColorStop(0, `rgba(114, 201, 216, ${glowAlpha})`);
-    seamGlow.addColorStop(1, 'rgba(114, 201, 216, 0)');
-    ctx.fillStyle = seamGlow;
-    ctx.fillRect(cx - 28, fissureY - 22, 56, 46);
+    // 1. Procedural normal-mapped basalt monolith
+    if (rockLayer) ctx.drawImage(rockLayer, 0, 0, W, H);
 
-    // Clip sword so steel physically sits inside the rock fissure
+    // 2. Subtle deep cyan-steel glow rising from the fracture
+    const glowA = 0.08 + (crackProg * 0.26) + (surgeAt >= 0 ? 0.25 : 0);
+    const fissureGlow = ctx.createRadialGradient(cx, fissureY + 2, 2, cx, fissureY + 8, 66);
+    fissureGlow.addColorStop(0, `rgba(114, 201, 216, ${glowA})`);
+    fissureGlow.addColorStop(0.5, `rgba(114, 201, 216, ${glowA * 0.28})`);
+    fissureGlow.addColorStop(1, 'rgba(114, 201, 216, 0)');
+    ctx.fillStyle = fissureGlow;
+    ctx.fillRect(cx - 72, fissureY - 62, 144, 136);
+
+    // 3. Propagating fault cracks from blade strain
+    faultCracks.forEach((fc) => {
+      const n = fc.pts.length - 1;
+      const drawLen = n * crackProg;
+      if (drawLen <= 0.05) return;
+
+      // Dark recessed crack channel
+      ctx.strokeStyle = 'rgba(2, 4, 7, 0.92)';
+      ctx.lineWidth = fc.width + 1.2;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx + fc.pts[0][0], fissureY + fc.pts[0][1] + 2);
+      for (let i = 1; i <= Math.floor(drawLen); i++) {
+        ctx.lineTo(cx + fc.pts[i][0], fissureY + fc.pts[i][1] + 2);
+      }
+      const rem = drawLen - Math.floor(drawLen);
+      const bi = Math.floor(drawLen);
+      if (bi < n && rem > 0) {
+        ctx.lineTo(
+          cx + fc.pts[bi][0] + (fc.pts[bi + 1][0] - fc.pts[bi][0]) * rem,
+          fissureY + fc.pts[bi][1] + (fc.pts[bi + 1][1] - fc.pts[bi][1]) * rem + 2
+        );
+      }
+      ctx.stroke();
+
+      // Inner mineral glint inside actively widening fault
+      if (fc.glow) {
+        ctx.strokeStyle = `rgba(114, 201, 216, ${0.14 + crackProg * 0.52})`;
+        ctx.lineWidth = fc.width * 0.55;
+        ctx.stroke();
+      }
+    });
+
+    // 4. Grand forged sword clipped strictly above the basalt fissure lip
     ctx.save();
     ctx.beginPath();
-    ctx.moveTo(0, 0);
-    ctx.lineTo(W, 0);
-    ctx.lineTo(W, fissureY + 2);
-    ctx.lineTo(cx + 11, baseY - 44);
-    ctx.lineTo(cx - 12, baseY - 43);
-    ctx.lineTo(0, fissureY + 2);
-    ctx.closePath();
+    ctx.rect(0, 0, W, fissureY + 6);
     ctx.clip();
-
-    drawSword(ctx, cx, 78, lift, (elapsed / 2.6) % 1, tension);
+    drawHeroSword(ctx, cx, 78, lift, (elapsed / 2.9) % 1, tension);
     ctx.restore();
 
-    // Recessed dark slot mouth + crisp stone front lip catching rim light
-    ctx.fillStyle = '#05070a';
+    // 5. Foreground rock lip wrapping in front of blade entry + fissure mouth
+    if (rockFrontClip) ctx.drawImage(rockFrontClip, 0, 0, W, H);
+    ctx.fillStyle = '#040609';
     ctx.beginPath();
-    ctx.ellipse(cx, fissureY + 1.5, 11.5, 2.6, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx, fissureY + 1.5, 22, 4.2, 0, 0, Math.PI * 2);
     ctx.fill();
-
-    ctx.strokeStyle = `rgba(114, 201, 216, ${0.22 + (lift / 14) * 0.52})`;
-    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = `rgba(114, 201, 216, ${0.24 + crackProg * 0.55})`;
+    ctx.lineWidth = 1.25;
     ctx.beginPath();
-    ctx.moveTo(cx - 10.5, fissureY + 1.2);
-    ctx.lineTo(cx + 10.5, fissureY + 1.2);
+    ctx.moveTo(cx - 20, fissureY + 1.5);
+    ctx.lineTo(cx + 20, fissureY + 1.5);
     ctx.stroke();
 
-    // Tiny mineral dust motes drifting out of crack during draw
+    // 6. Ejected rock chips with real gravity during strain
     if (!reducedMotion) {
+      for (let i = 0; i < chips.length; i++) {
+        const p = chips[i];
+        const age = (elapsed + p.phase) % p.life;
+        const frac = age / p.life;
+        const px = cx + p.x * 0.4 + p.vx * age;
+        const py = fissureY + p.vy * age + 68 * age * age;
+        if (py > H - 20) continue;
+        const alpha = (1 - frac) * (0.2 + crackProg * 0.65);
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(p.rot + p.vr * age);
+        ctx.fillStyle = `rgba(130, 148, 165, ${alpha})`;
+        ctx.fillRect(-p.size * 0.5, -p.size * 0.35, p.size, p.size * 0.7);
+        ctx.restore();
+      }
+
+      // Drifting mineral dust motes
       for (let i = 0; i < dust.length; i++) {
         const m = dust[i];
-        const age = ((elapsed * m.speed + m.y) % 42) / 42;
-        const alpha = Math.sin(age * Math.PI) * (0.14 + (lift / 14) * 0.34);
-        const mx = cx + m.x * (0.35 + age * 0.9) + Math.sin(elapsed * 1.1 + m.phase) * 2.5 + m.drift * age;
-        const my = fissureY - age * 38;
-        ctx.fillStyle = `rgba(195, 218, 232, ${alpha})`;
+        const age = ((elapsed * m.speed + m.y) % 240) / 240;
+        const alpha = Math.sin(age * Math.PI) * (0.14 + crackProg * 0.22);
+        const mx = cx + m.x * (0.5 + age * 0.55) + Math.sin(elapsed * 0.9 + m.phase) * 5 + m.drift * age;
+        const my = fissureY + 12 - age * 210;
+        ctx.fillStyle = `rgba(198, 220, 235, ${alpha})`;
         ctx.beginPath();
-        ctx.arc(mx, my, m.r * (1 - age * 0.4), 0, Math.PI * 2);
+        ctx.arc(mx, my, m.r, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -1048,36 +1345,197 @@ function createSwordScene(canvas) {
     ctx.restore();
 
     if (running && !reducedMotion) {
-      rafId = window.requestAnimationFrame(renderFrame);
+      rafId = window.requestAnimationFrame(render);
     }
   }
 
-  function handleResize() {
+  function onResize() {
     resize();
-    if (!running || reducedMotion) renderFrame(nowMs());
+    if (!running || reducedMotion) render(nowMs());
   }
 
   return {
     start() {
       if (running) return;
+      surgeAt = -1;
       resize();
       running = true;
       t0 = 0;
-      window.addEventListener('resize', handleResize);
-      if (reducedMotion) renderFrame(nowMs());
-      else rafId = window.requestAnimationFrame(renderFrame);
+      window.addEventListener('resize', onResize);
+      if (reducedMotion) render(nowMs());
+      else rafId = window.requestAnimationFrame(render);
+    },
+    triggerSurge() {
+      surgeAt = nowMs();
     },
     stop() {
       running = false;
+      surgeAt = -1;
       if (rafId) { window.cancelAnimationFrame(rafId); rafId = 0; }
-      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('resize', onResize);
     }
   };
 }
 
-/* =========================================================
+/* =====================================================================
+   TRUE 6-SIDED HEARTHSTONE 3D FLIP CONTROLLER
+   Lift (+Z) + dynamic shadow detach + overshoot 190°→180° + glare/shade
+   ===================================================================== */
+function createHearthstoneFlipper() {
+  const scene = $('hsScene');
+  const slab = $('hsSlab');
+  const shadow = $('hsShadow');
+  const frontGlare = $('frontGlare');
+  const backGlare = $('backGlare');
+  const frontShade = $('frontShade');
+  const backShade = $('backShade');
+
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let flipRaf = 0;
+  let flipping = false;
+  let flipped = false;
+
+  // Interactive pre-load micro-tilt proves physical 3D object
+  function applyTilt(nx, ny) {
+    if (flipping || flipped || reduced) return;
+    const ry = nx * 9;
+    const rx = -ny * 7;
+    slab.style.transform = `translate3d(0, 0, 14px) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg)`;
+    shadow.style.transform = `translate3d(${(-nx * 14).toFixed(1)}px, ${(22 - ny * 10).toFixed(1)}px, 0) scale(0.97)`;
+    shadow.style.filter = 'blur(26px)';
+    frontGlare.style.opacity = String(0.18 + Math.abs(nx) * 0.25);
+    frontGlare.style.backgroundPosition = `${(50 - nx * 45).toFixed(1)}% 0`;
+  }
+
+  function resetTilt() {
+    if (flipping || flipped) return;
+    slab.style.transform = 'translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) rotateZ(0deg)';
+    shadow.style.transform = 'translate3d(0, 18px, 0) scale(0.98)';
+    shadow.style.filter = 'blur(22px)';
+    frontGlare.style.opacity = '0';
+  }
+
+  scene.addEventListener('pointermove', (e) => {
+    const r = scene.getBoundingClientRect();
+    const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+    const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+    applyTilt(Math.max(-1, Math.min(1, nx)), Math.max(-1, Math.min(1, ny)));
+  });
+  scene.addEventListener('pointerleave', resetTilt);
+
+  function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+  function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+  return {
+    reset() {
+      if (flipRaf) { window.cancelAnimationFrame(flipRaf); flipRaf = 0; }
+      flipping = false;
+      flipped = false;
+      slab.style.transform = 'translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) rotateZ(0deg)';
+      shadow.style.transform = 'translate3d(0, 18px, 0) scale(0.98)';
+      shadow.style.filter = 'blur(22px)';
+      shadow.style.opacity = '0.65';
+      frontGlare.style.opacity = '0';
+      backGlare.style.opacity = '0';
+      frontShade.style.opacity = '0';
+      backShade.style.opacity = '0';
+    },
+    flip(onComplete) {
+      if (flipping || flipped) return;
+      if (reduced) {
+        flipped = true;
+        slab.style.transform = 'rotateY(180deg)';
+        if (onComplete) onComplete();
+        return;
+      }
+      flipping = true;
+      const start = nowMs();
+
+      function step(ts) {
+        const p = Math.min(1, (ts - start) / FLIP_DURATION_MS);
+
+        let ry = 0, rx = 0, rz = 0, tz = 0, ty = 0;
+        let shY = 18, shBlur = 22, shOp = 0.65, shScale = 0.98;
+
+        if (p < 0.20) {
+          // Stage 1: anticipation lift toward camera + subtle pull-back tilt
+          const k = easeOutCubic(p / 0.20);
+          tz = k * 145;
+          ty = -k * 10;
+          ry = -k * 11;
+          rx = k * 5.5;
+          rz = k * 1.4;
+          shY = 18 + k * 28;
+          shBlur = 22 + k * 42;
+          shOp = 0.65 - k * 0.28;
+          shScale = 0.98 - k * 0.08;
+        } else if (p < 0.74) {
+          // Stage 2: powerful mid-air flip with real 10px titanium edge passing at 90°
+          const k = easeInOutCubic((p - 0.20) / 0.54);
+          tz = 145 - Math.sin(k * Math.PI) * 18;
+          ty = -10;
+          ry = -11 + k * 201; // -11° -> +190° overshoot
+          rx = 5.5 - k * 2.5;
+          rz = 1.4 - Math.sin(k * Math.PI) * 5.2;
+          shY = 46;
+          shBlur = 64;
+          shOp = 0.37;
+          shScale = 0.90;
+        } else {
+          // Stage 3: spring-weighted settle back onto surface (190° -> 180°)
+          const k = easeOutCubic((p - 0.74) / 0.26);
+          tz = (1 - k) * 145;
+          ty = -(1 - k) * 10;
+          ry = 190 - k * 10;
+          rx = (1 - k) * 3;
+          rz = (1 - k) * -0.4;
+          shY = 46 - k * 28;
+          shBlur = 64 - k * 42;
+          shOp = 0.37 + k * 0.28;
+          shScale = 0.90 + k * 0.08;
+        }
+
+        // Physical angle-based shading + traveling specular glare
+        const rad = (ry * Math.PI) / 180;
+        const cosA = Math.cos(rad);
+        const sinA = Math.abs(Math.sin(rad));
+
+        slab.style.transform = `translate3d(0, ${ty.toFixed(1)}px, ${tz.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
+        shadow.style.transform = `translate3d(0, ${shY.toFixed(1)}px, 0) scale(${shScale.toFixed(3)})`;
+        shadow.style.filter = `blur(${shBlur.toFixed(1)}px)`;
+        shadow.style.opacity = shOp.toFixed(3);
+
+        if (cosA >= 0) {
+          frontShade.style.opacity = (sinA * 0.48).toFixed(3);
+          frontGlare.style.opacity = (Math.pow(sinA, 1.3) * 0.78).toFixed(3);
+          frontGlare.style.backgroundPosition = `${(100 - sinA * 85).toFixed(1)}% 0`;
+          backGlare.style.opacity = '0';
+        } else {
+          const backSin = Math.abs(Math.sin(rad));
+          backShade.style.opacity = (backSin * 0.45).toFixed(3);
+          backGlare.style.opacity = (Math.pow(backSin, 1.15) * 0.65).toFixed(3);
+          backGlare.style.backgroundPosition = `${(backSin * 85).toFixed(1)}% 0`;
+          frontGlare.style.opacity = '0';
+        }
+
+        if (p < 1) {
+          flipRaf = window.requestAnimationFrame(step);
+        } else {
+          flipping = false;
+          flipped = true;
+          flipRaf = 0;
+          if (onComplete) onComplete();
+        }
+      }
+
+      flipRaf = window.requestAnimationFrame(step);
+    }
+  };
+}
+
+/* =====================================================================
    BOOT & INDEPENDENT STOPWATCH
-   ========================================================= */
+   ===================================================================== */
 const parsed = readAttemptId(window.location.search);
 
 if (!parsed.ok) {
@@ -1088,7 +1546,7 @@ if (!parsed.ok) {
       : 'Формат идентификатора не распознан. Ожидается код вида S и семь шестнадцатеричных символов.';
   $('errorText').textContent = errText;
   $('errorLayer').classList.add('show');
-  $('skeletonLayer').classList.add('hidden');
+  $('overlayLayer').classList.add('gone');
   $('loadTimer').style.display = 'none';
   $('retryBtn').style.display = 'none';
   $('directLink').style.display = 'none';
@@ -1098,15 +1556,16 @@ if (!parsed.ok) {
   const canonical = window.location.origin + window.location.pathname + '?id=' + encodeURIComponent(id);
   const directSource = APPS_SCRIPT_EXEC + '?id=' + encodeURIComponent(id);
 
+  $('frontAttemptId').textContent = 'ID: ' + id;
   $('directLink').href = directSource;
   $('skOpenBtn').href = directSource;
 
-  const sword = createSwordScene($('swordCanvas'));
+  const monolith = createMonolithScene($('monolithCanvas'), seedFromId(id));
+  const flipper = createHearthstoneFlipper();
 
   let startTime = nowMs();
   let timerInterval = null;
   let slowTimeout = null;
-  let paintTimeout = null;
   let frameDone = false;
 
   function startStopwatch() {
@@ -1132,25 +1591,22 @@ if (!parsed.ok) {
   function loadCard(isRetry) {
     frameDone = false;
     if (slowTimeout) { window.clearTimeout(slowTimeout); slowTimeout = null; }
-    if (paintTimeout) { window.clearTimeout(paintTimeout); paintTimeout = null; }
 
     $('resultFrame').classList.remove('visible');
-    $('skeletonLayer').classList.remove('hidden');
-    $('skStatusText').textContent = isRetry
-      ? 'ПОВТОРНЫЙ ЗАПРОС К СЕРВЕРУ…'
-      : 'ИЗВЛЕКАЕМ ЗАПИСЬ ПОПЫТКИ…';
-    $('skStatusActions').classList.remove('show');
+    $('overlayLayer').classList.remove('fade-out', 'gone');
+    $('statusText').textContent = isRetry ? 'ПОВТОРНЫЙ ЗАПРОС К СЕРВЕРУ…' : 'ИЗВЛЕКАЕМ ЗАПИСЬ ПОПЫТКИ…';
+    $('statusActions').classList.remove('show');
 
-    sword.start();
+    flipper.reset();
+    monolith.start();
     startStopwatch();
 
-    const src = isRetry ? (directSource + '&_r=' + Date.now()) : directSource;
-    $('resultFrame').src = src;
+    $('resultFrame').src = isRetry ? (directSource + '&_r=' + Date.now()) : directSource;
 
     slowTimeout = window.setTimeout(() => {
       if (frameDone) return;
-      $('skStatusText').textContent = 'СЕРВЕР GOOGLE ОТВЕЧАЕТ НЕСТАБИЛЬНО (ВОЗМОЖНА ЗАДЕРЖКА 30–50 С)';
-      $('skStatusActions').classList.add('show');
+      $('statusText').textContent = 'СЕРВЕР GOOGLE ОТВЕЧАЕТ НЕСТАБИЛЬНО (ВОЗМОЖНА ЗАДЕРЖКА 30–75 С)';
+      $('statusActions').classList.add('show');
     }, FRAME_SLOW_MS);
   }
 
@@ -1158,25 +1614,30 @@ if (!parsed.ok) {
     const curSrc = $('resultFrame').getAttribute('src');
     if (!curSrc) return;
     if (slowTimeout) { window.clearTimeout(slowTimeout); slowTimeout = null; }
-    if (paintTimeout) { window.clearTimeout(paintTimeout); paintTimeout = null; }
 
-    // Freeze stopwatch at actual load completion moment
     const loadMs = nowMs() - startTime;
     frameDone = true;
     stopStopwatch(loadMs);
+    $('statusText').textContent = 'ПОПЫТКА ИЗВЛЕЧЕНА · ' + fmtStopwatch(loadMs).toUpperCase();
+    $('statusActions').classList.remove('show');
 
-    paintTimeout = window.setTimeout(() => {
+    // Final upward blade surge -> real 3D Hearthstone flip -> seamless cross-fade to live iframe
+    monolith.triggerSurge();
+    flipper.flip(() => {
       $('resultFrame').classList.add('visible');
-      $('skeletonLayer').classList.add('hidden');
-      sword.stop();
-    }, FRAME_PAINT_BUFFER_MS);
+      $('overlayLayer').classList.add('fade-out');
+      window.setTimeout(() => {
+        $('overlayLayer').classList.add('gone');
+        monolith.stop();
+      }, 250);
+    });
   });
 
   $('resultFrame').addEventListener('error', () => {
     if (slowTimeout) { window.clearTimeout(slowTimeout); slowTimeout = null; }
     stopStopwatch(nowMs() - startTime);
-    $('skStatusText').textContent = 'НЕ УДАЛОСЬ ОТКРЫТЬ КАРТОЧКУ. ПОПРОБУЙТЕ ПОВТОРИТЬ.';
-    $('skStatusActions').classList.add('show');
+    $('statusText').textContent = 'НЕ УДАЛОСЬ ОТКРЫТЬ КАРТОЧКУ. ПОПРОБУЙТЕ ПОВТОРИТЬ.';
+    $('statusActions').classList.add('show');
   });
 
   $('retryBtn').addEventListener('click', () => loadCard(true));

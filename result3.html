@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#07090d">
-  <title>NESCALIBUR — результат попытки</title>
+  <title>NESCALIBUR — результат попытки v4</title>
 
   <link rel="dns-prefetch" href="//script.google.com">
   <link rel="dns-prefetch" href="//script.googleusercontent.com">
@@ -20,13 +20,12 @@
     :root {
       color-scheme: dark;
       --bg: #07090d;
-      --bg-glow: #121820;
-      --panel: #0e141b;
-      --line: #232f3a;
+      --bg-card: #0b0c10;
+      --line: #212b36;
       --line-strong: #324250;
       --text: #edf3f7;
       --muted: #8b9aa8;
-      --dim: #667582;
+      --dim: #62717e;
       --accent: #72c9d8;
       --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
@@ -52,22 +51,21 @@
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      background:
-        radial-gradient(ellipse 80% 45% at 50% -10%, var(--bg-glow) 0%, rgba(7, 9, 13, 0) 70%),
-        var(--bg);
+      background: var(--bg);
     }
 
-    /* HEADER */
+    /* TOP BAR */
     .top {
-      min-height: 54px;
+      min-height: 52px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       padding: 8px 16px;
       border-bottom: 1px solid var(--line);
-      background: rgba(9, 13, 18, 0.96);
+      background: #090d12;
       flex-shrink: 0;
+      z-index: 20;
     }
 
     .brand {
@@ -92,35 +90,53 @@
       flex-shrink: 0;
     }
 
-    .view-toggle {
-      display: none;
+    /* INDEPENDENT LOAD TIMER */
+    .load-timer {
+      display: inline-flex;
       align-items: center;
-      padding: 2px;
+      gap: 7px;
+      padding: 6px 10px;
       border: 1px solid var(--line);
       border-radius: 8px;
-      background: #0a0f15;
-    }
-
-    .view-toggle.show { display: inline-flex; }
-
-    .seg-btn {
-      appearance: none;
-      border: 0;
-      border-radius: 6px;
-      background: transparent;
-      color: var(--muted);
+      background: #0c1218;
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 6px 10px;
-      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
       white-space: nowrap;
-      transition: background 0.15s ease, color 0.15s ease;
+      user-select: none;
     }
 
-    .seg-btn.active { background: #1a2430; color: var(--text); }
-    .seg-btn:disabled { opacity: 0.45; cursor: default; }
+    .load-timer.done {
+      border-color: var(--line-strong);
+      color: var(--text);
+    }
+
+    .load-timer.slow {
+      border-color: #4f5e6c;
+      color: #d7e2ea;
+    }
+
+    .timer-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.85;
+      flex-shrink: 0;
+      animation: timerPulse 1s ease-in-out infinite;
+    }
+
+    .load-timer.done .timer-dot {
+      animation: none;
+      opacity: 1;
+    }
+
+    @keyframes timerPulse {
+      0%, 100% { opacity: 0.28; }
+      50%      { opacity: 1; }
+    }
 
     .btn {
       appearance: none;
@@ -129,9 +145,9 @@
       justify-content: center;
       border: 1px solid var(--line-strong);
       border-radius: 8px;
-      background: var(--panel);
+      background: #0f161e;
       color: var(--text);
-      padding: 8px 12px;
+      padding: 7px 11px;
       font-family: var(--font-mono);
       font-size: 10px;
       font-weight: 700;
@@ -164,390 +180,303 @@
       min-height: 0;
       width: 100%;
       overflow: hidden;
-      background: var(--bg);
+      background: var(--bg-card);
     }
 
     iframe {
+      position: absolute;
+      inset: 0;
       display: block;
       width: 100%;
       height: 100%;
       border: 0;
-      background: var(--bg);
+      background: var(--bg-card);
       opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
     }
 
     iframe.visible {
       opacity: 1;
-      pointer-events: auto;
     }
 
-    /* EXPRESS CARD (test11-revision4 visual language) */
-    .express-layer {
+    /* EXACT-GEOMETRY SKELETON MATCHING Template.html */
+    .skeleton-layer {
       position: absolute;
       inset: 0;
-      display: none;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 24px 16px 28px;
-      background:
-        radial-gradient(ellipse 90% 50% at 50% -12%, #151e29 0%, rgba(7, 9, 13, 0) 68%),
-        var(--bg);
-      z-index: 4;
-    }
-
-    .express-layer.show {
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-    }
-
-    .express-wrap {
-      width: 100%;
-      max-width: 520px;
+      background: var(--bg-card);
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin: auto 0;
+      align-items: center;
+      padding: 20px;
+      z-index: 5;
+      opacity: 1;
+      transform: scale(1);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .card {
-      border: 1px solid var(--line-strong);
-      border-radius: 16px;
-      background: linear-gradient(160deg, #121922 0%, #0b1016 62%, #080b10 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 50px rgba(0, 0, 0, 0.6);
-      padding: 22px 20px;
+    .skeleton-layer.hidden {
+      opacity: 0;
+      transform: scale(1.008);
+      pointer-events: none;
+      visibility: hidden;
     }
 
-    .card-meta {
+    /* Matches Template.html .capture-wrapper */
+    .sk-capture {
+      width: 100%;
+      max-width: 420px;
+      padding: 10px;
+      background: var(--bg-card);
+    }
+
+    /* Matches Template.html .header */
+    .sk-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--line);
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      color: var(--muted);
+      margin-bottom: 20px;
+      border-bottom: 2px solid #1d222a;
+      padding-bottom: 15px;
     }
 
-    .mode-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 8px;
-      border: 1px solid var(--line-strong);
-      border-radius: 6px;
-      color: var(--text);
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.02);
-    }
-
-    .mode-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .hero {
-      padding: 26px 0 22px;
-      text-align: center;
-    }
-
-    .hero-val {
-      font-size: clamp(48px, 12vw, 68px);
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-    }
-
-    .hero-unit {
-      margin-top: 8px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 700;
+    .sk-brand {
+      font-weight: 900;
+      font-size: 16px;
       letter-spacing: 0.16em;
-      color: var(--muted);
-      text-transform: uppercase;
+      color: #46505c;
+      line-height: 1;
     }
 
-    .hero-sub {
-      margin-top: 6px;
-      font-size: 12px;
-      color: var(--dim);
+    .sk-bar {
+      position: relative;
+      overflow: hidden;
+      border-radius: 6px;
+      background: #141922;
     }
 
-    .rank-line {
-      margin: 0 auto 20px;
-      padding: 10px 14px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.02);
+    .sk-bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent 0%, rgba(220, 232, 242, 0.055) 50%, transparent 100%);
+      animation: skSweep 2.4s ease-in-out infinite;
+    }
+
+    @keyframes skSweep {
+      0%   { transform: translateX(-100%); }
+      60%, 100% { transform: translateX(100%); }
+    }
+
+    .sk-date { width: 78px; height: 11px; }
+
+    /* Matches Template.html .card-face */
+    .sk-card {
+      width: 100%;
+      min-height: 560px;
+      border-radius: 20px;
+      padding: 24px;
+      background: radial-gradient(130% 130% at 50% 0%, #141922 0%, #0b0e13 60%, #06080b 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.1),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.85),
+        0 25px 60px rgba(0, 0, 0, 0.85);
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
+    }
+
+    .sk-rank {
+      width: 146px;
+      height: 20px;
+      margin: 2px auto 18px;
+      border-radius: 6px;
+    }
+
+    .sk-hero-val {
+      width: 164px;
+      height: 52px;
+      margin: 6px auto 0;
+      border-radius: 10px;
+    }
+
+    .sk-hero-unit {
+      width: 96px;
+      height: 10px;
+      margin: 10px auto 0;
+      border-radius: 4px;
+    }
+
+    /* Exact match to Template.html .chart-container (height: 200px; margin-top: 15px) */
+    .sk-artifact {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      margin-top: 15px;
+      display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: center;
     }
 
-    .rank-label {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.1em;
-      color: var(--muted);
+    #swordCanvas {
+      width: 100%;
+      height: 200px;
+      display: block;
     }
 
-    .rank-val {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--text);
-      text-align: right;
-    }
-
-    .metrics-grid {
+    /* Matches Template.html .stats-grid */
+    .sk-stats {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 15px;
+      border-top: 1px solid #232830;
+    }
+
+    .sk-cell {
+      height: 62px;
+      border-radius: 8px;
+      background: #12161d;
+      border: 1px solid #1d232c;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       gap: 8px;
     }
 
-    .metric-cell {
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: var(--panel);
-      padding: 12px 13px;
-      min-width: 0;
-    }
+    .sk-cell-lbl { width: 58%; height: 7px; border-radius: 3px; }
+    .sk-cell-val { width: 42%; height: 14px; border-radius: 4px; }
 
-    .metric-lbl {
-      font-family: var(--font-mono);
-      font-size: 9px;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      text-transform: uppercase;
-      line-height: 1.4;
-    }
-
-    .metric-val {
-      margin-top: 6px;
-      font-size: 16px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-      overflow-wrap: anywhere;
-    }
-
-    .card-foot {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px dashed var(--line);
+    /* Matches Template.html .footer-controls */
+    .sk-controls {
       display: flex;
-      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      max-width: 420px;
+      margin-top: 10px;
+      padding: 0 10px;
+    }
+
+    .sk-btn-slot {
+      flex: 1;
+      height: 48px;
+      border-radius: 12px;
+      background: #12161c;
+      border: 1px solid #222a34;
+    }
+
+    /* Subtle non-shifting status bar below buttons */
+    .sk-status {
+      width: 100%;
+      max-width: 420px;
+      margin-top: 14px;
+      padding: 0 10px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
       gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--dim);
+      text-align: center;
+      min-height: 20px;
     }
 
-    /* SYNC BAR */
-    .sync-bar {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: #0b1016;
-      padding: 11px 14px;
-      display: flex;
+    .sk-status-text {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--dim);
+      line-height: 1.5;
+    }
+
+    .sk-status-actions {
+      display: none;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      justify-content: center;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .sync-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
+    .sk-status-actions.show { display: flex; }
 
-    .spinner {
-      width: 12px;
-      height: 12px;
-      border: 1.5px solid var(--line-strong);
-      border-top-color: var(--accent);
-      border-radius: 50%;
-      flex-shrink: 0;
-      animation: spin 0.8s linear infinite;
-    }
-
-    .spinner.done {
-      animation: none;
-      border-color: var(--accent);
-      background: var(--accent);
-      width: 7px;
-      height: 7px;
-    }
-
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .sync-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .express-note {
-      font-size: 11px;
-      line-height: 1.55;
-      color: var(--dim);
-      text-align: center;
-      padding: 0 6px;
-      margin: 0;
-    }
-
-    /* SWORD-IN-STONE SVG LOADER (ultra-light, < 1 KB) */
-    .message {
+    /* ERROR LAYER (for invalid/missing ID only) */
+    .error-layer {
       position: absolute;
       inset: 0;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background:
-        radial-gradient(ellipse 80% 45% at 50% -10%, var(--bg-glow) 0%, rgba(7, 9, 13, 0) 70%),
-        var(--bg);
-      z-index: 6;
+      background: var(--bg);
+      z-index: 10;
     }
 
-    .message.show { display: flex; }
+    .error-layer.show { display: flex; }
 
-    .message-card {
+    .error-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 420px;
       border: 1px solid var(--line-strong);
       border-radius: 16px;
       background: linear-gradient(160deg, #121922 0%, #0b1016 70%);
-      padding: 28px 22px 24px;
+      padding: 26px 22px;
       text-align: center;
-      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
     }
 
-    .sword-loader {
-      width: 68px;
-      height: 84px;
-      margin: 0 auto 14px;
-      display: block;
-    }
-
-    .sword-loader.hidden { display: none; }
-
-    .sword-lift {
-      transform-origin: 34px 52px;
-      animation: swordPull 2.4s cubic-bezier(0.45, 0, 0.25, 1) infinite;
-    }
-
-    .sword-seam {
-      animation: seamGlow 2.4s ease-in-out infinite;
-    }
-
-    @keyframes swordPull {
-      0%   { transform: translateY(4px); }
-      38%  { transform: translateY(-7px); }
-      52%  { transform: translateY(-7px); }
-      100% { transform: translateY(4px); }
-    }
-
-    @keyframes seamGlow {
-      0%, 100% { opacity: 0.22; }
-      45%      { opacity: 0.85; }
-    }
-
-    .message-kicker {
+    .error-kicker {
       font-family: var(--font-mono);
       font-size: 10px;
       letter-spacing: 0.14em;
       color: var(--accent);
-      text-transform: uppercase;
       margin-bottom: 10px;
     }
 
-    .message h1 {
+    .error-card h1 {
       margin: 0 0 10px;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
-      letter-spacing: -0.01em;
       color: var(--text);
     }
 
-    .message p {
+    .error-card p {
       margin: 0;
       font-size: 13px;
       line-height: 1.6;
       color: var(--muted);
     }
 
-    .loader-row {
-      margin-top: 16px;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    .loader-row.hidden { display: none; }
-
-    .message-actions {
-      margin-top: 18px;
-      display: none;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .message-actions.show { display: flex; }
-
     /* FOOTER */
     .foot {
       padding: 8px 14px;
       padding-bottom: max(8px, env(safe-area-inset-bottom));
-      border-top: 1px solid #19222b;
+      border-top: 1px solid #182029;
       background: #080b10;
       font-size: 10px;
       line-height: 1.45;
       color: var(--dim);
       text-align: center;
       flex-shrink: 0;
+      z-index: 20;
     }
 
-    @media (max-width: 640px) {
-      .top { padding: 8px 10px; gap: 6px; flex-wrap: wrap; }
-      .brand { font-size: 12px; letter-spacing: 0.12em; }
+    @media (max-width: 600px) {
+      .top { padding: 8px 10px; gap: 6px; }
+      .brand { font-size: 11px; letter-spacing: 0.12em; }
       .brand-sub, .brand-sep { display: none; }
-      .btn { padding: 7px 9px; font-size: 9px; }
-      .seg-btn { padding: 5px 8px; font-size: 9px; }
-      .express-layer { padding: 14px 10px 20px; }
-      .card { padding: 18px 14px; }
-      .metrics-grid { gap: 7px; }
-      .metric-val { font-size: 15px; }
-      .sync-bar { flex-direction: column; align-items: stretch; }
-      .sync-actions { justify-content: flex-end; }
+      .load-timer { padding: 5px 8px; font-size: 10px; gap: 5px; }
+      .btn { padding: 6px 8px; font-size: 9px; }
+      .sk-controls { padding: 0; }
+      .sk-capture { padding: 10px 0; }
       .foot { font-size: 9px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .spinner, .sword-lift, .sword-seam { animation: none; }
-      iframe { transition: none; }
+      .timer-dot, .sk-bar::after { animation: none; }
+      iframe, .skeleton-layer { transition: none; }
     }
   </style>
 </head>
@@ -561,10 +490,11 @@
       </a>
 
       <div class="actions">
-        <div class="view-toggle" id="viewToggle" role="tablist" aria-label="Режим просмотра">
-          <button class="seg-btn" id="tabExpress" type="button" role="tab" aria-selected="false">СВОДКА</button>
-          <button class="seg-btn active" id="tabFull" type="button" role="tab" aria-selected="true">КАРТОЧКА</button>
+        <div class="load-timer" id="loadTimer" title="Независимое время загрузки карточки">
+          <span class="timer-dot" aria-hidden="true"></span>
+          <span id="timerText">0,00 с</span>
         </div>
+        <button class="btn btn-ghost" id="retryBtn" type="button" title="Перезагрузить карточку">ПОВТОРИТЬ</button>
         <button class="btn" id="shareBtn" type="button">ПОДЕЛИТЬСЯ</button>
         <a class="btn btn-ghost" id="directLink" href="#" target="_blank" rel="noopener">ОТКРЫТЬ</a>
       </div>
@@ -578,89 +508,56 @@
         allow="clipboard-read; clipboard-write"
       ></iframe>
 
-      <div class="express-layer" id="expressLayer" aria-live="polite">
-        <div class="express-wrap">
-          <article class="card">
-            <div class="card-meta">
-              <span class="mode-pill">
-                <span class="mode-dot"></span>
-                <span id="exModeTag">РЕЗУЛЬТАТ</span>
-              </span>
-              <span id="exDate">—</span>
-            </div>
-
-            <div class="hero">
-              <div class="hero-val" id="exMainVal">—</div>
-              <div class="hero-unit" id="exMainUnit">—</div>
-              <div class="hero-sub" id="exMainSub"></div>
-            </div>
-
-            <div class="rank-line">
-              <span class="rank-label">СТАТУС ПОПЫТКИ</span>
-              <span class="rank-val" id="exRank">—</span>
-            </div>
-
-            <div class="metrics-grid" id="exGrid"></div>
-
-            <div class="card-foot">
-              <span id="exSid">ID: —</span>
-              <span id="exSource">Экспресс-сводка</span>
-            </div>
-          </article>
-
-          <div class="sync-bar" id="expressSyncBar">
-            <div class="sync-left">
-              <span class="spinner" id="expressSpinner" aria-hidden="true"></span>
-              <span id="expressStatusText">Загружаем полную карточку с графиком…</span>
-            </div>
-            <div class="sync-actions">
-              <button class="btn btn-ghost" id="expressRetryBtn" type="button" hidden>ПОВТОРИТЬ</button>
-              <button class="btn" id="expressOpenFullBtn" type="button" hidden>ПОЛНАЯ КАРТОЧКА</button>
-            </div>
+      <!-- EXACT-GEOMETRY SKELETON (Template.html form factor) -->
+      <div class="skeleton-layer" id="skeletonLayer" aria-live="polite">
+        <div class="sk-capture">
+          <div class="sk-header">
+            <div class="sk-brand">NESCALIBUR</div>
+            <div class="sk-bar sk-date"></div>
           </div>
 
-          <p class="express-note">
-            Спортивно-тренировочная запись; не является медицинским диагнозом. График и полная карточка откроются автоматически по готовности.
-          </p>
+          <div class="sk-card">
+            <div class="sk-bar sk-rank"></div>
+            <div class="sk-bar sk-hero-val"></div>
+            <div class="sk-bar sk-hero-unit"></div>
+
+            <div class="sk-artifact">
+              <canvas id="swordCanvas" aria-hidden="true"></canvas>
+            </div>
+
+            <div class="sk-stats">
+              <div class="sk-cell">
+                <div class="sk-bar sk-cell-lbl"></div>
+                <div class="sk-bar sk-cell-val"></div>
+              </div>
+              <div class="sk-cell">
+                <div class="sk-bar sk-cell-lbl"></div>
+                <div class="sk-bar sk-cell-val"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sk-controls">
+          <div class="sk-bar sk-btn-slot"></div>
+          <div class="sk-bar sk-btn-slot"></div>
+        </div>
+
+        <div class="sk-status">
+          <div class="sk-status-text" id="skStatusText">ИЗВЛЕКАЕМ ЗАПИСЬ ПОПЫТКИ…</div>
+          <div class="sk-status-actions" id="skStatusActions">
+            <button class="btn" id="skRetryBtn" type="button">ПОВТОРИТЬ ЗАПРОС</button>
+            <a class="btn btn-ghost" id="skOpenBtn" href="#" target="_blank" rel="noopener">ОТКРЫТЬ ОТДЕЛЬНО</a>
+          </div>
         </div>
       </div>
 
-      <div class="message show" id="message">
-        <div class="message-card">
-          <svg class="sword-loader" id="swordLoader" viewBox="0 0 68 84" fill="none" aria-hidden="true">
-            <defs>
-              <clipPath id="stoneMask">
-                <rect x="0" y="0" width="68" height="58" />
-              </clipPath>
-            </defs>
-            <!-- Blade lifting from stone -->
-            <g clip-path="url(#stoneMask)">
-              <g class="sword-lift">
-                <circle cx="34" cy="11" r="2.8" fill="#4f6375" stroke="#8aa0b2" stroke-width="1"/>
-                <rect x="32.2" y="13.5" width="3.6" height="10.5" rx="1" fill="#2a3644" stroke="#6c8295" stroke-width="0.9"/>
-                <path d="M22.5 24H45.5L44 27.6H24L22.5 24Z" fill="#5e7386" stroke="#a6b9c8" stroke-width="0.8"/>
-                <path d="M31.2 27.6H36.8L35.7 61H32.3L31.2 27.6Z" fill="#9fb2c2"/>
-                <path d="M34 27.6H36.8L35.7 61H34V27.6Z" fill="#dfe8ef"/>
-                <line x1="34" y1="29" x2="34" y2="57" stroke="#72c9d8" stroke-width="0.8" opacity="0.65"/>
-              </g>
-            </g>
-            <!-- Stone base -->
-            <path d="M12 79L17 58L29 53L41 54L52 60L57 79H12Z" fill="#131a23" stroke="#334352" stroke-width="1.2" stroke-linejoin="round"/>
-            <path d="M17 58L29 53L34 62L24 79H12L17 58Z" fill="#19232e"/>
-            <path d="M28 58H40" class="sword-seam" stroke="#72c9d8" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
-
-          <div class="message-kicker" id="messageKicker">NESCALIBUR · ЗАГРУЗКА</div>
-          <h1 id="messageTitle">Открываем результат</h1>
-          <p id="messageText">Проверяем идентификатор попытки и запрашиваем данные сохранённого теста.</p>
-          <div class="loader-row" id="loaderRow">
-            <span class="spinner" aria-hidden="true"></span>
-            <span id="elapsedText">0,0 с</span>
-          </div>
-          <div class="message-actions" id="messageActions">
-            <button class="btn" id="msgRetryBtn" type="button">ПОВТОРИТЬ</button>
-            <a class="btn btn-ghost" id="msgOpenBtn" href="#" target="_blank" rel="noopener">ОТКРЫТЬ ОТДЕЛЬНО</a>
-          </div>
+      <!-- ERROR LAYER (missing/invalid ID) -->
+      <div class="error-layer" id="errorLayer">
+        <div class="error-card">
+          <div class="error-kicker">NESCALIBUR · ОШИБКА ССЫЛКИ</div>
+          <h1 id="errorTitle">Ссылка на результат неполная</h1>
+          <p id="errorText"></p>
         </div>
       </div>
     </section>
@@ -674,11 +571,8 @@
 'use strict';
 
 const APPS_SCRIPT_EXEC = 'https://script.google.com/macros/s/AKfycbxfEk1OCVqGtNhKR2vrBoFfj3J709niGvWgLlvc-yYMDkUf9rWWWrvJ4NMDCIHPPeTx/exec';
-const CACHE_PREFIX = 'nsc_res_v2_';
-const CACHE_LIMIT = 30;
-const EXPRESS_TIMEOUT_MS = 9000;
 const FRAME_SLOW_MS = 12000;
-const FRAME_PAINT_DELAY_MS = 250;
+const FRAME_PAINT_BUFFER_MS = 220;
 
 const $ = (id) => document.getElementById(id);
 
@@ -686,14 +580,8 @@ function nowMs() {
   return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
 }
 
-function fmtSec(ms) {
-  return (Math.max(0, ms) / 1000).toFixed(1).replace('.', ',') + ' с';
-}
-
-function safeNum(v) {
-  if (v === null || v === undefined || v === '') return null;
-  const n = Number(v);
-  return Number.isFinite(n) ? n : null;
+function fmtStopwatch(ms) {
+  return (Math.max(0, ms) / 1000).toFixed(2).replace('.', ',') + ' с';
 }
 
 function readAttemptId(search) {
@@ -705,164 +593,491 @@ function readAttemptId(search) {
   return { ok: true, id: raw.toUpperCase() };
 }
 
-function readCache(id) {
-  try {
-    const raw = window.localStorage.getItem(CACHE_PREFIX + id);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object' || !parsed.item) return null;
-    if (String(parsed.item.sessionId || '').trim().toUpperCase() !== id) return null;
-    return parsed;
-  } catch (e) {
-    return null;
-  }
-}
+/* =========================================================
+   PROCEDURAL SWORD-IN-BASALT RENDERER (Art-directed 2D)
+   High-DPI offscreen rock grain + 4-plane forged steel blade
+   ========================================================= */
+function createSwordScene(canvas) {
+  if (!canvas || !canvas.getContext) return { start() {}, stop() {} };
+  const ctx = canvas.getContext('2d');
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function writeCache(id, item) {
-  try {
-    window.localStorage.setItem(CACHE_PREFIX + id, JSON.stringify({
-      savedAt: Date.now(),
-      item: item
-    }));
-    const keys = [];
-    for (let i = 0; i < window.localStorage.length; i++) {
-      const k = window.localStorage.key(i);
-      if (k && k.indexOf(CACHE_PREFIX) === 0) keys.push(k);
+  let W = 352;
+  let H = 200;
+  let dpr = 1;
+  let rockBuffer = null;
+  let rafId = 0;
+  let running = false;
+  let t0 = 0;
+
+  // Deterministic PRNG for basalt grain & dust
+  function mulberry32(a) {
+    return function() {
+      let t = (a += 0x6D2B79F5);
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  const dust = [];
+  const dRng = mulberry32(1337);
+  for (let i = 0; i < 16; i++) {
+    dust.push({
+      x: (dRng() - 0.5) * 38,
+      y: dRng() * 44,
+      r: 0.55 + dRng() * 1.15,
+      speed: 7 + dRng() * 11,
+      drift: (dRng() - 0.5) * 8,
+      phase: dRng() * Math.PI * 2
+    });
+  }
+
+  function resize() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    W = Math.max(240, Math.round(rect.width || 352));
+    H = 200;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    canvas.style.width = W + 'px';
+    canvas.style.height = H + 'px';
+    buildRockBuffer();
+  }
+
+  function drawPoly(c, pts, fill, stroke, lw) {
+    c.beginPath();
+    c.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) c.lineTo(pts[i][0], pts[i][1]);
+    c.closePath();
+    if (fill) { c.fillStyle = fill; c.fill(); }
+    if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 1; c.stroke(); }
+  }
+
+  function rockGeometry(cx, baseY) {
+    return {
+      cx,
+      baseY,
+      outline: [
+        [cx - 86, baseY],
+        [cx - 72, baseY - 22],
+        [cx - 53, baseY - 38],
+        [cx - 29, baseY - 49],
+        [cx - 12, baseY - 45],
+        [cx + 11, baseY - 48],
+        [cx + 35, baseY - 41],
+        [cx + 58, baseY - 26],
+        [cx + 76, baseY - 9],
+        [cx + 84, baseY]
+      ],
+      frontLip: [
+        [cx - 24, baseY - 46],
+        [cx - 12, baseY - 43],
+        [cx + 11, baseY - 44],
+        [cx + 25, baseY - 41],
+        [cx + 30, baseY - 26],
+        [cx + 16, baseY - 14],
+        [cx - 17, baseY - 12],
+        [cx - 31, baseY - 29]
+      ]
+    };
+  }
+
+  function buildRockBuffer() {
+    rockBuffer = document.createElement('canvas');
+    rockBuffer.width = W * dpr;
+    rockBuffer.height = H * dpr;
+    const c = rockBuffer.getContext('2d');
+    c.scale(dpr, dpr);
+
+    const cx = W * 0.5;
+    const baseY = 178;
+    const rng = mulberry32(4207);
+    const geo = rockGeometry(cx, baseY);
+
+    // Subtle studio rim wash behind monolith
+    const halo = c.createRadialGradient(cx, baseY - 62, 6, cx, baseY - 58, 128);
+    halo.addColorStop(0, 'rgba(34, 48, 63, 0.36)');
+    halo.addColorStop(0.55, 'rgba(18, 25, 34, 0.12)');
+    halo.addColorStop(1, 'rgba(11, 12, 16, 0)');
+    c.fillStyle = halo;
+    c.fillRect(0, 0, W, H);
+
+    // Horizon line & grounded contact shadow
+    const lineGrad = c.createLinearGradient(cx - 135, 0, cx + 135, 0);
+    lineGrad.addColorStop(0, 'rgba(50, 66, 82, 0)');
+    lineGrad.addColorStop(0.5, 'rgba(92, 114, 134, 0.32)');
+    lineGrad.addColorStop(1, 'rgba(50, 66, 82, 0)');
+    c.strokeStyle = lineGrad;
+    c.lineWidth = 1;
+    c.beginPath();
+    c.moveTo(cx - 135, baseY + 0.5);
+    c.lineTo(cx + 135, baseY + 0.5);
+    c.stroke();
+
+    const ao = c.createRadialGradient(cx, baseY + 1, 4, cx, baseY + 2, 92);
+    ao.addColorStop(0, 'rgba(0, 0, 0, 0.72)');
+    ao.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    c.save();
+    c.scale(1, 0.16);
+    c.fillStyle = ao;
+    c.beginPath();
+    c.arc(cx, (baseY + 2) / 0.16, 92, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+
+    // Clipped basalt monolith facets
+    c.save();
+    drawPoly(c, geo.outline, '#0d1218');
+    c.clip();
+
+    // Facet 1: left sunlit shoulder
+    const gL = c.createLinearGradient(cx - 86, baseY - 48, cx - 22, baseY);
+    gL.addColorStop(0, '#273341');
+    gL.addColorStop(1, '#121820');
+    drawPoly(c, [[cx - 88, baseY], [cx - 72, baseY - 22], [cx - 53, baseY - 38], [cx - 29, baseY - 49], [cx - 17, baseY - 26], [cx - 46, baseY]], gL);
+
+    // Facet 2: left-top bevel crest
+    const gLT = c.createLinearGradient(cx - 53, baseY - 50, cx - 12, baseY - 28);
+    gLT.addColorStop(0, '#364556');
+    gLT.addColorStop(1, '#1c2531');
+    drawPoly(c, [[cx - 53, baseY - 38], [cx - 29, baseY - 49], [cx - 12, baseY - 45], [cx - 17, baseY - 26]], gLT);
+
+    // Facet 3: deep central fracture face
+    const gC = c.createLinearGradient(cx - 22, baseY - 48, cx + 24, baseY);
+    gC.addColorStop(0, '#18212c');
+    gC.addColorStop(1, '#090c11');
+    drawPoly(c, [[cx - 46, baseY], [cx - 17, baseY - 26], [cx - 12, baseY - 45], [cx + 11, baseY - 48], [cx + 22, baseY - 20], [cx + 10, baseY]], gC);
+
+    // Facet 4: right angular plane (shadow side)
+    const gR = c.createLinearGradient(cx + 10, baseY - 48, cx + 80, baseY);
+    gR.addColorStop(0, '#1e2834');
+    gR.addColorStop(0.5, '#11171f');
+    gR.addColorStop(1, '#080a0e');
+    drawPoly(c, [[cx + 11, baseY - 48], [cx + 35, baseY - 41], [cx + 58, baseY - 26], [cx + 42, baseY], [cx + 10, baseY], [cx + 22, baseY - 20]], gR);
+
+    // Facet 5: far right sliver
+    drawPoly(c, [[cx + 58, baseY - 26], [cx + 76, baseY - 9], [cx + 85, baseY], [cx + 42, baseY]], '#0b0f14');
+
+    // Procedural carved basalt micro-grain (subtle speckles, no flat CGI look)
+    for (let i = 0; i < 620; i++) {
+      const gx = cx - 88 + rng() * 176;
+      const gy = baseY - 52 + rng() * 52;
+      const a = 0.018 + rng() * 0.045;
+      const light = rng() > 0.48;
+      c.fillStyle = light ? `rgba(210, 226, 238, ${a})` : `rgba(0, 0, 0, ${a * 1.8})`;
+      c.fillRect(gx, gy, rng() < 0.7 ? 1 : 2, 1);
     }
-    if (keys.length > CACHE_LIMIT) {
-      const entries = keys.map((k) => {
-        let ts = 0;
-        try { ts = JSON.parse(window.localStorage.getItem(k)).savedAt || 0; } catch (e) {}
-        return { k, ts };
-      }).sort((a, b) => a.ts - b.ts);
-      for (let j = 0; j < entries.length - CACHE_LIMIT; j++) {
-        window.localStorage.removeItem(entries[j].k);
+
+    // Crisp cleavage hairlines
+    c.strokeStyle = 'rgba(205, 220, 232, 0.09)';
+    c.lineWidth = 0.8;
+    const cracks = [
+      [[cx - 53, baseY - 38], [cx - 38, baseY - 26], [cx - 46, baseY]],
+      [[cx - 29, baseY - 49], [cx - 17, baseY - 26], [cx - 12, baseY - 45]],
+      [[cx + 35, baseY - 41], [cx + 22, baseY - 20], [cx + 42, baseY]],
+      [[cx + 58, baseY - 26], [cx + 46, baseY - 14]]
+    ];
+    cracks.forEach((p) => {
+      c.beginPath();
+      c.moveTo(p[0][0], p[0][1]);
+      for (let k = 1; k < p.length; k++) c.lineTo(p[k][0], p[k][1]);
+      c.stroke();
+    });
+
+    c.restore();
+
+    // Outer top edge rim light (left sunlit edge)
+    c.strokeStyle = 'rgba(200, 218, 232, 0.24)';
+    c.lineWidth = 1;
+    c.beginPath();
+    c.moveTo(cx - 72, baseY - 22);
+    c.lineTo(cx - 53, baseY - 38);
+    c.lineTo(cx - 29, baseY - 49);
+    c.lineTo(cx - 12, baseY - 45);
+    c.stroke();
+
+    // Faint cool edge on right shoulder
+    c.strokeStyle = 'rgba(114, 201, 216, 0.14)';
+    c.lineWidth = 0.85;
+    c.beginPath();
+    c.moveTo(cx + 11, baseY - 48);
+    c.lineTo(cx + 35, baseY - 41);
+    c.lineTo(cx + 58, baseY - 26);
+    c.stroke();
+
+    // Hairline contour
+    drawPoly(c, geo.outline, null, 'rgba(65, 82, 98, 0.55)', 0.9);
+  }
+
+  function drawSword(c, cx, anchorY, lift, gleamT, tension) {
+    c.save();
+    const jitter = tension > 0 ? Math.sin(gleamT * 42) * 0.22 * tension : 0;
+    c.translate(cx + jitter, anchorY - lift);
+
+    // 1. BLADE (4-plane forged diamond section + fuller + edge gleam)
+    const bladeTop = 0;
+    const bladeBot = 86;
+    const halfW = 7.4;
+
+    // Left sunlit bevel
+    const blL = c.createLinearGradient(-halfW, bladeTop, 0, bladeBot);
+    blL.addColorStop(0, '#cad7e2');
+    blL.addColorStop(0.45, '#93a5b6');
+    blL.addColorStop(1, '#586978');
+    drawPoly(c, [[-halfW, bladeTop], [0, bladeTop], [0, bladeBot], [-halfW + 1.5, bladeBot]], blL);
+
+    // Right cool-shadow bevel
+    const blR = c.createLinearGradient(0, bladeTop, halfW, bladeBot);
+    blR.addColorStop(0, '#627383');
+    blR.addColorStop(0.5, '#3c4957');
+    blR.addColorStop(1, '#202832');
+    drawPoly(c, [[0, bladeTop], [halfW, bladeTop], [halfW - 1.5, bladeBot], [0, bladeBot]], blR);
+
+    // Recessed fuller groove
+    const fl = c.createLinearGradient(-2.1, 0, 2.1, 0);
+    fl.addColorStop(0, '#2a3541');
+    fl.addColorStop(0.5, '#556677');
+    fl.addColorStop(1, '#182029');
+    c.fillStyle = fl;
+    c.beginPath();
+    c.moveTo(-2.1, 4);
+    c.lineTo(2.1, 4);
+    c.lineTo(1.3, 62);
+    c.lineTo(0, 68);
+    c.lineTo(-1.3, 62);
+    c.closePath();
+    c.fill();
+
+    // Central spine highlight
+    c.strokeStyle = 'rgba(236, 244, 250, 0.42)';
+    c.lineWidth = 0.65;
+    c.beginPath();
+    c.moveTo(0, 3);
+    c.lineTo(0, 68);
+    c.stroke();
+
+    // Moving brushed-steel specular sheen clipped to blade
+    c.save();
+    drawPoly(c, [[-halfW, bladeTop], [halfW, bladeTop], [halfW - 1.5, bladeBot], [-halfW + 1.5, bladeBot]], null);
+    c.clip();
+    const sy = -18 + ((gleamT % 1) * 124);
+    const sg = c.createLinearGradient(-12, sy - 16, 12, sy + 16);
+    sg.addColorStop(0, 'rgba(255,255,255,0)');
+    sg.addColorStop(0.45, 'rgba(235, 246, 252, 0.42)');
+    sg.addColorStop(0.55, 'rgba(114, 201, 216, 0.22)');
+    sg.addColorStop(1, 'rgba(255,255,255,0)');
+    c.fillStyle = sg;
+    c.fillRect(-12, sy - 18, 24, 36);
+    c.restore();
+
+    // Razor edge rims
+    c.strokeStyle = 'rgba(236, 244, 250, 0.62)';
+    c.lineWidth = 0.75;
+    c.beginPath();
+    c.moveTo(-halfW + 0.3, bladeTop);
+    c.lineTo(-halfW + 1.6, bladeBot);
+    c.stroke();
+
+    c.strokeStyle = 'rgba(114, 201, 216, 0.28)';
+    c.lineWidth = 0.65;
+    c.beginPath();
+    c.moveTo(halfW - 0.3, bladeTop);
+    c.lineTo(halfW - 1.6, bladeBot);
+    c.stroke();
+
+    // 2. CROSSGUARD (architectural chamfered forged iron)
+    const gTop = c.createLinearGradient(-25, -8, 25, 2);
+    gTop.addColorStop(0, '#445362');
+    gTop.addColorStop(0.28, '#95a7b7');
+    gTop.addColorStop(0.5, '#c7d4df');
+    gTop.addColorStop(0.75, '#596979');
+    gTop.addColorStop(1, '#26303b');
+    drawPoly(c, [
+      [-26, -3.5], [-21, -6.2], [-6, -5.2], [0, -7.8], [6, -5.2], [21, -6.2], [26, -3.5],
+      [23, -1.2], [7, -1], [0, 3.2], [-7, -1], [-23, -1.2]
+    ], gTop, 'rgba(205, 220, 232, 0.25)', 0.6);
+
+    // Dark lower chamfer on guard
+    drawPoly(c, [
+      [-23, -1.2], [-7, -1], [0, 3.2], [7, -1], [23, -1.2],
+      [20, 1], [6, 1.3], [0, 5.2], [-6, 1.3], [-20, 1]
+    ], '#1a222b');
+
+    // Escutcheon center diamond
+    drawPoly(c, [[0, -6.5], [3.6, -2], [0, 2.2], [-3.6, -2]], '#2c3846', 'rgba(218, 232, 242, 0.45)', 0.7);
+    drawPoly(c, [[0, -4.6], [1.6, -2], [0, 0.4], [-1.6, -2]], '#8094a7');
+
+    // 3. WAISTED WIRE-WRAPPED GRIP
+    const gripG = c.createLinearGradient(-4, -36, 4, -6);
+    gripG.addColorStop(0, '#3a4654');
+    gripG.addColorStop(0.45, '#19202a');
+    gripG.addColorStop(1, '#2e3a47');
+    drawPoly(c, [[-3.8, -6.2], [-3.2, -20], [-3.9, -35], [3.9, -35], [3.2, -20], [3.8, -6.2]], gripG, 'rgba(130, 149, 166, 0.22)', 0.6);
+
+    // Sculpted helical wrap ribs
+    for (let y = -10; y >= -32; y -= 4.2) {
+      c.strokeStyle = 'rgba(176, 194, 209, 0.34)';
+      c.lineWidth = 0.8;
+      c.beginPath();
+      c.moveTo(-3.4, y + 1.2);
+      c.lineTo(3.4, y - 0.8);
+      c.stroke();
+
+      c.strokeStyle = 'rgba(0, 0, 0, 0.55)';
+      c.lineWidth = 0.9;
+      c.beginPath();
+      c.moveTo(-3.4, y + 2.3);
+      c.lineTo(3.4, y + 0.3);
+      c.stroke();
+    }
+
+    // 4. FACETED OCTAGONAL POMMEL
+    const pY = -41.5;
+    drawPoly(c, [[-4.8, -34.8], [-2.5, -33.6], [2.5, -33.6], [4.8, -34.8], [3.8, -36.6], [-3.8, -36.6]], '#6b7e90');
+    const pmG = c.createLinearGradient(-6.8, pY - 6, 6.8, pY + 6);
+    pmG.addColorStop(0, '#c8d6e1');
+    pmG.addColorStop(0.35, '#7e91a3');
+    pmG.addColorStop(0.7, '#34414f');
+    pmG.addColorStop(1, '#182029');
+    drawPoly(c, [
+      [-3.5, pY - 6.6], [3.5, pY - 6.6], [6.8, pY - 2.6], [6.8, pY + 2.6],
+      [3.5, pY + 6.4], [-3.5, pY + 6.4], [-6.8, pY + 2.6], [-6.8, pY - 2.6]
+    ], pmG, 'rgba(220, 232, 242, 0.32)', 0.7);
+    drawPoly(c, [[-2.1, pY - 3.6], [2.1, pY - 3.6], [3.4, pY], [2.1, pY + 3.4], [-2.1, pY + 3.4], [-3.4, pY]], '#1c242f', 'rgba(180, 200, 215, 0.38)', 0.6);
+    c.fillStyle = '#dce6ef';
+    c.beginPath();
+    c.arc(0, pY - 7.5, 1.35, 0, Math.PI * 2);
+    c.fill();
+
+    c.restore();
+  }
+
+  function easeInOutSine(x) {
+    return -(Math.cos(Math.PI * x) - 1) / 2;
+  }
+
+  function renderFrame(ts) {
+    if (!t0) t0 = ts;
+    const elapsed = (ts - t0) / 1000;
+    const cycle = reducedMotion ? 0.65 : ((elapsed / 4.2) % 1);
+
+    // Physical lift profile: seated → deliberate pull → poised hover → settle
+    let lift = 0;
+    let tension = 0;
+    if (reducedMotion) {
+      lift = 8;
+    } else if (cycle < 0.16) {
+      lift = 0;
+      tension = cycle / 0.16 * 0.4;
+    } else if (cycle < 0.56) {
+      const p = (cycle - 0.16) / 0.40;
+      lift = easeInOutSine(p) * 14;
+      tension = Math.sin(p * Math.PI);
+    } else if (cycle < 0.72) {
+      lift = 14 - Math.sin(((cycle - 0.56) / 0.16) * Math.PI) * 0.7;
+      tension = 0.12;
+    } else {
+      const p = (cycle - 0.72) / 0.28;
+      lift = (1 - easeInOutSine(p)) * 14;
+      tension = 0;
+    }
+
+    ctx.save();
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+
+    // Static cached basalt monolith
+    if (rockBuffer) ctx.drawImage(rockBuffer, 0, 0, W, H);
+
+    const cx = W * 0.5;
+    const baseY = 178;
+    const fissureY = baseY - 45;
+
+    // Subtle internal cyan-steel rim glow inside stone crack tied to draw phase
+    const glowAlpha = 0.10 + (lift / 14) * 0.34;
+    const seamGlow = ctx.createRadialGradient(cx, fissureY + 2, 1, cx, fissureY + 2, 24);
+    seamGlow.addColorStop(0, `rgba(114, 201, 216, ${glowAlpha})`);
+    seamGlow.addColorStop(1, 'rgba(114, 201, 216, 0)');
+    ctx.fillStyle = seamGlow;
+    ctx.fillRect(cx - 28, fissureY - 22, 56, 46);
+
+    // Clip sword so steel physically sits inside the rock fissure
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(W, 0);
+    ctx.lineTo(W, fissureY + 2);
+    ctx.lineTo(cx + 11, baseY - 44);
+    ctx.lineTo(cx - 12, baseY - 43);
+    ctx.lineTo(0, fissureY + 2);
+    ctx.closePath();
+    ctx.clip();
+
+    drawSword(ctx, cx, 78, lift, (elapsed / 2.6) % 1, tension);
+    ctx.restore();
+
+    // Recessed dark slot mouth + crisp stone front lip catching rim light
+    ctx.fillStyle = '#05070a';
+    ctx.beginPath();
+    ctx.ellipse(cx, fissureY + 1.5, 11.5, 2.6, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.strokeStyle = `rgba(114, 201, 216, ${0.22 + (lift / 14) * 0.52})`;
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.moveTo(cx - 10.5, fissureY + 1.2);
+    ctx.lineTo(cx + 10.5, fissureY + 1.2);
+    ctx.stroke();
+
+    // Tiny mineral dust motes drifting out of crack during draw
+    if (!reducedMotion) {
+      for (let i = 0; i < dust.length; i++) {
+        const m = dust[i];
+        const age = ((elapsed * m.speed + m.y) % 42) / 42;
+        const alpha = Math.sin(age * Math.PI) * (0.14 + (lift / 14) * 0.34);
+        const mx = cx + m.x * (0.35 + age * 0.9) + Math.sin(elapsed * 1.1 + m.phase) * 2.5 + m.drift * age;
+        const my = fissureY - age * 38;
+        ctx.fillStyle = `rgba(195, 218, 232, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(mx, my, m.r * (1 - age * 0.4), 0, Math.PI * 2);
+        ctx.fill();
       }
     }
-  } catch (e) {}
-}
 
-function modeTitle(mode) {
-  const m = String(mode || '').toUpperCase();
-  if (m === 'POWER') return 'СИЛА · POWER';
-  if (m === 'SPEED') return 'РЕАКЦИЯ · SPEED';
-  if (m === 'VOID') return 'ДЕАКТИВАЦИЯ · VOID';
-  if (m === 'ASYM') return 'АСИММЕТРИЯ · ASYM';
-  if (m === 'HOLD') return 'ВЫНОСЛИВОСТЬ · RIFT';
-  return m || 'РЕЗУЛЬТАТ';
-}
+    ctx.restore();
 
-function addMetricCell(container, label, value) {
-  const cell = document.createElement('div');
-  cell.className = 'metric-cell';
-  const lbl = document.createElement('div');
-  lbl.className = 'metric-lbl';
-  lbl.textContent = label;
-  const val = document.createElement('div');
-  val.className = 'metric-val';
-  val.textContent = value;
-  cell.appendChild(lbl);
-  cell.appendChild(val);
-  container.appendChild(cell);
-}
-
-function renderExpressSummary(item, fromCache, elapsedMs) {
-  const mode = String(item.mode || '').toUpperCase();
-  const peak = safeNum(item.peak);
-  const valSec = safeNum(item.valSec);
-  const impulse = safeNum(item.impulse);
-  const rfd = safeNum(item.rfd);
-  const rank = String(item.rank || '—').trim() || '—';
-
-  $('exModeTag').textContent = modeTitle(mode);
-  const dt = [item.date, item.time].filter(Boolean).join(' · ');
-  $('exDate').textContent = dt || '—';
-  $('exSid').textContent = 'ID: ' + String(item.sessionId || '—').toUpperCase();
-  $('exSource').textContent = fromCache
-    ? 'Из кэша · обновляем'
-    : ('Сводка · ' + fmtSec(elapsedMs));
-
-  const grid = $('exGrid');
-  grid.textContent = '';
-
-  let mainVal = '—';
-  let mainUnit = '';
-  let mainSub = '';
-  let rankDisplay = rank;
-
-  if (mode === 'POWER') {
-    mainVal = peak !== null ? peak.toFixed(1) : '—';
-    mainUnit = 'КИЛОГРАММ';
-    mainSub = 'Пиковое усилие за 5 секунд';
-    addMetricCell(grid, 'Импульс', impulse !== null ? impulse.toFixed(0) + ' кг·с' : '—');
-    addMetricCell(grid, 'RFD по записи', rfd !== null ? rfd.toFixed(1) + ' кг/с' : '—');
-  } else if (mode === 'SPEED') {
-    mainVal = valSec !== null ? String(Math.round(valSec)) : '—';
-    mainUnit = 'МИЛЛИСЕКУНД';
-    mainSub = 'Время реакции на сигнал';
-    addMetricCell(grid, 'Пиковая тяга', peak !== null ? peak.toFixed(1) + ' кг' : '—');
-    addMetricCell(grid, 'Взрывной градиент', rfd !== null ? Math.round(rfd) + ' кг/с' : '—');
-    addMetricCell(grid, 'Импульс J100', impulse !== null ? impulse.toFixed(2) + ' кг·с' : '—');
-    addMetricCell(grid, 'Протокол', 'SPEED · 80 Гц');
-  } else if (mode === 'VOID') {
-    const validDrop = rfd !== null && rfd > 0 && rfd !== 999;
-    if (validDrop) {
-      mainVal = String(Math.round(rfd));
-      mainUnit = 'МИЛЛИСЕКУНД';
-      mainSub = 'Время снижения усилия (90% → 10%)';
-    } else {
-      mainVal = '—';
-      mainUnit = 'СБРОС НЕ ЗАРЕГИСТРИРОВАН';
-      mainSub = 'Повторите попытку по протоколу';
-      rankDisplay = 'НЕТ РЕЗУЛЬТАТА';
+    if (running && !reducedMotion) {
+      rafId = window.requestAnimationFrame(renderFrame);
     }
-    addMetricCell(grid, 'Отклик на сигнал', valSec !== null && valSec > 0 ? Math.round(valSec) + ' мс' : '—');
-    addMetricCell(grid, 'Коэффициент сброса', impulse !== null && impulse > 0 ? impulse.toFixed(2) + ' с⁻¹' : '—');
-  } else if (mode === 'ASYM') {
-    const absAsi = impulse !== null ? Math.abs(impulse) : null;
-    mainVal = absAsi !== null ? absAsi.toFixed(1) + '%' : '—';
-    mainUnit = 'ДИСБАЛАНС СИЛЫ (ASI)';
-    if (impulse !== null) {
-      mainSub = impulse > 0 ? 'Правая сторона выше' : (impulse < 0 ? 'Левая сторона выше' : 'Пики сторон равны');
-    }
-    addMetricCell(grid, 'Правая рука', peak !== null ? peak.toFixed(1) + ' кг' : '—');
-    addMetricCell(grid, 'Левая рука', rfd !== null ? rfd.toFixed(1) + ' кг' : '—');
-    addMetricCell(grid, 'Отдых между руками', valSec !== null ? Math.round(valSec) + ' с' : '—');
-    addMetricCell(grid, 'ASI со знаком', impulse !== null ? ((impulse > 0 ? '+' : '') + impulse.toFixed(1) + '%') : '—');
-  } else if (mode === 'HOLD') {
-    const holdSec = valSec !== null ? Math.min(180, Math.max(0, valSec / 1000)) : null;
-    mainVal = holdSec !== null ? holdSec.toFixed(1) : '—';
-    mainUnit = 'СЕКУНД';
-    mainSub = 'Зачтённое время удержания (до 180 с)';
-    rankDisplay = 'ПОЛНЫЙ ПРОФИЛЬ В КАРТОЧКЕ';
-    addMetricCell(grid, 'Пик входа', peak !== null ? peak.toFixed(1) + ' кг' : '—');
-    addMetricCell(grid, 'Интеграл сила–время', impulse !== null ? impulse.toFixed(0) + ' кг·с' : '—');
-    addMetricCell(grid, 'CV позднего окна', rfd !== null && rfd >= 0 ? rfd.toFixed(1) + '%' : '—');
-    addMetricCell(grid, 'Протокол', 'HOLD / RIFT');
-  } else {
-    mainVal = peak !== null ? peak.toFixed(1) : '—';
-    mainUnit = 'КГ';
-    addMetricCell(grid, 'Запись', String(item.metric || '—'));
-    addMetricCell(grid, 'Режим', mode || '—');
   }
 
-  $('exMainVal').textContent = mainVal;
-  $('exMainUnit').textContent = mainUnit;
-  $('exMainSub').textContent = mainSub;
-  $('exMainSub').style.display = mainSub ? 'block' : 'none';
-  $('exRank').textContent = rankDisplay;
+  function handleResize() {
+    resize();
+    if (!running || reducedMotion) renderFrame(nowMs());
+  }
+
+  return {
+    start() {
+      if (running) return;
+      resize();
+      running = true;
+      t0 = 0;
+      window.addEventListener('resize', handleResize);
+      if (reducedMotion) renderFrame(nowMs());
+      else rafId = window.requestAnimationFrame(renderFrame);
+    },
+    stop() {
+      running = false;
+      if (rafId) { window.cancelAnimationFrame(rafId); rafId = 0; }
+      window.removeEventListener('resize', handleResize);
+    }
+  };
 }
 
-function showMessage(kicker, title, text, showSword, showSpinner, showActions) {
-  $('messageKicker').textContent = kicker;
-  $('messageTitle').textContent = title;
-  $('messageText').textContent = text;
-  $('swordLoader').classList.toggle('hidden', !showSword);
-  $('loaderRow').classList.toggle('hidden', !showSpinner);
-  $('messageActions').classList.toggle('show', !!showActions);
-  $('message').classList.add('show');
-}
-
+/* =========================================================
+   BOOT & INDEPENDENT STOPWATCH
+   ========================================================= */
 const parsed = readAttemptId(window.location.search);
 
 if (!parsed.ok) {
@@ -871,260 +1086,101 @@ if (!parsed.ok) {
     : parsed.reason === 'duplicate'
       ? 'В адресе указано несколько идентификаторов. Используйте одну ссылку из QR-кода.'
       : 'Формат идентификатора не распознан. Ожидается код вида S и семь шестнадцатеричных символов.';
-  showMessage('NESCALIBUR · ОШИБКА ССЫЛКИ', 'Ссылка на результат неполная', errText, false, false, false);
-  $('shareBtn').disabled = true;
+  $('errorText').textContent = errText;
+  $('errorLayer').classList.add('show');
+  $('skeletonLayer').classList.add('hidden');
+  $('loadTimer').style.display = 'none';
+  $('retryBtn').style.display = 'none';
   $('directLink').style.display = 'none';
-  $('viewToggle').classList.remove('show');
+  $('shareBtn').disabled = true;
 } else {
   const id = parsed.id;
   const canonical = window.location.origin + window.location.pathname + '?id=' + encodeURIComponent(id);
   const directSource = APPS_SCRIPT_EXEC + '?id=' + encodeURIComponent(id);
-  const expressApi = APPS_SCRIPT_EXEC + '?action=search_tests&today=false&query=' + encodeURIComponent(id);
 
   $('directLink').href = directSource;
-  $('msgOpenBtn').href = directSource;
+  $('skOpenBtn').href = directSource;
+
+  const sword = createSwordScene($('swordCanvas'));
 
   let startTime = nowMs();
-  let frameLoaded = false;
-  let frameSlow = false;
-  let expressReady = false;
-  let userPinnedExpress = false;
-  let expressSeq = 0;
-  let expressController = null;
-  let expressAbortTimer = null;
-  let frameTimer = null;
-  let paintTimer = null;
-  let tickTimer = null;
-  let expressHint = '';
+  let timerInterval = null;
+  let slowTimeout = null;
+  let paintTimeout = null;
+  let frameDone = false;
 
-  function setView(view) {
-    const isExpress = view === 'express';
-    const isFull = view === 'full';
-    $('expressLayer').classList.toggle('show', isExpress);
-    $('resultFrame').classList.toggle('visible', isFull);
-    $('message').classList.toggle('show', view === 'loading');
-
-    $('tabExpress').classList.toggle('active', isExpress);
-    $('tabExpress').setAttribute('aria-selected', String(isExpress));
-    $('tabFull').classList.toggle('active', isFull);
-    $('tabFull').setAttribute('aria-selected', String(isFull));
-    $('tabFull').disabled = !frameLoaded;
-
-    $('viewToggle').classList.toggle('show', expressReady && frameLoaded);
-  }
-
-  function updateSyncBar() {
-    const elapsed = fmtSec(nowMs() - startTime);
-    if (frameLoaded) {
-      $('expressSpinner').classList.add('done');
-      $('expressStatusText').textContent = 'Полная карточка с графиком готова.';
-      $('expressRetryBtn').hidden = true;
-      $('expressOpenFullBtn').hidden = false;
-    } else if (frameSlow) {
-      $('expressSpinner').classList.remove('done');
-      $('expressStatusText').textContent = 'Полная карточка отвечает медленно (' + elapsed + '). Основные цифры уже показаны.';
-      $('expressRetryBtn').hidden = false;
-      $('expressOpenFullBtn').hidden = true;
-    } else {
-      $('expressSpinner').classList.remove('done');
-      $('expressStatusText').textContent = 'Загружаем полную карточку с графиком (' + elapsed + ')…';
-      $('expressRetryBtn').hidden = true;
-      $('expressOpenFullBtn').hidden = true;
-    }
-  }
-
-  function startTicker() {
-    if (tickTimer) window.clearInterval(tickTimer);
-    tickTimer = window.setInterval(() => {
-      const elapsed = fmtSec(nowMs() - startTime);
-      $('elapsedText').textContent = elapsed + (expressHint ? ' · ' + expressHint : '');
-      if (expressReady && !frameLoaded) updateSyncBar();
-      if (frameLoaded) {
-        window.clearInterval(tickTimer);
-        tickTimer = null;
-      }
-    }, 250);
-  }
-
-  function scheduleFrameTimeout() {
-    if (frameTimer) window.clearTimeout(frameTimer);
-    frameTimer = window.setTimeout(() => {
-      if (frameLoaded) return;
-      frameSlow = true;
-      if (expressReady) {
-        updateSyncBar();
-      } else {
-        showMessage(
-          'NESCALIBUR · ОЖИДАНИЕ',
-          'Сервер отвечает дольше обычного',
-          'Иногда запрос Google занимает до 30–40 секунд. Можно подождать, нажать «Повторить» или открыть карточку отдельно.',
-          true,
-          true,
-          true
-        );
-      }
-    }, FRAME_SLOW_MS);
-  }
-
-  function fetchExpress(seq, attempt) {
-    if (expressController && typeof expressController.abort === 'function') {
-      expressController.abort();
-    }
-    if (expressAbortTimer) {
-      window.clearTimeout(expressAbortTimer);
-      expressAbortTimer = null;
-    }
-
-    expressController = (typeof AbortController !== 'undefined') ? new AbortController() : null;
-    if (expressController) {
-      expressAbortTimer = window.setTimeout(() => expressController.abort(), EXPRESS_TIMEOUT_MS);
-    }
-
-    const reqStart = nowMs();
-    const url = (attempt > 0) ? (expressApi + '&_r=' + Date.now()) : expressApi;
-
-    fetch(url, {
-      method: 'GET',
-      cache: 'no-store',
-      signal: expressController ? expressController.signal : undefined
-    })
-      .then((res) => {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .then((json) => {
-        if (seq !== expressSeq) return;
-        if (expressAbortTimer) { window.clearTimeout(expressAbortTimer); expressAbortTimer = null; }
-        if (!json || json.success !== true || !Array.isArray(json.results)) {
-          expressHint = 'ждём полную карточку';
-          return;
-        }
-        const match = json.results.find((r) => String(r && r.sessionId || '').trim().toUpperCase() === id);
-        if (!match) {
-          expressHint = 'архивная запись, грузим карточку';
-          return;
-        }
-        writeCache(id, match);
-        renderExpressSummary(match, false, nowMs() - reqStart);
-        expressReady = true;
-        updateSyncBar();
-        if (!frameLoaded || userPinnedExpress) {
-          setView('express');
-        } else {
-          $('viewToggle').classList.add('show');
-        }
-      })
-      .catch(() => {
-        if (seq !== expressSeq) return;
-        if (expressAbortTimer) { window.clearTimeout(expressAbortTimer); expressAbortTimer = null; }
-        // One silent retry to bypass a cold/stalled Google container
-        if (attempt === 0 && !frameLoaded) {
-          expressHint = 'повторяем быстрый запрос';
-          fetchExpress(seq, 1);
-          return;
-        }
-        if (!expressReady) {
-          expressHint = 'ждём полную карточку';
-        }
-      });
-  }
-
-  function loadAttempt(isRetry) {
+  function startStopwatch() {
+    if (timerInterval) window.clearInterval(timerInterval);
     startTime = nowMs();
-    frameLoaded = false;
-    frameSlow = false;
-    expressHint = '';
-    expressSeq++;
-    const seq = expressSeq;
+    $('loadTimer').classList.remove('done', 'slow');
+    $('timerText').textContent = '0,00 с';
+    timerInterval = window.setInterval(() => {
+      if (frameDone) return;
+      const ms = nowMs() - startTime;
+      $('timerText').textContent = fmtStopwatch(ms);
+      if (ms >= FRAME_SLOW_MS) $('loadTimer').classList.add('slow');
+    }, 60);
+  }
 
-    if (paintTimer) { window.clearTimeout(paintTimer); paintTimer = null; }
-    if (isRetry) {
-      userPinnedExpress = false;
-      $('tabFull').disabled = true;
-      $('viewToggle').classList.remove('show');
-    }
+  function stopStopwatch(finalMs) {
+    if (timerInterval) { window.clearInterval(timerInterval); timerInterval = null; }
+    $('timerText').textContent = fmtStopwatch(finalMs);
+    $('loadTimer').classList.remove('slow');
+    $('loadTimer').classList.add('done');
+  }
 
-    if (!expressReady) {
-      showMessage(
-        'NESCALIBUR · ЗАГРУЗКА',
-        'Открываем результат',
-        'Запрашиваем попытку ' + id + '. Сначала покажем сводку, затем полную карточку.',
-        true,
-        true,
-        false
-      );
-      setView('loading');
-    } else {
-      updateSyncBar();
-      setView('express');
-    }
+  function loadCard(isRetry) {
+    frameDone = false;
+    if (slowTimeout) { window.clearTimeout(slowTimeout); slowTimeout = null; }
+    if (paintTimeout) { window.clearTimeout(paintTimeout); paintTimeout = null; }
 
-    const frameUrl = isRetry ? (directSource + '&_r=' + Date.now()) : directSource;
-    $('resultFrame').src = frameUrl;
-    scheduleFrameTimeout();
-    startTicker();
-    fetchExpress(seq, isRetry ? 1 : 0);
+    $('resultFrame').classList.remove('visible');
+    $('skeletonLayer').classList.remove('hidden');
+    $('skStatusText').textContent = isRetry
+      ? 'ПОВТОРНЫЙ ЗАПРОС К СЕРВЕРУ…'
+      : 'ИЗВЛЕКАЕМ ЗАПИСЬ ПОПЫТКИ…';
+    $('skStatusActions').classList.remove('show');
+
+    sword.start();
+    startStopwatch();
+
+    const src = isRetry ? (directSource + '&_r=' + Date.now()) : directSource;
+    $('resultFrame').src = src;
+
+    slowTimeout = window.setTimeout(() => {
+      if (frameDone) return;
+      $('skStatusText').textContent = 'СЕРВЕР GOOGLE ОТВЕЧАЕТ НЕСТАБИЛЬНО (ВОЗМОЖНА ЗАДЕРЖКА 30–50 С)';
+      $('skStatusActions').classList.add('show');
+    }, FRAME_SLOW_MS);
   }
 
   $('resultFrame').addEventListener('load', () => {
     const curSrc = $('resultFrame').getAttribute('src');
     if (!curSrc) return;
-    if (frameTimer) { window.clearTimeout(frameTimer); frameTimer = null; }
-    if (paintTimer) { window.clearTimeout(paintTimer); paintTimer = null; }
+    if (slowTimeout) { window.clearTimeout(slowTimeout); slowTimeout = null; }
+    if (paintTimeout) { window.clearTimeout(paintTimeout); paintTimeout = null; }
 
-    // Allow Google's sandboxFrame inside HtmlService a brief moment to paint
-    paintTimer = window.setTimeout(() => {
-      frameLoaded = true;
-      frameSlow = false;
-      if (tickTimer) { window.clearInterval(tickTimer); tickTimer = null; }
-      updateSyncBar();
-      if (!userPinnedExpress) {
-        setView('full');
-      } else {
-        setView('express');
-      }
-    }, FRAME_PAINT_DELAY_MS);
+    // Freeze stopwatch at actual load completion moment
+    const loadMs = nowMs() - startTime;
+    frameDone = true;
+    stopStopwatch(loadMs);
+
+    paintTimeout = window.setTimeout(() => {
+      $('resultFrame').classList.add('visible');
+      $('skeletonLayer').classList.add('hidden');
+      sword.stop();
+    }, FRAME_PAINT_BUFFER_MS);
   });
 
   $('resultFrame').addEventListener('error', () => {
-    if (frameTimer) { window.clearTimeout(frameTimer); frameTimer = null; }
-    if (paintTimer) { window.clearTimeout(paintTimer); paintTimer = null; }
-    if (expressReady) {
-      frameSlow = true;
-      updateSyncBar();
-      $('expressStatusText').textContent = 'Не удалось открыть полную карточку. Основные цифры сохранены выше.';
-    } else {
-      showMessage(
-        'NESCALIBUR · СБОЙ ЗАГРУЗКИ',
-        'Не удалось открыть карточку',
-        'Сервер результата не ответил. Попробуйте повторить или открыть исходную страницу отдельно.',
-        false,
-        false,
-        true
-      );
-    }
+    if (slowTimeout) { window.clearTimeout(slowTimeout); slowTimeout = null; }
+    stopStopwatch(nowMs() - startTime);
+    $('skStatusText').textContent = 'НЕ УДАЛОСЬ ОТКРЫТЬ КАРТОЧКУ. ПОПРОБУЙТЕ ПОВТОРИТЬ.';
+    $('skStatusActions').classList.add('show');
   });
 
-  $('tabExpress').addEventListener('click', () => {
-    if (!expressReady) return;
-    userPinnedExpress = true;
-    setView('express');
-  });
-
-  $('tabFull').addEventListener('click', () => {
-    if (!frameLoaded) return;
-    userPinnedExpress = false;
-    setView('full');
-  });
-
-  $('expressOpenFullBtn').addEventListener('click', () => {
-    if (!frameLoaded) return;
-    userPinnedExpress = false;
-    setView('full');
-  });
-
-  $('expressRetryBtn').addEventListener('click', () => loadAttempt(true));
-  $('msgRetryBtn').addEventListener('click', () => loadAttempt(true));
+  $('retryBtn').addEventListener('click', () => loadCard(true));
+  $('skRetryBtn').addEventListener('click', () => loadCard(true));
 
   $('shareBtn').addEventListener('click', async () => {
     const title = 'NESCALIBUR · результат попытки';
@@ -1158,14 +1214,7 @@ if (!parsed.ok) {
     }
   });
 
-  const cached = readCache(id);
-  if (cached) {
-    renderExpressSummary(cached.item, true, 0);
-    expressReady = true;
-    setView('express');
-  }
-
-  loadAttempt(false);
+  loadCard(false);
 }
 </script>
 </body>

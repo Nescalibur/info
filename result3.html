@@ -91,7 +91,6 @@
       flex-shrink: 0;
     }
 
-    /* INDEPENDENT LOAD STOPWATCH */
     .load-timer {
       display: inline-flex;
       align-items: center;
@@ -151,23 +150,9 @@
     .btn:hover { border-color: var(--accent); background: #16202a; }
     .btn:disabled { opacity: 0.45; cursor: default; }
 
-    .btn-ghost {
-      border-color: var(--line);
-      background: transparent;
-      color: var(--muted);
-    }
-
-    .btn-ghost:hover {
-      color: var(--text);
-      border-color: var(--line-strong);
-      background: #10161e;
-    }
-
-    .btn-active {
-      border-color: var(--accent);
-      color: var(--text);
-      background: #131f28;
-    }
+    .btn-ghost { border-color: var(--line); background: transparent; color: var(--muted); }
+    .btn-ghost:hover { color: var(--text); border-color: var(--line-strong); background: #10161e; }
+    .btn-active { border-color: var(--accent); color: var(--text); background: #131f28; }
 
     /* STAGE */
     .stage {
@@ -236,12 +221,7 @@
       color: #4b5561;
     }
 
-    .tpl-date-slot {
-      width: 78px;
-      height: 12px;
-      border-radius: 4px;
-      background: #171c24;
-    }
+    .tpl-date-slot { width: 78px; height: 12px; border-radius: 4px; background: #171c24; }
 
     /* 3D HEARTHSTONE SCENE */
     .hs-scene {
@@ -287,7 +267,7 @@
 
     .hs-front {
       transform: translateZ(calc(var(--slab-d) / 2));
-      background: radial-gradient(120% 100% at 50% 0%, #151c26 0%, #090c11 58%, #040608 100%);
+      background: radial-gradient(115% 95% at 50% 0%, #141b24 0%, #080b10 58%, #040507 100%);
       border: 1px solid rgba(190, 210, 226, 0.24);
       box-shadow:
         inset 0 1px 1px rgba(255, 255, 255, 0.16),
@@ -299,8 +279,8 @@
       position: absolute;
       inset: 10px;
       border-radius: 13px;
-      border: 1px solid rgba(130, 152, 172, 0.24);
-      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(130, 152, 172, 0.22);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.72);
       pointer-events: none;
       z-index: 4;
     }
@@ -328,29 +308,29 @@
 
     .hs-front-caption {
       position: absolute;
-      top: 24px;
+      top: 18px;
       left: 0;
       right: 0;
       text-align: center;
       font-family: var(--font-mono);
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 700;
-      letter-spacing: 0.24em;
-      color: rgba(172, 190, 206, 0.56);
+      letter-spacing: 0.26em;
+      color: rgba(172, 190, 206, 0.48);
       pointer-events: none;
       z-index: 6;
     }
 
     .hs-front-id {
       position: absolute;
-      bottom: 22px;
+      bottom: 20px;
       left: 0;
       right: 0;
       text-align: center;
       font-family: var(--font-mono);
       font-size: 9px;
       letter-spacing: 0.18em;
-      color: rgba(162, 182, 198, 0.44);
+      color: rgba(172, 192, 208, 0.48);
       pointer-events: none;
       z-index: 6;
     }
@@ -370,45 +350,26 @@
     .bk-hero { width: 170px; height: 57px; margin: 10px auto 0; border-radius: 10px; background: #1c2430; }
     .bk-unit { width: 92px; height: 11px; margin: 6px auto 2px; border-radius: 4px; background: #171e28; }
     .bk-chart { width: 100%; height: 200px; margin-top: 15px; border-radius: 10px; background: rgba(255, 255, 255, 0.015); border: 1px solid #1b222c; }
-    .bk-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 20px;
-      padding-top: 15px;
-      border-top: 1px solid #333;
-    }
-    .bk-cell {
-      height: 59px;
-      border-radius: 8px;
-      background: #1a1a1a;
-      border: 1px solid #222;
-      padding: 12px 10px;
-    }
+    .bk-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; padding-top: 15px; border-top: 1px solid #333; }
+    .bk-cell { height: 59px; border-radius: 8px; background: #1a1a1a; border: 1px solid #222; padding: 12px 10px; }
 
-    /* 4 REAL 3D TITANIUM EDGE FACES */
+    /* 4 REAL 3D TITANIUM EDGES */
     .hs-edge { position: absolute; pointer-events: none; backface-visibility: visible; }
-
     .hs-edge-right {
       top: 14px; bottom: 14px; right: calc(var(--slab-d) / -2); width: var(--slab-d);
       transform: rotateY(90deg);
       background: linear-gradient(180deg, #4b5d6d 0%, #bfd0dd 22%, #3a4957 52%, #8096a9 78%, #202933 100%);
-      box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.6);
     }
-
     .hs-edge-left {
       top: 14px; bottom: 14px; left: calc(var(--slab-d) / -2); width: var(--slab-d);
       transform: rotateY(-90deg);
       background: linear-gradient(180deg, #32404c 0%, #92a6b7 24%, #25303b 55%, #5b6d7d 82%, #182028 100%);
-      box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.6);
     }
-
     .hs-edge-top {
       left: 14px; right: 14px; top: calc(var(--slab-d) / -2); height: var(--slab-d);
       transform: rotateX(90deg);
       background: linear-gradient(90deg, #344250 0%, #d4e1eb 50%, #344250 100%);
     }
-
     .hs-edge-bottom {
       left: 14px; right: 14px; bottom: calc(var(--slab-d) / -2); height: var(--slab-d);
       transform: rotateX(-90deg);
@@ -416,146 +377,49 @@
     }
 
     .hs-glare {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0;
-      mix-blend-mode: screen;
+      position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: screen;
       background: linear-gradient(118deg, rgba(255,255,255,0) 20%, rgba(226,240,250,0.48) 48%, rgba(114,201,216,0.22) 53%, rgba(255,255,255,0) 78%);
-      background-size: 260% 100%;
-      background-position: 100% 0;
-      z-index: 8;
+      background-size: 260% 100%; background-position: 100% 0; z-index: 8;
     }
+    .hs-shade { position: absolute; inset: 0; pointer-events: none; background: #000; opacity: 0; z-index: 7; }
 
-    .hs-shade {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: #000;
-      opacity: 0;
-      z-index: 7;
-    }
-
-    /* EXACT Template.html .pro-btn & .footer-controls slots */
+    /* EXACT Template.html .pro-btn & .footer-controls */
     .tpl-pro-slot {
-      display: block;
-      width: 100%;
-      height: 50px;
-      margin: 15px 0 0 0;
-      padding: 16px;
-      border-radius: 12px;
-      border: 1px solid #2b3440;
-      background: rgba(255, 255, 255, 0.025);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: #4b5663;
-      text-align: center;
-      line-height: 1;
+      display: block; width: 100%; height: 50px; margin: 15px 0 0 0; padding: 16px;
+      border-radius: 12px; border: 1px solid #2b3440; background: rgba(255, 255, 255, 0.025);
+      font-size: 13px; font-weight: 700; letter-spacing: 1px; color: #4b5663;
+      text-align: center; line-height: 1;
     }
-
-    .tpl-footer-controls {
-      display: flex;
-      gap: 10px;
-      width: 100%;
-      max-width: 420px;
-      margin-top: 10px;
-      flex-shrink: 0;
-    }
-
+    .tpl-footer-controls { display: flex; gap: 10px; width: 100%; max-width: 420px; margin-top: 10px; flex-shrink: 0; }
     .tpl-btn-slot {
-      flex: 1;
-      height: 48px;
-      border-radius: 12px;
-      background: #181a1f;
-      border: 1px solid #353840;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #4f5864;
+      flex: 1; height: 48px; border-radius: 12px; background: #181a1f; border: 1px solid #353840;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: #4f5864;
     }
 
-    /* Status & art-review controls (compact row below card silhouette) */
+    /* Status & art-review toolbar */
     .tpl-status {
-      width: 100%;
-      max-width: 420px;
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      text-align: center;
-      flex-shrink: 0;
+      width: 100%; max-width: 420px; margin-top: 16px;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      text-align: center; flex-shrink: 0;
     }
-
-    .tpl-status-text {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.09em;
-      color: var(--dim);
-      line-height: 1.5;
-    }
-
-    .tpl-status-actions {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
+    .tpl-status-text { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.09em; color: var(--dim); line-height: 1.5; }
+    .tpl-status-actions { display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap; }
     .slow-only { display: none; }
     .slow-only.show { display: inline-flex; }
 
     /* ERROR LAYER */
-    .error-layer {
-      position: absolute;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: var(--bg-card);
-      z-index: 25;
-    }
-
+    .error-layer { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; padding: 24px; background: var(--bg-card); z-index: 25; }
     .error-layer.show { display: flex; }
-
-    .error-card {
-      width: 100%;
-      max-width: 420px;
-      border: 1px solid var(--line-strong);
-      border-radius: 16px;
-      background: linear-gradient(160deg, #121922 0%, #0b1016 70%);
-      padding: 26px 22px;
-      text-align: center;
-    }
-
-    .error-kicker {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
+    .error-card { width: 100%; max-width: 420px; border: 1px solid var(--line-strong); border-radius: 16px; background: linear-gradient(160deg, #121922 0%, #0b1016 70%); padding: 26px 22px; text-align: center; }
+    .error-kicker { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 10px; }
     .error-card h1 { margin: 0 0 10px; font-size: 18px; font-weight: 700; color: var(--text); }
     .error-card p { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
 
     .foot {
-      padding: 7px 14px;
-      padding-bottom: max(7px, env(safe-area-inset-bottom));
-      border-top: 1px solid #182029;
-      background: #080b10;
-      font-size: 10px;
-      line-height: 1.45;
-      color: var(--dim);
-      text-align: center;
-      flex-shrink: 0;
-      z-index: 30;
+      padding: 7px 14px; padding-bottom: max(7px, env(safe-area-inset-bottom));
+      border-top: 1px solid #182029; background: #080b10;
+      font-size: 10px; line-height: 1.45; color: var(--dim); text-align: center; flex-shrink: 0; z-index: 30;
     }
 
     @media (max-width: 600px) {
@@ -651,7 +515,8 @@
         <div class="tpl-status">
           <div class="tpl-status-text" id="statusText">ИЗВЛЕКАЕМ ЗАПИСЬ ПОПЫТКИ…</div>
           <div class="tpl-status-actions">
-            <button class="btn btn-active" id="toggleHandBtn" type="button">РУКА: ВКЛ</button>
+            <button class="btn btn-ghost" id="forceSecondBtn" type="button">+2-Я РУКА</button>
+            <button class="btn btn-ghost" id="resetCracksBtn" type="button">СБРОС ТРЕЩИН</button>
             <button class="btn btn-ghost" id="demoFlipBtn" type="button">ТЕСТ 3D</button>
             <button class="btn slow-only" id="skRetryBtn" type="button">ПОВТОРИТЬ</button>
             <a class="btn btn-ghost slow-only" id="skOpenBtn" href="#" target="_blank" rel="noopener">ОТКРЫТЬ ОТДЕЛЬНО</a>
@@ -678,6 +543,7 @@
 
 const APPS_SCRIPT_EXEC = 'https://script.google.com/macros/s/AKfycbxfEk1OCVqGtNhKR2vrBoFfj3J709niGvWgLlvc-yYMDkUf9rWWWrvJ4NMDCIHPPeTx/exec';
 const FRAME_SLOW_MS = 12000;
+const SECOND_HAND_DELAY_MS = 20000;
 const FLIP_DURATION_MS = 960;
 
 const $ = (id) => document.getElementById(id);
@@ -685,11 +551,9 @@ const $ = (id) => document.getElementById(id);
 function nowMs() {
   return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
 }
-
 function fmtStopwatch(ms) {
   return (Math.max(0, ms) / 1000).toFixed(2).replace('.', ',') + ' с';
 }
-
 function readAttemptId(search) {
   const params = new URLSearchParams(search);
   const values = params.getAll('id');
@@ -698,7 +562,6 @@ function readAttemptId(search) {
   if (!/^S[0-9A-F]{7}$/i.test(raw)) return { ok: false, reason: 'invalid' };
   return { ok: true, id: raw.toUpperCase() };
 }
-
 function seedFromId(str) {
   let h = 2166136261 >>> 0;
   for (let i = 0; i < str.length; i++) {
@@ -707,7 +570,6 @@ function seedFromId(str) {
   }
   return h || 94731;
 }
-
 function mulberry32(a) {
   return function() {
     let t = (a += 0x6D2B79F5);
@@ -716,70 +578,168 @@ function mulberry32(a) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
 }
-
 function clamp(v, min, max) { return v < min ? min : (v > max ? max : v); }
 function lerp(a, b, t) { return a + (b - a) * t; }
-function easeInOutSine(x) { return -(Math.cos(Math.PI * x) - 1) / 2; }
 function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
 function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+function easeInOutSine(t) { return -(Math.cos(Math.PI * t) - 1) / 2; }
 
-/* =====================================================================
-   CRISP CHISELED BASALT + 4-PLANE SWORD + ARTICULATED PLATE GAUNTLET
-   Full native DPR vector-faceted rendering (zero half-res blur!)
-   ===================================================================== */
+/* =========================================================================
+   NESCALIBUR ART ENGINE v4
+   - Stepped columnar basalt monolith (zero low-poly grid, zero blur)
+   - Wedged rock socket collar + rubble (zero black ellipse)
+   - Persistent 4-layer branching rock fractures (only grow under strain!)
+   - Elongated two-handed bastard sword (4-plane forged steel)
+   - Articulated Gothic plate gauntlets (BOTH thumbs anatomically on TOP)
+   - Offscreen destination-out alpha masking (zero rectangular fade box!)
+   - Stochastic state machine + 2nd hand joins at 20s with human asynchrony
+   ========================================================================= */
 function createMonolithScene(canvas, seed) {
   if (!canvas || !canvas.getContext) {
-    return { start() {}, stop() {}, triggerSurge() {}, setShowHand() {} };
+    return { start() {}, stop() {}, triggerSurge() {}, toggleForceSecond() { return false; }, resetCracks() {} };
   }
   const ctx = canvas.getContext('2d');
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rng = mulberry32(seed ^ Math.floor(Date.now() % 9973));
 
   let W = 400, H = 560, dpr = 1;
-  let rockBuffer = null;
-  let rockFrontBuffer = null;
+  let rockBackBuf = null;
+  let socketBackBuf = null;
+  let socketFrontBuf = null;
+  let gBuf1 = null, gBuf2 = null; // dedicated offscreen gauntlet buffers for clean destination-out fade
   let rafId = 0;
   let running = false;
-  let showHand = true;
-  let t0 = 0;
+  let lastTs = 0;
+  let elapsedSec = 0;
   let surgeAt = -1;
+  let forceSecondHand = false;
 
-  // Deterministic sharp crack network radiating from sword fissure
-  const faultCracks = [];
-  const cRng = mulberry32(seed ^ 0x5f3759df);
-  const baseAngles = [
-    Math.PI * 0.5 + 0.18, Math.PI * 0.5 - 0.28,
-    Math.PI * 0.5 + 0.72, Math.PI * 0.5 - 0.86,
-    Math.PI * 0.5 + 1.15, Math.PI * 0.5 - 1.22
-  ];
-  baseAngles.forEach((ang, idx) => {
-    const pts = [[0, 0]];
-    let a = ang + (cRng() - 0.5) * 0.16;
-    let cx = 0, cy = 0;
-    const segs = idx < 2 ? 7 : 5;
-    for (let s = 0; s < segs; s++) {
-      const len = 12 + cRng() * 16;
-      a += (cRng() - 0.5) * 0.62;
-      cx += Math.cos(a) * len;
-      cy += Math.sin(a) * len;
-      pts.push([cx, cy]);
+  const FISSURE_Y_RATIO = 0.608;
+
+  /* ---- Persistent branching fracture trees (NEVER disappear!) ---- */
+  let fractures = [];
+  function buildFractures() {
+    fractures = [];
+    const fRng = mulberry32(seed ^ 0x45d9f3b);
+    const anchors = [
+      { ox: -14, oy: 6,  ang: Math.PI * 0.5 + 0.62, segs: 9, w: 2.3, thr: 0.06 },
+      { ox:  15, oy: 5,  ang: Math.PI * 0.5 - 0.58, segs: 8, w: 2.1, thr: 0.14 },
+      { ox:  -3, oy: 10, ang: Math.PI * 0.5 + 0.14, segs: 9, w: 2.5, thr: 0.22 },
+      { ox:  20, oy: 2,  ang: Math.PI * 0.5 - 1.05, segs: 6, w: 1.6, thr: 0.34 },
+      { ox: -21, oy: 3,  ang: Math.PI * 0.5 + 1.12, segs: 6, w: 1.6, thr: 0.44 },
+      { ox:   8, oy: 12, ang: Math.PI * 0.5 - 0.20, segs: 7, w: 1.8, thr: 0.56 },
+      { ox: -10, oy: 14, ang: Math.PI * 0.5 + 0.92, segs: 6, w: 1.4, thr: 0.68 },
+      { ox:  12, oy: 8,  ang: Math.PI * 0.5 - 0.85, segs: 6, w: 1.4, thr: 0.78 }
+    ];
+
+    function makeBranch(x, y, ang, segs, w, depth) {
+      const pts = [[x, y]];
+      let a = ang;
+      for (let s = 0; s < segs; s++) {
+        const stepLen = (depth === 0 ? 13 : 9) + fRng() * (depth === 0 ? 15 : 10);
+        a += (fRng() - 0.5) * 0.72;
+        x += Math.cos(a) * stepLen;
+        y += Math.sin(a) * stepLen;
+        pts.push([x, y]);
+      }
+      const sub = [];
+      if (depth === 0) {
+        const forkAt = 2 + Math.floor(fRng() * 3);
+        if (forkAt < pts.length - 1) {
+          const p = pts[forkAt];
+          sub.push(makeBranch(p[0], p[1], ang + (fRng() > 0.5 ? 0.58 : -0.58), 4, w * 0.56, 1));
+        }
+      }
+      return { pts, w, sub };
     }
-    faultCracks.push({ pts, width: idx < 2 ? 1.5 : 0.95, glow: idx < 4 });
-  });
 
-  // Angular rock chips (same faceted language as stone!)
-  const chips = [];
-  const pRng = mulberry32(seed ^ 0x9e3779b9);
-  for (let i = 0; i < 16; i++) {
-    chips.push({
-      x: (pRng() - 0.5) * 44,
-      vx: (pRng() - 0.5) * 42,
-      vy: -(28 + pRng() * 58),
-      size: 2.0 + pRng() * 3.0,
-      phase: pRng() * 4.8,
-      life: 1.0 + pRng() * 0.9,
-      rot: pRng() * Math.PI * 2,
-      vr: (pRng() - 0.5) * 7
+    anchors.forEach((cfg) => {
+      fractures.push({
+        tree: makeBranch(cfg.ox, cfg.oy, cfg.ang, cfg.segs, cfg.w, 0),
+        thr: cfg.thr,
+        etched: 0 // monotonically increases during waits!
+      });
     });
+  }
+  buildFractures();
+
+  /* ---- Dynamic debris particles ---- */
+  const chips = [];
+  const dust = [];
+  function spawnBurst(cx, fy, strength, count) {
+    for (let i = 0; i < count; i++) {
+      if (chips.length > 42) chips.shift();
+      const ang = -Math.PI * 0.5 + (rng() - 0.5) * 2.1;
+      const spd = (24 + rng() * 68) * strength;
+      chips.push({
+        x: cx + (rng() - 0.5) * 44,
+        y: fy + (rng() - 0.5) * 8,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd - 12,
+        size: 1.8 + rng() * 3.2,
+        rot: rng() * Math.PI * 2,
+        vr: (rng() - 0.5) * 9,
+        age: 0,
+        life: 0.9 + rng() * 0.85
+      });
+    }
+    for (let j = 0; j < Math.round(count * 1.6); j++) {
+      if (dust.length > 52) dust.shift();
+      dust.push({
+        x: cx + (rng() - 0.5) * 52,
+        y: fy + (rng() - 0.5) * 8,
+        vx: (rng() - 0.5) * 26 * strength,
+        vy: -(12 + rng() * 26) * strength,
+        r: 2.2 + rng() * 5.2,
+        age: 0,
+        life: 1.3 + rng() * 1.4
+      });
+    }
+  }
+
+  /* ---- Stochastic choreography state machine (never loops identically!) ---- */
+  const attempt = {
+    phase: 'rest',        // 'rest' | 'reach' | 'clasp' | 'pull' | 'hold' | 'release'
+    t: 0,
+    dur: 0.9,
+    kind: 'heave',        // 'probe' | 'heave' | 'double' | 'grind'
+    angle1: -0.08,        // randomized approach angle for Hand 1
+    angle2:  0.07,        // randomized approach angle for Hand 2
+    lag2: 0.14,           // realistic human micro-asynchrony (60-220 ms)
+    maxLift: 16,
+    secondJoined: false,
+    claspSpark1: 0,
+    claspSpark2: 0,
+    bursted: false,
+    reach1: 0, curl1: 0,
+    reach2: 0, curl2: 0,
+    lift: 0,
+    tension: 0,
+    slipOffset: 0
+  };
+
+  function pickNextAttempt() {
+    const roll = rng();
+    const two = forceSecondHand || (elapsedSec >= SECOND_HAND_DELAY_MS / 1000);
+    if (roll < 0.24) attempt.kind = 'probe';
+    else if (roll < 0.54) attempt.kind = 'heave';
+    else if (roll < 0.80) attempt.kind = 'double';
+    else attempt.kind = 'grind';
+
+    attempt.angle1 = (rng() - 0.5) * 0.30; // -8.5° .. +8.5°
+    attempt.angle2 = (rng() - 0.5) * 0.28;
+    attempt.lag2 = 0.06 + rng() * 0.17;    // 60..230 ms human offset
+    attempt.secondJoined = two;
+    attempt.bursted = false;
+
+    if (attempt.kind === 'probe') attempt.maxLift = 6 + rng() * 5;
+    else if (attempt.kind === 'heave') attempt.maxLift = (two ? 20 : 14) + rng() * 7;
+    else if (attempt.kind === 'double') attempt.maxLift = (two ? 23 : 17) + rng() * 6;
+    else attempt.maxLift = (two ? 25 : 18) + rng() * 5;
+
+    attempt.phase = 'reach';
+    attempt.t = 0;
+    attempt.dur = (attempt.kind === 'probe' ? 0.55 : 0.72) + rng() * 0.38;
   }
 
   function poly(c, pts, fill, stroke, lw) {
@@ -791,201 +751,201 @@ function createMonolithScene(canvas, seed) {
     if (stroke) { c.strokeStyle = stroke; c.lineWidth = lw || 1; c.stroke(); }
   }
 
-  /* Build FULL-DPR chiseled polygonal basalt monolith (matches sword style 1:1!) */
-  function buildCrispBasalt() {
-    rockBuffer = document.createElement('canvas');
-    rockBuffer.width = W * dpr;
-    rockBuffer.height = H * dpr;
-    const c = rockBuffer.getContext('2d');
+  /* =====================================================================
+     STEPPED COLUMNAR BASALT MONOLITH + REAL WEDGED SOCKET COLLAR
+     (Crisp architectural slate strata matching forged blade style 1:1!)
+     ===================================================================== */
+  function drawBasaltColumn(c, x, w, topY, botY, litFactor, skew, rngLocal) {
+    const sTopL = x + skew;
+    const sTopR = x + w + skew * 0.65;
+    const midSplit = lerp(x + w * 0.22, x + w * 0.66, litFactor > 0.5 ? 0.72 : 0.45);
+    const sBotL = x - skew * 0.15;
+    const sBotR = x + w + skew * 0.2;
+    const shelfH = 12 + rngLocal() * 14;
+    const peakOffset = (rngLocal() - 0.5) * 9;
+
+    // 1. Left sunlit face
+    const lShade = Math.round(22 + litFactor * 36);
+    const gL = c.createLinearGradient(sTopL, topY, sTopL, botY);
+    gL.addColorStop(0, `rgb(${lShade + 8},${lShade + 15},${lShade + 24})`);
+    gL.addColorStop(0.55, `rgb(${lShade - 4},${lShade + 1},${lShade + 8})`);
+    gL.addColorStop(1, '#090c11');
+    poly(c, [[sTopL, topY + shelfH * 0.5], [midSplit, topY + peakOffset + shelfH], [midSplit + skew * 0.12, botY], [sBotL, botY]], gL);
+
+    // 2. Right shadow face
+    const rShade = Math.round(10 + litFactor * 14);
+    const gR = c.createLinearGradient(midSplit, topY, sTopR, botY);
+    gR.addColorStop(0, `rgb(${rShade + 5},${rShade + 10},${rShade + 18})`);
+    gR.addColorStop(0.65, `rgb(${rShade - 2},${rShade + 1},${rShade + 5})`);
+    gR.addColorStop(1, '#05070a');
+    poly(c, [[midSplit, topY + peakOffset + shelfH], [sTopR, topY + shelfH * 0.35], [sBotR, botY], [midSplit + skew * 0.12, botY]], gR);
+
+    // 3. Top flat chiseled basalt shelf (catches cool upper-left light!)
+    const tL = Math.round(38 + litFactor * 44);
+    const gTop = c.createLinearGradient(sTopL, topY, sTopR, topY + shelfH);
+    gTop.addColorStop(0, `rgb(${tL + 10},${tL + 20},${tL + 30})`);
+    gTop.addColorStop(1, `rgb(${tL - 14},${tL - 6},${tL + 4})`);
+    poly(c, [
+      [sTopL, topY + shelfH * 0.5],
+      [lerp(sTopL, sTopR, 0.42), topY],
+      [sTopR, topY + shelfH * 0.35],
+      [midSplit, topY + peakOffset + shelfH]
+    ], gTop);
+
+    // 4. Crisp architectural vertical cleavage & stepped horizontal ledges
+    c.strokeStyle = 'rgba(220, 236, 248, 0.24)';
+    c.lineWidth = 0.85;
+    c.beginPath();
+    c.moveTo(sTopL, topY + shelfH * 0.5);
+    c.lineTo(lerp(sTopL, sTopR, 0.42), topY);
+    c.lineTo(sTopR, topY + shelfH * 0.35);
+    c.stroke();
+
+    c.strokeStyle = 'rgba(210, 228, 242, 0.16)';
+    c.lineWidth = 0.7;
+    c.beginPath();
+    c.moveTo(midSplit, topY + peakOffset + shelfH);
+    c.lineTo(midSplit + skew * 0.12, botY);
+    c.stroke();
+
+    // Horizontal slate strata notches (gives real geological feel!)
+    const notches = 3 + Math.floor(rngLocal() * 4);
+    for (let n = 0; n < notches; n++) {
+      const ny = topY + shelfH + 18 + rngLocal() * Math.max(20, (botY - topY - 40));
+      c.strokeStyle = rngLocal() > 0.45 ? 'rgba(0,0,0,0.48)' : 'rgba(210,228,242,0.08)';
+      c.lineWidth = 0.8;
+      c.beginPath();
+      c.moveTo(sTopL + 3, ny);
+      c.lineTo(midSplit, ny + (rngLocal() - 0.5) * 4);
+      c.lineTo(sTopR - 3, ny + (rngLocal() - 0.5) * 6);
+      c.stroke();
+    }
+
+    // Crisp outer seam shadow separating columns
+    c.strokeStyle = 'rgba(2, 4, 7, 0.82)';
+    c.lineWidth = 1.0;
+    c.beginPath();
+    c.moveTo(sTopL, topY + shelfH * 0.5);
+    c.lineTo(sBotL, botY);
+    c.stroke();
+  }
+
+  function buildMonolithLayers() {
+    rockBackBuf = document.createElement('canvas');
+    rockBackBuf.width = W * dpr;
+    rockBackBuf.height = H * dpr;
+    const c = rockBackBuf.getContext('2d');
     c.scale(dpr, dpr);
 
-    const rng = mulberry32(seed);
+    const bRng = mulberry32(seed ^ 0x2c1b3c6d);
     const cx = W * 0.5;
-    const fissureY = H * 0.585;
+    const fy = H * FISSURE_Y_RATIO;
 
-    // Subtle crisp architectural background backdrop + engraved rings
-    const halo = c.createRadialGradient(cx, H * 0.44, 14, cx, H * 0.46, W * 0.65);
-    halo.addColorStop(0, 'rgba(38, 56, 74, 0.34)');
-    halo.addColorStop(0.55, 'rgba(16, 23, 32, 0.14)');
-    halo.addColorStop(1, 'rgba(5, 7, 10, 0)');
+    // 1. Subtle studio sky / monolith aura
+    const halo = c.createRadialGradient(cx, H * 0.42, 18, cx, H * 0.45, W * 0.72);
+    halo.addColorStop(0, 'rgba(34, 48, 63, 0.42)');
+    halo.addColorStop(0.55, 'rgba(13, 19, 27, 0.16)');
+    halo.addColorStop(1, 'rgba(4, 6, 9, 0)');
     c.fillStyle = halo;
     c.fillRect(0, 0, W, H);
 
-    // Crisp engraved targeting circles behind blade (no blur)
-    c.strokeStyle = 'rgba(155, 182, 204, 0.11)';
+    // Subtle engraved geometric shrine rings behind hilt
+    c.strokeStyle = 'rgba(155, 182, 204, 0.08)';
     c.lineWidth = 0.8;
-    c.beginPath(); c.arc(cx, H * 0.31, 114, 0, Math.PI * 2); c.stroke();
-    c.setLineDash([2, 6]);
-    c.strokeStyle = 'rgba(155, 182, 204, 0.10)';
-    c.beginPath(); c.arc(cx, H * 0.31, 128, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.arc(cx, H * 0.28, 128, 0, Math.PI * 2); c.stroke();
+    c.setLineDash([2, 7]);
+    c.strokeStyle = 'rgba(155, 182, 204, 0.07)';
+    c.beginPath(); c.arc(cx, H * 0.28, 144, 0, Math.PI * 2); c.stroke();
     c.setLineDash([]);
 
-    // Vertical plumb hairline
-    c.strokeStyle = 'rgba(114, 201, 216, 0.12)';
-    c.lineWidth = 0.7;
-    c.beginPath(); c.moveTo(cx, 38); c.lineTo(cx, 126); c.stroke();
-
-    // Generate deterministic faceted triangular slate mesh across rock ridge
-    const cols = 10;
-    const rows = 5;
-    const grid = [];
-
-    function ridgeY(nx) {
-      const crown = Math.exp(-Math.pow(nx * 1.4, 2)) * 96;
-      const shL = Math.exp(-Math.pow((nx + 0.62) * 2.1, 2)) * (56 + rng() * 6);
-      const shR = Math.exp(-Math.pow((nx - 0.60) * 2.0, 2)) * (52 + rng() * 6);
-      return H * 0.75 - crown - shL - shR;
-    }
-
-    // Freeze crest offsets per column for crisp silhouette
-    const colCrest = [];
-    for (let i = 0; i <= cols; i++) {
-      const nx = (i / cols) * 2 - 1;
-      colCrest.push(ridgeY(nx) + (i === 0 || i === cols ? 16 : (rng() - 0.5) * 20));
-    }
-    // Anchor central socket columns near fissureY
-    colCrest[4] = Math.min(colCrest[4], fissureY - 6);
-    colCrest[5] = fissureY - 2;
-    colCrest[6] = Math.min(colCrest[6], fissureY - 5);
-
-    for (let r = 0; r <= rows; r++) {
-      const rowPts = [];
-      const fr = r / rows;
-      for (let i = 0; i <= cols; i++) {
-        const baseX = (i / cols) * (W + 24) - 12;
-        const jx = (i === 0 || i === cols) ? 0 : (rng() - 0.5) * 26;
-        const top = colCrest[i];
-        const y = lerp(top, H + 4, Math.pow(fr, 0.92)) + ((r === 0 || r === rows) ? 0 : (rng() - 0.5) * 20);
-        // Deterministic elevation Z (creates real 3D rock facets)
-        const ridgeZ = (1 - fr * 0.65) * (1 - Math.abs(i / cols - 0.5) * 0.95);
-        const z = ridgeZ * 42 + (rng() - 0.5) * 34;
-        rowPts.push([baseX + jx, y, z]);
-      }
-      grid.push(rowPts);
-    }
-
-    // Directional key & rim light vectors (identical lighting to sword!)
-    const lx = -0.58, ly = -0.62, lz = 0.52;
-    const rx = 0.72, ry = -0.34, rz = 0.60;
-
-    function shadeTri(p0, p1, p2) {
-      const ux = p1[0] - p0[0], uy = p1[1] - p0[1], uz = p1[2] - p0[2];
-      const vx = p2[0] - p0[0], vy = p2[1] - p0[1], vz = p2[2] - p0[2];
-      let nx = uy * vz - uz * vy;
-      let ny = uz * vx - ux * vz;
-      let nz = ux * vy - uy * vx;
-      if (nz < 0) { nx = -nx; ny = -ny; nz = -nz; }
-      const len = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
-      nx /= len; ny /= len; nz /= len;
-
-      const diff = Math.max(0, nx * lx + ny * ly + nz * lz);
-      const rim = Math.max(0, nx * rx + ny * ry + nz * rz);
-      const avgY = (p0[1] + p1[1] + p2[1]) / 3;
-      const depthFade = 1 - clamp((avgY - H * 0.7) / (H * 0.35), 0, 1) * 0.52;
-
-      const rCol = Math.round((13 + diff * 50 + rim * 10) * depthFade);
-      const gCol = Math.round((17 + diff * 62 + rim * 22) * depthFade);
-      const bCol = Math.round((24 + diff * 78 + rim * 34) * depthFade);
-
-      const pts = [[p0[0], p0[1]], [p1[0], p1[1]], [p2[0], p2[1]]];
-      poly(c, pts, `rgb(${rCol},${gCol},${bCol})`, 'rgba(4, 7, 11, 0.72)', 0.7);
-
-      // Crisp specular stone cleavage edge on sunlit facets
-      if (diff > 0.56) {
-        c.strokeStyle = `rgba(218, 232, 244, ${(diff - 0.5) * 0.44})`;
-        c.lineWidth = 0.75;
-        c.beginPath(); c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.stroke();
-      } else if (rim > 0.62) {
-        c.strokeStyle = `rgba(114, 201, 216, ${(rim - 0.56) * 0.38})`;
-        c.lineWidth = 0.65;
-        c.beginPath(); c.moveTo(p1[0], p1[1]); c.lineTo(p2[0], p2[1]); c.stroke();
-      }
-
-      // Crisp 1px carved slate striation lines inside facet (NO blur!)
-      if (rng() > 0.35) {
-        c.save();
-        poly(c, pts, null);
-        c.clip();
-        c.strokeStyle = diff > 0.45 ? 'rgba(220,235,248,0.065)' : 'rgba(0,0,0,0.22)';
-        c.lineWidth = 0.65;
-        const cxT = (p0[0] + p1[0] + p2[0]) / 3;
-        const cyT = (p0[1] + p1[1] + p2[1]) / 3;
-        const ang = (rng() - 0.5) * 0.9;
-        for (let k = -2; k <= 2; k++) {
-          const ox = Math.cos(ang) * 28;
-          const oy = Math.sin(ang) * 28;
-          const shift = k * 6.5;
-          c.beginPath();
-          c.moveTo(cxT - ox - Math.sin(ang) * shift, cyT - oy + Math.cos(ang) * shift);
-          c.lineTo(cxT + ox - Math.sin(ang) * shift, cyT + oy + Math.cos(ang) * shift);
-          c.stroke();
-        }
-        c.restore();
-      }
-    }
-
-    // Triangulate with alternating diagonals for organic fractured look
-    for (let r = 0; r < rows; r++) {
-      for (let i = 0; i < cols; i++) {
-        const a = grid[r][i], b = grid[r][i + 1], d = grid[r + 1][i], e = grid[r + 1][i + 1];
-        if ((r + i + (seed % 3)) % 2 === 0) {
-          shadeTri(a, b, e);
-          shadeTri(a, e, d);
-        } else {
-          shadeTri(a, b, d);
-          shadeTri(b, e, d);
-        }
-      }
-    }
-
-    // Razor-crisp top mountain ridge highlight
-    c.strokeStyle = 'rgba(208, 224, 238, 0.34)';
-    c.lineWidth = 1.1;
-    c.beginPath();
-    for (let i = 0; i <= cols; i++) {
-      const p = grid[0][i];
-      if (i === 0) c.moveTo(p[0], p[1]);
-      else c.lineTo(p[0], p[1]);
-    }
-    c.stroke();
-
-    // Subtle dark gradient grounded at bottom edge of card
-    const bot = c.createLinearGradient(0, H - 90, 0, H);
-    bot.addColorStop(0, 'rgba(4, 6, 9, 0)');
-    bot.addColorStop(1, 'rgba(4, 6, 9, 0.85)');
-    c.fillStyle = bot;
-    c.fillRect(0, H - 90, W, 90);
-
-    // Build crisp foreground basalt lip (covers blade entry cleanly)
-    rockFrontBuffer = document.createElement('canvas');
-    rockFrontBuffer.width = W * dpr;
-    rockFrontBuffer.height = H * dpr;
-    const fc = rockFrontBuffer.getContext('2d');
-    fc.scale(dpr, dpr);
-    const lipPts = [
-      [cx - 38, fissureY + 3],
-      [cx - 19, fissureY + 7],
-      [cx, fissureY + 5],
-      [cx + 18, fissureY + 8],
-      [cx + 39, fissureY + 2],
-      [cx + 46, H],
-      [cx - 46, H]
+    // 2. Far rear dark basalt cliffs (depth framing)
+    const rearCols = [
+      { x: -12, w: 68, top: H * 0.61, lit: 0.22, sk: -5 },
+      { x: 46,  w: 64, top: H * 0.56, lit: 0.32, sk: -3 },
+      { x: 288, w: 68, top: H * 0.57, lit: 0.18, sk:  3 },
+      { x: 344, w: 68, top: H * 0.63, lit: 0.12, sk:  5 }
     ];
-    fc.save();
-    poly(fc, lipPts, null);
-    fc.clip();
-    fc.drawImage(rockBuffer, 0, 0, W, H);
-    fc.restore();
-    // Sharp sunlit front edge on fissure lip
-    fc.strokeStyle = 'rgba(182, 206, 224, 0.28)';
-    fc.lineWidth = 0.9;
-    fc.beginPath();
-    fc.moveTo(cx - 34, fissureY + 4);
-    fc.lineTo(cx - 19, fissureY + 7);
-    fc.lineTo(cx, fissureY + 5);
-    fc.lineTo(cx + 18, fissureY + 8);
-    fc.lineTo(cx + 34, fissureY + 3);
-    fc.stroke();
+    rearCols.forEach((col) => drawBasaltColumn(c, col.x, col.w, col.top, H, col.lit, col.sk, bRng));
+
+    // Atmospheric depth mist separating rear massif from hero stone (gentle, clean)
+    const fog = c.createLinearGradient(0, H * 0.52, 0, H * 0.78);
+    fog.addColorStop(0, 'rgba(9, 13, 19, 0.52)');
+    fog.addColorStop(1, 'rgba(9, 13, 19, 0)');
+    c.fillStyle = fog;
+    c.fillRect(0, H * 0.52, W, H * 0.26);
+
+    // 3. Midground stepped columnar basalt massif (hero stone formation)
+    const midCols = [
+      { x: -14, w: 58, top: H * 0.68, lit: 0.48, sk: -6 },
+      { x:  36, w: 56, top: H * 0.635, lit: 0.62, sk: -4 },
+      { x:  84, w: 58, top: H * 0.605, lit: 0.72, sk: -2 },
+      { x: 262, w: 58, top: H * 0.612, lit: 0.36, sk:  2 },
+      { x: 312, w: 56, top: H * 0.65, lit: 0.28, sk:  4 },
+      { x: 358, w: 58, top: H * 0.695, lit: 0.18, sk:  6 }
+    ];
+    midCols.forEach((col) => drawBasaltColumn(c, col.x, col.w, col.top, H, col.lit, col.sk, bRng));
+
+    // 4. Broad carved central monolith block receiving the blade
+    const heroX = cx - 78, heroW = 156;
+    drawBasaltColumn(c, heroX, heroW, fy - 14, H, 0.78, 0, bRng);
+
+    // Subtle crisp mineral grain speckles inside stone region (1px native DPR)
+    for (let i = 0; i < 650; i++) {
+      const gx = bRng() * W;
+      const gy = fy - 16 + bRng() * (H - fy + 16);
+      const a = 0.02 + bRng() * 0.045;
+      c.fillStyle = bRng() > 0.45 ? `rgba(218,232,244,${a})` : `rgba(0,0,0,${a * 1.9})`;
+      c.fillRect(gx, gy, 1, 1);
+    }
+
+    // Bottom dark vignette grounding the monolith
+    const botV = c.createLinearGradient(0, H - 84, 0, H);
+    botV.addColorStop(0, 'rgba(4,6,9,0)');
+    botV.addColorStop(1, 'rgba(4,6,9,0.88)');
+    c.fillStyle = botV;
+    c.fillRect(0, H - 84, W, 84);
+
+    // 5. Real WEDGED SOCKET COLLAR (replaces black ellipse completely!)
+    socketBackBuf = document.createElement('canvas');
+    socketBackBuf.width = W * dpr; socketBackBuf.height = H * dpr;
+    const sb = socketBackBuf.getContext('2d');
+    sb.scale(dpr, dpr);
+    // Deep recessed dark crevice behind blade entry
+    poly(sb, [[cx - 28, fy + 2], [cx - 18, fy - 9], [cx + 2, fy - 12], [cx + 22, fy - 8], [cx + 30, fy + 4]], '#06080b');
+    // Left rear wedged shard
+    poly(sb, [[cx - 32, fy + 2], [cx - 22, fy - 10], [cx - 11, fy - 4], [cx - 15, fy + 6]], '#263342', 'rgba(200,220,236,0.22)', 0.7);
+    // Right rear wedged shard
+    poly(sb, [[cx + 12, fy - 4], [cx + 24, fy - 9], [cx + 33, fy + 2], [cx + 16, fy + 7]], '#19222d', 'rgba(114,201,216,0.18)', 0.7);
+
+    socketFrontBuf = document.createElement('canvas');
+    socketFrontBuf.width = W * dpr; socketFrontBuf.height = H * dpr;
+    const sf = socketFrontBuf.getContext('2d');
+    sf.scale(dpr, dpr);
+
+    // Left foreground jagged basalt tooth hugging blade edge
+    poly(sf, [[cx - 42, fy + 8], [cx - 26, fy - 2], [cx - 14, fy + 1], [cx - 11, fy + 11], [cx - 30, fy + 18]], '#202b38', 'rgba(4,7,11,0.85)', 0.8);
+    sf.strokeStyle = 'rgba(210, 228, 242, 0.34)'; sf.lineWidth = 0.85;
+    sf.beginPath(); sf.moveTo(cx - 40, fy + 7); sf.lineTo(cx - 26, fy - 2); sf.lineTo(cx - 14, fy + 1); sf.stroke();
+
+    // Right foreground jagged basalt tooth hugging blade edge
+    poly(sf, [[cx + 10, fy + 1], [cx + 24, fy - 3], [cx + 42, fy + 7], [cx + 28, fy + 17], [cx + 11, fy + 12]], '#151e28', 'rgba(4,7,11,0.85)', 0.8);
+    sf.strokeStyle = 'rgba(148, 190, 210, 0.28)'; sf.lineWidth = 0.8;
+    sf.beginPath(); sf.moveTo(cx + 10, fy + 1); sf.lineTo(cx + 24, fy - 3); sf.lineTo(cx + 40, fy + 6); sf.stroke();
+
+    // Central split wedge crumb at front base of blade
+    poly(sf, [[cx - 12, fy + 4], [cx - 3, fy + 2], [cx + 2, fy + 5], [cx + 12, fy + 3], [cx + 11, fy + 16], [cx - 11, fy + 15]], '#0d131a', 'rgba(4,7,11,0.9)', 0.7);
+    sf.strokeStyle = 'rgba(182, 206, 224, 0.24)'; sf.lineWidth = 0.75;
+    sf.beginPath(); sf.moveTo(cx - 11, fy + 4); sf.lineTo(cx - 3, fy + 2); sf.lineTo(cx + 2, fy + 5); sf.stroke();
+
+    // Scattered loose angular rubble fragments perched on rock crown
+    const rubble = [
+      [-48, 9, 5], [-37, 13, 3.5], [35, 11, 4.5], [49, 8, 3.2], [-22, 17, 2.8], [21, 16, 3.2], [5, 18, 2.6]
+    ];
+    rubble.forEach(([rx, ry, rs]) => {
+      poly(sf,
+        [[cx + rx - rs, fy + ry], [cx + rx - rs * 0.2, fy + ry - rs * 0.7], [cx + rx + rs * 0.9, fy + ry - rs * 0.1], [cx + rx + rs * 0.3, fy + ry + rs * 0.6]],
+        rx < 0 ? '#2b3948' : '#18222c', 'rgba(3,5,8,0.85)', 0.55);
+    });
   }
 
   function resize() {
@@ -995,140 +955,120 @@ function createMonolithScene(canvas, seed) {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = W * dpr;
     canvas.height = H * dpr;
-    buildCrispBasalt();
+
+    gBuf1 = document.createElement('canvas'); gBuf1.width = 240 * dpr; gBuf1.height = 130 * dpr;
+    gBuf2 = document.createElement('canvas'); gBuf2.width = 240 * dpr; gBuf2.height = 130 * dpr;
+    buildMonolithLayers();
   }
 
-  /* 4-PLANE FORGED STEEL SWORD */
-  function drawHeroSword(c, cx, topY, lift, gleamT, tension, gripShadow) {
+  /* =====================================================================
+     ELONGATED TWO-HANDED BASTARD SWORD (grip: y=46..148, 102 px!)
+     ===================================================================== */
+  function drawBastardSword(c, cx, topY, lift, gleamT, tension, shadow1, shadow2) {
     c.save();
-    const shakeX = tension > 0 ? Math.sin(gleamT * 78) * 0.75 * tension : 0;
-    const tiltRad = tension > 0 ? Math.sin(gleamT * 31) * 0.008 * tension : 0;
+    const shakeX = tension > 0 ? Math.sin(gleamT * 82) * 0.75 * tension : 0;
+    const tiltRad = tension > 0 ? Math.sin(gleamT * 33) * 0.008 * tension : 0;
     c.translate(cx + shakeX, topY - lift);
     c.rotate(tiltRad);
 
-    // 1. Blade
-    const bTop = 104, bBot = 304, hw = 15.5;
+    // 1. Blade (plunges deep below rock fissure even at max surge!)
+    const bTop = 142, bBot = 376, hw = 15.8;
     const blL = c.createLinearGradient(-hw, bTop, 0, bBot);
-    blL.addColorStop(0, '#dae5ee');
-    blL.addColorStop(0.35, '#a1b2c2');
-    blL.addColorStop(0.75, '#687a8c');
-    blL.addColorStop(1, '#394654');
-    poly(c, [[-hw, bTop], [0, bTop], [0, bBot], [-hw + 3.2, bBot]], blL);
+    blL.addColorStop(0, '#dde8f0');
+    blL.addColorStop(0.35, '#a2b4c5');
+    blL.addColorStop(0.75, '#66798b');
+    blL.addColorStop(1, '#2b3642');
+    poly(c, [[-hw, bTop], [0, bTop], [0, bBot], [-hw + 3.4, bBot]], blL);
 
     const blR = c.createLinearGradient(0, bTop, hw, bBot);
-    blR.addColorStop(0, '#6e8091');
-    blR.addColorStop(0.4, '#414f5e');
-    blR.addColorStop(0.85, '#222b36');
-    blR.addColorStop(1, '#121820');
-    poly(c, [[0, bTop], [hw, bTop], [hw - 3.2, bBot], [0, bBot]], blR);
+    blR.addColorStop(0, '#728596');
+    blR.addColorStop(0.4, '#41505f');
+    blR.addColorStop(0.85, '#202933');
+    blR.addColorStop(1, '#0e1319');
+    poly(c, [[0, bTop], [hw, bTop], [hw - 3.4, bBot], [0, bBot]], blR);
 
-    const fg = c.createLinearGradient(-4.6, 0, 4.6, 0);
-    fg.addColorStop(0, '#1f2833');
-    fg.addColorStop(0.5, '#5b6d7f');
-    fg.addColorStop(1, '#121820');
-    c.fillStyle = fg;
-    c.beginPath();
-    c.moveTo(-4.6, bTop + 8); c.lineTo(4.6, bTop + 8);
-    c.lineTo(2.8, bTop + 150); c.lineTo(0, bTop + 166); c.lineTo(-2.8, bTop + 150);
-    c.closePath(); c.fill();
+    // Recessed fuller
+    const fg = c.createLinearGradient(-4.5, 0, 4.5, 0);
+    fg.addColorStop(0, '#1a232d'); fg.addColorStop(0.5, '#596b7c'); fg.addColorStop(1, '#0f151c');
+    poly(c, [[-4.5, bTop + 10], [4.5, bTop + 10], [2.7, bTop + 158], [0, bTop + 174], [-2.7, bTop + 158]], fg);
 
-    c.strokeStyle = 'rgba(240, 247, 252, 0.48)';
-    c.lineWidth = 0.9;
-    c.beginPath(); c.moveTo(0, bTop + 4); c.lineTo(0, bTop + 166); c.stroke();
+    c.strokeStyle = 'rgba(242,248,252,0.5)'; c.lineWidth = 0.9;
+    c.beginPath(); c.moveTo(0, bTop + 6); c.lineTo(0, bTop + 174); c.stroke();
 
-    // Specular sweep
+    // Moving specular sweep
     c.save();
-    poly(c, [[-hw, bTop], [hw, bTop], [hw - 3.2, bBot], [-hw + 3.2, bBot]], null);
+    poly(c, [[-hw, bTop], [hw, bTop], [hw - 3.4, bBot], [-hw + 3.4, bBot]], null);
     c.clip();
-    const sy = bTop - 40 + ((gleamT % 1) * (bBot - bTop + 100));
+    const sy = bTop - 40 + ((gleamT % 1) * (bBot - bTop + 90));
     const sg = c.createLinearGradient(-22, sy - 30, 22, sy + 30);
     sg.addColorStop(0, 'rgba(255,255,255,0)');
-    sg.addColorStop(0.42, 'rgba(232,244,252,0.52)');
-    sg.addColorStop(0.54, 'rgba(114,201,216,0.28)');
+    sg.addColorStop(0.44, 'rgba(232,244,252,0.5)');
+    sg.addColorStop(0.55, 'rgba(114,201,216,0.28)');
     sg.addColorStop(1, 'rgba(255,255,255,0)');
     c.fillStyle = sg;
     c.fillRect(-26, sy - 36, 52, 72);
     c.restore();
 
-    c.strokeStyle = 'rgba(242, 248, 252, 0.72)';
-    c.lineWidth = 1.05;
-    c.beginPath(); c.moveTo(-hw + 0.5, bTop); c.lineTo(-hw + 3.5, bBot); c.stroke();
+    // Razor bevel rims
+    c.strokeStyle = 'rgba(242,248,252,0.72)'; c.lineWidth = 1.05;
+    c.beginPath(); c.moveTo(-hw + 0.5, bTop); c.lineTo(-hw + 3.6, bBot); c.stroke();
+    c.strokeStyle = `rgba(114,201,216,${0.26 + tension * 0.45})`; c.lineWidth = 0.95;
+    c.beginPath(); c.moveTo(hw - 0.5, bTop); c.lineTo(hw - 3.6, bBot); c.stroke();
 
-    c.strokeStyle = `rgba(114, 201, 216, ${0.26 + tension * 0.45})`;
-    c.lineWidth = 0.95;
-    c.beginPath(); c.moveTo(hw - 0.5, bTop); c.lineTo(hw - 3.5, bBot); c.stroke();
-
-    // 2. Crossguard
-    const gTop = c.createLinearGradient(-56, 86, 56, 112);
-    gTop.addColorStop(0, '#3a4856');
-    gTop.addColorStop(0.24, '#92a5b6');
-    gTop.addColorStop(0.5, '#d3e0ea');
-    gTop.addColorStop(0.76, '#58697a');
-    gTop.addColorStop(1, '#202933');
+    // 2. Architectural Gothic Crossguard (y=128..154)
+    const gTop = c.createLinearGradient(-59, 128, 59, 152);
+    gTop.addColorStop(0, '#364452'); gTop.addColorStop(0.24, '#98abba');
+    gTop.addColorStop(0.5, '#dce7f0'); gTop.addColorStop(0.76, '#58697a'); gTop.addColorStop(1, '#1e2731');
     poly(c, [
-      [-56, 97], [-46, 91.5], [-16, 93], [0, 86], [16, 93], [46, 91.5], [56, 97],
-      [50, 102.5], [16, 103.5], [0, 114], [-16, 103.5], [-50, 102.5]
-    ], gTop, 'rgba(218, 232, 242, 0.36)', 0.9);
+      [-59, 136], [-48, 130.5], [-17, 132], [0, 125], [17, 132], [48, 130.5], [59, 136],
+      [52, 141.5], [16, 143], [0, 154], [-16, 143], [-52, 141.5]
+    ], gTop, 'rgba(220,234,244,0.34)', 0.9);
     poly(c, [
-      [-50, 102.5], [-16, 103.5], [0, 114], [16, 103.5], [50, 102.5],
-      [44, 107.2], [15, 108], [0, 118.5], [-15, 108], [-44, 107.2]
-    ], '#171f28');
+      [-52, 141.5], [-16, 143], [0, 154], [16, 143], [52, 141.5],
+      [46, 146.5], [15, 147.5], [0, 158.5], [-15, 147.5], [-46, 146.5]
+    ], '#161e27');
+    poly(c, [[0, 128], [8.5, 138.5], [0, 149], [-8.5, 138.5]], '#25313f', 'rgba(220,234,244,0.52)', 0.9);
+    poly(c, [[0, 133], [4, 138.5], [0, 144], [-4, 138.5]], '#90a5b8');
+    [-48, 48].forEach((qx) => { c.fillStyle = '#c5d4e0'; c.beginPath(); c.arc(qx, 136, 1.5, 0, Math.PI * 2); c.fill(); });
 
-    poly(c, [[0, 89], [8.5, 99], [0, 109], [-8.5, 99]], '#263240', 'rgba(220, 234, 244, 0.5)', 0.95);
-    poly(c, [[0, 93.5], [4.2, 99], [0, 104.5], [-4.2, 99]], '#8fa4b7');
-    poly(c, [[0, 95.5], [1.8, 99], [0, 102.5], [-1.8, 99]], '#edf4f9');
-    [-46, 46].forEach((qx) => {
-      c.fillStyle = '#bcccd9';
-      c.beginPath(); c.arc(qx, 97, 1.5, 0, Math.PI * 2); c.fill();
-    });
+    // 3. Elongated Two-Handed Grip (y=26..128, split by riser collar at y=77!)
+    const grG = c.createLinearGradient(-9, 26, 9, 128);
+    grG.addColorStop(0, '#3e4d5d'); grG.addColorStop(0.45, '#151b23'); grG.addColorStop(0.8, '#242f3c'); grG.addColorStop(1, '#394756');
+    poly(c, [[-8.6, 128], [-6.8, 77], [-8.6, 26], [8.6, 26], [6.8, 77], [8.6, 128]], grG, 'rgba(154,174,192,0.28)', 0.8);
 
-    // 3. Grip
-    const gripG = c.createLinearGradient(-9, 26, 9, 91);
-    gripG.addColorStop(0, '#3e4d5d');
-    gripG.addColorStop(0.42, '#161c24');
-    gripG.addColorStop(0.75, '#25303d');
-    gripG.addColorStop(1, '#3b4958');
-    poly(c, [[-8.6, 91], [-6.8, 59], [-8.6, 26], [8.6, 26], [6.8, 59], [8.6, 91]], gripG, 'rgba(154, 174, 192, 0.28)', 0.8);
-    poly(c, [[-7.6, 56], [7.6, 56], [7.6, 62], [-7.6, 62]], '#586a7b', 'rgba(218, 232, 244, 0.35)', 0.6);
-
-    for (let y = 32; y <= 86; y += 8) {
-      if (Math.abs(y - 59) < 5) continue;
-      c.strokeStyle = 'rgba(182, 200, 214, 0.36)';
-      c.lineWidth = 1.25;
-      c.beginPath(); c.moveTo(-7.6, y + 2.4); c.lineTo(7.6, y - 1.8); c.stroke();
-      c.strokeStyle = 'rgba(0, 0, 0, 0.62)';
-      c.lineWidth = 1.3;
-      c.beginPath(); c.moveTo(-7.6, y + 4.4); c.lineTo(7.6, y + 0.2); c.stroke();
+    // Sculpted helical leather/wire wraps (both grip zones!)
+    for (let y = 32; y <= 122; y += 7.5) {
+      if (Math.abs(y - 77) < 6) continue;
+      c.strokeStyle = 'rgba(182,200,214,0.34)'; c.lineWidth = 1.15;
+      c.beginPath(); c.moveTo(-7.6, y + 2.2); c.lineTo(7.6, y - 1.8); c.stroke();
+      c.strokeStyle = 'rgba(0,0,0,0.62)'; c.lineWidth = 1.25;
+      c.beginPath(); c.moveTo(-7.6, y + 4.1); c.lineTo(7.6, y + 0.1); c.stroke();
     }
 
-    // Contact shadow cast onto grip by closing gauntlet fingers
-    if (gripShadow > 0.01) {
-      c.fillStyle = `rgba(0, 0, 0, ${(gripShadow * 0.72).toFixed(3)})`;
-      c.fillRect(-9, 34, 18, 48);
-    }
+    // Center Gothic steel riser ring separating Hand 1 & Hand 2
+    poly(c, [[-8.4, 73.5], [8.4, 73.5], [8.4, 80.5], [-8.4, 80.5]], '#627688', 'rgba(222,236,246,0.42)', 0.7);
+    poly(c, [[-8.4, 76.2], [8.4, 76.2], [8.4, 78.0], [-8.4, 78.0]], '#c2d2df');
 
-    // 4. Pommel
+    // Contact shadows cast by closing gauntlets
+    if (shadow1 > 0.01) { c.fillStyle = `rgba(0,0,0,${(shadow1 * 0.68).toFixed(3)})`; c.fillRect(-9, 30, 18, 42); }
+    if (shadow2 > 0.01) { c.fillStyle = `rgba(0,0,0,${(shadow2 * 0.68).toFixed(3)})`; c.fillRect(-9, 82, 18, 42); }
+
+    // 4. Faceted Octagonal Scent-Stopper Pommel (y=12)
     const py = 12;
-    poly(c, [[-10.5, 26], [-5.2, 29], [5.2, 29], [10.5, 26], [8.2, 21.5], [-8.2, 21.5]], '#6e8194');
+    poly(c, [[-10.2, 26], [-5.2, 29], [5.2, 29], [10.2, 26], [8, 21.5], [-8, 21.5]], '#6e8194');
     const pmG = c.createLinearGradient(-15, py - 14, 15, py + 14);
-    pmG.addColorStop(0, '#d5e2ec');
-    pmG.addColorStop(0.35, '#8599ac');
-    pmG.addColorStop(0.7, '#344150');
-    pmG.addColorStop(1, '#141c24');
-    poly(c, [
-      [-7.5, py - 13.5], [7.5, py - 13.5], [14.5, py - 5.5], [14.5, py + 5.5],
-      [7.5, py + 13.5], [-7.5, py + 13.5], [-14.5, py + 5.5], [-14.5, py - 5.5]
-    ], pmG, 'rgba(225, 236, 245, 0.38)', 0.9);
-    poly(c, [[-4.5, py - 7.5], [4.5, py - 7.5], [7.2, py], [4.5, py + 7.5], [-4.5, py + 7.5], [-7.2, py]], '#182029', 'rgba(182, 200, 214, 0.45)', 0.8);
-    c.fillStyle = '#e5eef5';
-    c.beginPath(); c.arc(0, py - 16, 2.5, 0, Math.PI * 2); c.fill();
+    pmG.addColorStop(0, '#d8e4ee'); pmG.addColorStop(0.35, '#869bad'); pmG.addColorStop(0.7, '#33404f'); pmG.addColorStop(1, '#121921');
+    poly(c, [[-7.2, py - 13], [7.2, py - 13], [14, py - 5], [14, py + 5], [7.2, py + 13], [-7.2, py + 13], [-14, py + 5], [-14, py - 5]], pmG, 'rgba(228,238,246,0.4)', 0.9);
+    poly(c, [[-4.2, py - 7], [4.2, py - 7], [6.8, py], [4.2, py + 7], [-4.2, py + 7], [-6.8, py]], '#182029', 'rgba(182,200,214,0.45)', 0.8);
+    c.fillStyle = '#e7eff6'; c.beginPath(); c.arc(0, py - 15.2, 2.3, 0, Math.PI * 2); c.fill();
 
     c.restore();
   }
 
   /* =====================================================================
-     ARTICULATED GOTHIC PLATE GAUNTLET (Back tips + Front armor plates!)
-     Shares the exact faceted steel bevel style & lighting of the sword.
+     DETAILED GOTHIC PLATE GAUNTLET (Rendered into offscreen buffer with
+     clean destination-out alpha mask — ZERO hard rectangle at elbow!)
+     THUMB IS ANATOMICALLY ON TOP (-y) FOR BOTH HANDS!
      ===================================================================== */
   function steelPlate(c, pts, topCol, midCol, botCol, rimCol) {
     let minY = Infinity, maxY = -Infinity;
@@ -1137,355 +1077,452 @@ function createMonolithScene(canvas, seed) {
       if (pts[i][1] > maxY) maxY = pts[i][1];
     }
     const g = c.createLinearGradient(0, minY, 0, maxY);
-    g.addColorStop(0, topCol);
-    g.addColorStop(0.5, midCol);
-    g.addColorStop(1, botCol);
-    poly(c, pts, g, 'rgba(4, 7, 11, 0.85)', 0.85);
-    c.strokeStyle = rimCol || 'rgba(224, 238, 248, 0.46)';
-    c.lineWidth = 0.85;
-    c.beginPath();
-    c.moveTo(pts[0][0], pts[0][1]);
-    c.lineTo(pts[1][0], pts[1][1]);
-    c.stroke();
+    g.addColorStop(0, topCol); g.addColorStop(0.48, midCol); g.addColorStop(1, botCol);
+    poly(c, pts, g, 'rgba(3, 6, 10, 0.9)', 0.8);
+    c.strokeStyle = rimCol || 'rgba(228, 240, 248, 0.52)';
+    c.lineWidth = 0.8;
+    c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); c.lineTo(pts[1][0], pts[1][1]); c.stroke();
   }
-
   function rivet(c, x, y, r) {
-    c.fillStyle = '#0d131a';
-    c.beginPath(); c.arc(x, y, r + 0.55, 0, Math.PI * 2); c.fill();
-    c.fillStyle = '#b4c6d5';
-    c.beginPath(); c.arc(x - 0.25, y - 0.25, r, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#090e14'; c.beginPath(); c.arc(x, y, r + 0.5, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#c2d3e0'; c.beginPath(); c.arc(x - 0.25, y - 0.25, r, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#eff6fa'; c.beginPath(); c.arc(x - 0.45, y - 0.45, r * 0.4, 0, Math.PI * 2); c.fill();
   }
 
-  function drawGauntletBack(c, cx, gripY, reach, curl, tension, gleamT) {
-    if (reach <= 0.02) return;
+  function renderGauntletToBuffer(buf, curl, claspFlash, side) {
+    const bw = 240, bh = 130;
+    const c = buf.getContext('2d');
     c.save();
-    const ox = (1 - reach) * 128 + (tension > 0 ? Math.sin(gleamT * 78) * 0.6 * tension : 0);
-    const oy = (1 - reach) * 18;
-    c.translate(cx + ox, gripY + oy);
-    c.globalAlpha = clamp(reach * 1.4, 0, 1);
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, bw, bh);
 
-    // 4 dark distal steel fingertips peeking around left edge of grip when curled
-    const fingers = [
-      { y: -17.5, w: 9.2, h: 7.4 },
-      { y: -7.5,  w: 10.2, h: 8.2 },
-      { y: 2.8,   w: 9.6, h: 7.8 },
-      { y: 12.6,  w: 8.2, h: 6.8 }
-    ];
-    fingers.forEach((f) => {
-      const peek = lerp(-2, 11.5, curl);
-      if (peek < 1) return;
-      const xL = -peek;
-      steelPlate(c, [
-        [xL, f.y - f.h * 0.35],
-        [-2, f.y - f.h * 0.45],
-        [-2, f.y + f.h * 0.45],
-        [xL + 1.2, f.y + f.h * 0.4]
-      ], '#48596a', '#26313d', '#0f141c', 'rgba(180,202,220,0.32)');
-    });
-    c.restore();
-  }
+    // Local origin: grip centerline is at (ax=58, ay=65); forearm runs toward +x!
+    const ax = 58, ay = 65;
+    c.translate(ax, ay);
 
-  function drawGauntletFront(c, cx, gripY, reach, curl, tension, gleamT, claspFlash) {
-    if (reach <= 0.02) return;
-    c.save();
-    const ox = (1 - reach) * 128 + (tension > 0 ? Math.sin(gleamT * 78) * 0.6 * tension : 0);
-    const oy = (1 - reach) * 18;
-    c.translate(cx + ox, gripY + oy);
-    c.globalAlpha = clamp(reach * 1.4, 0, 1);
+    // Adjust directional steel brightness slightly for left-side vs right-side light
+    const boost = side === -1 ? 1.08 : 0.98;
 
-    // Slight natural wrist rotation as arm pulls upward
-    c.rotate(lerp(-0.14, 0.05, curl) - tension * 0.03);
-
-    // 1. Dark under-sleeve padding (leather/chainmail seam behind forearm armor)
-    poly(c, [[52, -16], [230, -40], [230, 32], [52, 22]], '#0c1016');
-
-    // 2. Forged Gothic Vambrace (forearm armor extending cleanly out right side)
-    steelPlate(c,
-      [[64, -18], [225, -39], [225, -4], [62, 4]],
-      '#99aebf', '#57697a', '#2d3a47', 'rgba(232,244,252,0.52)');
-    steelPlate(c,
-      [[62, 4], [225, -4], [225, 29], [64, 24]],
-      '#465666', '#25313e', '#11171f', 'rgba(114,201,216,0.22)');
-    // Central ridge flange on vambrace
-    c.strokeStyle = 'rgba(224,238,248,0.55)';
-    c.lineWidth = 1.2;
-    c.beginPath(); c.moveTo(62, 4); c.lineTo(225, -4); c.stroke();
-    // Engraved Gothic trim band + rivets
-    steelPlate(c, [[70, -17], [84, -19], [84, 24], [70, 23]], '#b3c4d3', '#677a8c', '#263240');
-    rivet(c, 77, -11, 1.5);
-    rivet(c, 77, 16, 1.5);
-    rivet(c, 118, -14, 1.6);
-    rivet(c, 118, 17, 1.6);
-
-    // 3. Articulated wrist lames (3 overlapping curved steel bands)
-    for (let i = 2; i >= 0; i--) {
-      const lx = 41 + i * 9.5;
-      const hwTop = 19.5 - (2 - i) * 0.8;
-      const hwBot = 22.5 - (2 - i) * 0.6;
-      steelPlate(c,
-        [[lx, -hwTop], [lx + 11, -hwTop - 1], [lx + 11, hwBot + 1], [lx, hwBot]],
-        '#aec0cf', '#586a7b', '#1c2530');
-      rivet(c, lx + 5.5, -hwTop + 5, 1.2);
-      rivet(c, lx + 5.5, hwBot - 5, 1.2);
+    // 1. Dark quilted gambeson / mail gusset inside armor elbow & wrist
+    poly(c, [[44, -18], [210, -34], [210, 32], [44, 21]], '#0b0f15');
+    c.strokeStyle = 'rgba(130, 152, 170, 0.14)'; c.lineWidth = 0.7;
+    for (let mx = 54; mx < 92; mx += 5) {
+      c.beginPath(); c.moveTo(mx, -18); c.lineTo(mx - 4, 20); c.stroke();
     }
 
-    // 4. Metacarpal backplate (faceted armor shield across back of hand)
-    steelPlate(c,
-      [[18, -22], [44, -20], [45, 2], [17, 3]],
-      '#c7d6e2', '#708496', '#334250', 'rgba(238,247,253,0.62)');
-    steelPlate(c,
-      [[17, 3], [45, 2], [44, 21], [19, 20]],
-      '#516273', '#2a3644', '#131a22', 'rgba(114,201,216,0.22)');
+    // 2. Flared hourglass Gothic Vambrace (forearm armor with sculpted fluting!)
+    steelPlate(c, [[66, -18], [190, -31], [190, -3], [65, 3]],
+      boost > 1 ? '#b2c4d4' : '#9eb2c4', '#5c6f82', '#2b3846', 'rgba(236,246,253,0.58)');
+    steelPlate(c, [[65, 3], [190, -3], [190, 25], [66, 20]],
+      '#475768', '#24303c', '#10161e', 'rgba(114,201,216,0.2)');
+    // Sculpted longitudinal Gothic flute ridges
+    c.strokeStyle = 'rgba(230,242,250,0.52)'; c.lineWidth = 1.1;
+    c.beginPath(); c.moveTo(65, 3); c.lineTo(190, -3); c.stroke();
+    c.strokeStyle = 'rgba(218,234,246,0.16)'; c.lineWidth = 0.8;
+    c.beginPath(); c.moveTo(72, -9); c.lineTo(188, -17); c.stroke();
+    c.beginPath(); c.moveTo(72, 12); c.lineTo(188, 12); c.stroke();
+    // Turned steel cuff band + engraved trim + double rivets
+    steelPlate(c, [[66, -20], [81, -22], [81, 22], [66, 21]], '#c2d2e0', '#697d90', '#24303c', 'rgba(242,248,252,0.68)');
+    rivet(c, 73.5, -14, 1.45); rivet(c, 73.5, 14, 1.45);
+    rivet(c, 108, -16, 1.3);   rivet(c, 108, 15, 1.3);
+    rivet(c, 144, -19, 1.25);  rivet(c, 144, 16, 1.25);
 
-    // Center bevel crest on backplate
-    poly(c, [[20, -1], [42, -2], [42, 4], [20, 4]], '#8fa3b5', 'rgba(224,238,248,0.38)', 0.6);
+    // 3. Articulated hourglass wrist lames (3 overlapping plates with drop shadows)
+    for (let i = 2; i >= 0; i--) {
+      const lx = 40 + i * 9.2;
+      const topY = -19.5 - i * 0.4;
+      const botY =  18.5 + i * 0.8;
+      // Drop shadow cast under lip
+      c.fillStyle = 'rgba(0,0,0,0.52)';
+      c.fillRect(lx - 2, topY + 2, 4, botY - topY - 2);
+      steelPlate(c,
+        [[lx, topY], [lx + 11.5, topY - 1.2], [lx + 11.5, botY + 1.2], [lx, botY]],
+        '#b6c7d6', '#596c7e', '#1a232e');
+      rivet(c, lx + 5.5, topY + 4.5, 1.05);
+      rivet(c, lx + 5.5, botY - 4.5, 1.05);
+    }
 
-    // Knuckle bar (prominent gothic ridge across knuckles)
+    // 4. Anatomically Contoured Metacarpal Shield Plate
     steelPlate(c,
-      [[12, -24], [21, -22.5], [21, 21.5], [12, 21.5]],
-      '#d9e5ef', '#8195a8', '#2f3d4b', 'rgba(242,249,254,0.75)');
+      [[17, -20.5], [43, -19.5], [44, 0], [16, 1.5]],
+      '#cfdde8', '#74889a', '#31404e', 'rgba(242,249,254,0.68)');
+    steelPlate(c,
+      [[16, 1.5], [44, 0], [43, 19.5], [18, 18.5]],
+      '#516375', '#273340', '#111820', 'rgba(114,201,216,0.22)');
+    // Central raised spine chevron
+    poly(c, [[19, -2.5], [41, -3], [41, 2.5], [19, 3]], '#96aab9', 'rgba(226,238,248,0.42)', 0.6);
 
-    // 5. Four articulated plate fingers wrapping forward across grip!
+    // Sharp Gothic Knuckle Ridge + pointed gadling studs!
+    steelPlate(c,
+      [[11, -22], [20, -21], [20, 19.5], [11, 19.5]],
+      '#e2edf5', '#879bae', '#2d3b49', 'rgba(248,252,255,0.82)');
+    [-16, -6.2, 3.4, 12.6].forEach((ky) => {
+      poly(c, [[10, ky - 2.6], [15.5, ky], [10, ky + 2.6], [12.5, ky]], '#dfe9f2', 'rgba(6,10,16,0.7)', 0.5);
+    });
+
+    // 5. FOUR ARTICULATED 3-LAME FINGERS (Index TOP -> Pinky BOTTOM!)
     const fSpecs = [
-      { y: -17.5, h: 8.6, len: 29, spread: -5.5 }, // index
-      { y: -7.4,  h: 9.2, len: 31, spread: -1.6 }, // middle
-      { y: 3.1,   h: 8.8, len: 29.5, spread: 2.2 }, // ring
-      { y: 13.0,  h: 7.6, len: 25.5, spread: 6.2 }  // pinky
+      { y: -15.5, h: 8.2, len: 30.5, spread: -4.8 }, // index (top)
+      { y: -6.0,  h: 8.8, len: 32.5, spread: -1.4 }, // middle
+      { y:  3.6,  h: 8.4, len: 30.5, spread:  2.0 }, // ring
+      { y:  12.6, h: 7.4, len: 25.5, spread:  5.4 }  // pinky (bottom)
     ];
 
     fSpecs.forEach((f) => {
-      // Proximal plate (pivots from knuckle ridge)
-      const p1Len = lerp(f.len * 0.56, f.len * 0.44, curl);
-      const p1Ang = lerp(f.spread * 0.03, 0.01, curl);
-      const x0 = 16;
-      const y0 = f.y + (1 - curl) * f.spread * 0.7;
-      const x1 = x0 - Math.cos(p1Ang) * p1Len;
-      const y1 = y0 + Math.sin(p1Ang) * p1Len;
+      const y0 = f.y + (1 - curl) * f.spread * 0.65;
+      const p1Len = lerp(f.len * 0.48, f.len * 0.39, curl);
+      const p2Len = lerp(f.len * 0.35, f.len * 0.30, curl);
+      const p3Len = lerp(f.len * 0.24, f.len * 0.22, curl);
 
-      // Shadow underside on sword grip
-      c.fillStyle = 'rgba(0,0,0,0.45)';
-      c.fillRect(x1 - 1, y1 - f.h * 0.36 + 2.5, p1Len + 1, f.h * 0.85);
-
-      steelPlate(c, [
-        [x0, y0 - f.h * 0.47],
-        [x1, y1 - f.h * 0.44],
-        [x1, y1 + f.h * 0.46],
-        [x0, y0 + f.h * 0.48]
-      ], '#c5d4e1', '#6c8092', '#26323f');
-      rivet(c, x0 - 2.6, y0, 1.15);
-
-      // Middle phalanx plate (closes harder around front edge of hilt)
-      const p2Len = lerp(f.len * 0.44, f.len * 0.36, curl);
+      const x0 = 14.5;
+      const x1 = x0 - p1Len;
+      const y1 = y0 + (1 - curl) * f.spread * 0.16;
       const x2 = x1 - p2Len;
-      const y2 = y1 + (1 - curl) * f.spread * 0.35;
-      steelPlate(c, [
-        [x1 + 0.5, y1 - f.h * 0.42],
-        [x2, y2 - f.h * 0.37],
-        [x2 + 1.2, y2 + f.h * 0.42],
-        [x1 + 0.5, y1 + f.h * 0.44]
-      ], '#9fb2c2', '#4c5d6e', '#1a232d');
-      rivet(c, x1 - 2.0, y1, 0.95);
+      const y2 = y1 + (1 - curl) * f.spread * 0.14;
+      const x3 = x2 - p3Len;
+      const y3 = y2 + (1 - curl) * f.spread * 0.12;
+
+      // Soft cast shadow on hilt beneath finger
+      c.fillStyle = 'rgba(0,0,0,0.48)';
+      c.fillRect(x3 + 1, y0 - f.h * 0.3 + 2.5, x0 - x3, f.h * 0.85);
+
+      steelPlate(c, [[x0, y0 - f.h * 0.46], [x1, y1 - f.h * 0.43], [x1, y1 + f.h * 0.46], [x0, y0 + f.h * 0.48]], '#cad8e4', '#6d8294', '#24313e');
+      rivet(c, x0 - 2.3, y0, 1.0);
+      steelPlate(c, [[x1 + 0.6, y1 - f.h * 0.42], [x2, y2 - f.h * 0.38], [x2 + 0.8, y2 + f.h * 0.42], [x1 + 0.6, y1 + f.h * 0.44]], '#a8bac9', '#506274', '#1a242e');
+      rivet(c, x1 - 1.8, y1, 0.9);
+      steelPlate(c, [[x2 + 0.6, y2 - f.h * 0.36], [x3, y3 - f.h * 0.28], [x3 + 1.4, y3 + f.h * 0.36], [x2 + 0.6, y2 + f.h * 0.39]], '#8ea2b3', '#3c4d5d', '#141c25');
     });
 
-    // 6. Opposing Armored Thumb (swings diagonally over grip bottom/front to lock!)
-    const tx = lerp(31, 14, curl);
-    const ty = lerp(33, 21, curl);
-    const ta = lerp(0.55, 0.08, curl);
+    // 6. OPPOSED ARTICULATED THUMB — STRICTLY ON TOP (-y)!
+    const tx = lerp(31, 15.5, curl);
+    const ty = lerp(-30, -21.5, curl);
+    const ta = lerp(-0.56, -0.10, curl);
     c.save();
     c.translate(tx, ty);
     c.rotate(ta);
-    // Thumb metacarpal guard
-    steelPlate(c, [[-11, -5.5], [8, -4.5], [9, 6], [-10, 5.5]], '#b6c7d6', '#5e7182', '#222d39');
-    // Thumb distal tip locking across lower fingers
-    steelPlate(c, [[-23, -4.2], [-9.5, -5.0], [-9.5, 5.0], [-21.5, 4.4]], '#cddbe6', '#697d90', '#24303c');
-    rivet(c, -10.5, 0, 1.1);
+    // Winged thumb guard (metacarpal)
+    steelPlate(c, [[-11.5, -5.2], [9.5, -4.6], [10.5, 5.2], [-10.5, 5.6]], '#c2d2e0', '#63778a', '#212c38', 'rgba(238,246,252,0.62)');
+    // Distal thumb plate locking diagonally across upper grip
+    steelPlate(c, [[-24, -4.0], [-10, -4.8], [-10, 4.9], [-22.5, 4.2]], '#d7e3ed', '#6e8396', '#24303c', 'rgba(244,250,255,0.72)');
+    rivet(c, -10.5, 0.2, 1.1);
     c.restore();
 
-    // Soft studio clasp spark the instant fingers lock onto the steel grip
+    // Instant spark glint when fingers lock onto hilt
     if (claspFlash > 0.01) {
-      const sg = c.createRadialGradient(2, -4, 1, 2, -4, 28 * claspFlash);
-      sg.addColorStop(0, `rgba(232, 246, 255, ${(claspFlash * 0.72).toFixed(3)})`);
-      sg.addColorStop(0.45, `rgba(114, 201, 216, ${(claspFlash * 0.35).toFixed(3)})`);
-      sg.addColorStop(1, 'rgba(114, 201, 216, 0)');
+      const sg = c.createRadialGradient(2, -4, 1, 2, -4, 26 * claspFlash);
+      sg.addColorStop(0, `rgba(232,246,255,${(claspFlash * 0.65).toFixed(3)})`);
+      sg.addColorStop(0.45, `rgba(114,201,216,${(claspFlash * 0.32).toFixed(3)})`);
+      sg.addColorStop(1, 'rgba(114,201,216,0)');
       c.fillStyle = sg;
-      c.fillRect(-30, -36, 64, 64);
+      c.fillRect(-28, -34, 60, 60);
     }
 
-    // Smooth edge fade into right shadow border of card
-    const rFade = c.createLinearGradient(112, 0, 168, 0);
-    rFade.addColorStop(0, 'rgba(5, 7, 10, 0)');
-    rFade.addColorStop(1, 'rgba(5, 7, 10, 0.85)');
-    c.fillStyle = rFade;
-    c.fillRect(110, -52, 70, 96);
-
+    // TRUE destination-out ALPHA MASK at elbow (dissolves ONLY armor pixels — NO black rectangle!)
+    c.globalCompositeOperation = 'destination-out';
+    const maskG = c.createLinearGradient(115, 0, 182, 0);
+    maskG.addColorStop(0, 'rgba(0,0,0,0)');
+    maskG.addColorStop(1, 'rgba(0,0,0,1)');
+    c.fillStyle = maskG;
+    c.fillRect(114, -65, 90, 130);
     c.restore();
   }
 
-  function render(ts) {
-    if (!t0) t0 = ts;
-    const elapsed = (ts - t0) / 1000;
+  function drawGauntletBackTips(c, cx, gripY, reach, curl, tension, side, angle, gleamT) {
+    if (reach <= 0.02) return;
+    c.save();
+    const ox = side * ((1 - reach) * 145) + (tension > 0 ? Math.sin(gleamT * 82) * 0.55 * tension : 0);
+    const oy = (1 - reach) * (side === 1 ? -16 : 16);
+    c.translate(cx + ox, gripY + oy);
+    c.scale(side, 1);
+    c.rotate(angle * 0.35);
+    c.globalAlpha = clamp(reach * 1.4, 0, 1);
 
-    // Choreographed scene (4.8s cycle): REACH -> CLASP -> STRAIN/PULL -> RELEASE
-    let lift = 0, tension = 0, crackProg = 0.22;
-    let reach = 0, curl = 0, claspFlash = 0;
+    [-15.5, -6.0, 3.6, 12.6].forEach((fy, idx) => {
+      const peek = lerp(-2, 11.2 - idx * 0.4, curl);
+      if (peek < 1) return;
+      steelPlate(c,
+        [[-peek, fy - 3.0], [-2, fy - 3.6], [-2, fy + 3.6], [-peek + 1.2, fy + 3.1]],
+        '#47586a', '#242f3b', '#0d1218', 'rgba(182,204,222,0.3)');
+    });
+    c.restore();
+  }
 
-    if (reducedMotion) {
-      reach = 1; curl = 1; lift = 10; crackProg = 0.65;
-    } else if (surgeAt >= 0) {
-      const sp = Math.min(1, (ts - surgeAt) / 280);
-      reach = 1;
-      curl = 1;
-      lift = 18 + sp * 34;
-      tension = (1 - sp) * 0.9;
-      crackProg = 1.0;
-      claspFlash = (1 - sp) * 0.8;
-    } else {
-      const cyc = (elapsed / 4.8) % 1;
-      if (cyc < 0.22) {
-        // Phase 1: Gauntlet reaches in, fingers poised open
-        const p = easeOutCubic(cyc / 0.22);
-        reach = p;
-        curl = 0.14;
-        lift = 0;
-        crackProg = 0.18;
-      } else if (cyc < 0.34) {
-        // Phase 2: Steel fist clamps around the hilt
-        const p = easeInOutCubic((cyc - 0.22) / 0.12);
-        reach = 1;
-        curl = lerp(0.14, 1.0, p);
-        claspFlash = Math.sin(p * Math.PI) * 0.95;
-        crackProg = 0.22 + p * 0.12;
-      } else if (cyc < 0.68) {
-        // Phase 3: Full strain pull — blade draws upward, cracks split rock!
-        const p = (cyc - 0.34) / 0.34;
-        reach = 1;
-        curl = 1;
-        lift = easeInOutSine(p) * 20;
-        tension = Math.sin(p * Math.PI);
-        crackProg = 0.34 + easeInOutSine(p) * 0.66;
-      } else if (cyc < 0.80) {
-        // Phase 4: Poised strain hold at peak
-        const p = (cyc - 0.68) / 0.12;
-        reach = 1;
-        curl = 1;
-        lift = 20 - Math.sin(p * Math.PI) * 1.1;
-        tension = 0.28;
-        crackProg = 1.0 - p * 0.18;
+  /* =====================================================================
+     4-LAYER PERSISTENT ROCK FRACTURES (Never simply blink out!)
+     ===================================================================== */
+  function drawFractureBranch(c, ox, oy, branch, prog, glowStrength) {
+    const pts = branch.pts;
+    const n = pts.length - 1;
+    const len = n * prog;
+    if (len < 0.08) return;
+
+    function strokeSub(lw, color, dx, dy) {
+      c.strokeStyle = color;
+      c.lineWidth = lw;
+      c.lineCap = 'round';
+      c.lineJoin = 'round';
+      c.beginPath();
+      c.moveTo(ox + pts[0][0] + dx, oy + pts[0][1] + dy);
+      const lastFull = Math.floor(len);
+      for (let i = 1; i <= lastFull; i++) {
+        c.lineTo(ox + pts[i][0] + dx, oy + pts[i][1] + dy);
+      }
+      if (lastFull < n) {
+        const rem = len - lastFull;
+        c.lineTo(
+          ox + lerp(pts[lastFull][0], pts[lastFull + 1][0], rem) + dx,
+          oy + lerp(pts[lastFull][1], pts[lastFull + 1][1], rem) + dy
+        );
+      }
+      c.stroke();
+    }
+
+    // Layer 1: bruised dark dust halo around fracture
+    strokeSub(branch.w * 3.1, 'rgba(3, 5, 8, 0.42)', 0, 0);
+    // Layer 2: sharp chipped light upper-left stone bevel
+    strokeSub(Math.max(0.65, branch.w * 0.55), 'rgba(196, 218, 234, 0.28)', -0.7, -0.8);
+    // Layer 3: tapered dark V-groove channel
+    strokeSub(branch.w, 'rgba(2, 4, 7, 0.96)', 0, 0);
+    // Layer 4: transient internal slate-cyan strain light ONLY during active pull!
+    if (glowStrength > 0.03) {
+      strokeSub(Math.max(0.55, branch.w * 0.5), `rgba(114, 201, 216, ${(glowStrength * 0.62).toFixed(3)})`, 0, 0);
+    }
+
+    if (branch.sub && prog > 0.45) {
+      const sp = clamp((prog - 0.45) / 0.55, 0, 1);
+      branch.sub.forEach((sb) => drawFractureBranch(c, ox, oy, sb, sp, glowStrength * 0.8));
+    }
+  }
+
+  /* =====================================================================
+     MAIN UPDATE LOOP (Stochastic state machine + physics)
+     ===================================================================== */
+  function stepChoreography(dt, cx, fy) {
+    const a = attempt;
+    a.t += dt;
+    const p = clamp(a.t / Math.max(0.05, a.dur), 0, 1);
+
+    a.claspSpark1 = Math.max(0, a.claspSpark1 - dt * 4.5);
+    a.claspSpark2 = Math.max(0, a.claspSpark2 - dt * 4.5);
+
+    // Dynamically enable Hand 2 if elapsed >= 20s or toggled!
+    const wantSecond = forceSecondHand || (elapsedSec >= SECOND_HAND_DELAY_MS / 1000);
+    if (wantSecond && !a.secondJoined && a.phase === 'rest') {
+      a.secondJoined = true;
+    }
+
+    if (a.phase === 'rest') {
+      a.reach1 = lerp(a.reach1, 0, dt * 6);
+      a.reach2 = lerp(a.reach2, 0, dt * 6);
+      a.curl1 = lerp(a.curl1, 0.14, dt * 6);
+      a.curl2 = lerp(a.curl2, 0.14, dt * 6);
+      a.lift = lerp(a.lift, 0, dt * 6);
+      a.tension = 0;
+      if (a.t >= a.dur) pickNextAttempt();
+    } else if (a.phase === 'reach') {
+      a.reach1 = easeOutCubic(p);
+      a.curl1 = 0.14;
+      if (a.secondJoined) {
+        const p2 = clamp((a.t - a.lag2) / Math.max(0.1, a.dur - a.lag2), 0, 1);
+        a.reach2 = easeOutCubic(p2);
+        a.curl2 = 0.12;
       } else {
-        // Phase 5: Controlled settle & hand release back into dark shadow
-        const p = easeInOutCubic((cyc - 0.80) / 0.20);
-        reach = 1 - p * 0.92;
-        curl = lerp(1.0, 0.16, Math.min(1, p * 1.4));
-        lift = (1 - p) * 20;
-        crackProg = lerp(0.82, 0.18, p);
+        a.reach2 = lerp(a.reach2, 0, dt * 5);
+      }
+      a.tension = 0;
+      if (p >= 1) { a.phase = 'clasp'; a.t = 0; a.dur = 0.28 + rng() * 0.16; }
+    } else if (a.phase === 'clasp') {
+      a.reach1 = 1;
+      a.curl1 = lerp(0.14, 1.0, easeInOutCubic(p));
+      if (p > 0.65 && a.claspSpark1 === 0) a.claspSpark1 = 1.0;
+      if (a.secondJoined) {
+        a.reach2 = 1;
+        const p2 = clamp((a.t - a.lag2 * 0.7) / Math.max(0.08, a.dur), 0, 1);
+        a.curl2 = lerp(0.12, 1.0, easeInOutCubic(p2));
+        if (p2 > 0.65 && a.claspSpark2 === 0) a.claspSpark2 = 1.0;
+      }
+      if (p >= 1) {
+        a.phase = 'pull';
+        a.t = 0;
+        a.dur = (a.kind === 'probe' ? 0.45 : (a.kind === 'grind' ? 1.85 : 1.05)) + rng() * 0.45;
+      }
+    } else if (a.phase === 'pull') {
+      let curve = easeInOutSine(p);
+      a.slipOffset = 0;
+      if (a.kind === 'double') {
+        if (p < 0.36) curve = easeOutCubic(p / 0.36) * 0.68;
+        else if (p < 0.54) { curve = lerp(0.68, 0.38, (p - 0.36) / 0.18); a.slipOffset = 1.8; }
+        else curve = lerp(0.38, 1.0, easeOutCubic((p - 0.54) / 0.46));
+      }
+      a.lift = curve * a.maxLift;
+      a.tension = Math.sin(p * Math.PI) * (a.kind === 'probe' ? 0.42 : (a.secondJoined ? 1.0 : 0.85));
+
+      // Permanently etch fractures deeper under strain!
+      const globalStrain = (a.lift / 28) * (a.secondJoined ? 1.15 : 0.88);
+      fractures.forEach((f) => {
+        if (globalStrain > f.thr) {
+          const target = clamp((globalStrain - f.thr) / (1.0 - f.thr) + 0.18, 0, 1);
+          f.etched = Math.max(f.etched, target);
+        }
+      });
+
+      if (p > 0.34 && !a.bursted) {
+        a.bursted = true;
+        spawnBurst(cx, fy, a.secondJoined ? 1.25 : 0.85, a.kind === 'probe' ? 3 : (a.secondJoined ? 9 : 6));
+      }
+      if (p >= 1) { a.phase = 'hold'; a.t = 0; a.dur = 0.25 + rng() * 0.48; }
+    } else if (a.phase === 'hold') {
+      a.lift = a.maxLift - Math.sin(p * Math.PI) * 1.2;
+      a.tension = 0.35 + Math.sin(elapsedSec * 22) * 0.08;
+      if (p >= 1) { a.phase = 'release'; a.t = 0; a.dur = 0.55 + rng() * 0.35; }
+    } else if (a.phase === 'release') {
+      const k = easeInOutCubic(p);
+      a.lift = (1 - k) * a.maxLift;
+      a.tension = 0;
+      a.curl1 = lerp(1.0, 0.14, clamp(k * 1.35, 0, 1));
+      a.reach1 = lerp(1.0, 0.02, k);
+      if (a.secondJoined) {
+        const k2 = clamp((a.t - a.lag2 * 0.8) / Math.max(0.1, a.dur), 0, 1);
+        a.curl2 = lerp(1.0, 0.14, clamp(k2 * 1.35, 0, 1));
+        a.reach2 = lerp(1.0, 0.02, k2);
+      }
+      if (p >= 1) {
+        a.phase = 'rest';
+        a.t = 0;
+        // Randomized pause duration so timing never feels looped!
+        a.dur = 0.55 + rng() * 2.1;
       }
     }
+  }
+
+  function render(ts) {
+    if (!lastTs) lastTs = ts;
+    const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+    lastTs = ts;
+    elapsedSec += dt;
+
+    const cx = W * 0.5;
+    const fy = H * FISSURE_Y_RATIO;
+    const swordTopY = 20;
+
+    if (reducedMotion) {
+      attempt.reach1 = 1; attempt.curl1 = 1;
+      attempt.reach2 = forceSecondHand ? 1 : 0; attempt.curl2 = forceSecondHand ? 1 : 0;
+      attempt.lift = 10; attempt.tension = 0;
+      fractures.forEach((f, i) => { f.etched = i < 4 ? 0.72 : 0.25; });
+    } else if (surgeAt >= 0) {
+      const sp = clamp((ts - surgeAt) / 280, 0, 1);
+      attempt.reach1 = 1; attempt.curl1 = 1;
+      attempt.reach2 = 1; attempt.curl2 = 1;
+      attempt.lift = 18 + sp * 34;
+      attempt.tension = (1 - sp) * 0.9;
+      fractures.forEach((f) => { f.etched = 1.0; });
+    } else {
+      stepChoreography(dt, cx, fy);
+    }
+
+    const g1Y = swordTopY + 51.5 - attempt.lift + attempt.slipOffset;
+    const g2Y = swordTopY + 102.5 - attempt.lift + attempt.slipOffset * 0.4;
 
     ctx.save();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
 
-    const cx = W * 0.5;
-    const swordTopY = 82;
-    const gripCenterY = swordTopY + 58.5 - lift;
-    const fissureY = H * 0.585;
+    // 1. Stepped columnar basalt monolith
+    if (rockBackBuf) ctx.drawImage(rockBackBuf, 0, 0, W, H);
 
-    // 1. Crisp faceted basalt monolith
-    if (rockBuffer) ctx.drawImage(rockBuffer, 0, 0, W, H);
-
-    // 2. Subtle fissure rim-glow + sharp branching fault cracks
-    const glowA = 0.08 + crackProg * 0.26 + (surgeAt >= 0 ? 0.26 : 0);
-    const fissureGlow = ctx.createRadialGradient(cx, fissureY + 2, 2, cx, fissureY + 8, 62);
-    fissureGlow.addColorStop(0, `rgba(114, 201, 216, ${glowA})`);
-    fissureGlow.addColorStop(0.55, `rgba(114, 201, 216, ${glowA * 0.24})`);
-    fissureGlow.addColorStop(1, 'rgba(114, 201, 216, 0)');
-    ctx.fillStyle = fissureGlow;
-    ctx.fillRect(cx - 68, fissureY - 58, 136, 128);
-
-    faultCracks.forEach((fc) => {
-      const n = fc.pts.length - 1;
-      const drawLen = n * crackProg;
-      if (drawLen <= 0.05) return;
-      ctx.strokeStyle = 'rgba(2, 4, 7, 0.94)';
-      ctx.lineWidth = fc.width + 1.1;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.beginPath();
-      ctx.moveTo(cx + fc.pts[0][0], fissureY + fc.pts[0][1] + 3);
-      for (let i = 1; i <= Math.floor(drawLen); i++) {
-        ctx.lineTo(cx + fc.pts[i][0], fissureY + fc.pts[i][1] + 3);
-      }
-      const rem = drawLen - Math.floor(drawLen);
-      const bi = Math.floor(drawLen);
-      if (bi < n && rem > 0) {
-        ctx.lineTo(
-          cx + fc.pts[bi][0] + (fc.pts[bi + 1][0] - fc.pts[bi][0]) * rem,
-          fissureY + fc.pts[bi][1] + (fc.pts[bi + 1][1] - fc.pts[bi][1]) * rem + 3
-        );
-      }
-      ctx.stroke();
-      if (fc.glow) {
-        ctx.strokeStyle = `rgba(114, 201, 216, ${0.14 + crackProg * 0.56})`;
-        ctx.lineWidth = fc.width * 0.55;
-        ctx.stroke();
+    // 2. Persistent 4-layer branching rock fractures
+    fractures.forEach((f) => {
+      if (f.etched > 0.01) {
+        drawFractureBranch(ctx, cx, fy + 4, f.tree, f.etched, attempt.tension + (surgeAt >= 0 ? 0.4 : 0));
       }
     });
 
-    // 3. Back layer of armored gauntlet (fingertips curling around far side of hilt)
-    if (showHand) {
-      drawGauntletBack(ctx, cx, gripCenterY, reach, curl, tension, (elapsed / 2.9) % 1);
+    // Subtle cool fissure light pulse ONLY during active tension
+    if (attempt.tension > 0.04 || surgeAt >= 0) {
+      const gA = clamp(attempt.tension * 0.28 + (surgeAt >= 0 ? 0.28 : 0), 0, 0.55);
+      const gl = ctx.createRadialGradient(cx, fy, 2, cx, fy + 6, 56);
+      gl.addColorStop(0, `rgba(114,201,216,${gA})`);
+      gl.addColorStop(1, 'rgba(114,201,216,0)');
+      ctx.fillStyle = gl;
+      ctx.fillRect(cx - 60, fy - 42, 120, 98);
     }
 
-    // 4. Forged sword clipped cleanly at rock fissure
+    // 3. Socket recess behind blade + gauntlet back fingertips
+    if (socketBackBuf) ctx.drawImage(socketBackBuf, 0, 0, W, H);
+    drawGauntletBackTips(ctx, cx, g1Y, attempt.reach1, attempt.curl1, attempt.tension, 1, attempt.angle1, (elapsedSec / 2.9) % 1);
+    if (attempt.reach2 > 0.02) {
+      drawGauntletBackTips(ctx, cx, g2Y, attempt.reach2, attempt.curl2, attempt.tension * 0.92, -1, attempt.angle2, (elapsedSec / 2.9) % 1);
+    }
+
+    // 4. Grand elongated two-handed bastard sword (clipped cleanly behind front collar)
     ctx.save();
     ctx.beginPath();
-    ctx.rect(0, 0, W, fissureY + 7);
+    ctx.rect(0, 0, W, fy + 16);
     ctx.clip();
-    drawHeroSword(ctx, cx, swordTopY, lift, (elapsed / 2.9) % 1, tension, showHand ? reach * curl : 0);
+    drawBastardSword(ctx, cx, swordTopY, attempt.lift, (elapsedSec / 2.9) % 1, attempt.tension,
+      attempt.reach1 * attempt.curl1, attempt.reach2 * attempt.curl2);
     ctx.restore();
 
-    // 5. Crisp foreground basalt lip & glowing slot mouth
-    if (rockFrontBuffer) ctx.drawImage(rockFrontBuffer, 0, 0, W, H);
-    ctx.fillStyle = '#040609';
-    ctx.beginPath();
-    ctx.ellipse(cx, fissureY + 2, 22, 4.0, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = `rgba(114, 201, 216, ${0.26 + crackProg * 0.56})`;
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.moveTo(cx - 20, fissureY + 2);
-    ctx.lineTo(cx + 20, fissureY + 2);
-    ctx.stroke();
+    // 5. Real foreground wedged rock collar & rubble (ZERO black ellipse!)
+    if (socketFrontBuf) ctx.drawImage(socketFrontBuf, 0, 0, W, H);
 
-    // 6. Front layer of articulated Gothic plate gauntlet
-    if (showHand) {
-      drawGauntletFront(ctx, cx, gripCenterY, reach, curl, tension, (elapsed / 2.9) % 1, claspFlash);
+    // 6. Front Gothic plate gauntlets (offscreen masked with destination-out!)
+    if (attempt.reach1 > 0.02) {
+      renderGauntletToBuffer(gBuf1, attempt.curl1, attempt.claspSpark1, 1);
+      ctx.save();
+      const ox = (1 - attempt.reach1) * 145 + (attempt.tension > 0 ? Math.sin(elapsedSec * 64) * 0.65 * attempt.tension : 0);
+      const oy = (1 - attempt.reach1) * -16;
+      ctx.translate(cx + ox, g1Y + oy);
+      ctx.rotate(attempt.angle1 * (1 - attempt.curl1 * 0.72) - attempt.tension * 0.035);
+      ctx.globalAlpha = clamp(attempt.reach1 * 1.45, 0, 1);
+      ctx.drawImage(gBuf1, -58, -65, 240, 130);
+      ctx.restore();
     }
 
-    // 7. Sharp angular ejected basalt chips
+    if (attempt.reach2 > 0.02) {
+      renderGauntletToBuffer(gBuf2, attempt.curl2, attempt.claspSpark2, -1);
+      ctx.save();
+      const ox = -((1 - attempt.reach2) * 145) + (attempt.tension > 0 ? Math.sin(elapsedSec * 57 + 1.4) * 0.65 * attempt.tension : 0);
+      const oy = (1 - attempt.reach2) * 16;
+      ctx.translate(cx + ox, g2Y + oy);
+      ctx.scale(-1, 1); // Mirror anatomically -> RIGHT hand entering from LEFT, THUMB STILL ON TOP!
+      ctx.rotate(attempt.angle2 * (1 - attempt.curl2 * 0.72) - attempt.tension * 0.03);
+      ctx.globalAlpha = clamp(attempt.reach2 * 1.45, 0, 1);
+      ctx.drawImage(gBuf2, -58, -65, 240, 130);
+      ctx.restore();
+    }
+
+    // 7. Physical ejected basalt chips & mineral dust puffs
     if (!reducedMotion) {
-      for (let i = 0; i < chips.length; i++) {
+      for (let i = dust.length - 1; i >= 0; i--) {
+        const d = dust[i];
+        d.age += dt;
+        if (d.age >= d.life) { dust.splice(i, 1); continue; }
+        const f = d.age / d.life;
+        d.x += d.vx * dt; d.y += d.vy * dt;
+        const a = Math.sin(f * Math.PI) * 0.14;
+        ctx.fillStyle = `rgba(182, 200, 214, ${a.toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(d.x, d.y, d.r * (1 + f * 1.4), 0, Math.PI * 2); ctx.fill();
+      }
+      for (let i = chips.length - 1; i >= 0; i--) {
         const p = chips[i];
-        const age = (elapsed + p.phase) % p.life;
-        const frac = age / p.life;
-        const px = cx + p.x * 0.4 + p.vx * age;
-        const py = fissureY + p.vy * age + 76 * age * age;
-        if (py > H - 22) continue;
-        const alpha = (1 - frac) * (0.2 + crackProg * 0.7);
+        p.age += dt;
+        if (p.age >= p.life || p.y > H - 10) { chips.splice(i, 1); continue; }
+        p.vy += 170 * dt;
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        const a = (1 - p.age / p.life) * 0.85;
         ctx.save();
-        ctx.translate(px, py);
-        ctx.rotate(p.rot + p.vr * age);
-        poly(ctx, [[-p.size * 0.6, 0], [0, -p.size * 0.55], [p.size * 0.65, 0.2], [-0.2, p.size * 0.5]],
-          `rgba(148, 168, 186, ${alpha})`, `rgba(8,12,18,${alpha * 0.7})`, 0.5);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot + p.vr * p.age);
+        poly(ctx, [[-p.size * 0.6, 0], [0, -p.size * 0.5], [p.size * 0.7, 0.15], [-0.15, p.size * 0.5]],
+          `rgba(130, 148, 165, ${a.toFixed(3)})`, `rgba(4,7,11,${(a * 0.75).toFixed(3)})`, 0.5);
         ctx.restore();
       }
     }
 
     ctx.restore();
-
-    if (running && !reducedMotion) {
-      rafId = window.requestAnimationFrame(render);
-    }
+    if (running && !reducedMotion) rafId = window.requestAnimationFrame(render);
   }
 
   function onResize() {
@@ -1499,15 +1536,28 @@ function createMonolithScene(canvas, seed) {
       surgeAt = -1;
       resize();
       running = true;
-      t0 = 0;
+      lastTs = 0;
       window.addEventListener('resize', onResize);
       if (reducedMotion) render(nowMs());
       else rafId = window.requestAnimationFrame(render);
     },
-    triggerSurge() { surgeAt = nowMs(); },
-    setShowHand(v) {
-      showHand = !!v;
-      if (!running || reducedMotion) render(nowMs());
+    triggerSurge() {
+      surgeAt = nowMs();
+      spawnBurst(W * 0.5, H * FISSURE_Y_RATIO, 1.45, 14);
+    },
+    toggleForceSecond() {
+      forceSecondHand = !forceSecondHand;
+      if (forceSecondHand) {
+        attempt.secondJoined = true;
+        if (attempt.phase === 'rest') pickNextAttempt();
+      }
+      return forceSecondHand;
+    },
+    resetCracks() {
+      elapsedSec = 0;
+      buildFractures();
+      chips.length = 0;
+      dust.length = 0;
     },
     stop() {
       running = false;
@@ -1531,15 +1581,11 @@ function createHearthstoneFlipper() {
   const backShade = $('backShade');
 
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let flipRaf = 0;
-  let flipping = false;
-  let flipped = false;
+  let flipRaf = 0, flipping = false, flipped = false;
 
   function applyTilt(nx, ny) {
     if (flipping || flipped || reduced) return;
-    const ry = nx * 9;
-    const rx = -ny * 7;
-    slab.style.transform = `translate3d(0, 0, 14px) rotateY(${ry.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg)`;
+    slab.style.transform = `translate3d(0, 0, 14px) rotateY(${(nx * 9).toFixed(2)}deg) rotateX(${(-ny * 7).toFixed(2)}deg)`;
     shadow.style.transform = `translate3d(${(-nx * 14).toFixed(1)}px, ${(22 - ny * 10).toFixed(1)}px, 0) scale(0.97)`;
     shadow.style.filter = 'blur(26px)';
     frontGlare.style.opacity = String(0.18 + Math.abs(nx) * 0.25);
@@ -1556,34 +1602,24 @@ function createHearthstoneFlipper() {
 
   scene.addEventListener('pointermove', (e) => {
     const r = scene.getBoundingClientRect();
-    const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
-    const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
-    applyTilt(clamp(nx, -1, 1), clamp(ny, -1, 1));
+    applyTilt(clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1), clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1));
   });
   scene.addEventListener('pointerleave', resetTilt);
 
   return {
     reset() {
       if (flipRaf) { window.cancelAnimationFrame(flipRaf); flipRaf = 0; }
-      flipping = false;
-      flipped = false;
+      flipping = false; flipped = false;
       slab.style.transform = 'translate3d(0, 0, 0) rotateY(0deg) rotateX(0deg) rotateZ(0deg)';
       shadow.style.transform = 'translate3d(0, 18px, 0) scale(0.98)';
       shadow.style.filter = 'blur(22px)';
       shadow.style.opacity = '0.65';
-      frontGlare.style.opacity = '0';
-      backGlare.style.opacity = '0';
-      frontShade.style.opacity = '0';
-      backShade.style.opacity = '0';
+      frontGlare.style.opacity = '0'; backGlare.style.opacity = '0';
+      frontShade.style.opacity = '0'; backShade.style.opacity = '0';
     },
     flip(onComplete) {
       if (flipping || flipped) return;
-      if (reduced) {
-        flipped = true;
-        slab.style.transform = 'rotateY(180deg)';
-        if (onComplete) onComplete();
-        return;
-      }
+      if (reduced) { flipped = true; slab.style.transform = 'rotateY(180deg)'; if (onComplete) onComplete(); return; }
       flipping = true;
       const start = nowMs();
 
@@ -1629,23 +1665,16 @@ function createHearthstoneFlipper() {
           frontGlare.style.opacity = '0';
         }
 
-        if (p < 1) {
-          flipRaf = window.requestAnimationFrame(step);
-        } else {
-          flipping = false;
-          flipped = true;
-          flipRaf = 0;
-          if (onComplete) onComplete();
-        }
+        if (p < 1) flipRaf = window.requestAnimationFrame(step);
+        else { flipping = false; flipped = true; flipRaf = 0; if (onComplete) onComplete(); }
       }
-
       flipRaf = window.requestAnimationFrame(step);
     }
   };
 }
 
 /* =====================================================================
-   BOOT, STOPWATCH & POSTMESSAGE REVEAL SIGNAL
+   BOOT, STOPWATCH & POSTMESSAGE REVEAL
    ===================================================================== */
 const parsed = readAttemptId(window.location.search);
 
@@ -1678,7 +1707,6 @@ if (!parsed.ok) {
   let timerInterval = null;
   let slowTimeout = null;
   let frameDone = false;
-  let handEnabled = true;
 
   function setSlowUI(show) {
     $('skRetryBtn').classList.toggle('show', show);
@@ -1708,10 +1736,7 @@ if (!parsed.ok) {
   function revealFrameAfterFlip() {
     $('resultFrame').classList.add('visible');
     $('overlayLayer').classList.add('fade-out');
-    // Notify Template.html (when hook is added) to start CountUp / Chart / VOID animations NOW
-    try {
-      $('resultFrame').contentWindow.postMessage({ type: 'nsc:reveal' }, '*');
-    } catch (e) {}
+    try { $('resultFrame').contentWindow.postMessage({ type: 'nsc:reveal' }, '*'); } catch (e) {}
     window.setTimeout(() => {
       $('overlayLayer').classList.add('gone');
       monolith.stop();
@@ -1762,13 +1787,16 @@ if (!parsed.ok) {
     setSlowUI(true);
   });
 
-  // Art-direction preview controls
-  $('toggleHandBtn').addEventListener('click', () => {
-    handEnabled = !handEnabled;
-    monolith.setShowHand(handEnabled);
-    $('toggleHandBtn').textContent = handEnabled ? 'РУКА: ВКЛ' : 'РУКА: ВЫКЛ';
-    $('toggleHandBtn').classList.toggle('btn-active', handEnabled);
-    $('toggleHandBtn').classList.toggle('btn-ghost', !handEnabled);
+  // Review controls
+  $('forceSecondBtn').addEventListener('click', () => {
+    const on = monolith.toggleForceSecond();
+    $('forceSecondBtn').classList.toggle('btn-active', on);
+    $('forceSecondBtn').classList.toggle('btn-ghost', !on);
+    $('forceSecondBtn').textContent = on ? '2 РУКИ: ВКЛ' : '+2-Я РУКА';
+  });
+
+  $('resetCracksBtn').addEventListener('click', () => {
+    monolith.resetCracks();
   });
 
   $('demoFlipBtn').addEventListener('click', () => {
@@ -1791,22 +1819,17 @@ if (!parsed.ok) {
     const btn = $('shareBtn');
     const prev = btn.textContent;
     try {
-      if (navigator.share) {
-        await navigator.share({ title, url: canonical });
-      } else if (navigator.clipboard && window.isSecureContext) {
+      if (navigator.share) await navigator.share({ title, url: canonical });
+      else if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(canonical);
         btn.textContent = 'СКОПИРОВАНО';
         window.setTimeout(() => { btn.textContent = prev; }, 2200);
       } else {
         const field = document.createElement('textarea');
-        field.value = canonical;
-        field.setAttribute('readonly', '');
-        field.style.position = 'fixed';
-        field.style.opacity = '0';
-        document.body.appendChild(field);
-        field.select();
-        const ok = document.execCommand('copy');
-        field.remove();
+        field.value = canonical; field.setAttribute('readonly', '');
+        field.style.position = 'fixed'; field.style.opacity = '0';
+        document.body.appendChild(field); field.select();
+        const ok = document.execCommand('copy'); field.remove();
         btn.textContent = ok ? 'СКОПИРОВАНО' : 'ОШИБКА';
         window.setTimeout(() => { btn.textContent = prev; }, 2200);
       }
